@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','saves','battle','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`
@@ -30,6 +30,23 @@ state.search=bad;check(!drawChooser().includes('<img'),'search injection');
 state.lordId='gelt';state.search='';state.tab='army';state.view='guide';const h=drawGuide();
 check(!h.includes(' style="'),'inline style removed');
 check(h.includes('Pourquoi cette note ?')&&h.includes('Originalité de campagne'),'criteria visible');
+const initial=snapshot();
+state.turn=18;saveCurrent('Gelt test');state.turn=31;autosaveCampaign();
+check(campaigns[0].data.turn===31,'automatic save');
+activeSave=null;state.turn=9;saveCurrent('Deuxième partie');
+check(campaigns[0].data.turn===31&&campaigns[1].data.turn===9,'isolated slots');
+restoreCampaign(0);check(state.turn===31&&activeSave===0,'restore slot');
+const exported=readCampaigns(encodeCampaigns(campaigns));
+check(exported.length===2&&exported[1].data.turn===9,'export/import roundtrip');
+storeCampaigns([...campaigns,...exported]);check(campaigns.length===4,'import appends');
+const malicious=normalizeCampaign({name:bad,data:{lordId:'gelt',turn:99999,enemy:'__proto__',custom:{gelt:{spears:19,cross:19}}}});
+check(malicious.data.turn===18&&malicious.data.enemy==='balanced','import sanitization');
+storeCampaigns([...campaigns,malicious]);check(!drawSaves().includes('<img'),'escaped save name');
+for(const raw of ['null','{}','{"format":"forge-front-campaigns","version":2,"campaigns":[]}',encodeCampaigns([{name:'',data:initial}]),'x'.repeat(MAX_SAVE_BYTES+1)]){let rejected=false;try{readCampaigns(raw)}catch{rejected=true}check(rejected,'invalid import rejected')}
+state.view='saves';check(drawSaves().includes('Exporter mes campagnes'),'save UI');
+const plan={version:1,terrain:bad,units:[{side:'ally',zone:'front-centre',role:'gun',count:2,name:bad,why:bad}],steps:[bad],uncertainties:[bad]};
+battlePlan=parseBattle(JSON.stringify(plan));check(battlePlan.units[0].count===2,'battle parse');check(!drawBattle().includes('<img'),'battle XSS escaping');
+for(const invalid of [{...plan,version:2},{...plan,units:[{...plan.units[0],zone:'<img>'}]},{...plan,units:[{...plan.units[0],count:21}]},{...plan,steps:[]},{...plan,terrain:'x'.repeat(201)}]){let rejected=false;try{parseBattle(JSON.stringify(invalid))}catch{rejected=true}check(rejected,'invalid battle rejected')}
 console.log(JSON.stringify({securityChecks:tests,funDistribution:distribution,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','alberic','tretch'].includes(l.id)).map(l=>({lord:l.name,fun:l.fun}))}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
 const html=fs.readFileSync('./index.html','utf8');

@@ -4,7 +4,7 @@ const LINK_HOSTS=new Set(['guideannex.com','warhammerguild.com','wh3.ninja','sup
 function safeHref(raw){try{const u=new URL(String(raw));if(u.protocol!=='https:'||u.username||u.password||u.port||!LINK_HOSTS.has(u.hostname))return '#';return esc(u.href)}catch{return '#'}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||a));
 const difficulty=['','Accessible','Intermédiaire','Exigeante'];
-const TAB=[['army','Armée'],['tiers','Tier list'],['chars','Personnages'],['skills','Compétences'],['province','Province']];
+const TAB=[['army','Armée'],['tiers','Tier list'],['chars','Personnages'],['skills','Compétences'],['province','Province'],['battle','Bataille']];
 const STORAGE='forge-front-guide-v2';
 const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const own=(o,k)=>isRecord(o)&&Object.hasOwn(o,k)?o[k]:undefined;
@@ -38,7 +38,7 @@ function sanitizeSaved(raw){
 }
 let saved=sanitizeSaved(null);try{saved=sanitizeSaved(localStorage.getItem(STORAGE))}catch{}
 const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',diff:'all',sort:'recommended',race:'all',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'army',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1};
-function persist(){try{const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel}=state;localStorage.setItem(STORAGE,JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel}))}catch{}}
+function persist(){try{const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel}=state;localStorage.setItem(STORAGE,JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel}))}catch{};autosaveCampaign()}
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
 function tier(){return state.tier==='auto'?autoTier(state.turn):clamp(state.tier,1,5)}
 function blocked(){return state.excluded[lord().race]||[]}
@@ -49,7 +49,7 @@ function field(name,label,html,extra=''){return '<div class="field '+extra+'"><l
 function select(name,list,value){return '<select id="'+name+'" data-control="'+name+'">'+options(list,value)+'</select>'}
 function scrollTop(){window.scrollTo({top:0,behavior:'instant'})}
 function go(view,top=true){state.view=view;render();if(top)scrollTop()}
-function chooseLord(id){if(!LORDS.some(l=>l.id===id))return;state.lordId=id;state.view='guide';state.tab='army';state.enemy='balanced';state.skillChar='lord';state.editor=false;persist();render();scrollTop()}
+function chooseLord(id){if(!LORDS.some(l=>l.id===id))return;if(activeSave!==null){const fresh=sanitizeSaved(JSON.stringify({lordId:id,level:state.level,turn:1}));Object.assign(state,fresh)}activeSave=null;state.lordId=id;state.view='guide';state.tab='army';state.enemy='balanced';state.skillChar='lord';state.editor=false;persist();render();scrollTop()}
 function setTab(tab){if(!TAB.some(t=>t[0]===tab))return;state.tab=tab;render()}
 function drawChooser(){
  const target={beginner:1,intermediate:2,advanced:3}[state.level]||1;
@@ -137,12 +137,12 @@ function drawProvince(l){
  const priority=l.id==='changeling'?'Développe tes cultes et stratagèmes, plutôt qu’une province classique.':l.id==='nakai'?'Concentre le développement dans ta horde ; tes vassaux contrôlent les colonies.':l.race==='beastmen'?'Développe ta horde et les capacités de recrutement.':phase===0?'Assure d’abord ton revenu, une province stable et une seule chaîne de recrutement cohérente.':phase===1?'Concentre les bâtiments militaires dans une province, améliore les chaînes qui débloquent les unités du prochain build.':'Conserve une économie capable de soutenir les armées, sécurise les frontières et complète les chaînes de recrutement élite.';
  return '<div class="lesson"><strong>Tour '+state.turn+' · prochain objectif</strong><p>'+priority+'</p></div><div class="dashboard"><div class="box"><div class="box-head"><h2>Bâtiments prioritaires</h2></div>'+(l.id==='changeling'?[['Cultes','Développe le réseau de cultes et les stratagèmes.'],['Armée','Prépare les objectifs de stratagèmes et la disponibilité des unités.']]:l.id==='nakai'?[['Horde','Développe les chaînes de recrutement embarqué dans ta horde.'],['Vassal','Sécurise les territoires qui soutiennent ta progression.']]:r.buildings).map(([label,why],i)=>'<div class="skill-row"><span class="level"><label class="toggle"><input type="checkbox" data-check="'+i+'" '+(check.includes(i)?'checked':'')+'> Fait</label></span><div><h3>'+esc(label)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+'<p class="note spaced">Liste à cocher enregistrée localement. Les bâtiments précis dépendent du type de colonie, des chaînes débloquées et des ressources.</p></div><div class="stack"><div class="box"><div class="box-head"><h2>Technologies</h2></div><ol class="steps">'+r.tech.map((name,i)=>'<li><span class="step-num">'+(i+1)+'</span>'+esc(name)+'</li>').join('')+'</ol></div><div class="box"><div class="box-head"><h2>Objectifs de recrutement</h2></div><p class="small-text">À rechercher dans les chaînes de bâtiments au prochain palier de recrutement.</p><div class="changes spaced">'+Object.entries(rec().units).filter(([id])=>getUnit(l,id).tier===t).map(([id])=>'<span class="tag">'+esc(getUnit(l,id).name)+'</span>').join('')+'</div><p class="note spaced">Ne monte pas toutes les provinces de façon identique : privilégie le revenu dans les régions sûres, les capacités militaires là où tu recrutes, et une défense suffisante aux frontières.</p></div></div></div>'
 }
-function drawGuide(){const l=lord(),renderTab={army:drawArmy,tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince};return context(l)+renderTab[state.tab](l)}
+function drawGuide(){const l=lord(),renderTab={army:drawArmy,tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return context(l)+renderTab[state.tab](l)}
 function drawSources(){
  const raceCounts=Object.entries(DB).map(([id,r])=>{const ls=LORDS.filter(l=>l.race===id),es=ls.map(evidence);return '<div class="race-source"><strong>'+esc(r.name)+'</strong><span>'+ls.length+' seigneur(s) · '+Math.min(...es.map(e=>e.rows.length))+'–'+Math.max(...es.map(e=>e.rows.length))+' références / campagne</span><a href="https://wh3.ninja/races/'+esc(r.slug)+'" target="_blank" rel="noopener noreferrer">Roster</a></div>'}).join('');
  return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · patch 9.0.6 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. '+LORDS.filter(l=>!l.template).length+' guides personnalisés, '+LORDS.filter(l=>l.template).length+' modèles éditoriaux de race avec contexte propre au seigneur. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
 }
-function render(){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():drawGuide()}
+function render(){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():drawGuide()}
 function change(el){const key=el.dataset.control;if(key){
  if(['onlyAvailable','noDlc'].includes(key))state[key]=el.checked;
  else if(key==='turn')state.turn=clamp(el.value,1,999);
@@ -162,7 +162,7 @@ function change(el){const key=el.dataset.control;if(key){
  if(el.dataset.unit){let race=lord().race,ex=new Set(blocked());el.checked?ex.delete(el.dataset.unit):ex.add(el.dataset.unit);state.excluded[race]=Array.from(ex);persist();render();return}
  if(el.dataset.check!==undefined){let key=lord().id,arr=new Set(state.checks[key]||[]),n=Number(el.dataset.check);el.checked?arr.add(n):arr.delete(n);state.checks[key]=Array.from(arr);persist();render()}
 }
-document.addEventListener('change',e=>{if(e.target.dataset.control!=='search')change(e.target)});
+document.addEventListener('change',e=>{if(e.target.id==='campaign-import'){void importCampaignFile(e.target);return}if(e.target.dataset.control!=='search')change(e.target)});
 document.addEventListener('input',e=>{if(e.target.dataset.control!=='search')return;const position=e.target.selectionStart;state.search=e.target.value.slice(0,100);state.visible=18;render();const i=$('#search');i.focus();try{i.setSelectionRange(position,position)}catch{}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-view]');if(!b)return;
  if(b.dataset.view){e.preventDefault();go(b.dataset.view);return}
@@ -170,11 +170,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(b.dataset.tab){setTab(b.dataset.tab);return}
  if(b.dataset.char!==undefined){state.skillChar=b.dataset.char;setTab('skills');return}
  if(b.dataset.edit){const l=lord(),id=b.dataset.edit,v=state.custom[l.id]||{},delta=Number(b.dataset.delta);if(delta===1&&(sum(v)>=19||(['kroak','isabella'].includes(id)&&v[id])))return;let n=Math.max(0,(v[id]||0)+delta);if(n)v[id]=n;else delete v[id];state.custom[l.id]=v;persist();render();return}
- const act=b.dataset.action;if(!act)return;
+ const act=b.dataset.action;if(!act)return;if(act.startsWith('battle-')){await handleBattleAction(act);return}if(act.startsWith('campaign-')){await handleCampaignAction(b);return}
  if(act==='more'){state.visible+=18;render();return}
  if(act==='editor'){state.editor=!state.editor;render();return}
  if(act==='load-rec'){state.custom[lord().id]={...rec().units};persist();render();return}
  if(act==='clear-army'){state.custom[lord().id]={};persist();render();return}
  if(act==='copy'){const l=lord(),r=rec(),message=l.name+' · Tour '+state.turn+'\n1 × '+l.name+'\n'+Object.entries(r.units).map(([id,n])=>n+' × '+getUnit(l,id).name).join('\n');try{await navigator.clipboard.writeText(message);$('#copy-status').textContent='Composition copiée.'}catch{const t=document.createElement('textarea');t.value=message;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();$('#copy-status').textContent=ok?'Composition copiée.':'Copie indisponible.'}}
 });
-render();
+initCampaigns();render();

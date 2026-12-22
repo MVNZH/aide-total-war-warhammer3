@@ -10,14 +10,14 @@ Revue manuelle du code et contrôles automatisés locaux. Aucun test intrusif d'
 - Les valeurs du stockage local sont considérées non fiables : taille maximale et schéma, listes d'ID autorisés, contrôle des types et bornes, total d'armée limité, identifiants spéciaux filtrés. Les champs saisis sont échappés pour le HTML. La recherche est limitée à 100 caractères.
 - Les URL externes dynamiques proviennent du catalogue et sont limitées à des hôtes HTTPS explicites, sans identifiant ni port non standard. Les liens à nouvel onglet sont noopener/noreferrer ; referrer policy no-referrer.
 - Absence repérée d'API key, token, secret privé, donnée de compte ou fichier utilisateur dans les fichiers de livraison ; le dépôt d'hébergement interne et ses métadonnées ne sont pas exportés.
-- Aucune mise à jour automatique, aucune GitHub Action et aucun déploiement public demandé ni configuré.
+- Aucune tâche de mise à jour automatique ni GitHub Action ajoutée. Publication publique du projet Warhammer autorisée par son propriétaire.
 
 ## Limites et suivi
 - CSP dans une balise meta : certaines protections, dont frame-ancestors, nécessitent des en-têtes HTTP. Ces en-têtes, HTTPS et les droits d'accès relèvent de l'hébergeur ; ils ne sont pas garantis par le code client.
 - Le stockage local n'est pas un coffre-fort : scripts d'une même origine peuvent lire les préférences. Ne pas y inscrire de données sensibles.
 - Les domaines externes peuvent évoluer ou rediriger. Vérifier les liens et ne jamais saisir de mots de passe dans le guide.
 - Les contenus de jeu proviennent de sources tierces et peuvent contenir des erreurs. Ne pas confondre sécurité technique et fiabilité du contenu.
-- Pour toute publication, vérifier dépôt privé, permissions d'accès et absence de Pages publiques. GitHub Pages privé nécessite une configuration éligible (https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites).
+- Pour toute publication, vérifier le dépôt cible, les fichiers de livraison et les permissions d’accès. Ne pas modifier les réglages des autres projets.
 
 ## Résultats
 - 741 contrôles techniques ciblés : validation des 110 profils, sources autorisées, échappement, URL dangereuses rejetées, stockage local malformé rejeté et bornes des armées.
@@ -25,3 +25,7 @@ Revue manuelle du code et contrôles automatisés locaux. Aucun test intrusif d'
 - Contrôles de syntaxe des scripts, recherche de signatures de secrets et absence de scripts/styles inline.
 - Test de l'interface et de la CSP dans le navigateur de prévisualisation : score calculé, ventilation, tri, recherche et affichage fonctionnels ; aucune violation de CSP de l'application constatée sur le parcours testé.
 - Reproduction dans le dépôt GitHub : `node audit-check.cjs` puis `node guide-check.cjs`.
+
+## Extension locale — v0.5
+Contrôles supplémentaires : limite du fichier importé (5 Mo), format/version et schéma, 50 campagnes maximum, réutilisation de la validation des états, échappement du nom, import sans remplacement, restauration et isolation de deux copies. Aucune donnée envoyée par le code ; le fichier exporté contient des préférences en clair. Les tests sont des tests automatisés locaux ; la validation visuelle et le test réel des téléchargements sur mobile restent à faire. Comme pour tout localStorage, ne pas utiliser de données sensibles : les autres applications de la même origine peuvent techniquement accéder aux clés.
+Assistant de bataille : schéma versionné, limites de taille des textes et du JSON, rôles/zones autorisés, comptage des unités, échappement de tous les champs affichés, aucune exécution du JSON ni transmission de capture. 761 contrôles techniques au total, 69 960 tests fonctionnels, 504 avertissements préexistants. Pas de test navigateur de bout en bout pour le moment.
