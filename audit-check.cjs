@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','deployment','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`
@@ -51,11 +51,28 @@ const badCity={lordId:'gelt',name:bad,province:bad,type:'minor',rank:5,slots:999
 const cityData=sanitizeSaved(JSON.stringify({lordId:'gelt',cityPlans:[badCity,{...badCity,lordId:'invalid'}]}));
 check(cityData.cityPlans.length===1&&cityData.cityPlans[0].rank<=3&&cityData.cityPlans[0].slots<=7,'city schema boundaries');
 check(cityData.cityPlans[0].done.length===1,'city checkbox sanitization');
-state.lordId='gelt';state.cityPlans=cityData.cityPlans;state.cityIndex=0;
-check(!drawCityPlanner(lord()).includes('<img'),'city name escapes HTML');
+state.lordId='gelt';state.cityPlans=cityData.cityPlans;
+check(!drawProvince(lord()).includes('<img'),'legacy city data not displayed');
 check(snapshot().cityPlans[0].name===bad,'city in snapshot');
 const roundCity=readCampaigns(encodeCampaigns([{name:'Ville test',data:snapshot()}]));
 check(roundCity[0].data.cityPlans.length===1,'city export/import');
+const badProvince=sanitizeSaved(JSON.stringify({provinceRole:'<img onerror=alert(1)>',provinceRank:77}));
+check(badProvince.provinceRole==='capital'&&badProvince.provinceRank==='auto','province role and tier validation');
+const wrongMinor=sanitizeSaved(JSON.stringify({provinceRole:'minor2',provinceRank:5}));
+check(wrongMinor.provinceRole==='minor2'&&wrongMinor.provinceRank==='auto','secondary tier cap III');
+state.provinceRole='minor3';state.provinceRank=3;
+check(snapshot().provinceRole==='minor3'&&snapshot().provinceRank===3,'province preference saved');
+const roundProvince=readCampaigns(encodeCampaigns([{name:'Province test',data:snapshot()}]));
+check(roundProvince[0].data.provinceRole==='minor3'&&roundProvince[0].data.provinceRank===3,'province preferences round trip');
+check(!drawProvince(lord()).includes('Ajouter la ville'),'removed add city UI');
+check(!drawProvince(lord()).includes('data-city-check'),'removed construction tracking');
+change({dataset:{control:'provinceRole'},value:'capital'});
+change({dataset:{control:'provinceRank'},value:'5'});
+check(state.provinceRole==='capital'&&state.provinceRank===5,'capital selection works');
+change({dataset:{control:'provinceRole'},value:'minor1'});
+check(state.provinceRole==='minor1'&&state.provinceRank==='auto','switch to secondary resets incompatible level');
+change({dataset:{control:'provinceRank'},value:'2'});
+check(state.provinceRank===2&&drawProvince(lord()).includes('Au niveau II, priorité'),'secondary rank selection works');
 for(const [id,p] of Object.entries(PROGRESSION)){check(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#','skill source');}
 for(const p of Object.values(HERO_PROGRESSION))check(safeHref(p.url)!=='#','hero source');
 for(const l of LORDS)for(const v of relevantVideos(l)){
@@ -63,6 +80,30 @@ for(const l of LORDS)for(const v of relevantVideos(l)){
  check(!!v.notes===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
  for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
 }
+state.lordId='gelt';state.enemy='balanced';state.skillChar='lord';state.spellLore='';
+check(drawSpellGuide(lord(),null).includes('Searing Doom'),'Gelt spell guide');
+const nk=LORDS.find(l=>l.id==='nkari'),testUnits=recommend(nk,18,2,'balanced').units;
+const testPlan=deploymentPlan(nk,testUnits,'balanced');
+check(testPlan.cards.length===sum(testUnits)+1&&testPlan.cards.every(c=>c.why),'deployment exact roster');
+check(!deploymentPlan(nk,{},'balanced').cards.some(c=>c.role!=='command'),'empty roster only commander');
+const maliciousUnit={slot:2,id:'test',name:bad,role:'front',zone:bad,col:1,why:bad};
+check(!deploymentCard(maliciousUnit).includes('<img'),'deployment name escaping');
+check(!drawDeployment(nk,{...testPlan,rows:[{label:bad,cards:[maliciousUnit],lanes:[]}]}).includes('<img'),'deployment row escaping');
+check(Object.values(SPELL_LORES).every(p=>safeHref(p.url)!=='#'),'spell URL allowlist');
+check(Object.values(MIXED_SPELLS).every(p=>safeHref(p.url)!=='#'),'mixed spells URL allowlist');
+check(Object.values(EXTRA_CHARACTERS).flat().every(c=>safeHref(c.source)!=='#'),'character URL allowlist');
+const jadeIndex=charactersFor(lord()).findIndex(c=>c.name==='Sorcier de jade');
+const prev=state.spellLore;change({dataset:{control:'skillChar'},value:String(jadeIndex)});
+change({dataset:{control:'spellLore'},value:'fire'});check(state.spellLore==='','foreign lore rejected');
+change({dataset:{control:'spellLore'},value:'life'});check(state.spellLore==='life','valid lore selected');
+const mockTitle={textContent:''},mockWhy={textContent:''},card={dataset:{slot:'1'},setAttribute(k,v){this[k]=v}};
+const mockDialog={open:false,innerHTML:'',showModal(){this.open=true},close(){this.open=false},querySelectorAll(){return [card]}};
+const oldQuery=document.querySelector;document.querySelector=s=>s==='#deployment-dialog'?mockDialog:s==='#deployment-unit-title'?mockTitle:s==='#deployment-unit-why'?mockWhy:oldQuery(s);
+handleDeploymentAction('deployment-open',{});check(mockDialog.open&&mockDialog.innerHTML.includes('Déploiement détaillé'),'deployment opens');
+handleDeploymentAction('deployment-unit',card);check(card['aria-pressed']==='true'&&mockTitle.textContent.includes(lord().name)&&mockWhy.textContent.length>0,'deployment card explanation');
+const originalTitle=mockTitle.textContent;handleDeploymentAction('deployment-unit',{dataset:{slot:'<img>'}});check(mockTitle.textContent===originalTitle,'invalid slot rejected');
+handleDeploymentAction('deployment-close',{});check(!mockDialog.open&&deploymentPreview===null,'deployment closes');
+document.querySelector=oldQuery;
 console.log(JSON.stringify({securityChecks:tests,funDistribution:distribution,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','alberic','tretch'].includes(l.id)).map(l=>({lord:l.name,fun:l.fun}))}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
 const html=fs.readFileSync('./index.html','utf8');

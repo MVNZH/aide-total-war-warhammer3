@@ -97,10 +97,7 @@ const LANDMARKS={
  'mount gunbad':{race:'dwarfs',name:'Brightstone Mine',rank:null,why:'Mine unique : intérêt économique et bonus liés à l’artillerie. Vérifie le palier.',url:D+'wh_main_special_brightstone_mine'},
  'mont gunbad':{race:'dwarfs',name:'Brightstone Mine',rank:null,why:'Mine unique : intérêt économique et bonus liés à l’artillerie. Vérifie le palier.',url:D+'wh_main_special_brightstone_mine'}
 };
-const CITY_TYPES=[['capital','Capitale de province'],['minor','Ville secondaire']];
-const CITY_ROLES=[['recruit','Recrutement'],['economy','Économie'],['frontier','Frontière']];
-const CITY_RANKS=[['1','I'],['2','II'],['3','III'],['4','IV'],['5','V']];
-const DEFAULT_CITY=l=>({lordId:l.id,province:'',name:'',type:'capital',purpose:'recruit',rank:1,slots:2,resource:false,control:false,done:[]});
+// Compatibility with the v0.6 city planner: keep existing exported data without using it in the new guide.
 function cleanCities(raw){
  if(!Array.isArray(raw))return [];
  const safeName=x=>typeof x==='string'?x.trim().slice(0,60):'';
@@ -109,71 +106,115 @@ function cleanCities(raw){
  return {lordId:x.lordId,province:safeName(own(x,'province')),name:safeName(x.name),type,purpose:['recruit','economy','frontier'].includes(x.purpose)?x.purpose:'economy',rank:int(own(x,'rank'),1,type==='minor'?3:5,1),slots:int(own(x,'slots'),0,7,2),resource:x.resource===true,control:x.control===true,done:Array.isArray(x.done)?[...new Set(x.done.slice(0,30).filter(y=>typeof y==='string'&&/^[a-z-]{1,24}$/.test(y)))]:[]};
  });
 }
-function activeCity(l){const list=state.cityPlans||[],idx=state.cityIndex;return Number.isInteger(idx)&&list[idx]?.lordId===l.id?list[idx]:DEFAULT_CITY(l)}
-function selectedCityIndex(l){const idx=state.cityIndex;return state.cityPlans?.[idx]?.lordId===l.id?idx:-1}
-function cityScore(b,c){
- const early=c.rank<=2, table=c.purpose==='recruit'?{military:90,hero:65,growth:early?100:38,income:60,defense:20,control:15}:c.purpose==='frontier'?{defense:100,income:55,growth:early?60:25,military:40,hero:10,control:20}:{income:100,growth:early?90:40,control:20,defense:15,military:10,hero:5};
- return b.role==='control'&&c.control?115:table[b.role]||0;
+const PROVINCE_ROLES=[['capital','Capitale de province'],['minor1','1ʳᵉ ville secondaire'],['minor2','2ᵉ ville secondaire'],['minor3','3ᵉ ville secondaire']];
+const ROMAN=['','I','II','III','IV','V'];
+const PROVINCE_TITLES={capital:'Recrutement et développement',minor1:'Croissance et revenus',minor2:'Économie',minor3:'Défense ou ressource locale'};
+const PROVINCE_FOCUS={
+ empire:['infanterie d’État et tireurs','arquebusiers et artillerie','artillerie avancée et cavalerie d’élite'],
+ dwarfs:['guerriers et arbalétriers','tireurs spécialisés et ateliers d’artillerie','Brise-fer, artillerie et machines avancées'],
+ elves:['lanciers et archers','infanterie et tireurs spécialisés','Garde Phénix, tireurs d’élite et dragons selon le build'],
+ cathay:['infanterie et tireurs de base','unités de Jade et soutien','troupes célestes et artillerie'],
+ skaven:['troupes bon marché','équipes d’armes et artillerie','artillerie avancée et unités spécialisées selon les DLC'],
+ lizards:['Skinks et Saurus','infanterie Saurus et premiers monstres','monstres et infanterie d’élite'],
+ vampires:['troupes bon marché et héros','Gardes des cryptes et soutien','monstres et cavalerie d’élite selon le build'],
+ slaanesh:['maraudeurs et démonettes','unités rapides et soutien','cavalerie de choc et créatures d’élite'],
+ khorne:['infanterie de mêlée','infanterie lourde et unités rapides','monstres et troupes d’élite'],
+ bretonnia:['lanciers et archers paysans','écuries et chevaliers','chevaliers du Graal et cavalerie d’élite selon les vœux'],
+ daemons:['troupes du dieu choisi','unités spécialisées selon la gloire','recrutement d’élite des dieux privilégiés'],
+ darkelves:['Sombres-traits et infanterie de ligne','Ombres et soutien','Garde noire, monstres ou recrutement via les Arches noires'],
+ greenskins:['gobelins ou orques selon le seigneur','infanterie et machines de guerre','monstres et troupes spécialisées'],
+ kislev:['Kossars','Streltsi et Garde du Tsar','unités d’ours, héros et troupes d’élite'],
+ norsca:['maraudeurs','chasseurs et infanterie spécialisée','monstres et troupes lourdes'],
+ tomb:['infanterie de base','bâtiments augmentant les capacités des unités utilisées','constructions d’élite et capacité des armées'],
+ tzeentch:['Horreurs','Déchus et Incendiaires','troupes de tir avancées et soutien magique'],
+ nurgle:['recrues accessibles','unités et héros utiles selon les stocks','monstres et unités d’élite selon les cycles']
+};
+const PROVINCE_CAVEATS={
+ skaven:'Nourriture : vérifie la réserve avant d’augmenter le niveau d’une colonie ; ne néglige pas le contrôle.',
+ darkelves:'Arches noires : évite de doubler inutilement leurs chaînes de recrutement à terre. Adapte les revenus à ton stock d’esclaves.',
+ bretonnia:'Fermes ou industrie selon les synergies ; évite d’affaiblir une chaîne par une combinaison incompatible. Surveille la limite paysanne et les vœux.',
+ tomb:'Les capacités de recrutement sont essentielles : duplique seulement les bâtiments qui augmentent la capacité des unités réellement utilisées.',
+ khorne:'Adapte la construction au rythme de conquête et de combats ; ne compte pas uniquement sur les revenus passifs.',
+ daemons:'Vérifie la dédicace de la colonie et les déblocages de gloire avant d’investir.',
+ nurgle:'Vérifie les chaînes, leur cycle et le stock de recrutement. Les paliers ci-dessous sont une logique d’investissement, pas un calendrier de maturation.',
+ cathay:'Vérifie les bonus provinciaux et sécurise les passages menacés vers le Grand Bastion.',
+ dwarfs:'Les colonies minières et monuments uniques peuvent primer sur la spécialisation proposée.',
+ kislev:'Les grandes villes et leurs chaînes propres peuvent modifier l’ordre proposé.',
+ vampires:'Adapte la stabilité et la corruption de la province ; garde des ressources pour les recrutements de morts.',
+};
+const ProvinceRow=(min,max,title,why,roles=[])=>({min,max,title,why,roles});
+function cleanProvinceRole(value){return PROVINCE_ROLES.some(([id])=>id===value)?value:'capital'}
+function cleanProvinceRank(value,role){const max=role==='capital'?5:3;return value==='auto'?'auto':Number.isInteger(value)&&value>=1&&value<=max?value:'auto'}
+function provinceRank(role,choice,turn){
+ const p=stageOf(turn);
+ return choice==='auto'?(role==='capital'?[2,3,5][p]:[1,2,3][p]):cleanProvinceRank(choice,role)==='auto'?(role==='capital'?[2,3,5][p]:[1,2,3][p]):choice;
 }
-function cityRecommendations(l,c){
- const special=l.id==='changeling'||l.id==='nakai'||l.race==='beastmen'||['chorfs','wood','ogres','coast','warriors','undead'].includes(l.race);
- if(special)return [];
- const generic=[
- B('income-generic','Bâtiment de revenu (nom à vérifier)',null,'income','both','Choisis le bâtiment qui fournit un revenu récurrent ; évite une nouvelle chaîne militaire inutile.',''),
- B('growth-generic','Bâtiment de croissance (si disponible)',null,'growth','both','Permet de développer la capitale plus vite ; à déplacer ou remplacer une fois la province mature.',''),
- B('defense-generic','Garnison / défense de colonie',null,'defense','both','Prioritaire si une armée ennemie peut atteindre la ville avant tes renforts.',''),
- B('control-generic','Bâtiment de contrôle',null,'control','both','Prends-le si le contrôle est durablement négatif, sinon économise l’emplacement.',''),
- B('military-generic','Chaîne de recrutement des unités conseillées',null,'military','capital','Ouvre les chaînes qui débloquent les unités de ta prochaine composition. Vérifie leurs prérequis.','')];
- const exact=(BUILDING_PLANS[l.race]||[]).filter(b=>(b.where==='both'||b.where===c.type)&&!(l.id==='skarsnik'&&b.id==='orc'));
- const items=[...exact,...generic.filter(b=>!exact.some(x=>x.role===b.role))].filter(b=>b.where==='both'||b.where===c.type);
- const landmark=LANDMARKS[c.name.trim().toLowerCase()];
- if(landmark?.race===l.race)items.push(B('landmark',landmark.name,landmark.rank,'landmark',c.type,landmark.why,landmark.url));
- if(c.resource)items.push(B('resource','Bâtiment de ressource locale',null,'resource','both','Examine le bonus de ressource : privilégie revenu, recrutement ou bonus de faction selon la ville.',''));
- return items.map(b=>({...b,score:b.role==='landmark'?130:b.role==='resource'?85:cityScore(b,c),available:b.rank===null?null:b.rank<=c.rank})).sort((a,b)=>b.score-a.score);
+function provinceFocus(l){
+ if(l.id==='thorek')return ['guerriers et arbalétriers','arbalétriers renforcés et soutien runique','artillerie et ligne d’élite sans sacrifier les arbalétriers utiles'];
+ if(l.id==='gelt')return ['infanterie et tireurs','arquebusiers, artillerie et sorciers','artillerie avancée, véhicules et soutien des sorciers'];
+ if(l.id==='franz')return ['infanterie d’État et archers','infanterie, artillerie et Reiksguard','cavalerie d’élite et artillerie'];
+ if(l.id==='skarsnik'||l.id==='grom')return ['gobelins','gobelins spécialisés et machines','monstres et soutien des gobelins selon les déblocages'];
+ if(l.id==='azhag')return ['orques de ligne','Kostos et soutien','Orques noirs et monstres si utiles'];
+ return PROVINCE_FOCUS[l.race]||['troupes de base','unités de milieu de partie utiles','unités d’élite réellement employées'];
 }
-function drawCityPlanner(l){
- const c=plannerCity(l),idx=selectedCityIndex(l),items=cityRecommendations(l,c);
- if(l.id==='nagash')return '<div class="box spaced"><h2>Développement des colonies de Nagash</h2><p><strong>Capitales :</strong> les nécropoles fournissent de l’énergie nécromantique et ouvrent le recrutement avancé. Surveille leur limite.</p><p><strong>Villes secondaires :</strong> selon le lieu, criques pirates sur la côte, chambres funéraires ou mausolées à l’intérieur des terres. Sélectionne selon le roster à débloquer.</p><p><strong>Priorité :</strong> compare les coûts en énergie des constructions, du recrutement instantané et des rituels avant de dépenser. Les autres bâtiments et leurs paliers restent à documenter.</p><a href="'+safeHref(NAGASH_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle Creative Assembly</a></div>';
- const choices=[['-1','Plan sans enregistrement'],...(state.cityPlans||[]).flatMap((p,i)=>p.lordId===l.id?[[String(i),p.name+(p.province?' · '+p.province:'')]]:[])];
- const rows=items.filter(b=>!c.done.includes(b.id)),now=rows.filter(b=>b.available!==false),later=rows.filter(b=>b.available===false);
- const shown=now.slice(0,Math.max(1,c.slots));
- const row=(b)=>'<div class="skill-row"><span class="level">'+(b.available===false?'Niv. '+b.rank:b.available===null?'À vérifier':'Dès niv. '+b.rank)+'</span><div><h3>'+esc(b.name)+'</h3><p>'+esc(b.why)+'</p>'+(b.url?'<a class="highlight" href="'+safeHref(b.url)+'" target="_blank" rel="noopener noreferrer">Fiche bâtiment</a>':'<small class="note">Conseil générique · intitulé non documenté</small>')+(idx>=0?'<label class="toggle"><input type="checkbox" data-city-check="'+esc(b.id)+'" '+(c.done.includes(b.id)?'checked':'')+'> Déjà construit / prévu</label>':'')+'</div></div>';
- return '<div class="box spaced"><h2>Planificateur de province</h2><p class="note">Renseigne chaque ville séparément : le jeu n’est pas connecté au guide. Le niveau de la ville est distinct du tour et du niveau de recrutement de l’armée.</p><div class="form-grid">'+field('cityIndex','Ville suivie',select('cityIndex',choices,String(idx)))+field('cityName','Nouvelle ville','<input id="cityName" maxlength="60" placeholder="Ex. Karak Zorn">')+field('provinceName','Province (facultatif)','<input id="provinceName" maxlength="60" placeholder="Nom de la province">')+'<div class="field"><label>Suivi</label><button class="secondary" data-action="city-add">Ajouter la ville</button></div></div>'+(idx>=0?'<p class="note">Plan de '+esc(c.name)+(c.province?' · '+esc(c.province):'')+' <button class="plain" data-action="city-remove">Retirer</button></p>':'<p class="note">Ajoute une ville pour sauvegarder son plan et cocher les constructions.</p>')+
- '<div class="form-grid spaced">'+field('cityType','Type de colonie',select('cityType',CITY_TYPES,c.type))+field('cityPurpose','Spécialisation',select('cityPurpose',CITY_ROLES,c.purpose))+field('cityRank','Niveau actuel',select('cityRank',CITY_RANKS.slice(0,c.type==='minor'?3:5),String(c.rank)))+field('citySlots','Emplacements libres',select('citySlots',Array.from({length:8},(_,n)=>[String(n),String(n)]),String(c.slots)))+'</div><label class="toggle"><input type="checkbox" data-control="cityResource" '+(c.resource?'checked':'')+'> Ressource spéciale / port disponible</label><label class="toggle"><input type="checkbox" data-control="cityControl" '+(c.control?'checked':'')+'> Problème de contrôle</label>'+
- (!items.length?'<div class="lesson spaced"><strong>Mécaniques de colonie spécifiques</strong><p>Cette faction n’utilise pas toujours un modèle standard de capitale et ville secondaire. Suis les conseils spécifiques du guide ci-dessous, sans forcer une chaîne générique.</p></div>':
- '<div class="lesson spaced"><strong>'+ (c.purpose==='recruit'?'Province militaire : concentre les chaînes d’élite dans la capitale.':c.purpose==='frontier'?'Frontière : priorité à la défense et au contrôle.':'Province économique : maximise les revenus sans multiplier les casernes.')+'</strong><p>'+ (c.type==='minor'?'Une ville secondaire accueille en priorité revenu, croissance et défense.':'Une capitale doit monter de niveau pour débloquer les chaînes longues. Préserve ses emplacements.')+'</p></div>'+
- '<h3 class="spaced">'+(c.slots===0?'À préparer après libération d’un emplacement':'À construire en priorité')+'</h3>'+(c.slots===0?'<p class="warning">Aucun emplacement libre : améliore la ville ou remplace un bâtiment devenu inutile ; ne détruis pas une chaîne indispensable.</p>':'')+(shown.length?shown.map(row).join(''):'<p class="note">Toutes les priorités sont déjà cochées.</p>')+
- (now.length>shown.length?'<details class="evidence-detail"><summary>Autres options</summary>'+now.slice(shown.length).map(row).join('')+'</details>':'')+
- (later.length?'<h3 class="spaced">À préparer pour les niveaux suivants</h3>'+later.map(row).join(''):'')+
- (items.some(b=>c.done.includes(b.id))?'<details class="evidence-detail"><summary>Déjà construit / prévu</summary>'+items.filter(b=>c.done.includes(b.id)).map(row).join('')+'</details>':'')+
- '<p class="note">Intitulés anglais tirés des références WHIII lorsqu’ils sont disponibles ; niveau minimum de la chaîne ou du bâtiment affiché, pas validation de chaque amélioration. Les propositions restent conditionnelles : DLC, occupation, ressources, faction, règles de version et emplacements réels font foi.</p>')+'</div>';
+function provinceTimeline(l,role){
+ const [basic,mid,late]=provinceFocus(l);
+ if(role==='capital')return [
+ ProvinceRow(1,1,'Poser les bases','Monter le bâtiment principal dès que possible ; croissance si disponible, puis une chaîne de recrutement de '+basic+'.',['growth','military']),
+ ProvinceRow(2,2,'Débloquer l’armée du début','Améliorer la capitale et développer la chaîne des '+basic+'. Ajouter un revenu si un emplacement reste libre.',['military','income']),
+ ProvinceRow(3,3,'Spécialiser la capitale','Viser '+mid+' ; ajouter une chaîne de héros si elle apporte un bénéfice à ta composition.',['military','hero']),
+ ProvinceRow(4,4,'Accéder aux unités avancées','Monter uniquement les chaînes nécessaires à ta prochaine composition : '+late+'.',['military','hero']),
+ ProvinceRow(5,5,'Finaliser le centre militaire','Achever les chaînes d’élite et de héros utiles. Remplacer la croissance excédentaire par des revenus ou une chaîne manquante si la province est entièrement développée.',['military','hero','income'])
+ ];
+ if(role==='minor1')return [
+ ProvinceRow(1,1,'Croissance','Construire la croissance si disponible ; elle aide à faire monter plus vite la capitale et les autres colonies. Si absente, privilégier les revenus.',['growth','income']),
+ ProvinceRow(2,2,'Croissance puis revenus','Améliorer la croissance et ajouter une chaîne économique si la place le permet. Prioriser un monument ou une ressource rentable réelle.',['growth','income']),
+ ProvinceRow(3,3,'Rentabiliser la ville','Terminer la chaîne de revenus. Quand toute la province a atteint ses niveaux utiles, remplacer la croissance devenue inutile par revenus, ressource ou défense.',['income','defense'])
+ ];
+ if(role==='minor2')return [
+ ProvinceRow(1,1,'Revenus','Construire le bâtiment de revenu le plus rentable disponible pour financer l’armée.',['income']),
+ ProvinceRow(2,2,'Développer l’économie','Améliorer la chaîne de revenu ; ajouter un port ou une ressource utile si disponible, sinon croissance si la capitale tarde à monter.',['income','growth']),
+ ProvinceRow(3,3,'Optimiser les revenus','Maximiser les chaînes économiques ; ne duplique pas les bâtiments militaires à moins d’un besoin réel ou d’une capacité d’unités.',['income'])
+ ];
+ return [
+ ProvinceRow(1,1,'Revenus ou ressource locale','Commencer par le revenu ou un bâtiment de ressource ; si cette ville est exposée, donner la priorité à sa protection.',['income']),
+ ProvinceRow(2,2,'Défendre les frontières','Construire une garnison si une menace peut atteindre la ville avant les renforts ; sinon développer les revenus. Contrôle si nécessaire.',['defense','control']),
+ ProvinceRow(3,3,'Sécuriser ou rentabiliser','Améliorer la défense sur les frontières actives ; dans une province sûre, remplacer les défenses inutiles par revenu ou ressource.',['defense','income'])
+ ];
 }
-let draftCity=null;
-function plannerCity(l){return selectedCityIndex(l)>=0?activeCity(l):(draftCity?.lordId===l.id?draftCity:(draftCity=DEFAULT_CITY(l)))}
-function updateCity(l,key,value){
- const idx=selectedCityIndex(l),c=plannerCity(l);
- if(key==='cityType'){c.type=value==='minor'?'minor':'capital';c.rank=Math.min(c.rank,c.type==='minor'?3:5)}
- if(key==='cityPurpose'&&['recruit','economy','frontier'].includes(value))c.purpose=value;
- if(key==='cityRank')c.rank=int(Number(value),1,c.type==='minor'?3:5,c.rank);
- if(key==='citySlots')c.slots=int(Number(value),0,7,c.slots);
- if(key==='cityResource')c.resource=value===true;
- if(key==='cityControl')c.control=value===true;
- if(idx>=0){state.cityPlans[idx]=c;persist()}
+function provinceExamples(l,role,row){
+ const type=role==='capital'?'capital':'minor';
+ const items=(BUILDING_PLANS[l.race]||[]).filter(b=>(b.where==='both'||b.where===type)&&row.roles.includes(b.role)&&(b.rank===null||b.rank<=row.max)&&!(['skarsnik','grom'].includes(l.id)&&b.id==='orc'));
+ // Chains are named from the retained data; their individual tiers are not all established.
+ return row.roles.flatMap(role=>items.filter(b=>b.role===role).slice(0,role==='military'&&row.max>=3?2:1)).slice(0,2);
 }
-function changeCity(el){
- const key=el.dataset.control,l=lord();
- if(key==='cityIndex'){const i=Number(el.value);state.cityIndex=state.cityPlans[i]?.lordId===l.id?i:-1;render();return true}
- if(['cityType','cityPurpose','cityRank','citySlots','cityResource','cityControl'].includes(key)){updateCity(l,key,key==='cityResource'||key==='cityControl'?el.checked:el.value);render();return true}
- if(el.dataset.cityCheck){const idx=selectedCityIndex(l),c=activeCity(l);if(idx>=0&&cityRecommendations(l,c).some(b=>b.id===el.dataset.cityCheck)){const set=new Set(c.done);el.checked?set.add(el.dataset.cityCheck):set.delete(el.dataset.cityCheck);c.done=[...set];persist();render()}return true}
- return false;
+const SPECIAL_PROVINCES={
+ changeling:{title:'Cultes et stratagèmes',intro:'Le Mystificateur ne développe pas ses provinces comme une faction classique.',steps:[['Implanter les premiers cultes','Développer les chaînes utiles à tes objectifs immédiats.'],['Étendre le réseau','Prioriser les cultes qui servent tes stratagèmes et ton économie.'],['Consolider la progression','Préparer les objectifs restants et les armées nécessaires.']]},
+ nakai:{title:'Horde et territoires vassaux',intro:'Nakai développe sa horde plutôt qu’une capitale classique.',steps:[['Développer la horde','Investir dans les chaînes de recrutement de base.'],['Spécialiser la horde','Débloquer les unités employées dans tes armées.'],['Consolider les territoires','Soutenir et protéger les possessions des vassaux.']]},
+ beastmen:{title:'Hordes et pierres de harde',intro:'Les Hommes-bêtes suivent une progression de horde et de capacités.',steps:[['Débloquer les troupes de base','Investir dans le recrutement de la horde.'],['Développer les pierres de harde','Sécuriser les objectifs de destruction et de rituel ; augmenter les capacités utiles.'],['Élargir les capacités','Débloquer les meilleures unités de ton build et les monstres.']]},
+ chorfs:{title:'Tours, avant-postes et usines',intro:'Une province des Nains du Chaos fonctionne avec une économie de production, pas quatre colonies identiques.',steps:[['Tours et matières premières','Tour : recrutement. Avant-poste : matières premières. Préserve la main-d’œuvre et les revenus.'],['Usines et capacités','Transformer les matières premières en armements ; équilibrer production et consommation.'],['Recrutement avancé','Monter les tours stratégiques et la manufacture pour les capacités d’unités réellement utilisées.']]},
+ wood:{title:'Forêts magiques et avant-postes',intro:'Les Elfes sylvains concentrent leur développement dans les forêts magiques.',steps:[['Forêt principale','Prioriser les revenus et les chaînes de recrutement des troupes utiles.'],['Développement de la forêt','Renforcer les tireurs et esprits ; gérer la santé de la forêt.'],['Optimisation','Compléter les chaînes élites dans les forêts ; utiliser les avant-postes selon leur intérêt réel.']]},
+ ogres:{title:'Camps et colonies',intro:'Le recrutement ogre dépend fortement des camps.',steps:[['Camps militaires','Développer le recrutement accessible ; sécuriser nourriture et revenus.'],['Spécialiser les camps','Monter les chaînes utiles aux unités utilisées, conserver une économie viable.'],['Colonies et camps avancés','Financer les armées coûteuses ; ne pas dupliquer inutilement les chaînes.']]},
+ coast:{title:'Colonies, ports et navires',intro:'La Côte Vampire utilise le recrutement embarqué et les criques en plus de ses terres.',steps:[['Revenus et poudre','Développer les navires et les chaînes initiales de tireurs ; exploiter les ports disponibles.'],['Artillerie et criques','Monter les chaînes de recrutement embarqué ; investir dans les criques rentables.'],['Recrutement d’élite','Compléter les chaînes de machines et d’unités avancées, protéger les bases de revenus.']]},
+ warriors:{title:'Forteresses sombres et vassaux',intro:'Les Guerriers du Chaos concentrent leurs investissements dans les forteresses sombres.',steps:[['Forteresse principale','Développer la base économique et les bâtiments utiles aux bandes de guerre.'],['Forteresses stratégiques','Renforcer l’économie, les capacités et les promotions des unités.'],['Réseau de forteresses','Optimiser les places fortes utiles et sécuriser les frontières avec les vassaux.']]},
+ nagash:{title:'Nécropoles et colonies secondaires',intro:'Nagash organise son territoire autour de ses nécropoles et des ressources de recrutement.',steps:[['Sécuriser les ressources','Capitales : développer les premières nécropoles. Villes secondaires : choisir les criques, chambres funéraires ou mausolées selon le recrutement voulu.'],['Débloquer les lignées utiles','Développer les nécropoles militaires ; surveiller leur limite. Économiser l’énergie nécromantique pour les constructions, le recrutement et les rituels.'],['Optimiser le réseau','Concentrer les améliorations élevées dans les nécropoles importantes et financer les chaînes des lignées utilisées.']]},
+ undead:{title:'Colonies et lignées de morts-vivants',intro:'Les chaînes et ressources peuvent varier avec le seigneur de ces légions.',steps:[['Sécuriser les ressources','Investir dans les colonies et ressources adaptées au seigneur.'],['Débloquer les lignées utiles','Développer le recrutement des unités compatibles avec la faction ; vérifier les capacités et déblocages.'],['Optimiser le réseau','Développer les bâtiments d’élite et les économies adaptés à tes armées.']]}
+};
+function specialProvince(l){return SPECIAL_PROVINCES[l.id]||SPECIAL_PROVINCES[l.race]||null}
+function drawSpecialProvince(l,plan){
+ const phase=stageOf(state.turn);
+ return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><h3>'+esc(plan.title)+'</h3><p class="note">'+esc(plan.intro)+'</p><div class="lesson spaced"><strong>'+phaseName[phase]+' · Tour '+state.turn+'</strong><p>'+esc(plan.steps[phase][0])+'. '+esc(plan.steps[phase][1])+'</p></div><div class="section-title"><h2>Ordre conseillé</h2></div>'+plan.steps.map(([title,why],i)=>'<div class="skill-row '+(i===phase?'current-priority':'')+'"><span class="level">'+['Début','Milieu','Fin'][i]+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+'<p class="note spaced">Guide indicatif adapté aux mécaniques de cette faction. Les déblocages exacts et la version du jeu font foi.'+(l.id==='nagash'?' <a class="highlight" href="'+safeHref(NAGASH_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':'')+'</p></div>';
 }
-function cityAction(act){
- const l=lord(),idx=selectedCityIndex(l);if(act==='city-add'){
- const name=$('#cityName').value.trim().slice(0,60),province=$('#provinceName').value.trim().slice(0,60);
- if(!name||state.cityPlans.length>=80){window.alert('Saisis un nom de ville (80 villes maximum).');return true}
- const c={...plannerCity(l),lordId:l.id,name,province,done:[]};
- state.cityPlans.push(c);state.cityIndex=state.cityPlans.length-1;persist();render();return true
- }
- if(act==='city-remove'){if(idx>=0&&window.confirm('Retirer ce plan de ville ?')){state.cityPlans.splice(idx,1);state.cityIndex=-1;persist();render()}return true}
- return false;
+function drawProvinceProgression(l){
+ const special=specialProvince(l);if(special)return drawSpecialProvince(l,special);
+ const role=cleanProvinceRole(state.provinceRole),choice=cleanProvinceRank(state.provinceRank,role),rank=provinceRank(role,choice,state.turn),max=role==='capital'?5:3;
+ const timeline=provinceTimeline(l,role),current=timeline.find(s=>rank>=s.min&&rank<=s.max);
+ const exampleLinks=row=>{const ex=provinceExamples(l,role,row);return ex.length?'<p class="note">Chaînes à repérer : '+ex.map(b=>'<a class="highlight" href="'+safeHref(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.name)+'</a>').join(' · ')+'</p>':''};
+ const rows=timeline.map(row=>'<div class="skill-row '+(row===current?'current-priority':'')+'"><span class="level">Niv. '+ROMAN[row.min]+(row.max>row.min?'–'+ROMAN[row.max]:'')+'</span><div><h3>'+esc(row.title)+'</h3><p>'+esc(row.why)+'</p>'+exampleLinks(row)+'</div></div>').join('');
+ const cav=PROVINCE_CAVEATS[l.race]||'';
+ const landmarks=l.race==='dwarfs'?'<p class="note">Exemples de monuments : '+[LANDMARKS['karak izor'],LANDMARKS['mount gunbad']].map(b=>'<a class="highlight" href="'+safeHref(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.name)+'</a>').join(' · ')+'</p>':'';
+ return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><div class="form-grid">'+field('provinceRole','Colonie',select('provinceRole',PROVINCE_ROLES,role))+field('provinceRank','Niveau actuel de la colonie',select('provinceRank',[['auto','Auto · estimation selon le tour'],...ROMAN.slice(1,max+1).map((r,i)=>[String(i+1),'Niveau '+r])],String(choice)))+'</div><p class="note spaced">'+esc(PROVINCE_TITLES[role])+' · '+phaseName[stageOf(state.turn)]+' · Tour '+state.turn+'. '+(choice==='auto'?'Le niveau '+ROMAN[rank]+' est estimé ; sélectionne ton niveau réel.':'Niveau '+ROMAN[rank]+' renseigné.')+'</p><div class="lesson spaced"><strong>Au niveau '+ROMAN[rank]+', priorité</strong><p>'+esc(current.title)+' — '+esc(current.why)+'</p></div><div class="section-title"><h2>Ordre conseillé des constructions</h2></div>'+rows+
+ (cav?'<div class="lesson spaced"><strong>À retenir pour '+esc(getRace(l).name)+'</strong><p>'+esc(cav)+'</p>'+landmarks+'</div>':'')+
+ '<p class="note spaced">Les trois villes secondaires correspondent à des rôles à répartir, pas à un ordre imposé. Si tu n’en as qu’une, combine croissance et revenu ; privilégie un monument ou une ressource locale lorsque c’est plus utile. Les noms anglais documentés indiquent des chaînes à repérer, pas la disponibilité de tous leurs paliers. Vérifie les emplacements et les niveaux en jeu.</p></div>'+
+ '<div class="lesson spaced"><strong>Comment raisonner</strong><p>Une seule province militaire bien développée suffit souvent au début. Dans les autres provinces sûres, préfère les revenus et les ressources aux casernes répétées. Ne sacrifie la croissance qu’une fois le développement utile terminé.</p></div>';
 }
