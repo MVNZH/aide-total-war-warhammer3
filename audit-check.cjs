@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','saves','battle','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`
@@ -47,6 +47,22 @@ state.view='saves';check(drawSaves().includes('Exporter mes campagnes'),'save UI
 const plan={version:1,terrain:bad,units:[{side:'ally',zone:'front-centre',role:'gun',count:2,name:bad,why:bad}],steps:[bad],uncertainties:[bad]};
 battlePlan=parseBattle(JSON.stringify(plan));check(battlePlan.units[0].count===2,'battle parse');check(!drawBattle().includes('<img'),'battle XSS escaping');
 for(const invalid of [{...plan,version:2},{...plan,units:[{...plan.units[0],zone:'<img>'}]},{...plan,units:[{...plan.units[0],count:21}]},{...plan,steps:[]},{...plan,terrain:'x'.repeat(201)}]){let rejected=false;try{parseBattle(JSON.stringify(invalid))}catch{rejected=true}check(rejected,'invalid battle rejected')}
+const badCity={lordId:'gelt',name:bad,province:bad,type:'minor',rank:5,slots:999,done:['growth',bad,'growth']};
+const cityData=sanitizeSaved(JSON.stringify({lordId:'gelt',cityPlans:[badCity,{...badCity,lordId:'invalid'}]}));
+check(cityData.cityPlans.length===1&&cityData.cityPlans[0].rank<=3&&cityData.cityPlans[0].slots<=7,'city schema boundaries');
+check(cityData.cityPlans[0].done.length===1,'city checkbox sanitization');
+state.lordId='gelt';state.cityPlans=cityData.cityPlans;state.cityIndex=0;
+check(!drawCityPlanner(lord()).includes('<img'),'city name escapes HTML');
+check(snapshot().cityPlans[0].name===bad,'city in snapshot');
+const roundCity=readCampaigns(encodeCampaigns([{name:'Ville test',data:snapshot()}]));
+check(roundCity[0].data.cityPlans.length===1,'city export/import');
+for(const [id,p] of Object.entries(PROGRESSION)){check(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#','skill source');}
+for(const p of Object.values(HERO_PROGRESSION))check(safeHref(p.url)!=='#','hero source');
+for(const l of LORDS)for(const v of relevantVideos(l)){
+ check(safeHref(v.url)!=='#','video source');
+ check(!!v.notes===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
+ for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
+}
 console.log(JSON.stringify({securityChecks:tests,funDistribution:distribution,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','alberic','tretch'].includes(l.id)).map(l=>({lord:l.name,fun:l.fun}))}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
 const html=fs.readFileSync('./index.html','utf8');

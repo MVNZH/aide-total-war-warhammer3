@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const s=['data','expansion','campaigns','fun','evidence','engine','saves','battle','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(s+`\n
 let tests=0,warnings=0;
@@ -20,6 +20,25 @@ for(const l of LORDS){
     tests++;
   }
 }
+for(const l of LORDS)for(const type of ['capital','minor'])for(const purpose of ['recruit','economy','frontier'])for(const rank of (type==='capital'?[1,2,3,4,5]:[1,2,3])){
+ const c={...DEFAULT_CITY(l),type,purpose,rank,name:'Test'};
+ const items=cityRecommendations(l,c);
+ assert(items.every(b=>(b.where==='both'||b.where===type)&&(b.rank===null||b.available===(b.rank<=rank))),'city type and availability '+l.id);
+ assert(items.every(b=>!b.url||safeHref(b.url)!=='#'),'building source');
+ tests++;
+}
+const gelt=LORDS.find(l=>l.id==='gelt'),thorek=LORDS.find(l=>l.id==='thorek'),malekith=LORDS.find(l=>l.id==='malekith');
+assert(drawPreciseSkills(gelt,null,15).includes('Prochaine monture · rang 16 : Quicksilver'),'Gelt future mount');
+assert(drawPreciseSkills(gelt,null,16).includes('rang 16 : Quicksilver'),'Gelt current mount');
+assert(drawPreciseSkills(thorek,null,9).includes('rang 9 : Anvil of Doom'),'Thorek mount');
+assert(drawPreciseSkills(malekith,null,18).includes('rang 18 : Seraphon'),'Malekith mount');
+assert(drawPreciseSkills(LORDS.find(l=>l.id==='tyrion'),null,10).includes('Arbre détaillé à documenter'),'unverified fallback');
+assert(cityRecommendations(gelt,{...DEFAULT_CITY(gelt),type:'minor',purpose:'economy',rank:3})[0].role==='income','minor economy priority');
+assert(cityRecommendations(thorek,{...DEFAULT_CITY(thorek),name:'Karak Izor',rank:2})[0].id==='landmark','landmark priority');
+assert(cityRecommendations(malekith,{...DEFAULT_CITY(malekith),type:'minor',purpose:'frontier',rank:2})[0].role==='defense','frontier defense priority');
+assert(cityRecommendations(LORDS.find(l=>l.id==='astragoth'),DEFAULT_CITY(gelt)).length===0,'special settlement excluded');
+assert(videoAdvice(gelt,'army').includes('www.youtube.com'),'video advice visible');
+tests+=10;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
 state.search='';state.sort='reliable';let html=drawChooser();assert(html.includes('89/100'),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
