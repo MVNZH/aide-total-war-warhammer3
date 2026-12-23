@@ -46,6 +46,26 @@ const bad=sanitizeSaved(JSON.stringify({strategyArmy:'__proto__',strategyEnemyFo
 check(bad.strategyArmy==='auto'&&bad.strategyEnemyFocus==='auto'&&bad.strategyTerrain==='unknown'&&bad.formationChoice==='auto'&&bad.strategyFronts==='unknown'&&bad.strategyEconomy==='unknown'&&bad.strategyReadiness==='unknown','malformed imported fields');
 check(sanitizeSaved(null).strategyTerrain==='unknown','legacy defaults');
 for(const [id] of GENERAL_STRATEGY_SECTIONS){state.strategySection=id;check(drawGeneralStrategy().includes('Stratégie'),'general view '+id)}
+// Every library entry has a distinct, bounded, labelled 2D example.
+check(Object.keys(FORMATION_EXAMPLES).sort().join()===Object.keys(FORMATION_LIBRARY).sort().join(),'exact illustration coverage');
+const sampleSvgs=new Set();
+for(const [id,e] of Object.entries(FORMATION_EXAMPLES)){
+ const html=formationExample(id);
+ check(html.includes('data-example="'+id+'"')&&html.includes('role="img"')&&html.includes('aria-label=')&&html.includes('viewBox="0 0 360 236"'),'accessible diagram '+id);
+ check(e.blocks.every(([role,x,y,a=0])=>Object.hasOwn(FORMATION_EXAMPLE_ROLES,role)&&[x,y,a].every(Number.isFinite)&&x>=22&&x<=338&&y>=46&&y<=224),'bounded unit groups '+id);
+ check(e.arrows.every(([kind,points])=>['move','fire'].includes(kind)&&points.length>=2&&points.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=360&&y>=32&&y<=236)),'bounded arrows '+id);
+ check(e.caption.length>30&&html.includes('example-legend')&&!html.includes('style="'),'legend and safe markup '+id);
+ sampleSvgs.add(JSON.stringify([e.blocks,e.arrows,e.terrain]));
+}
+check(sampleSvgs.size===12,'distinct diagrams');
+check(formationExample('__proto__')===''&&formationExample('<img>')==='','invalid diagram IDs rejected');
+state.strategySection='battle';
+const generalExamples=drawGeneralStrategy();
+check(Object.keys(FORMATION_LIBRARY).every(id=>generalExamples.includes('data-example="'+id+'"')),'all diagrams in general library');
+const contextualExamples=drawContextStrategy(l);
+check(Object.keys(FORMATION_LIBRARY).every(id=>contextualExamples.includes('data-example="'+id+'"')),'all diagrams in context including incompatible');
+check(t.ranks.unavailable.every(x=>!libraryFormationCard(x.id,x.formation,x).includes('data-action="apply-tactic"')),'incompatible preview cannot be applied');
+
 check(drawContextStrategy(l).includes('Stratégies de bataille'),'context view');
 check(formationRankings(l,{},'balanced','beginner','unknown').best.grade==='B','incomplete army not S or A');
 const sample=recommend(l,60,4,'balanced',[],false,null,'intermediate').units;

@@ -1,4 +1,4 @@
-# Forge & Front · v0.8
+# Forge & Front · v0.8.1
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -50,3 +50,8 @@ Assistant Bataille : instructions à copier dans ChatGPT avec une capture d’é
 - Score stratégique éditorial, distinct du score documentaire. Il combine les rôles présents, les conditions minimales, l'adversaire et la menace sélectionnée, le terrain, la complexité de microgestion, le style de race et quelques synergies de seigneurs déjà documentées. S = meilleur choix pertinent selon les règles ; A = alternative proche ; B = situationnelle. Une stratégie incompatible n'apparaît pas dans la liste de placements ; sa condition est consultable dans la bibliothèque. Une armée très incomplète ne reçoit pas de S/A. Aucun classement ne constitue une mesure de méta issue de parties jouées.
 - Les nouvelles préférences sont intégrées aux sauvegardes locales et aux exports JSON version 1 (rétrocompatibles). Aucune requête, API, intégration YouTube, dépendance ou compte ajouté.
 - Sources générales : Academy de Total War, guides écrits et tutoriels de formations dont les titres et chapitres sont vérifiés. Les vidéos générales non transcrites sont signalées ; elles restent à analyser et n'augmentent pas le score individuel d'un seigneur.
+
+## Nouveautés v0.8.1 — Exemples 2D des formations
+- Les 12 placements disposent chacun d'un schéma original vue du dessus, avec groupes par rôle, flèches de manœuvre ou couloirs de tir et une légende.
+- Galerie visible dans Stratégie > Batailles et terrain et dans le guide contextuel ; les conditions, étapes, sources et limites restent dépliables. Les placements incompatibles restent consultables sans pouvoir être appliqués.
+- Les exemples sont pédagogiques et ne représentent pas un nombre imposé de régiments ni une carte réelle. Le schéma agrandi de l'onglet Armée continue à utiliser le roster sélectionné.

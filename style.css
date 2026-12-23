@@ -115,3 +115,38 @@
 @media(max-width:780px){.guide-context{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-context .enemy-field{grid-column:auto}.guide-context select{width:100%}}
 @media(max-width:570px){.header-inner{height:auto;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.header nav{order:3;flex:0 0 100%;justify-content:space-between}.header nav .navbtn{flex:1;padding:9px 3px;font-size:12px}.strategy-lesson summary{flex-wrap:wrap}.strategy-lesson summary:after{margin-left:auto}.micro-tag{font-size:10px}.mini-layout{gap:4px}.mini-band .map-tile{font-size:9px}.mini-band .map-tile strong{font-size:11px}.mini-wing .map-tile{font-size:9px}}
 #army-editor{scroll-margin-top:125px}
+
+/* Original 2D formation examples: scannable gallery, exact roster stays in Armée. */
+.formation-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px;margin-top:16px}
+.formation-card{min-width:0;background:#171c22;border:1px solid var(--line);border-radius:11px;padding:13px;display:grid;gap:9px}
+.formation-card.formation-recommended{border-color:#ae8852}
+.formation-card-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.formation-card-heading h3{font-size:15px;line-height:1.35;flex:1;min-width:100px}
+.formation-card-heading .micro-tag{margin-left:auto}
+.formation-card .row-actions{margin-top:0}
+.formation-card .secondary{min-height:37px;padding:8px 11px;font-size:13px}
+.formation-details{margin-top:1px;padding-top:9px}
+.formation-rationale{margin:0}
+.formation-example{margin:0;min-width:0;display:grid;gap:7px}
+.formation-board{display:block;width:100%;height:auto;max-height:380px;overflow:hidden;border:1px solid #3c4c48;border-radius:8px}
+.example-field{fill:#1c2927}
+.example-grid{fill:none;stroke:#354541;stroke-width:.7;opacity:.72}
+.example-enemy-label{text-anchor:middle;fill:#e2a8a2;font-size:11.5px;font-weight:750;letter-spacing:.35px}
+.example-enemy-line{fill:none;stroke:#aa7777;stroke-width:1;stroke-dasharray:4 4}
+.example-obstacle{fill:#39443b;stroke:#738178;stroke-width:1;stroke-dasharray:3 3}
+.example-obstacle-text{fill:#c0cbc0;font-size:11px;text-anchor:middle;font-weight:700}
+.example-block rect{fill:color-mix(in srgb,var(--tile) 37%,#172522);stroke:var(--tile);stroke-width:1.3}
+.example-block text{font:700 10.5px var(--font);text-anchor:middle;fill:#fff}
+.role-reserve{--tile:#b4c6bf}
+.example-arrow{color:#e4c27c}
+.example-arrow.fire{color:#9ed7f4}
+.example-arrow polyline{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 3}
+.example-arrow.fire polyline{stroke-dasharray:none}
+.example-arrow polygon{fill:currentColor}
+.example-legend{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;font-size:11px;color:#d0d5da;line-height:1.45;margin:8px 0}
+.example-legend span{display:inline-flex;align-items:center;gap:5px}
+.example-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tile);flex:none}
+.example-arrow-key{font-style:normal;font-weight:800;font-size:16px;line-height:1;color:#e4c27c}
+.example-arrow-key.fire{color:#9ed7f4}
+.formation-example figcaption p{font-size:12px;line-height:1.5}
+@media(max-width:720px){.formation-gallery{grid-template-columns:1fr;gap:12px}.formation-card{padding:10px}.example-legend{font-size:11px;gap:5px 10px}.formation-board{max-height:none}.formation-card-heading h3{font-size:14px}}
