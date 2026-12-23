@@ -48,3 +48,8 @@ Extension déploiement, sorts et personnages : 870 contrôles techniques ciblés
 ## Extension locale — v0.8.1
 - Galerie d'exemples 2D : données statiques internes, SVG déclaratifs sans scripts, gestionnaires d'événements, styles inline, liens ni ressources externes. Identifiants autorisés et textes échappés. Pas de modification du calcul de classement ni de l'état des campagnes.
 - Régression : 929 contrôles techniques, 145 250 contrôles fonctionnels (504 avertissements préexistants), 97 020 contextes stratégiques, 197 833 plans et 1 581 438 assertions stratégiques. Les 12 exemples sont distincts et accessibles, les coordonnées sont bornées et les formations incompatibles sont visibles mais non applicables. Aperçu des 12 SVG rendu et inspecté avec Inkscape ; vérification visuelle de la galerie dans un navigateur sur mobile encore à faire.
+
+## Extension locale — v0.8.2
+- La galerie contextuelle utilise exclusivement les cartes calculées par le moteur de déploiement, sans ressources externes ni nouvelle donnée persistée. Les titres, noms et explications sont échappés ; les classes de rôle proviennent du registre interne. Le SVG est déclaratif et la CSP est inchangée.
+- 931 contrôles de sécurité réussis. Tests stratégiques : 97 020 contextes, 197 833 plans détaillés et 3 439 aperçus contextuels (1, 12, 13, 14 et 20 éléments, les 12 formations) ; 1 602 074 assertions. Vérification du compte, des identifiants uniques, des positions non superposées, des couloirs de tir et de l’absence de faux plans incompatibles. Tests fonctionnels : 145 250 contrôles réussis, 504 avertissements préexistants.
+- Aperçu des SVG issus du moteur rendu avec Inkscape. Validation interactive sur navigateur réel encore à faire : exécutable Chromium indisponible.

@@ -63,7 +63,32 @@ state.strategySection='battle';
 const generalExamples=drawGeneralStrategy();
 check(Object.keys(FORMATION_LIBRARY).every(id=>generalExamples.includes('data-example="'+id+'"')),'all diagrams in general library');
 const contextualExamples=drawContextStrategy(l);
-check(Object.keys(FORMATION_LIBRARY).every(id=>contextualExamples.includes('data-example="'+id+'"')),'all diagrams in context including incompatible');
+const current=currentTactics(l,rec().units);
+check(current.ranks.choices.every(x=>contextualExamples.includes('data-roster-example="'+x.id+'" data-count="7"')),'exact contextual previews');
+check(!contextualExamples.includes('data-example="')&&current.ranks.unavailable.every(x=>!contextualExamples.includes('data-roster-example="'+x.id+'"')),'no fictional contextual rosters');
+let previewPlans=0;const previewCounts=new Set(),previewFormations=new Set();
+for(const lord of LORDS){
+ const complete=recommend(lord,90,5,'balanced',[],false,null,'advanced').units;
+ for(const n of [1,12,13,14,20]){
+  const units={};let remaining=n-1;
+  for(const [id,count] of Object.entries(complete)){const take=Math.min(count,remaining);if(take)units[id]=take;remaining-=take;}
+  if(remaining>0)continue; // Some base rosters cannot fill 20 slots.
+  const rankings=formationRankings(lord,units,'balanced','intermediate','plain');
+  for(const rank of rankings.choices){
+   const plan=deploymentPlan(lord,units,'balanced',rank.id,'plain');
+   const layout=personalFormationLayout(plan),html=personalFormationExample(plan,'Ton armée actuelle');
+   const slots=[...html.matchAll(/data-regiment="([0-9]+)"/g)].map(m=>Number(m[1])).sort((a,b)=>a-b);
+   check(slots.length===n&&slots.every((slot,i)=>slot===i+1),'SVG displays exact slots '+lord.id+' '+rank.id+' '+n);
+   check(html.includes('data-count="'+n+'"')&&html.includes('Ton armée actuelle')&&html.includes('Unités et raisons du placement ('+n+')'),'preview count and rationale');
+   check(layout.positions.every(({card,x,y})=>plan.cards.includes(card)&&x>=22&&x<=layout.width-22&&y>=15&&y<=layout.height-15),'bounded true roster');
+   check(layout.positions.every((a,i)=>layout.positions.slice(i+1).every(b=>Math.abs(a.x-b.x)>=44||Math.abs(a.y-b.y)>=30)),'no graphical overlaps');
+   check(layout.arrows.every(([kind,points])=>kind==='fire'&&layout.positions.filter(({card})=>card.role==='gun').some(({x,y})=>points[0][0]===x&&points[0][1]===y-17)&&layout.positions.every(({x,y})=>Math.abs(x-points[0][0])>=22||y>=points[0][1]+15)),'unblocked schematic fire lanes');
+   check(!html.includes('style="')&&html.includes('role="img"'),'safe accessible preview');
+   previewPlans++;previewCounts.add(n);previewFormations.add(rank.id);
+  }
+ }
+}
+check(previewCounts.size===5&&previewFormations.size===12,'all preview sizes and formations covered');
 check(t.ranks.unavailable.every(x=>!libraryFormationCard(x.id,x.formation,x).includes('data-action="apply-tactic"')),'incompatible preview cannot be applied');
 
 check(drawContextStrategy(l).includes('Stratégies de bataille'),'context view');
@@ -81,5 +106,5 @@ check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='cavalry','thre
 state.formationChoice='hammer';change({dataset:{control:'enemy'},value:'lizards'});
 check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='auto'&&state.enemy==='lizards','enemy resets explicit formation and threat');
 check(covered.size===Object.keys(FORMATION_LIBRARY).length,'all formations exercised');
-console.log(JSON.stringify({contexts,plans,tests,formations:covered.size,recommended:[...top]}));
+console.log(JSON.stringify({contexts,plans,tests,previewPlans,previewCounts:[...previewCounts],previewFormations:previewFormations.size,formations:covered.size,recommended:[...top]}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

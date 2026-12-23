@@ -95,6 +95,11 @@ check(testPlan.cards.length===sum(testUnits)+1&&testPlan.cards.every(c=>c.why),'
 check(!deploymentPlan(nk,{},'balanced').cards.some(c=>c.role!=='command'),'empty roster only commander');
 const maliciousUnit={slot:2,id:'test',name:bad,role:'front',zone:bad,col:1,why:bad};
 check(!deploymentCard(maliciousUnit).includes('<img'),'deployment name escaping');
+const maliciousPreview={...testPlan,cards:[maliciousUnit],rows:[{label:'Première ligne',cards:[maliciousUnit],lanes:[]}],left:[],right:[]};
+const previewHtml=personalFormationExample(maliciousPreview,bad);
+check(!previewHtml.includes('<img')&&previewHtml.includes('&lt;img'),'personal SVG source and unit escaping');
+check(!previewHtml.includes('style="')&&!previewHtml.includes('<script'),'personal SVG no inline code');
+
 check(!drawDeployment(nk,{...testPlan,rows:[{label:bad,cards:[maliciousUnit],lanes:[]}]}).includes('<img'),'deployment row escaping');
 check(Object.values(SPELL_LORES).every(p=>safeHref(p.url)!=='#'),'spell URL allowlist');
 check(Object.values(MIXED_SPELLS).every(p=>safeHref(p.url)!=='#'),'mixed spells URL allowlist');

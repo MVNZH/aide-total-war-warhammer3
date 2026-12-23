@@ -59,6 +59,42 @@ function deploymentPlan(l,units,enemyKey,formationId='line',terrain='unknown',en
  const rows=[...contactRows,{label:'Tir direct',cards:fire,lanes:[]},{label:'Tir indirect',cards:ranged,lanes:[]},{label:'Seigneur et soutien',cards:support,lanes:[]},{label:pattern==='assault'?'Renforts de la seconde vague':'Réserve',cards:reserves,lanes:[]},{label:'Artillerie',cards:artillery,lanes:[]},{label:'Garde arrière',cards:rear,lanes:[]}].filter(r=>r.cards.length||r.lanes.length);
  return {columns,left,right,rows,cards:[...left,...rows.flatMap(r=>r.cards),...right],lanes,enemy,pattern,style,terrain:cleanTerrain(terrain)};
 }
+// The contextual gallery shares the exact plan used by the detailed deployment.
+const PERSONAL_BOARD_ROLES={command:'Seig.',front:'Ligne',shock:'Choc',archer:'Arc',gun:'Tir',artillery:'Art.',mobile:'Flanc',monster:'Mon.',hero:'Héros',caster:'Magie'};
+function personalFormationLayout(plan){
+ const pitch=49,rowPitch=44,top=67,margin=14,wingGap=15;
+ const wingCols=cards=>Math.ceil(cards.length/5);
+ const lc=wingCols(plan.left),rc=wingCols(plan.right);
+ const centreWidth=plan.columns*pitch,leftWidth=lc?lc*pitch+wingGap:0,rightWidth=rc?rc*pitch+wingGap:0;
+ const natural=2*margin+leftWidth+centreWidth+rightWidth,width=Math.max(330,natural),pad=(width-natural)/2;
+ const centre=margin+pad+leftWidth,wingRows=cards=>cards.length?Math.ceil(cards.length/wingCols(cards)):0;
+ const rowCount=Math.max(1,plan.rows.length,wingRows(plan.left),wingRows(plan.right)),height=top+(rowCount-1)*rowPitch+28;
+ const positions=[],arrows=[];
+ const add=(card,x,y)=>positions.push({card,x,y});
+ plan.rows.forEach((row,i)=>row.cards.forEach(card=>{
+  const x=centre+(card.col-.5)*pitch,y=top+i*rowPitch;
+  add(card,x,y);
+  if(row.label==='Tir direct')arrows.push(['fire',[[x,y-17],[x,33]]]);
+ }));
+ function wing(cards,cols,x){
+  if(!cols)return;
+  const rows=wingRows(cards),startY=top+Math.floor((rowCount-rows)/2)*rowPitch;
+  cards.forEach((card,i)=>add(card,x+(Math.floor(i/rows)+.5)*pitch,startY+(i%rows)*rowPitch));
+ }
+ wing(plan.left,lc,margin+pad);
+ wing(plan.right,rc,centre+centreWidth+wingGap);
+ return {width,height,positions,arrows,centre,leftLabel:lc?margin+pad+lc*pitch/2:null,rightLabel:rc?centre+centreWidth+wingGap+rc*pitch/2:null};
+}
+function personalFormationExample(plan,source){
+ const {width:w,height:h,positions,arrows,leftLabel,rightLabel}=personalFormationLayout(plan);
+ const count=plan.cards.length,roles=[...new Set(plan.cards.map(c=>c.role))],roleName=role=>role==='command'?'Seigneur':ROLE[role].label;
+ const number=slot=>String(slot).padStart(2,'0');
+ const blocks=positions.map(({card:u,x,y})=>'<g class="example-block role-'+u.role+'" data-regiment="'+u.slot+'" data-role="'+u.role+'"><title>'+esc(u.name+' — '+u.zone)+'</title><rect x="'+(x-22)+'" y="'+(y-15)+'" width="44" height="30" rx="4"/><text x="'+x+'" y="'+(y-2)+'">'+number(u.slot)+'</text><text class="personal-role-label" x="'+x+'" y="'+(y+10)+'">'+PERSONAL_BOARD_ROLES[u.role]+'</text></g>').join('');
+ const wingLabel=(x,label)=>x===null?'':'<text class="personal-wing-label" x="'+x+'" y="46">'+label+'</text>';
+ const legend=roles.map(role=>'<span><i class="example-swatch role-'+role+'"></i>'+esc(roleName(role))+'</span>').join('')+(arrows.length?'<span><i class="example-arrow-key fire">↑</i>Couloir de tir</span>':'');
+ const items=plan.cards.slice().sort((a,b)=>a.slot-b.slot).map(u=>'<li><span class="personal-slot role-'+u.role+'">'+number(u.slot)+'</span><span><strong>'+esc(u.name)+'</strong><small>'+esc(u.zone)+' — '+esc(u.why)+'</small></span></li>').join('');
+ return '<figure class="formation-example personal-example" data-roster-example="'+plan.pattern+'" data-count="'+count+'"><div class="personal-example-header"><strong>'+count+'/20 éléments</strong><span>'+esc(source)+'</span></div><div class="personal-board-viewport" tabindex="0" role="region" aria-label="Placement défilable : '+esc(plan.style.name)+'"><svg xmlns="http://www.w3.org/2000/svg" class="personal-board" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(plan.style.name+' — '+count+' éléments, seigneur compris')+'"><rect class="example-field" x="0" y="0" width="'+w+'" height="'+h+'" rx="8"/><text class="example-enemy-label" x="'+w/2+'" y="19">↑ DIRECTION DE L’ENNEMI</text><path class="example-enemy-line" d="M12 30 H'+(w-12)+'"/>'+wingLabel(leftLabel,'Aile gauche')+wingLabel(rightLabel,'Aile droite')+arrows.map(formationArrow).join('')+blocks+'</svg></div><figcaption><div class="example-legend">'+legend+'</div><details class="personal-roster-details"><summary>Unités et raisons du placement ('+count+')</summary><ul>'+items+'</ul></details></figcaption></figure>';
+}
 function deploymentCard(u){
  const role=u.role==='command'?'Seigneur':ROLE[u.role].label,cls=u.role==='command'?'command':'role-'+u.role;
  return '<button type="button" class="deploy-card '+cls+(u.col?' deploy-col-'+u.col:'')+'" data-action="deployment-unit" data-slot="'+u.slot+'" aria-pressed="false" aria-label="'+esc(u.name+' — unité '+u.slot+', '+u.zone)+'"><span class="deploy-card-meta"><span>'+esc(role)+'</span><span>'+String(u.slot).padStart(2,'0')+'</span></span><strong>'+esc(u.name)+'</strong></button>';
