@@ -1,4 +1,4 @@
-# Forge & Front · v0.8.2
+# Forge & Front · v0.9
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -60,3 +60,9 @@ Assistant Bataille : instructions à copier dans ChatGPT avec une capture d’é
 - Mon guide > Stratégie : chaque formation compatible possède un schéma 2D issu du même plan que le déploiement détaillé dans Armée. Un bloc numéroté = un régiment ou personnage, seigneur compris. Les effectifs et les couleurs suivent la composition actuelle renseignée ou la recommandation sélectionnée ; les nombres intermédiaires sont respectés.
 - Légende selon les rôles présents, liste dépliable des unités et raisons de placement ; défilement horizontal du schéma sur les petits écrans. Les couloirs de tir sont indicatifs.
 - Bibliothèque générale inchangée ; placements incompatibles sans faux plan personnalisé.
+
+## Nouveautés v0.9 — refonte visuelle
+- Interface responsive sombre, accents dorés, illustrations originales et emblèmes de faction.
+- Campagnes, Académie, Mon guide et Mes parties : navigation plus lisible, notamment sur mobile.
+- Tactiques et plans de bataille : recommandation mise en avant, variantes accessibles et agrandissement du placement exact des régiments.
+- Catalogue, conseils, scores, clés de stockage et format des sauvegardes identiques à la v0.8.2.

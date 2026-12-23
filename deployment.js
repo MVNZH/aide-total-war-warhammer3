@@ -60,7 +60,7 @@ function deploymentPlan(l,units,enemyKey,formationId='line',terrain='unknown',en
  return {columns,left,right,rows,cards:[...left,...rows.flatMap(r=>r.cards),...right],lanes,enemy,pattern,style,terrain:cleanTerrain(terrain)};
 }
 // The contextual gallery shares the exact plan used by the detailed deployment.
-const PERSONAL_BOARD_ROLES={command:'Seig.',front:'Ligne',shock:'Choc',archer:'Arc',gun:'Tir',artillery:'Art.',mobile:'Flanc',monster:'Mon.',hero:'Héros',caster:'Magie'};
+const PERSONAL_BOARD_ROLES={command:'Seig.',front:'Ligne',shock:'Choc',archer:'Ind.',gun:'Dir.',artillery:'Art.',mobile:'Flanc',monster:'Mon.',hero:'Héros',caster:'Magie'};
 function personalFormationLayout(plan){
  const pitch=49,rowPitch=44,top=67,margin=14,wingGap=15;
  const wingCols=cards=>Math.ceil(cards.length/5);
@@ -109,7 +109,7 @@ function handleDeploymentAction(action,b){
  const dialog=$('#deployment-dialog');
  if(!dialog)return;
  if(action==='deployment-open'){
-  const l=lord(),t=currentTactics(l,rec().units);deploymentPreview=deploymentPlan(l,t.army.units,state.enemy,t.ranks.selected.id,t.ranks.terrain,state.strategyEnemyFocus);deploymentPreview.source=t.army.label;deploymentPreview.grade=t.ranks.selected.grade;
+  const l=lord(),t=currentTactics(l,rec().units),choice=t.ranks.choices.find(x=>x.id===b?.dataset?.formation)||t.ranks.selected;deploymentPreview=deploymentPlan(l,t.army.units,state.enemy,choice.id,t.ranks.terrain,state.strategyEnemyFocus);deploymentPreview.source=t.army.label;deploymentPreview.grade=choice.grade;
   dialog.innerHTML=drawDeployment(l,deploymentPreview);
   if(!dialog.open)dialog.showModal();
  }else if(action==='deployment-close'){

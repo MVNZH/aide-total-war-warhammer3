@@ -53,3 +53,8 @@ Extension déploiement, sorts et personnages : 870 contrôles techniques ciblés
 - La galerie contextuelle utilise exclusivement les cartes calculées par le moteur de déploiement, sans ressources externes ni nouvelle donnée persistée. Les titres, noms et explications sont échappés ; les classes de rôle proviennent du registre interne. Le SVG est déclaratif et la CSP est inchangée.
 - 931 contrôles de sécurité réussis. Tests stratégiques : 97 020 contextes, 197 833 plans détaillés et 3 439 aperçus contextuels (1, 12, 13, 14 et 20 éléments, les 12 formations) ; 1 602 074 assertions. Vérification du compte, des identifiants uniques, des positions non superposées, des couloirs de tir et de l’absence de faux plans incompatibles. Tests fonctionnels : 145 250 contrôles réussis, 504 avertissements préexistants.
 - Aperçu des SVG issus du moteur rendu avec Inkscape. Validation interactive sur navigateur réel encore à faire : exécutable Chromium indisponible.
+
+## Revue v0.9 — refonte visuelle
+- Deux illustrations WebP locales originales ; aucune dépendance nouvelle, aucune requête réseau additionnelle, aucune modification du moteur de données ni du stockage des campagnes.
+- CSP conservée, aucun changement de permissions GitHub ni de configuration Pages.
+- Tests automatisés de sécurité, du guide et des formations rejoués avant publication.

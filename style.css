@@ -166,3 +166,238 @@
 .personal-roster-details li{display:flex;gap:8px;align-items:flex-start}
 .personal-roster-details small{display:block;color:var(--muted);font-size:11px;line-height:1.55}
 .personal-slot{display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:25px;height:24px;border:1px solid var(--tile);border-radius:4px;color:var(--tile);font-weight:700}
+
+/* 0.9 | Citadelle */
+.header button[data-view="choose"]::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2021V3m0%201c6-4%2010%204%2016%200v11c-6%204-10-4-16%200%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+.header button[data-view="strategy"]::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206Q7%203%202%205v14q5-2%2010%201%205-3%2010-1V5q-5-2-10%201v14%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+.header button[data-view="guide"]::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202l9%204v6q-1%206-9%2010-8-4-9-10V6z%20M12%207v9%20M8.5%2010h7%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+.header button[data-view="saves"]::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h15l3%203v14H3z%20M7%204v6h9V4%20M7%2020v-6h10v6%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+.header button[data-view="sources"]::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%207h.01M11%2011h1v6h1%20M22%2012a10%2010%200%201%200-20%200%2010%2010%200%200%200%2020%200%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+body #search{padding-left:40px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b4bac2%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%2010a7%207%200%201%200-14%200%207%207%200%200%200%2014%200%20M15%2015l6%206%22/%3E%3C/svg%3E");background-position:left 12px center;background-size:19px;background-repeat:no-repeat}
+.filter-switch::before{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h4m4%200h10M3%2017h10m4%200h4M11%207a2%202%200%201%200-4%200%202%202%200%200%200%204%200M17%2017a2%202%200%201%200-4%200%202%202%200%200%200%204%200%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+.brand .mark{content:"";display:inline-block;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%201L4%205v9l8%209%208-9V5z%20M12%204v14M8%2011h8%20M4%208L1%205m19%203%203-3M4%2012l-3-3m19%203%203-3%22/%3E%3C/svg%3E") center/contain no-repeat;width:19px;height:19px;flex:none}
+body .field select,body select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d7c6a9%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209l6%206%206-6%22/%3E%3C/svg%3E");background-position:right 12px center;background-size:16px;background-repeat:no-repeat;padding-right:34px}
+:root{--bg:#0e1216;--panel:#181e24;--panel2:#202931;--line:#343c43;--text:#f6f1e7;--muted:#b4bdc4;--accent:#ebc47c;--accent-dark:#352b1e;--radius:10px;--serif:Georgia,"Times New Roman",serif;--font:Inter,"Segoe UI",system-ui,sans-serif}
+html{scroll-padding-top:82px}
+body{background:radial-gradient(ellipse at 50% 0,#1d262c 0,transparent 58rem),var(--bg);color:var(--text);font:1rem/1.5 var(--font)}
+.shell{max-width:1228px}
+.header{background:#0d1216f7;border-bottom:1px solid #aa87484a}
+.header-inner{height:70px;gap:25px}
+.brand .mark{width:37px;height:40px;border:0;border-radius:0;color:var(--accent)}
+.brand{font:700 1.48rem/1 var(--serif);letter-spacing:-.03em}
+.brand small{font:600 .75rem/1.3 var(--font);letter-spacing:.18em;color:#a8b2bc;margin-top:5px}
+.header nav{height:100%;gap:16px}
+.header .navbtn,.header .iconbtn{display:flex;align-items:center;justify-content:center;gap:9px;font-size:.94rem;color:var(--muted);font-weight:550;padding:0 12px;border-radius:0;position:relative}
+.header .navbtn.active,.header .iconbtn.active,.navbtn:hover,.header .iconbtn:hover{color:var(--accent);background:none}
+.header .navbtn.active:after{content:'';position:absolute;bottom:0;left:8px;right:8px;height:2px;background:var(--accent);box-shadow:0 -4px 18px #f7c26a77}
+.header .iconbtn{font-size:.875rem;min-height:44px}
+main.shell{padding-top:24px}
+.intro,.guide-head{isolation:isolate;position:relative;max-width:none;padding:26px 34px;border-radius:12px;border:1px solid #8e754a73;background:linear-gradient(90deg,#0d1419f5 0%,#10161dd9 30%,#10161d63 62%,#11161e1f),url('citadelle.webp') center 32%/cover;margin:0 0 22px;box-shadow:0 10px 32px #0002}
+.intro.panorama{min-height:207px;display:flex;flex-direction:column;justify-content:center;background-image:linear-gradient(90deg,#0a1015e8,#0c131ac2 28%,transparent 65%),url('citadelle.webp');margin-bottom:20px}
+.intro h1,h1,.guide-top h1{font:500 clamp(2.1rem,3.8vw,3.25rem)/1.08 var(--serif);letter-spacing:-.034em;color:#fff4dc;text-shadow:0 2px 12px #000a}
+.intro p{max-width:54%;font-size:1rem;color:#e3e5e5;text-shadow:0 2px 6px #000}
+.intro .kicker,.guide-top .sub,.lord-title small{font:650 .75rem/1.35 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.intro .kicker{display:flex;align-items:center;gap:12px}
+.kicker:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,#e7be7e,transparent)}
+h2,.section-title h2,.box h2,.strategy-learn h2,.deploy-header h2{font:600 1.55rem/1.18 var(--serif);color:#f8eedb;letter-spacing:-.02em}
+h3,.box h3{font-size:1.04rem;line-height:1.35}
+.box,.evidence-detail,.fun-detail,.strategy-lesson-body,.formation-card,.tier-row{border-color:var(--line);border-radius:var(--radius)}
+.box{background:linear-gradient(135deg,#1b2229,#171d23);padding:21px}
+.filter-panel{grid-template-columns:1.45fr 1fr 1fr .95fr 1.16fr;gap:13px;margin:0 0 24px;align-items:end}
+.field{gap:6px;min-width:0}
+.field label,.field-label{font-size:.875rem;font-weight:550;color:#ccd1d5}
+body input:not([type=checkbox]),body .field select,body select,body textarea,.guide-context .field select{background-color:#151c22;border-color:#404950;color:#eff0ef;font-size:.94rem;border-radius:7px;min-width:0;width:100%;min-height:45px}
+body .field select,body select{padding-right:34px;text-overflow:ellipsis}
+body select:hover,body input:hover{border-color:#95805d}
+.filter-switch,.context-switch{display:none}
+.section-title,.roster-title{margin:18px 0 16px}
+.roster-title h2{font-size:1.7rem}
+.roster-title:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#b390565e,#303941);margin-left:7px}
+.roster-title small{order:1;font-size:.88rem;font-variant-numeric:tabular-nums}
+.grid{gap:16px}
+.heraldry{flex:none;display:block;width:70px;aspect-ratio:1;background-image:url('blasons.webp');background-size:500% 500%;mix-blend-mode:screen}
+.lord-card{background:linear-gradient(120deg,color-mix(in srgb,var(--herald) 11%,#141b22),#181e24 72%);padding:18px 19px 14px;gap:12px;min-height:0;border-radius:10px;border:1px solid #364048;box-shadow:0 5px 15px #0002;transition:transform .18s,border-color .18s,box-shadow .18s;isolation:isolate}
+.lord-title{align-items:center;gap:16px}
+.lord-title strong{font:600 1.4rem/1.14 var(--serif);color:#fff3dc;letter-spacing:-.018em;overflow-wrap:anywhere}
+.lord-title small{color:color-mix(in srgb,var(--herald) 66%,white);margin:0 0 5px;font-size:.75rem;letter-spacing:.095em}
+.lord-card .lord-copy{font-size:1rem;line-height:1.45;color:#d4d8dc}
+.lord-card:hover,.lord-card:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 9px 28px #0004}
+.metrics{justify-content:space-between}
+.tag,.fun{font-size:.875rem;line-height:1.4}
+.tag{padding:3px 8px;border-radius:5px}
+.tag.easy{color:#9eddbd;background:#213931}
+.fun{color:#f1ca82;margin:0}
+.card-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;width:100%;border-top:1px solid #ffffff19;padding-top:12px;gap:6px 10px;font-size:.81rem;color:var(--muted)}
+.card-foot .reliability,.reliability strong,.reliability{font-size:.8125rem}
+.empty{grid-column:1/-1}
+.guide-head{padding:16px 22px;margin-bottom:15px;background:linear-gradient(90deg,#121a20 3%,#121a20e6 37%,#10151b6b 82%),url('citadelle.webp') center 32%/cover;border-left:3px solid var(--herald)}
+.guide-top{align-items:center;gap:16px;margin:0}
+.guide-top .heraldry{width:64px}
+.guide-top .sub{margin:0 0 4px;color:#f2d394}
+.guide-top h1{font-size:2.1rem}
+.guide-top .back{margin:0 0 0 auto;padding:9px 13px;color:#ffe4ad;border:1px solid #dcb27188;background:#101419d9;border-radius:6px}
+.identity{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin:8px 0 0 80px}
+.identity>details{padding:0;background:none;margin:0;border:0}
+.identity>details[open]{flex-basis:100%;background:#151c22f5;padding:12px}
+.identity .evidence-label{margin:0;font-size:.81rem;color:#dfddd9}
+.identity .fun-detail .evidence-label{display:none}
+.identity .evidence-detail summary{justify-content:start}
+.guide-context{grid-template-columns:.6fr 1fr 1.65fr 1fr;margin-bottom:7px}
+.context-meta{font-size:.875rem;margin:0 0 10px;gap:12px}
+.tabs,.subnav{display:flex;gap:3px;background:none;border:0;border-bottom:1px solid #44494d;border-radius:0;padding:0;margin:0 0 16px}
+.tabs .tab,.subnav button{min-height:46px;color:#c5cdd1;background:none;font-size:.94rem;font-weight:550;min-width:0;padding:10px 8px;border-radius:0;border:0;border-bottom:2px solid transparent}
+.subnav button{padding-inline:19px}
+.tabs .tab.active,.subnav button.active{border-bottom-color:var(--accent);color:var(--accent);background:linear-gradient(0deg,#c59b4f1c,transparent)}
+.tab:hover,.subnav button:hover{color:var(--accent)}
+.lesson,.priority-alert,.skill-row.current-priority,.rationale{background:#c4994610;border:1px solid #93774a63;border-left:3px solid #ddb365;border-radius:6px;padding:14px 16px}
+.rationale{padding:10px 14px;margin:0 0 15px}
+summary{cursor:pointer}
+.rationale summary,.other-plans summary,.read-army summary{color:#ebc681;font-size:.94rem;font-weight:600}
+.rationale p{margin-top:8px}
+.dashboard{grid-template-columns:1.07fr 1fr;gap:17px}
+.dashboard>.stack,.box,.strategy-learn,.formation-card,.personal-example,.personal-board-viewport,.grid>*{min-width:0}
+.note,.small-text,.strategy-checks,.legend,.box .note,.box .small-text,.tier-asset .tier-why,.personal-roster-details,.personal-roster-details small,.mini-band>span,.mini-wing>span,.unit-title small,.strategy-refs,.sources p,.evidence-body p,.tactic-advice>p{font-size:.875rem;line-height:1.55}
+.steps li,.skill-row p,.why,.lesson p,.strategy-lesson-body p,.box .unit-title,.info-card p,.tier-asset .unit-title,.strategy-lesson summary,.box .steps li{font-size:1rem;line-height:1.5}
+.secondary,.plain,.formation-card .secondary,.deploy-open,.back,.box button.secondary{font-size:.875rem;min-height:40px}
+.secondary,.box button.secondary,.other-plans>summary{color:#f8d69c;background:#322c23;border:1px solid #7d6641;border-radius:7px}
+.secondary:hover,.box button.secondary:hover,.guide-top .back:hover,.other-plans>summary:hover{background:#463822;border-color:#d6ad66}
+.tier-row{grid-template-columns:60px minmax(0,1fr)}
+.tier-rank{font:600 2rem var(--serif);align-items:start;padding-top:18px}
+.tier-asset{padding:15px 3px}
+.tier-asset.disabled{opacity:.8}
+.tier-asset .available,.tier-asset .locked,.micro-tag,.skill-row .level,.example-legend,.personal-example-header,.deploy-card-meta,.strategy-lesson .micro-tag{font-size:.8125rem}
+.skill-row{grid-template-columns:100px minmax(0,1fr);padding:19px 10px}
+.skill-row .level{display:block;color:#edd09d;border-right:1px solid #8a754f;padding-right:8px}
+.step-num{border:1px solid #98815c;background:#2c2a23;min-width:26px;height:26px;font-size:.875rem}
+.strategy-lesson{padding-block:14px}
+.formation-card{padding:18px;background:#12191f}
+.formation-card-heading h3{font:600 1.3rem/1.25 var(--serif)}
+.formation-gallery:has(>.formation-recommended){grid-template-columns:minmax(0,1fr)}
+.formation-recommended{background:linear-gradient(130deg,#232623,#141b21)}
+.personal-board-viewport{width:100%;overflow:hidden}
+.personal-board{display:block;width:100%;max-width:100%;min-width:0;height:auto;max-height:420px}
+.personal-example{grid-template-columns:minmax(0,1fr)}
+.personal-roster-details li{padding:7px 0;border-bottom:1px solid var(--line)}
+.read-army,.other-plans{margin-top:16px}
+.other-plans>summary{padding:12px 16px}
+.example-legend{gap:6px 13px}
+.mini-band .map-tile,.mini-wing .map-tile{font-size:.8125rem}
+.deployment-dialog{border-color:#95764c}
+.deploy-card-meta{flex-wrap:wrap}
+.footer{font-size:.875rem}
+@media(min-width:950px){
+.formation-recommended .personal-example{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:10px 24px}
+.formation-recommended .personal-example-header{grid-column:1/-1}
+.formation-recommended .personal-roster-details ul{max-height:345px;overflow:auto}
+}
+.crest-dwarfs{background-position:0% 0%}.faction-dwarfs{--herald:#78baff}
+.crest-empire{background-position:25% 0%}.faction-empire{--herald:#ee7e68}
+.crest-elves{background-position:50% 0%}.faction-elves{--herald:#9ebaff}
+.crest-cathay{background-position:75% 0%}.faction-cathay{--herald:#66cfa9}
+.crest-skaven{background-position:100% 0%}.faction-skaven{--herald:#c6df69}
+.crest-lizards{background-position:0% 25%}.faction-lizards{--herald:#38d5dd}
+.crest-vampires{background-position:25% 25%}.faction-vampires{--herald:#d67183}
+.crest-slaanesh{background-position:50% 25%}.faction-slaanesh{--herald:#f885db}
+.crest-khorne{background-position:75% 25%}.faction-khorne{--herald:#ef6e54}
+.crest-beastmen{background-position:100% 25%}.faction-beastmen{--herald:#cf9c64}
+.crest-bretonnia{background-position:0% 50%}.faction-bretonnia{--herald:#68a5eb}
+.crest-chorfs{background-position:25% 50%}.faction-chorfs{--herald:#e8754c}
+.crest-daemons{background-position:50% 50%}.faction-daemons{--herald:#c68aef}
+.crest-darkelves{background-position:75% 50%}.faction-darkelves{--herald:#ce91ed}
+.crest-greenskins{background-position:100% 50%}.faction-greenskins{--herald:#99d369}
+.crest-kislev{background-position:0% 75%}.faction-kislev{--herald:#99d8ff}
+.crest-norsca{background-position:25% 75%}.faction-norsca{--herald:#b3c9df}
+.crest-nurgle{background-position:50% 75%}.faction-nurgle{--herald:#b9d760}
+.crest-ogres{background-position:75% 75%}.faction-ogres{--herald:#e6ad69}
+.crest-tomb{background-position:100% 75%}.faction-tomb{--herald:#5bd7d1}
+.crest-tzeentch{background-position:0% 100%}.faction-tzeentch{--herald:#609ffc}
+.crest-undead{background-position:25% 100%}.faction-undead{--herald:#c694ed}
+.crest-coast{background-position:50% 100%}.faction-coast{--herald:#61bdb1}
+.crest-warriors{background-position:75% 100%}.faction-warriors{--herald:#c1bac0}
+.crest-wood{background-position:100% 100%}.faction-wood{--herald:#83c87c}
+@media(max-width:1060px){
+.header nav{gap:4px}.header-inner{gap:10px}.header .navbtn{font-size:.875rem;padding:0 9px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filter-panel{grid-template-columns:1.4fr 1fr 1fr}.filter-panel .extra:last-child{grid-column:span 2}
+.tabs .tab{font-size:.875rem;padding-inline:4px}
+}
+@media(max-width:850px){
+.header .navbtn:before,.header .iconbtn span{display:none!important}
+.dashboard{grid-template-columns:minmax(0,1fr)}
+.guide-context{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-context .enemy-field{grid-column:auto}
+.heraldry{width:58px}.lord-title{gap:10px}
+.intro p{max-width:62%}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;gap:4px}
+.tabs .tab{border-radius:5px;border:1px solid #38404a;min-height:40px;padding:7px 2px;background:#1a2229}
+.tabs .tab.active{border-color:var(--accent);background:#342c1e}
+}
+@media(max-width:720px){
+html{scroll-padding-top:68px;scroll-padding-bottom:85px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.shell{padding-inline:15px}
+.header{position:relative;backdrop-filter:none;background:#0d1216}
+.header-inner{min-height:58px;height:58px;padding-block:0;flex-wrap:nowrap}
+.header nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;inset:auto 0 0;height:auto;padding:0 0 env(safe-area-inset-bottom);background:#10161bfa;border-top:1px solid #635232;gap:0;z-index:20;box-shadow:0 -6px 18px #0005}
+.header nav .navbtn{display:flex;flex-direction:column;align-items:center;font-size:.75rem;font-weight:600;gap:5px;line-height:1.1;min-height:66px;padding:9px 0 8px;white-space:nowrap}
+.header nav .navbtn:before{display:block!important;width:22px;height:22px}
+.header .navbtn.active:after{top:0;bottom:auto}
+.header .iconbtn{display:flex;margin-left:auto;padding:0 4px;gap:6px}
+.header .iconbtn span{display:inline!important}
+.brand{font-size:1.19rem;gap:7px}.brand .mark{width:29px;height:33px}.brand small{font-size:.75rem;margin-top:3px;letter-spacing:.1em}
+main.shell{padding-top:14px;padding-bottom:24px}
+.intro,.intro.panorama,.guide-head{padding:18px;border-radius:9px;margin-bottom:15px;background-position:64% 38%}
+.intro.panorama{min-height:182px;justify-content:end;background-image:linear-gradient(0deg,#0b1117f5,#0b111770 60%,#0b111711),url('citadelle.webp')}
+.intro h1,.intro.panorama h1{font-size:clamp(1.7rem,7.4vw,2.1rem);margin-bottom:5px}
+.intro p{max-width:100%;font-size:.875rem;line-height:1.4}
+.intro .kicker{font-size:.75rem;margin-bottom:6px}
+.filter-panel{grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:10px;margin-bottom:16px}
+.filter-panel .seek{grid-column:1/-1}
+.filter-panel .seek label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.filter-panel .extra{display:none}.filter-panel.expanded .extra{display:grid}
+.filter-switch{display:flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:5px 8px}
+body input:not([type=checkbox]),body .field select,body select,body textarea,.guide-context .field select{font-size:1rem}
+.grid,.formation-gallery{grid-template-columns:minmax(0,1fr);gap:12px}
+.section-title,.roster-title{margin:18px 0 12px;gap:6px}
+.section-title h2,h2,.roster-title h2,.box h2{font-size:1.32rem}
+.roster-title:after{display:none}.roster-title small{font-size:.8125rem}
+.lord-card{padding:14px;gap:10px}
+.lord-title strong{font-size:1.32rem}.lord-title{gap:14px}
+.lord-card .lord-copy{font-size:1rem}
+.card-foot{padding-top:9px;font-size:.8125rem;gap:5px}
+.guide-head{padding:14px;background-image:linear-gradient(90deg,#121a20e8,#121a20b8),url('citadelle.webp')}
+.guide-top{gap:11px;flex-wrap:wrap}
+.guide-top .heraldry{width:52px}
+.guide-top>div{flex:1;min-width:125px}
+.guide-top .sub{font-size:.75rem;letter-spacing:.05em}
+.guide-top h1{font-size:1.6rem;overflow-wrap:anywhere}
+.guide-top .back{font-size:.8125rem;padding:6px 9px;min-height:38px}
+.identity{margin:9px 0 0;gap:5px 10px}.identity .tag,.identity .fun{font-size:.8rem}
+.identity .evidence-label{display:none}.identity details summary{gap:5px}
+.context-switch{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;border:1px solid #464d50;border-radius:7px;background:#1a2127;color:#e3e7ea;font-size:.875rem;min-height:46px;margin:0 0 12px}
+.context-switch strong{color:var(--accent);font-weight:550}
+.campaign-config:not(.expanded){display:none}
+.context-meta{flex-wrap:wrap}.context-meta span{font-size:.875rem}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.tabs .tab{flex:1 0 auto;padding:7px 8px;font-size:.875rem;min-height:40px}
+.box,.formation-card{padding:14px}
+.subnav{flex-wrap:wrap;justify-content:space-between}
+.subnav button{padding:8px 4px;font-size:.875rem}
+.skill-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:15px 8px}.skill-row .level{border:none}
+.tier-row{grid-template-columns:38px minmax(0,1fr)}.tier-rank{font-size:1.5rem}
+.tier-asset{flex-wrap:wrap;padding:12px 0}.tier-asset .unit-title{min-width:95px;overflow-wrap:anywhere}
+.tier-asset .unit-title small{overflow-wrap:anywhere}
+.formation-card-heading h3{font-size:1.16rem}
+.formation-card .row-actions{display:flex;flex-wrap:wrap;gap:7px}
+.formation-card .row-actions button{flex:auto}
+.read-army,.other-plans{margin-top:11px}
+.strategy-controls,.form-grid,.battle-grid,.dashboard,.box-head,.stack,.tier-asset,.tier-content,.guide-context{min-width:0}
+.strategy-controls{grid-template-columns:minmax(0,1fr)}
+.strategy-controls .strategy-wide{grid-column:auto}
+.footer{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:420px){.shell{padding-inline:12px}.intro.panorama{padding:15px}.guide-top .back{flex-basis:100%}.tabs .tab{font-size:.8125rem;padding-inline:5px}.roster-title h2{font-size:1.19rem}.filter-panel{grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}.guide-context{grid-template-columns:minmax(0,1fr)}.header nav .navbtn{font-size:.75rem}.guide-context .field{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.heraldry{filter:contrast(1.1);background-blend-mode:normal}
+@media(max-width:720px){.brand small{display:none}.header-inner{padding-block:0}.filter-panel{padding:0}.intro.panorama{background-position:66% 32%}.intro.panorama h1{color:#fff7e6}.intro.panorama .kicker{color:#ffdc95}.intro.panorama{background-image:linear-gradient(0deg,#0b1117f5,#0b111799 56%,#0b111708),url('citadelle.webp')}}
+@media(min-width:1061px){.intro.panorama{background-position:center 28%}}
