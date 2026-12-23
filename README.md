@@ -1,4 +1,4 @@
-# Forge & Front · v0.9
+# Forge & Front · v1.0
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -66,3 +66,12 @@ Assistant Bataille : instructions à copier dans ChatGPT avec une capture d’é
 - Campagnes, Académie, Mon guide et Mes parties : navigation plus lisible, notamment sur mobile.
 - Tactiques et plans de bataille : recommandation mise en avant, variantes accessibles et agrandissement du placement exact des régiments.
 - Catalogue, conseils, scores, clés de stockage et format des sauvegardes identiques à la v0.8.2.
+
+## Nouveautés v1.0 — apprendre en campagne
+- Mon guide ouvre le tableau de bord du seigneur choisi. L’adversaire reste facultatif dans les rubriques concernées. Aucun suivi de construction à saisir.
+- Cartes illustrées par rôle, profil en effectifs, questions et explications à déplier. Les chiffres ne mesurent pas la puissance réelle des troupes.
+- Accès rapide aux sorts ou runes documentés et aux conseils de bâtiments et compétences par palier.
+- Carte agrandie interactive, sélection par régiment et trois phases illustrées. Les positions initiales restent fixes, les flèches et menaces sont indicatives.
+- Les sauvegardes restent locales au navigateur et au site. Pour reprendre une campagne créée sur un autre site, utiliser l’export puis l’import JSON dans Mes parties.
+
+Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node audit-check.cjs`, `node guide-check.cjs`, `node learning-check.cjs` et `node strategy-check.cjs`.

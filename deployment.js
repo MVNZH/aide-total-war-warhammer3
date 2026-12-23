@@ -99,11 +99,6 @@ function deploymentCard(u){
  const role=u.role==='command'?'Seigneur':ROLE[u.role].label,cls=u.role==='command'?'command':'role-'+u.role;
  return '<button type="button" class="deploy-card '+cls+(u.col?' deploy-col-'+u.col:'')+'" data-action="deployment-unit" data-slot="'+u.slot+'" aria-pressed="false" aria-label="'+esc(u.name+' — unité '+u.slot+', '+u.zone)+'"><span class="deploy-card-meta"><span>'+esc(role)+'</span><span>'+String(u.slot).padStart(2,'0')+'</span></span><strong>'+esc(u.name)+'</strong></button>';
 }
-function drawDeployment(l,plan){
- const wing=(cards,label)=>cards.length?'<div class="deploy-wing"><span class="deploy-row-label">'+label+'</span>'+cards.map(deploymentCard).join('')+'</div>':'';
- const layout='<div class="deploy-viewport" tabindex="0" role="region" aria-label="Champ de bataille défilable"><div class="deploy-field deploy-width-'+plan.columns+'"><div class="deploy-enemy">↑ Direction de l’armée ennemie</div><div class="deploy-formation">'+wing(plan.left,'Aile gauche')+'<div class="deploy-centre">'+plan.rows.map(r=>'<div class="deploy-band"><span class="deploy-row-label">'+esc(r.label)+'</span><div class="deploy-row">'+r.cards.map(deploymentCard).join('')+r.lanes.map(col=>'<div class="deploy-lane deploy-col-'+col+'" aria-label="Couloir de tir libre">↑<small>Tir libre</small></div>').join('')+'</div></div>').join('')+'</div>'+wing(plan.right,'Aile droite')+'</div><div class="deploy-rear">Arrière de l’armée</div></div></div>';
- return '<div class="deploy-header"><div><h2 id="deployment-title">Déploiement détaillé</h2><p class="small-text">'+esc(l.name)+' · '+esc(plan.style.name)+(plan.grade?' · Tier '+esc(plan.grade):'')+' · '+esc(plan.source||'')+' · '+plan.cards.length+'/20 · Tour '+state.turn+'</p></div><button class="secondary deploy-close" type="button" data-action="deployment-close" autofocus>Fermer ×</button></div><p class="note deploy-intro">Une carte = un régiment ou personnage. Touche une unité pour comprendre son placement. Fais glisser la carte pour voir les ailes.</p>'+layout+'<div class="deploy-explanation" aria-live="polite"><strong id="deployment-unit-title">Choisis une unité</strong><p id="deployment-unit-why">Les couleurs reprennent les rôles du schéma de principe. Les distances, angles et lignes de vue sont à ajuster en jeu.</p></div><div class="deploy-footer"><p class="note"><strong>Adversaire :</strong> '+esc(plan.enemy.name)+' — '+esc(plan.enemy.tip)+'</p><p class="note">'+esc(TERRAINS[plan.terrain].name)+': '+esc(TERRAINS[plan.terrain].tip)+' Schéma indicatif ; les angles et distances, notamment des chevrons, sont à ajuster en jeu.</p></div>';
-}
 let deploymentPreview=null;
 function handleDeploymentAction(action,b){
  const dialog=$('#deployment-dialog');
@@ -112,6 +107,11 @@ function handleDeploymentAction(action,b){
   const l=lord(),t=currentTactics(l,rec().units),choice=t.ranks.choices.find(x=>x.id===b?.dataset?.formation)||t.ranks.selected;deploymentPreview=deploymentPlan(l,t.army.units,state.enemy,choice.id,t.ranks.terrain,state.strategyEnemyFocus);deploymentPreview.source=t.army.label;deploymentPreview.grade=choice.grade;
   dialog.innerHTML=drawDeployment(l,deploymentPreview);
   if(!dialog.open)dialog.showModal();
+ }else if(action==='deployment-phase'&&dialog.open&&deploymentPreview&&/^[012]$/.test(b.dataset.phase)){
+  const selected=$('#pick-unit').value;
+  dialog.innerHTML=drawDeployment(lord(),deploymentPreview,Number(b.dataset.phase));
+  if(selected)handleDeploymentAction('deployment-unit',dialog.querySelector('[data-slot="'+Number(selected)+'"]'));
+  dialog.querySelector('[data-phase="'+b.dataset.phase+'"]').focus({preventScroll:true});
  }else if(action==='deployment-close'){
   if(dialog.open)dialog.close();
   deploymentPreview=null;
@@ -120,5 +120,71 @@ function handleDeploymentAction(action,b){
   dialog.querySelectorAll('[data-slot]').forEach(card=>card.setAttribute('aria-pressed',String(card===b)));
   $('#deployment-unit-title').textContent=unit.name+' · '+unit.zone;
   $('#deployment-unit-why').textContent=unit.why;
+  const select=$('#pick-unit');if(select)select.value=String(unit.slot);
  }
 }
+const PHASES=['Déploiement','Engagement','Exploitation'];
+const MARKS={
+ command:'M1 4L5 8L9 2L13 8L17 4L15 15H3Z M4 12H14',
+ front:'M2 3L9 1L16 3V9Q15 14 9 17Q3 14 2 9Z M9 2V16',
+ shock:'M2 2L15 15M2 2L6 3L13 10M10 15L15 10M16 2L3 15M3 10L8 15',
+ archer:'M2 2Q25 9 2 16V2M1 9H17L14 6M17 9L14 12',
+ gun:'M1 14L14 1L17 4L4 17ZM4 11L7 14M8 13L11 16',
+ artillery:'M5 8L15 2L17 6L8 10M1 16H17M10 12A4 4 0 1 1 2 12A4 4 0 1 1 10 12',
+ mobile:'M2 3L8 9L2 15M9 3L15 9L9 15',
+ monster:'M1 1L6 6H12L17 1L15 11L9 17L3 11ZM5 9L7 10M13 9L11 10',
+ hero:'M2 10V7Q9 -3 16 7V14L11 17V10L15 8H3L7 10V17L2 14Z',
+ caster:'M9 1L11 7L17 9L11 11L9 17L7 11L1 9L7 7Z'
+};
+function terrainSketch(key,w,h,pattern){
+ const scene=key==='unknown'&&pattern==='corridor'?'narrow':key;
+ const tree='<path d="M0 0L-9 16H-5L-12 26H12L5 16H9ZM0 26V32" fill="#326356" stroke="#77a488"/>';
+ const hill=[11,21,32,42].map(r=>'<ellipse cx="9" cy="48" rx="'+r+'" ry="'+(r*1.6)+'" fill="none" stroke="#b09a68"/>').join('');
+ const rock='<path d="M0 19L35 35L24 74L39 108L0 142Z" fill="#49524f" stroke="#8c9b8e"/>';
+ const terrain={forest:[0,1,2,3].map(i=>'<g transform="translate('+(i%2?13:30)+' '+(21+i*25)+')">'+tree+'</g>').join(''),hill,
+ narrow:rock,siege:'<path d="M0 22H37V52H0ZM0 75H35V111H0Z" fill="#676557" stroke="#b2a987"/>',
+ shallow:[0,1,2,3,4].map(i=>'<path transform="translate(0 '+(26+i*17)+')" d="M0 0Q10 -7 20 0T40 0" fill="none" stroke="#6399b4" stroke-width="3"/>').join('')};
+ const side=terrain[scene]||'';
+ return '<g opacity=".8">'+(side||(pattern==='refused'?rock:''))+'<g transform="translate('+w+' 0) scale(-1 1)">'+side+'</g></g>';
+}
+function studyMap(plan,phase){
+ const layout=personalFormationLayout(plan),w=layout.width+102,h=layout.height+57,mid=w/2;
+ const coords=layout.positions.map(({card,x,y})=>({card,x:x+51,y:y+46}));
+ const flanked=plan.enemy.tags.includes('fast'),far=plan.enemy.tags.includes('artillery');
+ const signals=flanked?[42,w-42]:[mid-47,mid,mid+47];
+ const red=signals.map(x=>'<rect x="'+(x-16)+'" y="13" width="32" height="10" rx="3" fill="#b15b53"/>'+(phase===1?formationArrow(['hostile',[[x,26],[x,far?51:76]]]):'')).join('');
+ const movement=[];
+ const troops=coords.map(({card:u,x,y})=>{
+  const wing=plan.left.includes(u)||plan.right.includes(u),side=x<mid?-1:1;
+  if(phase===0&&u.role==='gun')movement.push(['fire',[[x,y-17],[x,63]]]);
+  if(phase===1&&y===113&&['shock','front','monster','mobile','command'].includes(u.role))movement.push(['advance',[[x,y-17],[x,67]]]);
+  if(phase===1&&['artillery','gun','archer'].includes(u.role)&&!movement.some(m=>m[0]==='fire'))movement.push(['fire',[[x,y-17],[x,62]]]);
+  if(phase===2&&wing&&['mobile','shock','monster'].includes(u.role)&&!movement.some(a=>a[1][1][0]===(side<0?45:w-45)))movement.push(['advance',[[x+side*22,y],[side<0?45:w-45,y],[side<0?45:w-45,68],[mid+side*55,53]]]);
+  return '<g role="button" tabindex="0" aria-pressed="false" aria-label="'+esc(u.slot+' · '+u.name+' · '+u.zone)+'" data-action="deployment-unit" data-slot="'+u.slot+'" class="example-block role-'+u.role+'" transform="translate('+x+' '+y+')"><title>'+esc(u.name)+'</title><rect x="-22" y="-16" width="44" height="32" rx="5"/><path transform="translate(-19 -9)" d="'+MARKS[u.role]+'" stroke="#fff" fill="none" stroke-linejoin="round" stroke-width="1.6"/><text x="10" y="5">'+u.slot+'</text></g>';
+ }).join('');
+ if(phase===2&&!movement.length&&coords.length>1){
+  const ranged=coords.filter(a=>['gun','archer','artillery'].includes(a.card.role));
+  const sources=ranged.length?ranged:coords.filter(a=>a.y===113);
+  for(const a of [sources[0],sources.at(-1)].filter((v,i,arr)=>v&&arr.indexOf(v)===i))movement.push([ranged.length?'fire':'advance',[[a.x,a.y-18],[mid,55]]]);
+ }
+ const legend=[...new Set(plan.cards.map(c=>c.role))].map(r=>'<span><i class="example-swatch role-'+r+'"></i>'+esc(r==='command'?'Seigneur':ROLE[r].label)+'</span>').join('');
+ return '<div class="map-stage"><svg class="study-map" role="group" aria-label="Schéma interactif des régiments" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="9" fill="#192d2b"/>'+terrainSketch(plan.terrain,w,h,plan.pattern)+red+movement.map(formationArrow).join('')+troops+'</svg></div><div class="example-legend coaching-key">'+legend+'</div>';
+}
+function drawDeployment(l,plan,phase=0){
+ const names=plan.cards.slice().sort((a,b)=>a.slot-b.slot);
+ const risk=plan.enemy.tags.includes('fast')?'Pression possible sur les ailes':plan.enemy.tags.includes('artillery')?'Tirs à distance possibles':'Contact frontal possible';
+ return '<div class="deploy-header"><div><h2 id="deployment-title">Déploiement détaillé</h2><p class="small-text">'+esc(plan.style.name)+' · '+plan.cards.length+'/20 · '+esc(plan.source||l.name)+'</p></div><button class="secondary deploy-close" autofocus data-action="deployment-close">Fermer ×</button></div>'+
+ '<div class="study-phases">'+PHASES.map((label,i)=>'<button data-action="deployment-phase" data-phase="'+i+'" aria-pressed="'+(i===phase)+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="war-table"><div><p class="mapline">'+esc(TERRAINS[plan.terrain].name)+' · '+risk+'</p>'+studyMap(plan,phase)+'</div><aside><h3>'+PHASES[phase]+'</h3><p>'+esc(plan.style.steps[phase])+'</p>'+
+ '<label for="pick-unit">Examiner un régiment</label><select id="pick-unit"><option value="">Sur la carte ou dans la liste</option>'+names.map(u=>'<option value="'+u.slot+'">'+u.slot+' · '+esc(u.name)+'</option>').join('')+'</select><div class="deploy-explanation" aria-live="polite"><strong id="deployment-unit-title">Pourquoi ce placement ?</strong><p id="deployment-unit-why">'+esc(plan.style.why)+'</p></div>'+
+ question('Qu’est-ce qui peut faire échouer ce plan ?',plan.style.risk+' '+TERRAINS[plan.terrain].tip+' '+plan.enemy.tip)+'</aside></div><p class="note spaced">Positions de départ fixes. Les flèches illustrent des possibilités de mouvement en or et de tir en bleu. Les menaces en rouge et le terrain sont schématiques. Vérifie les lignes de vue en jeu.</p>';
+}
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.study-map [data-slot]')){e.preventDefault();handleDeploymentAction('deployment-unit',e.target)}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='pick-unit'&&e.target.value){
+  const node=document.querySelector('.study-map [data-slot="'+Number(e.target.value)+'"]');
+  if(node)handleDeploymentAction('deployment-unit',node);
+ }
+});

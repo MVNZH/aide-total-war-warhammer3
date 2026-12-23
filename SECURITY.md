@@ -58,3 +58,6 @@ Extension déploiement, sorts et personnages : 870 contrôles techniques ciblés
 - Deux illustrations WebP locales originales ; aucune dépendance nouvelle, aucune requête réseau additionnelle, aucune modification du moteur de données ni du stockage des campagnes.
 - CSP conservée, aucun changement de permissions GitHub ni de configuration Pages.
 - Tests automatisés de sécurité, du guide et des formations rejoués avant publication.
+
+## Revue v1.0 — guide pédagogique
+Le script coach.js est chargé localement et inclus dans les contrôles de code. Le fichier roles.webp contient les illustrations par rôle. La politique de sécurité du contenu et les clés de stockage local restent inchangées. Aucun identifiant, fichier de sauvegarde ou paramètre d’hébergement privé n’est nécessaire au déploiement.

@@ -36,7 +36,7 @@ function autosaveCampaign(){
 }
 function restoreCampaign(i){
  if(!Number.isInteger(i)||!campaigns[i])return;
- const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{view:'guide',tab:'army',skillChar:'lord',editor:false,role:'all',onlyAvailable:false});
+ const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{view:'guide',tab:'home',spellLore:'',skillChar:'lord',editor:false,role:'all',onlyAvailable:false});
  activeSave=i;persist();
 }
 function drawSaves(){

@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(s+`
 let contexts=0,plans=0,tests=0;const covered=new Set(),top=new Set();
