@@ -3,7 +3,7 @@ const SAVES_KEY='forge-front-campaigns-v1';
 const MAX_SAVES=50, MAX_SAVE_BYTES=5000000;
 let saveNotice='', activeSave=null;
 function saveName(v){return typeof v==='string'?v.trim().slice(0,80):''}
-function snapshot(){const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank}=state;return sanitizeSaved(JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank}))}
+function snapshot(){const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;return sanitizeSaved(JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}
 function normalizeCampaign(x){
  if(!isRecord(x)||!saveName(own(x,'name'))||!isRecord(own(x,'data'))||!LORDS.some(l=>l.id===own(x.data,'lordId')))return null;
  const raw=JSON.stringify(x.data);if(raw.length>200000)return null;

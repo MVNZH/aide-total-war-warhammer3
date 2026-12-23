@@ -1,0 +1,65 @@
+const fs=require('fs'),vm=require('vm');
+const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
+vm.runInNewContext(s+`
+let contexts=0,plans=0,tests=0;const covered=new Set(),top=new Set();
+function check(ok,msg){if(!ok)throw Error(msg);tests++}
+function validate(l,units,rank){
+ const plan=deploymentPlan(l,units,rank.enemyKey,rank.id,rank.terrain);
+ const counts={};for(const card of plan.cards)if(card.role!=='command')counts[card.id]=(counts[card.id]||0)+1;
+ check(plan.cards.length===sum(units)+1&&new Set(plan.cards.map(c=>c.slot)).size===plan.cards.length&&plan.cards.filter(c=>c.role==='command').length===1,'roster '+l.id+' '+rank.id);
+ check(Object.keys(counts).length===Object.keys(units).length&&Object.keys(units).every(id=>units[id]===counts[id]),'unit count '+l.id+' '+rank.id);
+ for(const row of plan.rows){
+ const cols=[...row.cards.map(c=>c.col),...row.lanes];check(cols.every(c=>c>=1&&c<=plan.columns)&&new Set(cols).size===cols.length,'overlapping cards '+l.id+' '+rank.id)
+ }
+ const fire=plan.rows.findIndex(row=>row.label==='Tir direct');
+ if(fire>0)check(plan.rows.slice(0,fire).every(row=>plan.rows[fire].cards.every(u=>row.lanes.includes(u.col)&&row.cards.every(x=>x.col!==u.col))),'direct lane '+l.id+' '+rank.id);
+ covered.add(rank.id);plans++;
+ return plan;
+}
+check(Object.keys(DB).every(r=>RACE_CAMPAIGN[r]),'race campaign coverage');
+for(const s of Object.values(STRATEGY_SOURCES))check(safeHref(s.url)!=='#','source allowlist '+s.url);
+for(const l of LORDS){
+ for(const [turn,tier] of [[10,2],[40,3],[90,5]])for(const enemyKey of Object.keys(OPPONENTS))for(const level of Object.keys(PLAYER_LEVELS)){
+  const r=recommend(l,turn,tier,enemyKey,[],false,null,level);
+  for(const terrain of ['unknown','plain','forest','narrow','hill','siege','shallow']){
+   const ranks=formationRankings(l,r.units,enemyKey,level,terrain);
+   check(ranks.choices.length+ranks.unavailable.length===Object.keys(FORMATION_LIBRARY).length&&ranks.choices[0]===ranks.best&&ranks.choices.every(x=>x.eligible&&['S','A','B'].includes(x.grade)),'valid ranks '+l.id);
+   check(ranks.choices.every((x,i)=>i===0||x.score<=ranks.choices[i-1].score)&&ranks.choices.filter(x=>x.recommended).length===1,'sorted '+l.id);
+   top.add(ranks.best.id);contexts++;
+   // Validate every alternative on unknown terrain, and selected formation for every other terrain.
+   for(const rank of (terrain==='unknown'?ranks.choices:[ranks.best]))validate(l,r.units,{...rank,enemyKey,terrain})
+  }
+ }
+}
+const l=LORDS.find(x=>x.id==='gelt'),r=recommend(l,90,5,'balanced',[],false,null,'advanced');
+state.lordId=l.id;state.custom[l.id]={spears:6};state.strategyArmy='auto';state.strategyTerrain='forest';state.formationChoice='checker';
+const t=currentTactics(l,r.units);
+check(t.army.current&&sum(t.army.units)===6&&t.ranks.selected.id!=='checker','custom roster and incompatible fallback');
+check(t.ranks.choices.every(x=>!['checker','chevron','fireline'].includes(x.id)),'no nonexistent ranged');
+check(formation(l,r.units).includes('7/20'),'real army preview');
+state.strategyArmy='recommended';check(!currentTactics(l,r.units).army.current,'manual recommended override');
+state.strategyArmy='custom';state.strategyEnemyFocus='monsters';state.strategyFronts='multiple';state.strategyEconomy='negative';state.strategyReadiness='recovering';
+const snap=snapshot();check(snap.strategyArmy==='custom'&&snap.strategyTerrain==='forest'&&snap.strategyEnemyFocus==='monsters'&&snap.strategyFronts==='multiple'&&snap.formationChoice==='checker','snapshot context');
+check(campaignPriority(l,18,'multiple','stable','ready').task==='Réduire les fronts actifs','campaign context');
+const bad=sanitizeSaved(JSON.stringify({strategyArmy:'__proto__',strategyEnemyFocus:'constructor',strategyTerrain:'constructor',formationChoice:'<img>',strategyFronts:[],strategyEconomy:5,strategyReadiness:{}}));
+check(bad.strategyArmy==='auto'&&bad.strategyEnemyFocus==='auto'&&bad.strategyTerrain==='unknown'&&bad.formationChoice==='auto'&&bad.strategyFronts==='unknown'&&bad.strategyEconomy==='unknown'&&bad.strategyReadiness==='unknown','malformed imported fields');
+check(sanitizeSaved(null).strategyTerrain==='unknown','legacy defaults');
+for(const [id] of GENERAL_STRATEGY_SECTIONS){state.strategySection=id;check(drawGeneralStrategy().includes('Stratégie'),'general view '+id)}
+check(drawContextStrategy(l).includes('Stratégies de bataille'),'context view');
+check(formationRankings(l,{},'balanced','beginner','unknown').best.grade==='B','incomplete army not S or A');
+const sample=recommend(l,60,4,'balanced',[],false,null,'intermediate').units;
+const plain=formationRankings(l,sample,'balanced','intermediate','plain','auto'),monsters=formationRankings(l,sample,'balanced','intermediate','plain','monsters');
+check(plain.best.id==='checker'&&monsters.best.id==='depth','enemy focus changes recommended formation');
+check(formationRankings(l,sample,'balanced','advanced','forest').best.id!==formationRankings(l,sample,'balanced','advanced','plain').best.id,'terrain changes recommendation');
+const varied=[...new Set(Object.keys(PLAYER_LEVELS).map(level=>formationRankings(LORDS.find(x=>x.id==='nkari'),recommend(LORDS.find(x=>x.id==='nkari'),60,4,'balanced',[],false,null,level).units,'balanced',level,'plain').best.id))];
+check(varied.length>1,'level changes recommendation');
+const layouts=[plain.best,monsters.best].map(rank=>validate(l,sample,{...rank,enemyKey:'balanced',terrain:'plain'}));
+check(JSON.stringify(layouts[0].rows)!==JSON.stringify(layouts[1].rows),'different patterns change placements');
+state.formationChoice='checker';change({dataset:{control:'strategyEnemyFocus'},value:'cavalry'});
+check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='cavalry','threat resets explicit formation');
+state.formationChoice='hammer';change({dataset:{control:'enemy'},value:'lizards'});
+check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='auto'&&state.enemy==='lizards','enemy resets explicit formation and threat');
+check(covered.size===Object.keys(FORMATION_LIBRARY).length,'all formations exercised');
+console.log(JSON.stringify({contexts,plans,tests,formations:covered.size,recommended:[...top]}));
+`,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

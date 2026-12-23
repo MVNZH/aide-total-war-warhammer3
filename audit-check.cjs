@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','deployment','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`
@@ -78,8 +78,15 @@ for(const p of Object.values(HERO_PROGRESSION))check(safeHref(p.url)!=='#','hero
 for(const l of LORDS)for(const v of relevantVideos(l)){
  check(safeHref(v.url)!=='#','video source');
  check(!!v.notes===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
- for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
+ for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province','skills'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
 }
+for(const id of Object.keys(VIDEO_CANDIDATES))check(LORDS.some(l=>l.id===id),'known video lord '+id);
+for(const race of Object.keys(RACE_VIDEOS))check(Object.hasOwn(DB,race),'known video race '+race);
+check(videoCoverage().direct>=7&&videoCoverage().direct+videoCoverage().shared<=LORDS.length&&videoCoverage().videos>=9,'verified video coverage');
+for(const id of ['ikit','franz','bhashiva']){const l=LORDS.find(x=>x.id===id);check(relevantVideos(l).some(v=>v.notes?.length),'new analyzed transcript');check(videoAdvice(l,'army').includes('www.youtube.com'),'new visible video advice');}
+state.lordId='franz';state.skillChar='lord';check(drawSkills(lord()).includes('Conseils de joueurs · sources vidéo'),'lord-specific skill video');
+state.skillChar='0';check(!drawSkills(lord()).includes('Conseils de joueurs · sources vidéo'),'lord skill video excluded for heroes');
+state.lordId='bhashiva';check(drawProvince(lord()).includes('Tiger Court')&&drawProvince(lord()).includes(BHASHIVA_OFFICIAL),'Bhashiva campaign province and official source');
 state.lordId='gelt';state.enemy='balanced';state.skillChar='lord';state.spellLore='';
 check(drawSpellGuide(lord(),null).includes('Searing Doom'),'Gelt spell guide');
 const nk=LORDS.find(l=>l.id==='nkari'),testUnits=recommend(nk,18,2,'balanced').units;
