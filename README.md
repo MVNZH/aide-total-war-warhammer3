@@ -1,9 +1,9 @@
-# Forge & Front · v1.3.2
+# Forge & Front · v1.3.3
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.2.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.3.
 
 ## Guide
 - 110 seigneurs, 25 races et 319 entrées au catalogue. Les seigneurs disposent de 110 ensembles distincts de compositions.
@@ -154,3 +154,7 @@ L’index campaignReferences passe de 37 à 63 seigneurs sur 110 et de 13 à 14 
 Le contrôle textuel des fiches TW Database 9.0.4 retrouve 544 associations compétence-rang et 88 montures sur les 98 fiches RANK_FACTS. Parmi les 12 parcours restants, les 19 montures de 9 fiches ont aussi été comparées aux arbres. Le contrôle ne garantit pas les prérequis, les coûts en points ou les incompatibilités. Les 25 pages de bâtiments ont été consultées. Les rangs dans la liste peuvent inclure une ruine et différer du niveau effectif. Les liens unité-bâtiment ont été contrôlés par sondage, notamment pour les Nains du Chaos, Malakai, Throt, Grimgor, Imrik et Kairos. Pas de test en jeu ni de validation exhaustive sous 9.0.6.
 
 Les conseils contextuels concernent dix seigneurs. Les conseils de recrutement apparaissent seulement pour les unités effectivement proposées. Les pistes vidéo ne sont pas des sources de conseil et ne sont pas notées. Le site reste statique et les nouveaux liens Steam ne chargent aucune ressource externe à l’ouverture.
+
+## Version 1.3.3 · menus déroulants
+
+Les menus du guide regroupent les événements tactiles d’un même choix et évitent de redonner automatiquement le focus au menu après sa reconstruction. La navigation au clavier conserve le focus. Les tests de régression simulent les événements. Le comportement sur iPhone reste à confirmer.

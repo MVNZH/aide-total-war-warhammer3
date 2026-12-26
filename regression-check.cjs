@@ -4,11 +4,36 @@ const storage=()=>({getItem(k){return this[k]??null},setItem(k,v){this[k]=v},rem
 const localStorage=storage(),key='forge-front-campaigns-v1';
 function openTab(sessionStorage=storage(),hash=''){
  const location={hash},history={stack:[],pushState(_,t,h){location.hash=h;this.stack.push(h)},replaceState(_,t,h){location.hash=h}};
- const app={innerHTML:''},document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener(){}};
- const box=vm.createContext({console,URL,location,history,document,window:{addEventListener(){},scrollTo(){},confirm(){return true}},sessionStorage,localStorage});
+ const listeners={},frames=[];
+ const app={innerHTML:''},document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener(type,fn){(listeners[type]??=[]).push(fn)}};
+ function fire(type,target){for(const fn of listeners[type]||[])fn({type,target})}
+ function flush(){for(const fn of frames.splice(0))fn()}
+ const box=vm.createContext({fire,flush,frames,requestAnimationFrame:fn=>frames.push(fn),console,URL,location,history,document,window:{addEventListener(){},scrollTo(){},confirm(){return true}},sessionStorage,localStorage});
  const run=s=>vm.runInContext(s,box);run(script);return run;
 }
 (async()=>{
+ const tap=openTab(storage(),'#guide/gelt/army');
+ tap(`let focusCount=0;
+ document.getElementById=()=>({focus(){focusCount++}});
+ function picker(id,value){
+  document.activeElement={tagName:'SELECT',isConnected:true,id,value,dataset:id==='guide-section'?{}:{control:id}};
+  return document.activeElement;
+ }
+ const current=picker('tier','3');
+ fire('pointerdown',current);fire('input',current);fire('change',current)`);
+ assert.equal(tap('frames.length'),1);
+ tap('flush()');assert.equal(tap('state.tier'),'3');assert.equal(tap('focusCount'),0);
+ assert.ok(tap(`document.querySelector('#app').innerHTML.includes('value="3" selected')`));
+ tap("fire('input',picker('level','advanced'));flush()");
+ assert.equal(tap('state.level'),'advanced');
+ tap("fire('change',picker('tier','4'));flush()");
+ assert.equal(tap('state.tier'),'4');
+ tap("fire('keydown',current);fire('change',picker('tier','2'))");
+ assert.equal(tap('state.tier'),'2');assert.equal(tap('focusCount'),1);
+ tap("fire('pointerdown',current);fire('input',picker('guide-section','province'));flush()");
+ assert.equal(tap('state.tab'),'province');
+ tap("fire('change',picker('provinceRank','3'));document.activeElement.isConnected=false;flush()");
+ assert.equal(tap('state.provinceRank'),'auto');assert.equal(tap('focusCount'),1);
  const session=storage(),a=openTab(session),b=openTab();
  a("state.turn=33;saveCurrent('A')");b("saveCurrent('B')");
  const list=()=>JSON.parse(localStorage[key]).campaigns;
@@ -33,5 +58,5 @@ function openTab(sessionStorage=storage(),hash=''){
  for(const [id,unit,turn] of [['throgg','troll',18],['nakai','krox',40],['oxyotl','cham',18],['wulfhart','huntsmen',40],['volkmar','flagellants',18],['elspeth','guns',18]]){
   assert.ok(d("recommend(LORDS.find(l=>l.id==='"+id+"'),"+turn+",autoTier("+turn+"),'balanced').units."+unit)>0,id);
  }
- console.log('OK · persistence, conflicts, routes, inputs, v1, battle and roster');
+ console.log('OK · touch and keyboard selections, persistence, conflicts, routes, inputs, v1, battle and roster');
 })().catch(err=>{console.error(err);process.exitCode=1});
