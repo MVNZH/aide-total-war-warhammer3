@@ -1,12 +1,12 @@
-# Forge & Front · v1.1
+# Forge & Front · v1.2
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.1.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.2.
 
 ## Guide
-- 110 seigneurs, 25 races et 301 unités/personnages sélectionnés ; 10 plans personnalisés et 100 modèles de race à adapter.
+- 110 seigneurs, 25 races et 308 entrées au catalogue. Les seigneurs disposent de 58 ensembles distincts de compositions.
 - Indice de documentation 0–100 avec références et explication des limitations.
 - Indice de plaisir sur 5 avec demi-points, cinq critères : originalité (25 %), armées (25 %), adversaires (20 %), progression (20 %), faible répétitivité (10 %). Appréciation éditoriale ; avis communautaires non représentatifs.
 - Choix selon niveau, difficulté, tour, disponibilité, adversaire et préférences ; tier lists, composition, formation, compétences et bâtiments.
@@ -90,3 +90,14 @@ Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node 
 - Vérification Empire par fiches d’unités (suffixes de /units/) : huntsmen, flagellants, handgunners, halberdiers, crossbowmen, greatswords, empire-knights, reiksguard, demigryph-knights-halberds, great-cannons, helstorm-rocket-battery et steam-tank. Les niveaux de colonie proposés sont des repères éditoriaux. Les deux nouvelles unités sont filtrées par prudence en mode sans DLC.
 - 44 ensembles de compositions. Les changements éditoriaux s’appuient sur les spécialités déjà décrites, le catalogue et les arbres, sans prétendre à une validation en jeu. Les 10 vidéos du brouillon précédent sont conservées.
 - Tests Node : node audit-check.cjs, node guide-check.cjs, node learning-check.cjs, node strategy-check.cjs, node regression-check.cjs. Les scénarios de stockage utilisent des objets simulés. Reste à contrôler la concurrence réelle, Safari, les fenêtres étroites et les temps de chargement.
+
+## Version 1.2 · priorité 1
+
+- 31 parcours individuels et 79 parcours de campagne partagés. Les quatre paliers proposent des priorités, sans couvrir tous les points. Les 21 fiches complémentaires concernent aussi des variantes de personnages. Les noms anglais facilitent la vérification.
+- Les arbres et chaînes renvoient à TW Database 9.0.4, base communautaire. La fiche des Glottkin provient de https://twdatabase.com/units/the-glottkin. Pour la Roue infernale, https://twdatabase.com/units/doomwheel distingue le niveau III de la chaîne et le niveau V de la capitale. Les choix tactiques et les quantités sont éditoriaux. À confirmer en jeu sur 9.0.6.
+- 278 entrées sur 308 reliées à une chaîne, dont 19 races complètes pour le catalogue retenu. Les 30 autres concernent notamment des mécanismes spéciaux, des personnages uniques et des domaines de magie. Une chaîne renseignée ne garantit pas la disponibilité dans chaque campagne.
+- Les 18 seigneurs nains, elfes noirs et peaux-vertes ont chacun un ensemble distinct. Les contrôles portent sur les niveaux de recrutement, les restrictions de faction et les paliers de compétences.
+- Lot 2. Les 504 avertissements de composition par défaut au niveau I sont résolus. Les exclusions manuelles restent prioritaires. Drycha ne dispose encore que des Dryades au niveau I dans ce catalogue. Les 19 emplacements illustrent la limite du modèle, sans préconiser 19 achats.
+- TW Database 9.0.4, fiches individuelles /skill-planner/ pour nkari, the-masque-of-slaanesh, dechala-the-denied-one et drycha. Les fiches /units/ documentent les accès conditionnels, notamment malevolent-dryads, malevolent-tree-kin et malevolent-treeman. Le niveau III pour les Lémures de Drycha correspond au chemin documenté. La présence d’un bâtiment spécial dans la partie reste à vérifier.
+- Le Cultiste de Slaanesh dispose d’une chaîne de culte. La capacité de bande des Guerriers du Chaos ne garantit pas la disponibilité immédiate. Quatre entrées des Comtes Vampires renvoient à la méthode générale de levée des morts, sans coût individuel confirmé. Elles restent hors du décompte des chaînes.
+- Sources officielles complémentaires, sans bonus de score. Refonte des Comtes Vampires (https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata), récompenses de victoire courte 9.0.5 (https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16440). La lecture de la note 9.0.6 (https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723-total-war-warhammer-iii-patch-9-0-6) ne confirme pas à elle seule chaque donnée 9.0.4.

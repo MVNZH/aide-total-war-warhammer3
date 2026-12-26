@@ -4,10 +4,14 @@ const stageOf=t=>t<=20?0:t<=55?1:2;
 const autoTier=t=>t<=20?2:t<=55?3:t<=85?4:5;
 const GR={S:5,A:4,B:3,C:2,D:1};
 const getRace=l=>DB[l.race];
-const getUnit=(l,id)=>getRace(l).units.find(u=>u.id===id);
+function lordUnit(l,u){
+ if(l.id!=='drycha'||!u||u.id!=='kin')return u;
+ return {...u,tier:3};
+}
+const getUnit=(l,id)=>lordUnit(l,getRace(l).units.find(u=>u.id===id));
 const phaseName=['Début de campagne','Milieu de campagne','Fin de campagne'];
 const gradeFor=(l,u)=>l.id==='thorek'&&u.id==='q'?'S':u.grade;
-function available(l,tier,excluded=[],withoutDlc=false){return getRace(l).units.filter(u=>u.tier<=tier&&!excluded.includes(u.id)&&(!withoutDlc||!u.dlc)&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&(l.id!=='skarsnik'||['gob','arch','wolf','squig','night','rock','doom'].includes(u.id))&&(l.id!=='drycha'||['dry','kin','treeman'].includes(u.id)))}
+function available(l,tier,excluded=[],withoutDlc=false){return getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>u.tier<=tier&&(!['savage','savageBig'].includes(u.id)||l.id==='wurrzag')&&!excluded.includes(u.id)&&(!withoutDlc||!u.dlc)&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&(l.id!=='skarsnik'||['gob','arch','wolf','squig','night','rock','doom'].includes(u.id))&&(l.id!=='drycha'||['dry','kin','treeman'].includes(u.id)))}
 function fit(u,enemy){return u.tags.filter(t=>enemy.tags.includes(t)).length}
 function eligiblePhase(l,tier,phase){
  if(phase===2&&tier<3)return 1;

@@ -5,6 +5,26 @@ vm.runInNewContext(s+`\n
 let tests=0,warnings=0;
 function assert(c,msg){if(!c)throw Error(msg)}
 assert(LORDS.length===110,'110 lords');assert(Object.keys(DB).length===25,'25 races');assert(new Set(LORDS.map(l=>l.id)).size===LORDS.length,'unique lord id');assert(new Set(LORDS.map(l=>l.campaignUrl)).size===LORDS.length,'one verified profile each');
+for(const lord of LORDS){
+  const path=skillPlanFor(lord,null);
+  assert(path && safeHref(path.url)!=='#','skill source '+lord.id);
+  for(let rank=1;rank<=50;rank++){
+    const rows=path.steps.filter(([a,b])=>a<=rank&&rank<=b);
+    assert(rows.length===1&&rows[0][2]&&rows[0][4],'skill range '+lord.id+' '+rank);
+    tests++;
+  }
+  if(lord.id!=='wurrzag')assert(!available(lord,5).some(u=>['savage','savageBig'].includes(u.id)),'savage restriction '+lord.id);
+}
+for(const race of ['dwarfs','greenskins','darkelves']){
+  const group=LORDS.filter(l=>l.race===race);
+  assert(new Set(group.map(l=>JSON.stringify(l.builds))).size===group.length,'distinct builds '+race);
+}
+for(const [race,id,tier] of [['dwarfs','slayer',3],['dwarfs','giantSlayer',4],['darkelves','witch',2],['skaven','doom',5]]){
+  const lord=LORDS.find(l=>l.race===race);
+  assert(!available(lord,tier-1).some(u=>u.id===id)&&available(lord,tier).some(u=>u.id===id),'recruitment gate '+id);
+  assert(RECRUIT_FACTS[race].rows[id]&&unitReference(lord,id),'recruitment source '+id);
+}
+assert(recruitmentHint(LORDS.find(l=>l.id==='malakai'),'slayer').includes('Hardened Hull'),'Malakai vessel');
 for(const l of LORDS){
   const ev=evidence(l);assert(ev.score>=0&&ev.score<=100,'score '+l.id);assert(ev.rows.length===ev.campaign+ev.race,'source count '+l.id);assert(ev.rows.length===new Set(ev.rows.map(r=>r.url)).size,'duplicate refs')
   for(const plan of l.builds){assert(sum(plan)===19,'plan '+l.id);assert(Object.keys(plan).every(id=>getUnit(l,id)),'unknown unit '+l.id)}
@@ -72,7 +92,8 @@ assert(drawPreciseSkills(gelt,null,16).includes('rang 16 : Quicksilver'),'Gelt c
 assert(drawPreciseSkills(thorek,null,9).includes('rang 9 : Anvil of Doom'),'Thorek mount');
 assert(drawPreciseSkills(malekith,null,18).includes('rang 18 : Seraphon'),'Malekith mount');
 assert(drawPreciseSkills(LORDS.find(l=>l.id==='tyrion'),null,10).includes('Majesty of Ulthuan'),'verified rank landmark');
-assert(drawPreciseSkills(LORDS.find(l=>l.id==='glottkin'),null,10).includes('Arbre détaillé à documenter'),'unverified fallback');
+assert(drawPreciseSkills(LORDS.find(l=>l.id==='glottkin'),null,10).includes('Fleshy Abundance'),'Glottkin unit source');
+assert(drawPreciseSkills(gelt,{name:'Inconnu'},10).includes('Arbre détaillé à documenter'),'unverified fallback');
 assert(provinceTimeline(gelt,'minor1')[0].roles.includes('growth'),'minor 1 growth priority');
 assert(provinceTimeline(gelt,'minor2')[0].roles[0]==='income','minor 2 economy priority');
 assert(provinceTimeline(malekith,'minor3')[1].roles.includes('defense'),'minor 3 defense priority');
@@ -86,5 +107,17 @@ tests+=14;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
 state.search='';state.sort='reliable';let html=drawChooser();assert(html.includes('89/100'),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
+assert(warnings===0,'incomplete baseline armies '+warnings);
+for(const id of ['nkari','dechala','masque','drycha']){
+ const lord=LORDS.find(l=>l.id===id);
+ assert(PROGRESSION[id].scope==='Parcours de seigneur'&&victoryNote(lord).includes('16440'),'individual path '+id);
+ const r=recommend(lord,10,1,'balanced',[],false,null,'beginner');
+ assert(sum(r.units)===19&&accessNote(lord,r),'tier I guidance '+id);
+ assert(recommend(lord,10,1,'balanced',r.available.map(u=>u.id)).unfilled.length===19,'exclusions respected '+id);
+}
+const drychaLord=LORDS.find(l=>l.id==='drycha');
+assert(!available(drychaLord,2).some(u=>u.id==='kin')&&available(drychaLord,3).some(u=>u.id==='kin'),'Drycha Tree Kin');
+assert(unitReference(drychaLord,'dry').includes('malevolent-dryads'),'Drycha variant');
+assert(!viaRaiseDead({race:'tomb'},'skel')&&viaRaiseDead({race:'vampires'},'skel'),'race recruitment scope');
 console.log(JSON.stringify({tests,warnings,lords:LORDS.length,races:Object.keys(DB).length,units:Object.values(DB).reduce((a,r)=>a+r.units.length,0),min:Math.min(...LORDS.map(l=>evidence(l).score)),max:Math.max(...LORDS.map(l=>evidence(l).score)),range:[Math.min(...LORDS.map(l=>evidence(l).rows.length)),Math.max(...LORDS.map(l=>evidence(l).rows.length))],high:LORDS.filter(l=>evidence(l).level==='high').length,medium:LORDS.filter(l=>evidence(l).level==='medium').length,low:LORDS.filter(l=>evidence(l).level==='low').length,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','bhashiva'].includes(l.id)).map(l=>({name:l.name,score:evidence(l).score,refs:evidence(l).rows.length}))}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

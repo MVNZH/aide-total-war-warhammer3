@@ -61,7 +61,7 @@ addRace('darkelves','Elfes noirs','dark-elves','♠','Tir perforant & violence',
 spear|Lanciers noirs|Dreadspears|front|1|B|hold shield large
 bleak|Épéistes noirs|Bleakswords|front|1|B|hold infantry
 rider|Cavaliers noirs|Dark Riders|mobile|1|B|fast artillery
-cors|Corsaires des Arches noires|Black Ark Corsairs|shock|2|A|infantry
+cors|Corsaires des Arches noires|Black Ark Corsairs|shock|3|A|infantry
 shard|Sombres-traits (boucliers)|Darkshards (Shields)|archer|2|S|armor range shield
 shade|Ombres|Shades|archer|2|S|armor infantry
 bolt|Balistes faucheuses|Reaper Bolt Throwers|artillery|3|A|range infantry
@@ -76,11 +76,11 @@ boy|Orques|Orc Boyz|front|1|B|hold infantry
 arch|Archers gobelins|Goblin Archers|archer|1|B|cheap infantry
 wolf|Chevaucheurs de loups|Goblin Wolf Riders|mobile|1|B|fast artillery
 squig|Troupeau de squigs|Squig Herd|shock|1|B|fast infantry
-night|Gobelins de la nuit (fanatiques)|Night Goblins (Fanatics)|shock|2|A|infantry
-big|Kostos orques|Orc Big 'Uns|front|3|A|large hold
-troll|Trolls|Trolls|monster|3|A|armor infantry
-rock|Catapulte gobeline|Goblin Rock Lobbers|artillery|3|A|infantry range
-black|Orques noirs (armes lourdes)|Black Orcs (Great Weapons)|shock|4|S|armor infantry
+night|Gobelins de la nuit (fanatiques)|Night Goblins (Fanatics)|shock|3|A|infantry
+big|Kostos orques|Orc Big 'Uns|front|2|A|large hold
+troll|Trolls|Trolls|monster|2|A|armor infantry
+rock|Catapulte gobeline|Goblin Rock Lobbers|artillery|2|A|infantry range
+black|Orques noirs (armes lourdes)|Black Orcs (Great Weapons)|shock|3|S|armor infantry
 doom|Catapulte à plongeurs de la mort|Doom Diver Catapults|artillery|4|A|range armor
 spider|Arachnarok|Arachnarok Spider|monster|5|S|large armor
 `,'gob:3 boy:7 arch:5 wolf:2 squig:2;big:6 boy:3 night:3 troll:3 rock:2 wolf:2;big:5 black:6 troll:3 doom:2 wolf:2 spider:1','Chef de guerre orque|Seigneur secondaire|Combat et commandement|Ligne rouge et mobilité;Chaman orque|Sorcier|Magie de zone du Grand Waaagh!|Pied de Gork et réserve;Chef orque noir|Héros|Fixe les ennemis au contact|Survie et mêlée','Économie|Revenus et pillages pour soutenir les armées;Casernes|Infanterie principale, gobelins ou orques selon le seigneur;Machines et monstres|Ajoute une réponse aux grandes cibles','Économie et Waaagh!;Troupes favorites;Monstres et artillerie','Skarsnik doit déverrouiller les Orques ; les bonus de cuisine, Waaagh! et plans sont propres à certains chefs.');
@@ -200,7 +200,7 @@ champ|Aspirants champions|Aspiring Champions|front|4|S|hold armor
 `,'mar:9 great:6 dog:4;war:6 halb:4 gw:4 knight:3 troll:2;chosen:5 chhal:4 chgw:4 knight:4 champ:2','Seigneur du Chaos|Seigneur secondaire|Mêlée et commandement|Survie et buffs de troupe;Héros exalté|Héros|Fixe les grandes menaces|Survie et dégâts;Sorcier du Chaos|Sorcier|Dégâts de zone ou soutien, si autorisé|Sorts principaux','Forteresses sombres|Développe les points essentiels à l’économie;Bandes de guerre|Fais gagner de l’expérience aux troupes et promeus-les;Vassaux|Sécurise des frontières utiles','Économie et âmes;Promotions et dons du Chaos;Unités vétéranes','Bandes de guerre : les promotions nécessitent expérience, recherches et allégeance. Les sorciers sont incompatibles avec Khorne.');
 addRace('wood','Elfes sylvains','wood-elves','♣','Tir mobile & esprits','archer',`
 et|Garde éternelle|Eternal Guard|front|1|B|hold large
-dry|Dryades|Dryads|front|2|A|hold infantry
+dry|Dryades|Dryads|front|1|A|hold infantry
 glade|Gardes sylvains|Glade Guard|archer|2|A|range infantry
 star|Gardes sylvains (flèches stellaires)|Glade Guard (Starfire Shafts)|archer|2|A|armor range
 rider|Cavaliers sylvains|Glade Riders|mobile|2|B|fast artillery

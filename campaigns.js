@@ -125,7 +125,8 @@ const specialLimits={
  nakai:'Horde : construis dans la horde, pas dans les provinces du vassal.',
  valkia:'Khorne : pas de sorcier conventionnel. Les marques et promotions de guerre sont spécifiques.',
  elspeth:'Les unités améthyste et l’école d’artillerie ne sont pas modélisées.',
- ungrim:'Les Tueurs spécifiques ne sont pas inclus dans le roster sélectionné.',
+ wurrzag:'Si ta province ne propose pas la chaîne sauvage, exclus les deux variantes sauvages du recrutement.',
+ ungrim:'Les Tueurs demandent le sanctuaire adapté. Avant le niveau III, protège tes arbalétriers avec des Guerriers.',
  snikch:'Les coûts et unités Eshin nécessitent un plan de recrutement particulier.',
  throt:'Les mutations de Moulder et les unités du laboratoire ne sont pas simulées.',
  tehenhauin:'Les restrictions et récompenses des sacrifices ne sont pas simulées.',
@@ -191,3 +192,30 @@ for(const [id,phases] of Object.entries(signatureShifts)){
   }
  });
 }
+
+// TW Database 9.0.4. Grades and quantities are editorial. Local availability
+// still depends on the active campaign and building variant.
+DB.dwarfs.units.push(
+ U('slayer','Tueurs','Slayers','shock',3,'A','large fast','Intercepte les monstres sur une aile. Garde les Tueurs hors du feu pendant l’approche.'),
+ U('giantSlayer','Tueurs de géants','Giant Slayers','shock',4,'A','large armor','Contre les grandes cibles blindées, attaque après que ta ligne les a immobilisées.'));
+DB.darkelves.units.push(U('witch','Furies','Witch Elves','shock',2,'A','infantry fast','Attaque le côté déjà engagé. Les exposer en premier laisse aux tireurs le temps de les viser.'));
+DB.greenskins.units.push(
+ U('savage','Orques sauvages','Savage Orcs','shock',1,'A','infantry','Si Musta Fieldz propose la variante sauvage, garde les charges pour les unités déjà occupées.'),
+ U('savageBig','Kostos orques sauvages',"Savage Orc Big 'Uns",'shock',3,'A','large infantry','Avec la chaîne sauvage accessible, charge en deuxième vague sur les grandes cibles.'));
+const focusedArmies={
+ dechala:['marauder:8 spears:4 hell:4 daemon:3','marauder:5 spears:4 hell:4 chariot:2 exalted:3 alluress:1','spears:4 hell:4 chariot:2 exalted:5 keeper:2 fiends:1 alluress:1'],
+ masque:['marauder:4 spears:4 daemon:7 hell:2 furies:2','spears:5 daemon:4 exalted:5 heart:2 fiends:2 alluress:1','spears:4 exalted:8 heart:3 fiends:2 keeper:1 alluress:1'],
+ thorgrim:['warriors:9 q:5 grudge:2 thunder:2 thane:1','longbeards:6 hammer:2 q:4 thunder:3 cannon:2 eng:1 rune:1','iron:6 hammer:3 thunder:4 organ:2 cannon:1 thane:1 rune:1 eng:1'],
+ ungrim:['warriors:9 q:5 thunder:2 grudge:2 thane:1','longbeards:5 slayer:5 q:4 grudge:2 cannon:1 thane:1 rune:1','iron:5 slayer:3 giantSlayer:4 thunder:3 cannon:2 rune:1 thane:1'],
+ belegar:['warriors:9 q:7 grudge:2 thane:1','warriors:5 longbeards:2 q:7 grudge:2 thane:1 eng:1 rune:1','iron:4 longbeards:2 q:6 thunder:2 cannon:2 organ:1 eng:1 thane:1'],
+ grombrindal:['warriors:8 q:4 thunder:2 flame:2 grudge:2 thane:1','longbeards:6 thunder:4 flame:3 troll:2 cannon:2 eng:1 rune:1','iron:6 hammer:2 flame:3 troll:2 thunder:2 organ:2 eng:1 rune:1'],
+ malakai:['warriors:7 q:4 grudge:3 gyro:2 thunder:2 eng:1','longbeards:6 thunder:3 cannon:3 gyro:3 grudge:2 eng:1 rune:1','iron:5 thunder:3 cannon:3 organ:2 gyro:3 troll:1 rune:1 eng:1'],
+ morathi:['spear:8 bleak:2 shard:7 rider:2','spear:6 shard:6 shade:3 rider:2 bolt:2','guard:6 shade:5 shard:3 bolt:2 hydra:2 dragon:1'],
+ hellebron:['spear:6 bleak:2 witch:4 shard:5 rider:2','guard:5 witch:5 shard:5 bolt:2 rider:2','guard:5 witch:4 exec:4 shade:4 hydra:2'],
+ malus:['spear:7 bleak:5 shard:5 rider:2','guard:5 spear:2 cors:4 shard:5 rider:1 bolt:2','guard:6 exec:4 shade:4 hydra:2 dragon:1 bolt:2'],
+ lokhir:['spear:6 bleak:3 shard:7 rider:3','spear:5 cors:6 shard:5 bolt:2 rider:1','guard:5 cors:5 shard:4 shade:2 bolt:2 dragon:1'],
+ grimgor:['boy:9 gob:3 arch:4 wolf:2 rock:1','black:5 big:5 boy:2 arch:3 troll:2 rock:2','black:8 big:4 troll:3 doom:2 wolf:2'],
+ wurrzag:['boy:5 savage:7 arch:4 wolf:2 rock:1','boy:4 savage:4 savageBig:5 arch:3 troll:2 wolf:1','black:4 savage:3 savageBig:6 troll:3 doom:2 spider:1'],
+ gorbad:['boy:6 gob:3 arch:4 wolf:3 squig:2 rock:1','big:5 boy:3 wolf:3 troll:3 arch:3 rock:2','black:5 big:4 wolf:3 troll:3 doom:3 spider:1']
+};
+for(const [id,plans] of Object.entries(focusedArmies))LORDS.find(l=>l.id===id).builds=plans.map(build);

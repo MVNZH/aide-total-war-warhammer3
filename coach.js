@@ -69,7 +69,7 @@ const ROLE_LESSONS={
 function illustratedRoster(l,units){
  const rows=Object.entries(units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role));
  function tile(u,n){
-  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:l.name)+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+(u.dlc?' · DLC':''):'Seigneur légendaire')+'</small><small>'+esc(u?u.why:l.desc)+'</small><span class="read-why">Évolution et détails</span></span>'+(u?grade(l,u):'')+'</summary><div><p>'+(u?esc(KEEP_RULE[u.role])+'</p><p>Recrutement possible · '+recruitmentHint(l,u.id)+' (rang de chaîne, 9.0.4, variante à vérifier)':esc(l.tip))+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:l.desc)+'</p></div></details>';
+  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:l.name)+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+(u.dlc?' · DLC':''):'Seigneur légendaire')+'</small><small>'+esc(u?u.why:l.desc)+'</small><span class="read-why">Évolution et détails</span></span>'+(u?grade(l,u):'')+'</summary><div><p>'+(u?esc(KEEP_RULE[u.role])+'</p><p>Recrutement possible · '+recruitmentHint(l,u.id)+ (viaRaiseDead(l,u.id)?'':' (rang de chaîne, 9.0.4, variante à vérifier)')+unitReference(l,u.id):esc(l.tip))+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:l.desc)+'</p></div></details>';
  }
  return '<div class="troops">'+tile(null,1)+rows.map(([id,n])=>tile(getUnit(l,id),n)).join('')+'</div>';
 }

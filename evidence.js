@@ -94,7 +94,7 @@ function evidenceDetail(l){const e=evidence(l);return '<details class="evidence-
 function documentationCoverage(l){
  const names=DB[l.race].units;
  const linked=names.filter(u=>RECRUIT_FACTS[l.race]?.rows[u.id]).length;
- const scope=PROGRESSION[l.id]?'Parcours conseillé':RANK_FACTS[l.id]?'Rangs partiels':'À documenter';
+ const scope=PROGRESSION[l.id]?PROGRESSION[l.id].scope||'Parcours conseillé':RANK_FACTS[l.id]?'Rangs partiels':'À documenter';
  const videos=relevantVideos(l).filter(v=>v.notes);
- return '<div class="lesson"><strong>Couverture de la fiche</strong><p>Compétences · '+scope+'<br>Recrutement · '+linked+'/'+names.length+' entrées reliées à une chaîne de race<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
+ return '<div class="lesson"><strong>Couverture de la fiche</strong><p>Compétences · '+scope+'<br>Recrutement · >'+linked+'/'+names.length+' entrées reliées à une chaîne de race'+(l.race==='vampires'?' · 4 autres par levée des morts (méthode de race)':'')+'<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
 }

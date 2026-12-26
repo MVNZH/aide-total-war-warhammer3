@@ -54,11 +54,13 @@ function drawPreciseSkills(l,c,lv){
  const eligible=plan.mounts.filter(m=>m[0]<=lv),next=plan.mounts.find(m=>m[0]>lv),last=eligible[eligible.length-1];
  const alert=plan.alerts.filter(a=>a[0]===0||(a[0]<=lv&&lv-a[0]<=3));
  const row=(s)=>'<div class="skill-row '+(s===chosen?'current-priority':'')+'"><span class="level">Niv. '+s[0]+'–'+s[1]+'</span><div><h3>'+esc(s[2])+'</h3><p><strong>Puis : </strong>'+esc(s[3])+'</p><p>'+esc(s[4])+'</p></div></div>';
- return '<div class="lesson spaced"><strong>Priorité au niveau '+lv+'</strong><p>'+esc(chosen[2])+' — '+esc(chosen[4])+'</p><p><strong>Puis </strong>'+esc(chosen[3])+'</p></div>'+
+ const facts=!c&&RANK_FACTS[l.id];
+ const extra=facts?rankAdvice(l,lv)+lineAdvice(l):'';
+ return (plan.scope?'<p class="note">'+esc(plan.scope)+' · points cibles, déduis les points déjà acquis.</p>':'')+'<div class="lesson spaced"><strong>Priorité au niveau '+lv+'</strong><p>'+esc(chosen[2])+' — '+esc(chosen[4])+'</p><p><strong>Puis </strong>'+esc(chosen[3])+'</p></div>'+
  (last?'<div class="priority-alert"><strong>Monture disponible à partir du rang '+last[0]+' : '+esc(last[1])+'</strong><p>'+esc(last[2])+' Vérifie si elle est déjà obtenue et équipée ; ne dépense pas de point si le jeu la donne automatiquement.</p></div>':'')+
  (next?'<div class="priority-alert"><strong>Prochaine monture · rang '+next[0]+' : '+esc(next[1])+'</strong><p>'+esc(next[2])+'</p></div>':'')+
  alert.map(a=>'<div class="priority-alert"><strong>'+(a[0]?'Rang '+a[0]:'Choix à vérifier')+' · '+esc(a[1])+'</strong><p>'+esc(a[2])+'</p></div>').join('')+
- '<details class="fold"><summary>Ordre conseillé des compétences</summary>'+plan.steps.map(row).join('')+'</details>'+
+ '<details class="fold"><summary>Ordre conseillé des compétences</summary>'+plan.steps.map(row).join('')+'</details>'+extra+
  '<details class="evidence-detail"><summary>Déblocages et source</summary><div class="evidence-body">'+(plan.mounts.length?plan.mounts.map(m=>'<p><strong>Rang '+m[0]+' — '+esc(m[1])+'</strong> : '+esc(m[2])+'</p>').join(''):'<p>Monture non documentée dans ce guide.</p>')+plan.alerts.map(a=>'<p><strong>'+(a[0]?'Rang '+a[0]:'Choix à vérifier')+' — '+esc(a[1])+'</strong> : '+esc(a[2])+'</p>').join('')+'<p class="note">Intitulés anglais et déblocages documentés sur la base de jeu 9.0.4 ; les plages de progression, l’ordre et les points cibles sont des recommandations, non un build vérifié point par point. Les points déjà investis, traits, DLC et prérequis peuvent modifier l’ordre réel.</p><a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre source du personnage</a></div></details>';
 }
 /* Settlement-level requirements below are from WHIII Honga pages. Chain names use English
@@ -215,7 +217,7 @@ function drawProvinceProgression(l){
  const rows=timeline.map(row=>'<div class="skill-row '+(row===current?'current-priority':'')+'"><span class="level">Niv. '+ROMAN[row.min]+(row.max>row.min?'–'+ROMAN[row.max]:'')+'</span><div><h3>'+esc(row.title)+'</h3><p>'+esc(row.why)+'</p>'+exampleLinks(row)+'</div></div>').join('');
  const cav=l.id==='bhashiva'?'Les structures militaires de base recrutent les guerriers tigres ; les unités cathayennes passent par des structures militaires avancées modifiées. Développe le Tiger Court (reliques) et les limites de recrutement via les faveurs de Shang-Yang. Les chaînes de villages tigres ont leurs propres bonus. Les paliers exacts restent à vérifier en jeu.':PROVINCE_CAVEATS[l.race]||'';
  const landmarks=l.race==='dwarfs'?'<p class="note">Exemples de monuments : '+[LANDMARKS['karak izor'],LANDMARKS['mount gunbad']].map(b=>'<a class="highlight" href="'+safeHref(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.name)+'</a>').join(' · ')+'</p>':'';
- return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><div class="form-grid">'+field('provinceRole','Colonie',select('provinceRole',PROVINCE_ROLES,role))+field('provinceRank','Niveau actuel de la colonie',select('provinceRank',[['auto','Auto · estimation selon le tour'],...ROMAN.slice(1,max+1).map((r,i)=>[String(i+1),'Niveau '+r])],String(choice)))+'</div><p class="note spaced">'+esc(PROVINCE_TITLES[role])+' · '+phaseName[stageOf(state.turn)]+' · Tour '+state.turn+'. '+(choice==='auto'?'Le niveau '+ROMAN[rank]+' est estimé ; sélectionne ton niveau réel.':'Niveau '+ROMAN[rank]+' renseigné.')+'</p><div class="lesson spaced"><strong>Au niveau '+ROMAN[rank]+', priorité</strong><p>'+esc(current.title)+' — '+esc(current.why)+'</p>'+exampleLinks(current)+(l.race==='empire'&&role==='capital'?empireStep(l,rank):'')+'</div>'+cityChoice(l,role,rank)+'<details class="fold"><summary>Ordre conseillé des constructions</summary>'+rows+'</details>'+
+ return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><div class="form-grid">'+field('provinceRole','Colonie',select('provinceRole',PROVINCE_ROLES,role))+field('provinceRank','Niveau actuel de la colonie',select('provinceRank',[['auto','Auto · estimation selon le tour'],...ROMAN.slice(1,max+1).map((r,i)=>[String(i+1),'Niveau '+r])],String(choice)))+'</div><p class="note spaced">'+esc(PROVINCE_TITLES[role])+' · '+phaseName[stageOf(state.turn)]+' · Tour '+state.turn+'. '+(choice==='auto'?'Le niveau '+ROMAN[rank]+' est estimé ; sélectionne ton niveau réel.':'Niveau '+ROMAN[rank]+' renseigné.')+'</p><div class="lesson spaced"><strong>Au niveau '+ROMAN[rank]+', priorité</strong><p>'+esc(current.title)+' — '+esc(current.why)+'</p>'+exampleLinks(current)+(role!=='capital'?'':l.race==='empire'?empireStep(l,rank):recruitmentPriority(l,rank))+'</div>'+cityChoice(l,role,rank)+'<details class="fold"><summary>Ordre conseillé des constructions</summary>'+rows+'</details>'+
  (cav?'<div class="lesson spaced"><strong>À retenir pour '+esc(getRace(l).name)+'</strong><p>'+esc(cav)+'</p>'+landmarks+(l.id==='bhashiva'?' <a class="highlight" href="'+safeHref(BHASHIVA_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':'')+'</div>':'')+
  '<p class="note spaced">Les trois villes secondaires correspondent à des rôles à répartir, pas à un ordre imposé. Si tu n’en as qu’une, combine croissance et revenu ; privilégie un monument ou une ressource locale lorsque c’est plus utile. Les noms anglais documentés indiquent des chaînes à repérer, pas la disponibilité de tous leurs paliers. Vérifie les emplacements et les niveaux en jeu.</p></div>'+
  '<div class="lesson spaced"><strong>Comment raisonner</strong><p>Une seule province militaire bien développée suffit souvent au début. Dans les autres provinces sûres, préfère les revenus et les ressources aux casernes répétées. Ne sacrifie la croissance qu’une fois le développement utile terminé.</p></div>';
@@ -324,7 +326,7 @@ const RECRUIT_FACTS={"dwarfs":{"slug":"dwarfs","rows":{"grudge":["Compact Forge 
 "empire":{"slug":"empire","rows":{"swords":["Training Field · 1"],"spears":["Training Field · 1"],"captain":["Rally Field · 2","Barracks · 3"],"cross":["Rally Field · 2"],"halberds":["Rally Field · 2"],"greatswords":["Barracks · 3"],"mortar":["Gunsmith · 1"],"cannon":["Foundry · 2"],"rocket":["Engineer's Workshop · 3"],"tank":["Engineer's Guildhall · 4"],"pistol":["Shooting Range · 1"],"guns":["Firearms Academy · 2"],"knights":["Stables · 1"],"reik":["Livery · 2"],"demi":["Menagerie · 3"],"priest":["Shrine of Sigmar · 1","Temple of Sigmar · 2"],"fire":["Wizard’s Conclave · 1"],"huntsmen":["Barracks · 3"],"flagellants":["Shrine of Sigmar · 1"]}},
 "elves":{"slug":"high-elves","rows":{"bolt":["Bolt Thrower Array · 1","Elven Workshop · 1"],"sisters":["Hall of the Everqueen · 3","Blessed Grove · 3"],"seaguard":["Rally Field · 2","Dragonship Halls · 2","Halls of the Kalendirian · 2"],"dragon":["Dragon Tower · 2","Dragon Keep · 2"],"princes":["Dragon Keep · 2"],"riders":["Grazing Meadows · 1"],"noble":["Soldier Quarters · 2","Specialist Training Hall · 3","Oathsworn Sanctum · 4"],"swordmaster":["Oathsworn Sanctum · 4","Grand Repository · 2"],"phoenix":["Oathsworn Sanctum · 4","Temple of Asuryan · 2"]}},
 "cathay":{"slug":"grand-cathay","rows":{"guard":["Celestial Barracks · 1"],"celestial":["Celestial Armoury · 2"],"pbow":["Bastion Gatehouse · 1"],"peasants":["Bastion Gatehouse · 1"],"sentinel":["Bastion Stronghold · 4","Celestial Beacon · 3"],"astromancer":["Celestial Tower · 1","Celestial Observatory · 2","Celestial Beacon · 3"],"ironhail":["Nan-Gau Forge · 1"],"crane":["Powder Magazine · 2"],"cannon":["Powder Magazine · 2"],"rocket":["Fire Rain Silo · 3"],"jade":["Training Camp · 1"],"cross":["Dormitory · 2"],"jadehal":["Jade Barracks · 3"],"alchemist":["Alchemist Tower · 1","Mooring Tower · 2"],"lancers":["Jade Stables · 2"]}},
-"skaven":{"slug":"skaven","rows":{"sling":["Hidden Lair · 1"],"clan":["Clan Pit · 1"],"storm":["Clan Armoury · 3"],"engi":["Construction Cavern · 1","Warp-Forge · 2","Warp-Turbine Plant · 3"],"plague":["Construction Cavern · 1"],"cannon":["Warp-Forge · 2"],"priest":["Pox Cauldron · 1","Pestilent Nave · 2","Plague Abbey · 3"],"warp":["Weapons Dump · 1"],"ratling":["Weapon Burrow · 2"],"jezzail":["Arsenal · 3"]}},
+"skaven":{"slug":"skaven","rows":{"sling":["Hidden Lair · 1"],"clan":["Clan Pit · 1"],"storm":["Clan Armoury · 3"],"engi":["Construction Cavern · 1","Warp-Forge · 2","Warp-Turbine Plant · 3 (capitale V)"],"plague":["Construction Cavern · 1"],"cannon":["Warp-Forge · 2"],"priest":["Pox Cauldron · 1","Pestilent Nave · 2","Plague Abbey · 3"],"warp":["Weapons Dump · 1"],"ratling":["Weapon Burrow · 2"],"jezzail":["Arsenal · 3"]}},
 "lizards":{"slug":"lizardmen","rows":{"basti":["Feral Beast Lair · 2","Beast Lair · 2"],"steg":["Stegadon Arena · 3","Corral-Arena · 3"],"cold":["Cold One Hollow · 1","Cold One Nesting Grounds · 1"],"carno":["Giant Beast Pit · 3","Corral-Arena · 3"],"saurus":["Restored Spawning Chamber · 2","Sacred Spawning Caverns · 2"],"spears":["Restored Spawning Chamber · 2","Sacred Spawning Caverns · 2"],"scar":["Grand Natatorium · 3","Building Removed · 4","Temple Guard Barracks · 3"],"skirm":["Spawn-Pools of the Lower Castes · 1","Lower Caste Spawning Chamber · 1"],"cham":["Spawn-Pools of the Braves · 2","Braves Spawning Chamber · 2"],"krox":["Spawn-Pools of the Chosen · 3"],"skink":["Lower Caste Spawning Chamber · 1"],"guard":["Temple Guard Barracks · 3"]}},
 "vampires":{"slug":"vampire-counts","rows":{"ghoul":["Defiled Cairn · 1"],"necro":["Binding Circle · 2"],"horror":["Lodestone of Darkness · 3"],"wight":["Graveyard · 1"],"grave":["Graveyard · 1"],"gravegw":["Graveyard · 1"],"black":["Barrow · 2"],"vargh":["Sepulchral Grove · 3"],"terror":["The Haunted Wilds · 5"],"blood":["Vampiric Palace · 4"]}},
 "slaanesh":{"slug":"slaanesh","rows":{"chariot":["Divine Circus · 1"],"heart":["Rapturous Circus · 2"],"furies":["Shrine of Decadence · 1"],"daemon":["Shrine of Decadence · 1"],"soul":["Drifting Bastion · 3"],"fiends":["Sensuous Caress · 1"],"keeper":["Daemonic Lure · 3"],"hell":["Scented Pavilion · 1"]}},
@@ -350,13 +352,26 @@ function rankAdvice(l,lv){
  const near=f.skills.filter(x=>x[1]<=lv).at(-1)||f.skills[0];
  const mount=f.mounts.filter(x=>x[1]<=lv).at(-1)||f.mounts[0];
  const row=([name,n,locks=[]])=>'Rang '+n+' · '+esc(name)+(locks.length?' · incompatible avec '+esc(locks.join(', ')):'');
- return '<section class="lesson spaced"><strong>Repères de progression · 9.0.4</strong>'+
+ return '<details class="fold"><summary>Rangs et choix exclusifs · 9.0.4</summary>'+
  (mount?'<p>Monture à vérifier · '+row(mount)+'</p>':'')+
  (near?'<p>'+(near[1]>lv?'Prochain repère':'À examiner')+' · '+row(near)+'</p>':'')+
- '<details><summary>Rangs et choix exclusifs relevés</summary><ul>'+[...f.mounts,...f.skills].sort((a,b)=>a[1]-b[1]).map(r=>'<li>'+row(r)+'</li>').join('')+'</ul><p>Le rang seul ne garantit pas les prérequis. Ordre complet à vérifier. Compare les unités affectées à celles que tu conserveras.</p><a class="highlight" href="'+safeHref('https://twdatabase.com/skill-planner/'+f.slug)+'" target="_blank" rel="noopener noreferrer">Arbre source · TW Database</a></details></section>';
+ '<ul>'+[...f.mounts,...f.skills].sort((a,b)=>a[1]-b[1]).map(r=>'<li>'+row(r)+'</li>').join('')+'</ul><p>Le rang seul ne garantit pas les prérequis. Liste partielle, confirme les prérequis dans ton arbre. Compare les unités affectées à celles que tu conserveras.</p><a class="highlight" href="'+safeHref('https://twdatabase.com/skill-planner/'+f.slug)+'" target="_blank" rel="noopener noreferrer">Arbre source · TW Database</a></details>';
 }
+// Méthode de race vérifiée, sans déduire un coût ou un plafond individuel.
+const RAISE_DEAD_IDS=new Set(['zombie','skel','spear','bats']);
+function viaRaiseDead(l,id){return l.race==='vampires'&&RAISE_DEAD_IDS.has(id)}
 function recruitmentHint(l,id){
+ if(viaRaiseDead(l,id))return 'Levée des morts · vérifie les cadavres de la province et le coût affiché. Capacité exacte à vérifier.';
  const f=RECRUIT_FACTS[l.race],names=f?.rows[id];
+ if(l.id==='drycha'&&DRYCHA_ACCESS[id])return esc(DRYCHA_ACCESS[id][1]);
+ if(l.id==='malakai'&&VESSEL_ROUTES[id])return esc(names[0]+' / dirigeable · '+VESSEL_ROUTES[id]);
+ if(!names&&l.race==='empire'&&['life','light'].includes(id))return 'Wizard’s Conclave · 1 (sorciers de bataille, domaine précis à vérifier)';
+ if(!names&&id==='kroak')return 'Personnage unique · accès de campagne à vérifier, pas de chaîne ordinaire confirmée';
+ if(!names&&id==='isabella')return 'Personnage lié à Vlad · vérifie tes personnages de départ';
+ if(!names&&l.race==='vampires')return 'Consulte les morts à relever sur place. Disponibilité exacte à vérifier.';
+ if(l.race==='warriors'&&id==='war')return 'Fighters’ Lodge I · augmente la capacité locale des Guerriers du Chaos. Vérifie la réserve de bande avant de construire.';
+ if(!names&&l.race==='warriors')return 'Vérifie le recrutement local et les promotions de bande. Accès exact à confirmer.';
+ if(!names&&l.race==='nurgle')return 'Consulte la réserve et le cycle actuel. Chaîne exacte à confirmer.';
  return names?esc(names.join(' / ')):'Mode de recrutement à vérifier';
 }
 function recruitmentList(l){
@@ -428,3 +443,267 @@ PROGRESSION['daemon-prince']=P('Prince Démon','daemon-prince-daemons-of-chaos',
  [10,16,'Compare les coûts de tes contingents','Vengeful Companions ×1 si Khorne domine','Réduis les dépenses du groupe qui pèse le plus sur ton entretien.'],
  [17,28,'Si cette spécialisation dure, vise trois points','Friends of Decay pour Nurgle, Acolytes of Change pour Tzeentch ou Intimate Allies pour Slaanesh','Évite de répartir les points sur des troupes que tu ne recrutes plus.'],
  [29,50,'Réexamine la composition finale','Garde tes points de spécialisation pour les contingents permanents','Un faible effectif ne justifie pas toujours trois points.']]);
+
+// Verified campaign paths. Each list groups only trees with the same chosen
+// prerequisites. Data: TW Database 9.0.4, URLs from RANK_FACTS or the unit page.
+const CAMPAIGN_PATHS=[
+ ["tyrion teclis eltharion imrik","Route Marcher","Bonded Service","Iron Disciplinarian","Draftmaster","Réduis le coût des recrues avant de lever une deuxième armée."],
+ ["miao zhao yuan bhashiva","Route Marcher","Inspiring Recruitment","Iron Disciplinarian","Irrepressible","Reconstitue les unités à moindre coût après une campagne longue."],
+ ["gorrok mazda kroq tehenhauin tiktaqto oxyotl","Route Marcher","Bonded Service","Ancient Cunning","Draftmaster","Réduis le coût des recrues avant de lever une deuxième armée."],
+ ["vlad kemmler isabella ghorst","The Restless Dead","Undying Horde","Ancient Cunning","Immortal Horror","Favorise le retour des unités détruites après une bataille coûteuse."],
+ ["nkari dechala masque","Route Marcher","Serve or Die","Slaves to Excess","Draftmaster","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["skarbrand skulltaker arbaal","Route Marcher","Blood Feast","Premonition","Unholy Resilience","Enchaîne les combats en limitant le temps passé à reconstituer tes forces."],
+ ["katarin kostaltyn boris ostankya","Route Marcher","Leader of Renown","Iron Disciplinarian","Draftmaster","Réduis le prix des recrues si la défense exige une nouvelle armée."],
+ ["kugath tamurkhan epidemius","Route Marcher","Blessed by Blight","Serve or Die","Unholy Resilience","Allège l’entretien avant d’ajouter des unités plus coûteuses."],
+ ["kairos","Route Marcher","Scrolls of Destiny","Control Through Confusion","Lightning Strike","Accumule les grimoires pour tes actions de campagne."],
+ ["glottkin","Route Marcher","Serve or Die","Despoilers","Unholy Resilience","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["changeling","Route Marcher","Serve or Die","Despoilers","Irrepressible","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["belakor","Route Marcher","Relentless Advance","Devious Plotting","Unholy Resilience","Limite les pertes définitives de tes unités démoniaques."],
+ ["greasus skrag golgfag","Route Marcher","Lovely Jubbly","Mawtooth","Draftmaster","Finance le remplacement des unités de départ avant une nouvelle offensive."],
+ ["astragoth drazhoath zhatan","Route Marcher","Logistician","Cunning","Iron-Willed","Accélère la reconstitution de tes forces entre deux batailles."],
+ ["archaon kholek sigvald azazel festus valkia vilitch","Route Marcher","Serve or Die","Despoilers","Unholy Resilience","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["thorgrim ungrim malakai","Route Marcher","Mason","Miner's Instinct","Iron-Willed","Profite des travaux de la province. Si tu pars aussitôt, investis plutôt dans le combat."],
+ ["belegar","Route Marcher","Mason","Wall Master","Iron-Willed","Profite des travaux de la province. Si tu pars aussitôt, investis plutôt dans le combat."],
+ ["grombrindal","Legendary Commerce","Absolutely Relentless","Eager Kin","Lightning Strike","Rends plusieurs armées plus mobiles sur la carte."],
+ ["mannfred neferata","The Restless Dead","Undying Horde","Absolute","Inexhorable","Favorise le retour des unités détruites après une bataille coûteuse."],
+ ["grimgor wurrzag grom gorbad","Route Marcher","Looter","Deff From Below","Iron-Hard","Rentabilise les prises de colonies si tu choisis le pillage."],
+ ["skarsnik","Route Marcher","Troglodytes","Looter","Ready & Waitin'","Réduis le risque lié aux déplacements souterrains."],
+ ["louen repanse","Route Marcher","Bonded Service","Tenth-Share","Irrepressible Spirit","Réduis le coût des recrues avant de lever une deuxième armée."],
+ ["alberic","Route Marcher","Yield of the Sea","Bonded Service","Servants of Manann","Valorise les ports si tu contrôles déjà plusieurs villes côtières."],
+ ["fay","Route Marcher","Bonded Service","Tenth-Share","Gifted Beginnings","Réduis le coût des recrues avant de lever une deuxième armée."],
+ ["khazrak malagor morghur taurox","Gargantuan Hooves","Foetid Gallipot","Feasting Upon Man","Unholy Resilience","Favorise la récupération entre deux offensives."],
+ ["orion durthu drycha sisters","Ever-Reaching Tendrils","Obscuring Canopy","Wonders of the Forest","Open Branches","Attire une armée isolée dans une embuscade près de tes bois."],
+ ["wulfrik","Route Marcher","Serve or Die","Swelling of Doom","Devourers of Flesh","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["throgg","Route Marcher","Serve or Die","Swelling of Doom","Masters of the Fen","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["sayl","Route Marcher","Serve or Die","Swelling of Doom","Wielders of the Mists","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["alarielle","Route Marcher","Elven Healing","Radiant","Draftmaster","Récupère plus vite après un engagement coûteux."],
+ ["alith","Route Marcher","Bonded Service","Looter","Draftmaster","Réduis le coût des recrues avant de lever une deuxième armée."],
+ ["aislinn","Route Marcher","Renowned Admiral","Bonded Service","Draftmaster","Accélère la croissance de ton navire."],
+ ["morathi hellebron malus lokhir rakarth","Route Marcher","Serve or Die","Dreaded Slaver","Draftmaster","Prépare tes recrutements avant de remplacer les troupes de départ."],
+ ["nakai","Route Marcher","Spawned of Itza","Ancient Cunning","Draftmaster","Fais progresser ta horde avant d’investir dans de nouvelles recrues."],
+ ["queek skrolk snikch throt tretch thanquol","Route Marcher","Ancient Cunning","Bonded Service","Draftmaster","Augmente tes chances de surprendre les renforts isolés."],
+ ["settra khalida khatep","Route Marcher","Soul Reaper","Canopic Jar Hoarder","Attend Me!","Renouvelle les rangs de ton armée entre deux conquêtes."],
+ ["arkhan","Route Marcher","Soul Reaper","Iron Disciplinarian","Attend Me!","Renouvelle les rangs de ton armée entre deux conquêtes."],
+ ["harkon noctilus aranessa cylostra","Route Marcher","Ghost Fleet","Binded to Service","Go on Account","Réduis les arrêts nécessaires pour refaire tes effectifs."],
+ ["nagash","The Restless Dead","Undying Horde","Absolute","Inexhorable","Favorise le retour des unités détruites après une bataille coûteuse."]
+];
+const LORD_FOCUS={
+ thorgrim:['Axe Lord','Guerriers et Longues-barbes absorbent le contact. Si tu passes aux Brise-fer, réévalue cette dépense.',12,'Ancient Bloodline → High King','Attends le prérequis Ancient Bloodline même si High King indique déjà le rang 8.'],
+ ungrim:["Grimnir's Heirs","Attends de disposer de plusieurs Tueurs. Jusque-là, conserve les points ou renforce les arbalétriers avec Thunderer.",12,'Slayer → Dragon Slayer → Doomseekers → Slayer King','Engage les Tueurs sur les grandes cibles après le contact de tes guerriers.'],
+ belegar:['Thunderer','Les arbalétriers restent utiles pendant la marche vers Karak aux Huit Pics.',12,'Rally the Holds','Raccourcis le recrutement global lorsque tu es loin de tes bases.'],
+ grombrindal:['Fire & Fury','Si tes Dracs de fer restent en réserve, préfère Thunderer pour les tireurs qui combattent déjà.',12,'Mountainstrider','Garde une marge de mouvement pour intercepter les ennemis qui évitent ton armée.'],
+ malakai:['Tactician','Améliore les batteries que tes défenseurs arrivent à protéger. Si tu perds tes pièces au premier contact, renforce la ligne.',12,'Inventor','Prépare un ingénieur pour soutenir les batteries avant de multiplier les machines.'],
+ morathi:["Melkoth's Mystifying Miasma ×1 → Power of Darkness ×1 → Soulblight ×2 → Doom & Darkness ×1","Affaiblis le groupe qui reçoit tes tirs. Ces quatre points après le premier sort ouvrent Evasion.",12,'Tenacious','Choisis les captifs pour une campagne offensive. Insidious est incompatible et vise les assassins.','Evasion ×1 → Soul Stealer ×1'],
+ hellebron:['Slaughterlord','Renforce les Furies et les Exécuteurs si tu les gardes. Fais-les entrer après les lanciers.',8,'Witchbrew','Prépare le contact sur une seule aile pour concentrer les dégâts.'],
+ malus:['Line Breaker','Sécurise le front pendant que Malus cherche un duel. Réoriente les points vers Slaughterlord si les Gardes noirs remplacent cette ligne.',8,'The Waking','Compare avec The Slumber en fonction des capacités que tu utilises le plus souvent.'],
+ lokhir:['Line Breaker','Appuie les Corsaires dès que ton Arche peut en fournir régulièrement.',12,'Bonded by Blood','Prépare le recrutement de nouveaux seigneurs avant de multiplier les débarquements.'],
+ rakarth:['Lash Master','Attends les hydres ou les dragons. Si tu restes sur une ligne de tireurs, choisis Sheafmaster à la place.',13,'Beast Tamer','Fais charger les monstres par un côté libre après avoir fixé les armes anti-grandes cibles.'],
+ grimgor:['Da Boyz','Renforce les régiments orques qui combattent pendant les duels de Grimgor.',12,'Best of Da Best','Profite de la capacité en chefs orques noirs si tu peux déjà les recruter.'],
+ wurrzag:['Gaze of Mork ×1 → Brain Bursta ×1 → Foot of Gork ×1','Vise une masse déjà fixée. Ne dépense pas tes Vents sur des tirailleurs dispersés.',12,'Real Savage Boyz','Privilégie cette branche si tu as accès aux Orques sauvages.','Inspiring Presence ×1 → Da Boyz ×3'],
+ skarsnik:['Da Gobbos','Améliore la masse gobeline avant les unités de poursuite.',10,'Nastier Squigs','Investis seulement si tes Squigs peuvent charger les flancs sans traverser les lances.'],
+ grom:['Da Gobbos','Les unités gobelines restent nombreuses malgré les changements de recette.',10,'Goblintide','Fais durer tes Gobelins au contact pour que les archers continuent à tirer.'],
+ gorbad:['Da Boyz','Choisis les Orques si ton plan les rassemble. Avec un noyau de Trolls, préfère Da Big Ladz.',12,"Ere's da Plan",'Vérifie les unités requises par ton plan avant de spécialiser les régiments.']
+};
+for(const [members,root,primary,other,gate,why] of CAMPAIGN_PATHS){
+ for(const id of members.split(' ')){
+  const l=LORDS.find(x=>x.id===id),f=RANK_FACTS[id],focus=LORD_FOCUS[id];
+  const direct=gate==='Lightning Strike'||id==='skarsnik';
+  const finish=direct?gate+' ×3':gate+' ×1 → Lightning Strike ×3';
+  const steps=[
+   [1,9,root+' ×1',primary+' ×3 → '+other+' ×1',why],
+   [10,16,'Après les 4 points de branche',finish,'Le point initial ne compte pas dans les quatre. Isole une armée si ses renforts sont plus dangereux que les tiens.'],
+   [17,28,'Reviens sur '+other,'Vise 3 points au total si tu profites encore de son effet.','Si ton problème se joue en bataille, garde ces deux points pour les régiments que tu emploies.'],
+   [29,50,'Réexamine tes unités de fin de campagne','Consulte les bonus de ligne rouge et les choix exclusifs avant de dépenser.','Ne complète pas une branche pour des régiments qui ont quitté ton armée.']
+  ];
+  if(focus){
+   const [key,reason,rank,signature,detail,late]=focus;
+   steps[0]=[1,9,root+' ×1',late?key:'Inspiring Presence ×1 → '+key+' ×3',reason];
+   steps[1]=[10,16,'Dès le rang '+rank+' · '+signature,'1 point par compétence indiquée, après prérequis.',detail];
+   steps[2]=[17,28,primary+' ×3 → '+other+' ×1',finish,why];
+   steps[3]=[29,50,late||'Termine '+finish+' si les armées ennemies se regroupent','Déduis les points déjà investis.','Si les ennemis arrivent isolément, donne la priorité aux régiments que tu comptes conserver.'];
+   if(id==='morathi')steps[1]=[10,16,'Evasion ×1 → Soul Stealer ×1','Au rang 12, Tenacious ×1 pour les captifs','Tenacious exclut Insidious. Préfère ce dernier si tu mises sur les assassins.'];
+   if(id==='wurrzag')steps[3]=[29,50,late,'Déduis les points déjà investis.','Renforce ta ligne orque si elle combat encore en nombre.'];
+   if(id==='morathi')steps[3]=[29,50,'Pit of Shades ×1 si les cibles se regroupent','Soul Stealer si tu cherches à survivre au contact.','Conserve les Vents quand les unités ennemies sont dispersées.'];
+  }
+  const plan=P(l.name,f?.slug||'the-glottkin',(f?.mounts||[]).map(([m,n])=>[n,m,'Teste la mobilité face au risque de devenir une cible plus visible.']),steps);
+  plan.scope=focus?'Parcours de seigneur':'Parcours de campagne partagé';
+  if(id==='glottkin'){
+   plan.url='https://twdatabase.com/units/the-glottkin';
+   plan.scope='Parcours de seigneur';
+   plan.steps=[
+    [1,9,'Miasma of Pestilence ×1 → Stream of Corruption ×2','Curse of the Leper ×2','Réserve le souffle aux lignes denses. Protège les unités qui encaissent le choc.'],
+    [10,16,'Evasion ×1 après les quatre points','Fleshy Abundance ×1 → Magical Reserves ×1','Soigne les cibles encore engagées avant de dépenser les Vents restants.'],
+    [17,28,'Route Marcher ×1 → Despoilers ×3','Serve or Die ×1 → Unholy Resilience ×1','Sécurise la récupération du seigneur si tu enchaînes les combats.'],
+    [29,50,'Blight Boil ×1 après Evasion','Fleshy Abundance ×2 au total si tu soignes régulièrement.','Choisis la zone quand la cible reste engagée, les soins quand une pièce maîtresse faiblit.']
+   ];
+  }
+  PROGRESSION[id]=plan;
+ }
+}
+
+// Hero trees on the unit pages, not the similarly named lord pages.
+const HERO_MOUNTS={"master-engineer":[],"thane":[],"runesmith":[],"dragon-slayer":[],"death-hag":[[10,"Cauldron of Blood","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."]],"orc-shaman":[[6,"War Boar","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."]],"black-orc-big-boss":[[4,"War Boar","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."]],"night-goblin-shaman":[],"light-wizard":[[7,"Barded Warhorse","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."],[16,"Imperial Pegasus","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."]],"sorceress-dark":[[7,"Dark Steed","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."],[11,"Cold One","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."],[16,"Dark Pegasus","Privilégie la mobilité si elle aide à rejoindre le groupe à soutenir."]]};
+function heroRoute(name,slug,stages){
+ const ranges=[[1,9],[10,16],[17,28],[29,50]];
+ const plan=P(name,slug,HERO_MOUNTS[slug]||[],stages.map((s,i)=>[...ranges[i],...s]),[[20,'Immortality','Sécurise les points investis dans ton héros.']]);
+ plan.url='https://twdatabase.com/units/'+slug;
+ HERO_PROGRESSION[name]=plan;
+}
+heroRoute('Maître ingénieur','master-engineer',[
+ ['Break Open the Casks! ×1 → Triangulation ×3','Requisition ×1','Améliore les projectiles de l’armée. Prends davantage de munitions seulement si tes pièces épuisent leurs réserves.'],
+ ['Zhufbar 42-Pounders ×2','Flash Bomb ×1 si les flancs sont menacés','Après quatre points de soutien, vise une cible immobilisée plutôt qu’un groupe dispersé.'],
+ ['Increase Mobility ×3','Immortality ×1 au rang 20','Gagne de la souplesse pour atteindre une colonie ou te replier.'],
+ ['Requisition ×3 au total si tu manques de munitions','Rune of Grimnir ×1 sous les tirs','Si tu finis avec des réserves, privilégie la protection de ton ingénieur.']]);
+heroRoute('Thane','thane',[
+ ['Blade Master ×1 → Hard to Hit ×3','Deadly Blade ×1 → Foe-Seeker ×1','Place-le dans un intervalle entre les tireurs pour retenir une unité qui traverse.'],
+ ['Rang 12 · Fell-Handed Warrior ×1','Unfaltering ×1 → Inherited Arms ×1 → Revered Thane ×1','Renforce sa survie avant de le lancer dans des duels prolongés.'],
+ ['Scarred Veteran ×3','Immortality ×1 au rang 20','Garde le Thane près des batteries si la cavalerie contourne ta ligne.'],
+ ['Blade Shield ×3','Wound-Maker ×3 si sa défense suffit','Si le front tient, augmente les dégâts contre les personnages qui restent au contact.']]);
+heroRoute('Forgerune','runesmith',[
+ ['Rune of Speed ×1 → Rune of Wrath & Ruin ×2','Rune of Slowness ×2 → Forgefire ×1','Ralentis la menace pour laisser tirer tes arbalétriers. Punis ensuite les ennemis immobilisés.'],
+ ['Rune of Negation ×2 → Rune of Breaking ×2','Strike the Runes ×1 après les quatre points','Protège le secteur en difficulté et réserve la rune offensive au combat décisif.'],
+ ['Rang 12 ou plus · Runic Imbuement ×1','Immortality ×1 au rang 20','Vérifie si les attaques magiques servent réellement contre la cible.'],
+ ['Rune of Slowness ×3 au total','Rune of Negation ×3 au total si le front cède','Avec Thorek, répartis les interventions entre les ailes et surveille les délais communs.']]);
+heroRoute('Tueur de dragons','dragon-slayer',[
+ ['Blade Master ×1 → Hard to Hit ×3','Deadly Blade ×1 → Foe-Seeker ×1','Garde-le derrière les boucliers jusqu’à ce qu’une grande cible s’engage.'],
+ ['Distinguished Slayer ×1 au rang 12','Big Game Slayer ×1 → Vanquish Chaos ×1 → Dragonsbane ×1','Vise les menaces qui percent ta ligne. Réévalue le détour si tu ne rencontres pas le Chaos.'],
+ ['Replenish Troops ×3','Immortality ×1 au rang 20','Soutiens les unités qui subissent des pertes à chaque combat.'],
+ ['Scarred Veteran ×3','Wound-Maker ×3 quand il survit aux duels','Conserve une issue plutôt que de poursuivre une cible sous le feu.']]);
+heroRoute('Matriarche','death-hag',[
+ ['Dance of Death ×1 → Impassioned ×3','Wild-Eyed ×1 → Foe-Seeker ×1','La défense lui permet de rester avec les Furies après la première charge.'],
+ ['Replenish Troops ×3','Teste le chaudron au rang 10','Privilégie la récupération si ta ligne offensive perd beaucoup de combattants.'],
+ ['Wild-Eyed ×3 au total','Immortality ×1 au rang 20','Investis dans les dégâts si la Matriarche reste assez longtemps au contact.'],
+ ['Soothsaying ×3 pour couvrir une ligne étendue','Conviction ×3 si son moral flanche','Avec un front compact, les points d’aura sont moins urgents.']]);
+heroRoute('Chef orque noir','black-orc-big-boss',[
+ ["Dead 'Ard ×1 → Hard to Hit ×3","Thick-Skinned ×1 → Get Back 'Ere! ×1",'Fixe la cible principale pendant que les Boyz enveloppent le groupe.'],
+ ['Scarred Veteran ×3','Blade Shield ×3','Conserve ta réserve de vie pour le deuxième engagement.'],
+ ['Wound-Maker ×3','Immortality ×1 au rang 20','Cherche les personnages isolés quand le front est stable.'],
+ ['Training ×3 si tu gardes ton noyau','Thick-Skinned ×3 au total contre les attaques ordinaires','Conserve le héros près des unités les plus exposées.']]);
+for(const [name,slug,first,spell,passive,advanced,reason] of [
+ ['Chaman orque','orc-shaman','Gaze of Mork','Brain Bursta','Power of da Waaagh!','Foot of Gork','Attends une masse bloquée sur tes Orques avant de lancer le Pied.'],
+ ['Chaman gobelin de la nuit','night-goblin-shaman',"Sneaky Stabbin'","Itchy Nuisance ×2 → Vindictive Glare ×1","Sneaky Stealin'",'Curse of da Bad Moon','Affaiblis le groupe qui menace de percer ta ligne gobeline.'],
+ ['Sorcier de lumière','light-wizard',"Shem's Burning Gaze",'Net of Amyntok','Exorcism','Banishment','Immobilise la menace quand tes arquebusiers disposent d’un angle de tir.'],
+ ['Sorcière','sorceress-dark','Chillwind','Word of Pain','Spiteful Conjuration','Doombolt','Variante Magie noire uniquement. Affaiblis la cible qui va recevoir ta charge.']
+]){
+ heroRoute(name,slug,[
+  [first+' ×1 → '+passive+' ×1',spell+(spell.includes('×')?'':' ×3'),reason],
+  ['Evasion ×1 → '+advanced+' ×2','Magical Reserves ×1 → Earthing ×1','Les quatre points après le premier sort ouvrent Evasion. Réserve les surcharges aux cibles qui le justifient.'],
+  ['Arcane Conduit ×1 après les quatre points de cette branche','Immortality ×1 au rang 20','Les lanceurs partagent les Vents. Garde assez de magie pour ton sort décisif.'],
+  [advanced+' ×3 au total si tu le lances souvent',first+' ×2 au total si les petits engagements dominent','Si le sort coûte trop cher pour les cibles présentes, privilégie un sort moins coûteux.']]);
+}
+for(const [name,slug,mounts,steps] of [
+ ['Seigneur nain','lord-dwarfs',[],[
+ ['Route Marcher ×1 → Inspiring Presence ×1','Thunderer ×3 avec arbalétriers ou arquebusiers','Améliore les tirs qui font l’essentiel du travail pendant que le front tient.'],
+ ['Full Plate Armour ×1 → Hard to Hit ×2','Axe Lord ×3 avec Guerriers ou Longues-barbes','Bloque une percée sans envoyer tes tireurs au contact.'],
+ ['Tactician ×3 si tu conserves plusieurs batteries','Immortality ×1 au rang 20','Si tu remplaces les machines par des tireurs, termine plutôt Thunderer.'],
+ ['Choisis les points restants selon le front','Fire & Fury ×3 avec des Dracs de fer','Privilégie la portée si tu ne peux pas dégager leurs couloirs de tir.']]],
+ ['Seigneur des runes','runelord',[[14,'Anvil of Doom','Garde une escorte si tu restes au centre.']],[
+ ['Rune of Speed ×1 → Rune of Wrath & Ruin ×2','Rune of Slowness ×2 → Forgefire ×1','Fais arriver les menaces séparément pour les concentrer sous les tirs.'],
+ ['Rune of Negation ×2 → Rune of Breaking ×2','Strike the Runes ×1 après les quatre points','Alterne protection et pression là où la ligne plie.'],
+ ['Inspiring Presence ×1 → Thunderer ×3','Immortality ×1 au rang 20','Avec plusieurs arbalétriers, chaque volée supplémentaire compte.'],
+ ['Tactician ×3 avec une batterie durable','Sinon Axe Lord ×3 pour tes Guerriers et Longues-barbes','Retarde la dépense si tu changes de composition.']]],
+ ['Dynaste','dreadlord-sword-shield',[[4,'Dark Steed','Protège les ailes.'],[7,'Cold One','Accompagne la charge.'],[14,'Dark Pegasus','Surveille les tireurs ennemis.'],[18,'Black Dragon','Évite le feu concentré.']],[
+ ['Épée et bouclier · Route Marcher ×1','Inspiring Presence ×1 → Line Breaker ×3','Améliore la tenue des lanciers pendant le tir.'],
+ ['Sea Dragon Cloak ×1 → Hard to Hit ×2','Blade Master ×2 → Foe-Seeker ×1','Fixe les menaces qui atteignent tes tireurs.'],
+ ['Sheafmaster ×3 avec des Sombres-traits','Immortality ×1 au rang 20','Réserve ce choix aux armées qui utilisent réellement ces régiments.'],
+ ['Lash Master ×3 si tu recrutes des monstres','Sinon Slaughterlord ×3 avec de l’infanterie d’élite','Choisis selon les régiments que tu comptes conserver.']]],
+ ['Chef de guerre orque','orc-warboss',[[6,'War Boar','Intercepte sur une aile.'],[10,'Orc Boar Chariot','Garde de la place pour sortir.'],[15,'Wyvern','Surveille les tireurs avant le décollage.']],[
+ ['Route Marcher ×1 → Inspiring Presence ×1','Da Boyz ×3 si la ligne est orque','Si les Gobelins dominent, choisis Da Gobbos.'],
+ ['Blade Master ×1 → Scarred Veteran ×2','Choppas ×2 → Foe-Seeker ×1','Encaisse le choc puis aide les Boyz à ouvrir une brèche.'],
+ ['Hard to Hit ×2','Immortality ×1 au rang 20','Prolonge les duels sans isoler le chef.'],
+ ['Da Big Ladz ×3 si tes Trolls restent nombreux','Sinon Deff From Abuv ×3 avec plusieurs catapultes','Renforce les troupes qui font basculer tes combats.']]]
+]){
+ HERO_PROGRESSION[name]=P(name,slug,mounts,steps.map(([action,next,why],i)=>[[1,10,17,29][i],[9,16,28,50][i],action,next,why]),[[20,'Immortality','Préserve ton seigneur expérimenté.']]);
+}
+
+// First evidenced path in TW Database 9.0.4. Number after · is chain level.
+// Faction-specific alternatives are named explicitly; omit unverified variants.
+const DRYCHA_ACCESS={
+ dry:['malevolent-dryads','Malevolent Dryads · Sacrificial Grounds I (avant-poste)'],
+ kin:['malevolent-tree-kin','Malevolent Tree Kin · Temple of Ereth Khial I (colonie III, accès local à vérifier)'],
+ treeman:['malevolent-treeman','Malevolent Treeman · Sacred Pools of Isha I (site particulier, colonie III)']
+};
+const LOCAL_ROUTES={
+ wood:{dry:'Haunted Groves I ou Sacrificial Grounds I'},
+ dwarfs:{miners:'Dwarf Mining Colony · 1',warriors:'Sparring Chamber · 1',longbeards:'Mustering Hall · 3',q:'Clan Barracks · 2',thunder:'Arms Forge · 1',flame:'Arms Forge · 1',troll:'Arms Foundry · 2',grudge:'Siege Workshop · 1',cannon:"Gunsmith’s Forge · 2",organ:'Foundry · 3',gyro:"Tinker’s Den · 1",slayer:'Slayer Shrine · 1 (colonie III)',giantSlayer:'Monument of Grimnir · 2 (colonie IV)',thane:'Clan Barracks · 2',eng:'Tinker’s Den · 1',rune:'Armoury · 1'},
+ elves:{archers:'Hamlet · 1',spears:'Hamlet · 1',mage:'Archive · 1 (Mage, domaine à vérifier)'},
+ skaven:{slave:'Nest · 1',spear:'Clan Pit · 1',doom:'Warp-Turbine Plant · 3 (capitale V)'},
+ lizards:{priest:'Shrine of the Old Ones · 1 (prêtre, domaine à vérifier)'},
+ slaanesh:{cult:'Cult of Pleasure I (chaîne Devotee, dans un culte)',marauder:'Soul Keep I (capitale)',spears:'Scented Pavilion I',daemon:'Shrine of Decadence I',hell:'Scented Pavilion I',furies:'Shrine of Decadence I',exalted:'Temple of Decadence · 2',alluress:'Drifting Tower · 1 (Alluress, domaine à vérifier)'},
+ khorne:{warrior:'Soul Keep · 1',blood:'Dimensional Tear · 1'},
+ bretonnia:{bow:'Fields · 1'},
+ chorfs:{lab:'Outpost · 1',orc:'Outpost · 1'},
+ daemons:{nurg:'Dedicated Hovel · 1 (dédié à Nurgle)',blue:'Dedicated Hovel · 1 (dédié à Tzeentch)'},
+ darkelves:{spear:'Black Spire · 1 ou Small Black Ark · 1',witch:'Altar of Khaine · 1 (colonie II)',cors:'Halls of Ravaging · 3 ou Corsair Cabins · 1 sur Arche',dragon:'Dragon Hatchery · 3 ou Dragon Tower · 3 sur Arche',hydra:'Beastmaster’s Stables · 2 ou Monster Holds · 2 sur Arche',shade:'Den of Outlaws · 1 sur Arche (autres voies à vérifier)',guard:'Dread Manse · 1 sur Arche (autres voies à vérifier)'},
+ greenskins:{gob:'Greenskin Hideout · 1',squig:'Greenskin Hideout · 1',savage:'Musta Fieldz · 1 (chaîne sauvage)',savageBig:'Fightin’ Pit · 3 (chaîne sauvage)'},
+ kislev:{kos:'Village · 1 (capitale de province)'},
+ tomb:{skel:'Crypts · 1',spear:'Crypts · 1'},
+ undead:{zom:'Vampiric Enclave · 1',skel:'Crypt Colony · 1',bow:'Whistling Ranges · 1',blood:'Halls of Glories Past · 5'}
+};
+for(const [race,rows] of Object.entries(LOCAL_ROUTES)){
+ for(const [id,label] of Object.entries(rows))RECRUIT_FACTS[race].rows[id]=[label];
+}
+const VESSEL_ROUTES={warriors:'Bunks · 1',longbeards:'Barracks · 3',q:'Billets · 2',thunder:'Arms Store · 1',flame:'Arms Store · 1',troll:'Arms Locker · 2',grudge:'Compact Forge · 1',cannon:'Streamlined Smelters · 2',organ:'Automated Foundry · 3',gyro:'Engineering Workbench · 1',slayer:'Hardened Hull · 2',giantSlayer:'Rune Inscribed Frame · 3'};
+function unitReference(l,id){
+ if(viaRaiseDead(l,id))return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata">Refonte 9.0 · Creative Assembly</a>';
+ const u=getUnit(l,id);
+ if(l.race==='warriors'&&id==='war')return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://twdatabase.com/buildings/warriors-of-chaos">Fighters’ Lodge · 9.0.4</a>';
+ const variant=l.id==='drycha'?DRYCHA_ACCESS[id]:null;
+ if(l.race==='slaanesh'&&id==='cult')return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://twdatabase.com/buildings/slaanesh">Chaîne Devotee</a>';
+ const override={big:'orc-big-uns',spears:l.race==='slaanesh'?'devoted-marauders-of-slaanesh-spears':undefined,exalted:'exalted-daemonettes-of-slaanesh',spear:l.race==='skaven'?'clanrat-spears':undefined,doom:l.race==='skaven'?'doomwheel':undefined};
+ if(!u||['hero','caster'].includes(u.role)||(!variant&&!LOCAL_ROUTES[l.race]?.[id]&&!CITY_UNLOCKS[l.race]?.[id]))return '';
+ if(['savageBig','savage'].includes(id)&&l.id!=='wurrzag')return '';
+ const slug=variant?.[0]||override[id]||u.en.toLowerCase().replace(/['()]/g,'').replaceAll(' ','-');
+ return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="'+safeHref('https://twdatabase.com/units/'+slug)+'">Fiche de recrutement</a>';
+}
+
+// Prefer a currently recommended regiment. Never infer the city tier from a
+// chain rank. This table uses only settlement gates from the unit pages.
+const CITY_UNLOCKS={
+ dwarfs:{q:2,thunder:2,flame:2,grudge:2,gyro:2,longbeards:3,hammer:3,troll:3,cannon:3,slayer:3,iron:4,organ:4,giantSlayer:4},
+ darkelves:{shard:2,witch:2,cors:3,bolt:3,exec:4,hydra:4,dragon:5},
+ greenskins:{big:2,troll:2,rock:2,black:3,night:3,savageBig:3,doom:4}
+};
+function recruitmentPriority(l,rank){
+ const gates=CITY_UNLOCKS[l.race];if(!gates)return '';
+ const counts=rec().units;
+ const preferences={ungrim:['slayer','giantSlayer'],malakai:['grudge','cannon','organ'],lokhir:['cors'],hellebron:['witch','exec'],rakarth:['hydra','dragon'],wurrzag:['savageBig'],grimgor:['black'],grom:['night'],skarsnik:['night'],grombrindal:['flame','troll']};
+ const matches=Object.keys(counts).filter(id=>gates[id]===rank).sort((a,b)=>counts[b]-counts[a]);
+ const id=preferences[l.id]?.find(k=>matches.includes(k))||matches[0];
+ if(!id)return '';
+ const u=getUnit(l,id);
+ return '<p><strong>'+esc(u.name)+' · '+recruitmentHint(l,id)+'</strong></p><p>'+esc(u.why)+' Si une autre ville assure déjà ce recrutement, garde cet emplacement pour une chaîne manquante.</p>'+unitReference(l,id);
+}
+
+// TW Database 9.0.4. Les paliers sont des priorités éditoriales et non des prérequis.
+const spiritPaths={
+ nkari:[
+  ['Route Marcher ×1 → Inspiring Presence ×1','Daemonic Inspiration ×3 si tes Démonettes restent au centre du plan','Laisse les Maraudeurs fixer la ligne. Tes Démonettes profitent de l’attaque en mêlée quand elles reviennent sur les côtés.'],
+  ['Rang 10 · Willing Prey ×1 → Monstrous Figure ×1','Rang 16 · Exceptional Fiends ×1 seulement avec Gardiens ou Broyeurs','La baisse de défense adverse aide la percée. La vitesse de N’Kari sert aussi à sortir du combat.'],
+  ['Soporific Musk ×1 après Willing Prey','Si tes pertes retardent la campagne, reprends la branche de campagne.','Freiner la reconstitution de l’adversaire est utile si tu peux poursuivre son armée.'],
+  ['Exceptional Fiends ×1 au total si tu recrutes des Gardiens ou Broyeurs','Sinon, conserve les points pour les unités que tu emploies.','Malgré son nom, ce bonus vise ces deux monstres. Ne le choisis pas pour tes Bêtes de Slaanesh.']
+ ],
+ masque:[
+  ['Route Marcher ×1 → Inspiring Presence ×1','Daemonic Inspiration ×3','Le bonus de mêlée profite aux Démonettes qui doivent gagner vite avant le retour des réserves.'],
+  ['Rang 12 · Chanson of Caging ×1','Rang 13 · Irresistible Eagerness ×1','Le déploiement en avant permet de choisir un flanc. Reste à portée du soutien de tes Maraudeurs.'],
+  ['Entrancing Arabesque ×1 après Chanson of Caging','Prends Rigorous Precision ×1 si le Masque combat souvent au contact.','Les attaques charmées favorisent les Démonettes ordinaires. Vérifie ton effectif avant de privilégier ce bonus.'],
+  ['Rigorous Precision ×1 au total contre l’infanterie','Riders of Dissolution ×1 après Chanson of Caging si ta cavalerie démoniaque devient centrale.','À mesure que les Démonettes ordinaires disparaissent, réévalue les bonus des unités qui les remplacent.']
+ ],
+ dechala:[
+  ['Route Marcher ×1 → Dominating Presence ×1','Hellish Stride ×3 si tu conserves les Maraudeurs','Avance assez vite pour retenir l’infanterie adverse pendant le débordement des Hellstriders.'],
+  ['Rang 12 · The Praise of Slaanesh ×1 → The Tainted Cup ×1','Rang 14 · Otherworldly Reflexes ×1 si Dechala subit de nombreux tirs.','Le poison profite aux Maraudeurs, aux Hellstriders et aux chars. Ce choix perd de sa valeur dans une armée démoniaque.'],
+  ['Daggerdance ×1 après The Praise of Slaanesh','Privilégie cette défense si Dechala doit tenir le temps du contournement.','Si les flancs arrivent trop tard, raccourcis leur trajet avant d’ajouter une autre unité rapide.'],
+  ['Daemonic Inspiration ×3 si les Démonettes exaltées deviennent ton noyau','Devoted Monstrosities ×1 uniquement avec des Champions de Slaanesh.','La composition proposée ne contient pas de Champions. Évite de dépenser ce point par habitude.']
+ ],
+ drycha:[
+  ['Ever-Reaching Tendrils ×1 → Inspiring Presence ×1','Piercing Thorns ×3 puis The Skewering Branch ×1 dès le rang 5','Les Dryades profitent de l’attaque en mêlée et des dégâts perforants. Si tu as déjà des Lémures, avance Skin of the Woods au rang 8.'],
+  ['Skin of the Woods ×1 si tu as des Lémures','Rang 12 · Nature’s Vengeance ×1','La protection des Lémures aide à tenir la ligne. En leur absence, privilégie la portée de ton invocation.'],
+  ['Ancient Bark ×3 pour les Lémures et Hommes-arbres','Roots of Woe ×1 après Nature’s Vengeance si Drycha charge régulièrement.','Renforce les troupes qui absorbent les coups pendant que les Dryades débordent.'],
+  ['Scent of Blood ×1 uniquement avec des bêtes compatibles','Sans elles, complète Ancient Bark à 3 points si nécessaire.','Un bonus aux bêtes ne renforce pas automatiquement tes esprits forestiers.']
+ ]
+};
+for(const [id,rows] of Object.entries(spiritPaths)){
+ const plan=PROGRESSION[id];
+ plan.scope='Parcours de seigneur';
+ plan.steps=rows.map((row,i)=>[[1,10,17,29][i],[9,16,28,50][i],...row]);
+}

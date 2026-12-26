@@ -6,18 +6,18 @@ const DB={
 dwarfs:R('Nains','dwarfs','⛏','Défense & tir',[
 U('miners','Mineurs','Miners','front',1,'C','cheap hold','Bouche les trous à petit prix, mais à remplacer par des guerriers.'),
 U('warriors','Guerriers nains','Dwarf Warriors','front',1,'B','hold shield','Une ligne bon marché qui laisse les tireurs travailler.'),
-U('longbeards','Longues-barbes','Longbeards','front',2,'A','hold shield','Meilleure tenue de ligne quand le budget le permet.'),
+U('longbeards','Longues-barbes','Longbeards','front',3,'A','hold shield','Meilleure tenue de ligne quand le budget le permet.'),
 U('q','Arbalétriers','Quarrellers','archer',2,'S','infantry range','Excellente portée et tir en cloche ; particulièrement intéressants avec Thorek.'),
 U('thunder','Arquebusiers','Thunderers','gun',2,'A','armor large','Perforation d’armure ; doivent avoir un couloir de tir dégagé.'),
-U('iron','Brise-fer','Ironbreakers','front',3,'S','hold shield infantry','Une ligne très résistante ; leurs charges explosives punissent les approches.'),
+U('iron','Brise-fer','Ironbreakers','front',4,'S','hold shield infantry','Une ligne très résistante ; leurs charges explosives punissent les approches.'),
 U('hammer','Marteliers','Hammerers','shock',3,'A','armor infantry','Dégâts perforants face à une infanterie lourde déjà engagée.'),
 U('flame','Dracs de fer','Irondrakes','gun',2,'A','infantry','Excellent contre des groupes denses, mais très sensible à la ligne de vue.'),
 U('troll','Dracs de fer (torpilles)','Irondrakes (Trollhammer Torpedoes)','gun',3,'S','large armor','Spécialistes des grosses cibles blindées.'),
 U('grudge','Catapultes des rancunes','Grudge Throwers','artillery',2,'A','infantry range','Force l’ennemi à avancer et élimine les formations serrées.'),
-U('cannon','Canons','Cannons','artillery',2,'A','large armor range','Précis sur les grosses cibles, moins rentables contre la masse.'),
-U('organ','Canons-orgues','Organ Guns','artillery',3,'S','armor infantry','Puissance de feu à portée moyenne ; place-les avec une vue dégagée.'),
+U('cannon','Canons','Cannons','artillery',3,'A','large armor range','Précis sur les grosses cibles, moins rentables contre la masse.'),
+U('organ','Canons-orgues','Organ Guns','artillery',4,'S','armor infantry','Puissance de feu à portée moyenne ; place-les avec une vue dégagée.'),
 U('gyro','Gyrocoptères','Gyrocopters','mobile',2,'B','fast artillery','Une des rares réponses mobiles aux menaces distantes.'),
-U('thane','Thane','Thane','hero',1,'A','hold hero','Un personnage de mêlée pour fixer les ennemis.'),
+U('thane','Thane','Thane','hero',2,'A','hold hero','Un personnage de mêlée pour fixer les ennemis.'),
 U('eng','Maître ingénieur','Master Engineer','hero',2,'S','support hero range','Amplifie la valeur de nombreuses unités de tir.'),
 U('rune','Forgerune','Runesmith','caster',2,'A','support hero hold','Soutient la ligne avec des runes ; il ne fonctionne pas comme un sorcier ordinaire.')
 ],[
@@ -104,7 +104,7 @@ U('warp','Lance-feu','Warpfire Throwers','gun',2,'A','infantry armor','Combustio
 U('plague','Catapultes de la peste','Plagueclaw Catapults','artillery',3,'S','infantry range','Éliminent l’infanterie en masse et obligent l’ennemi à avancer.'),
 U('cannon','Canons à malefoudre','Warp Lightning Cannons','artillery',3,'A','large armor range','Contre les monstres et cibles blindées.'),
 U('storm','Vermines de choc (hallebardes)','Stormvermin (Halberds)','front',3,'A','hold large armor','Écran solide contre cavalerie et grandes unités.'),
-U('doom','Roues infernales','Doomwheels','mobile',4,'A','fast armor infantry','Perturbent les formations et les tireurs.'),
+U('doom','Roues infernales','Doomwheels','mobile',5,'A','fast armor infantry','Perturbent les formations et les tireurs.'),
 U('engi','Ingénieur technomage','Warlock Engineer','caster',2,'S','hero support range','Buffs de tir et magie de ruine.'),
 U('priest','Prêtre de la peste','Plague Priest','caster',2,'S','hero hold infantry','Invocations qui fixent temporairement l’ennemi.')
 ],[
@@ -157,11 +157,11 @@ H('Roi Revenant','Héros de mêlée','Renforce un point de la ligne sans dépens
 H('Isabella (avec Vlad)','Héros légendaire','Vlad et Isabella bénéficient d’une synergie de campagne propre.','Soutien, survie puis magie selon son rôle.')
 ],[['Capitale','Croissance puis recrutement des Gardes des cryptes, cavalerie et héros.'],['Villes secondaires','Revenu et contrôle de la corruption ; évite d’étendre ton front trop vite.'],['Recrutement','Réserve de ressources pour relever des morts et remplacer les pertes.'],['Héros','Obtenir les personnages de soutien avant de multiplier les unités d’élite.']],['Économie / soutien des morts-vivants','Bonus d’infanterie','Cavalerie et monstres'],'melee'),
 slaanesh:R('Slaanesh','slaanesh','◇','Vitesse & flancs',[
-U('marauder','Maraudeurs dévoués','Devoted Marauders of Slaanesh','front',2,'B','hold cheap','Base mortelle pour fixer l’ennemi avant la manœuvre.'),
-U('spears','Maraudeurs dévoués (lances)','Devoted Marauders (Spears)','front',2,'A','hold large','Écran anti-large, permet aux unités rapides de choisir leurs combats.'),
-U('daemon','Démonettes','Daemonettes of Slaanesh','shock',2,'A','armor infantry fast','Très bons dégâts perforants, fragiles si seules face au tir.'),
-U('hell','Hellstriders','Hellstriders of Slaanesh','mobile',2,'A','fast large artillery','Pression précoce sur les flancs et tireurs.'),
-U('furies','Furies du Chaos','Chaos Furies (Slaanesh)','mobile',2,'B','fast artillery','Désorganisent l’artillerie non protégée.'),
+U('marauder','Maraudeurs dévoués','Devoted Marauders of Slaanesh','front',1,'B','hold cheap','Base mortelle pour fixer l’ennemi avant la manœuvre.'),
+U('spears','Maraudeurs dévoués (lances)','Devoted Marauders (Spears)','front',1,'A','hold large','Écran anti-large, permet aux unités rapides de choisir leurs combats.'),
+U('daemon','Démonettes','Daemonettes of Slaanesh','shock',1,'A','armor infantry fast','Très bons dégâts perforants, fragiles si seules face au tir.'),
+U('hell','Hellstriders','Hellstriders of Slaanesh','mobile',1,'A','fast large artillery','Pression précoce sur les flancs et tireurs.'),
+U('furies','Furies du Chaos','Chaos Furies (Slaanesh)','mobile',1,'B','fast artillery','Désorganisent l’artillerie non protégée.'),
 U('chariot','Chars de Slaanesh','Seeker Chariots','mobile',2,'A','fast infantry','Charges sur l’infanterie légère ou déjà fixée.'),
 U('exalted','Démonettes exaltées','Exalted Daemonettes','shock',3,'S','armor infantry fast','Très forte attaque contre infanterie, si protégées des tirs.'),
 U('heart','Crève-cœurs','Heartseekers of Slaanesh','mobile',3,'S','fast armor infantry','Attaque de flanc et chasse des unités isolées.'),
