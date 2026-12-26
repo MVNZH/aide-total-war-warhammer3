@@ -1,9 +1,9 @@
-# Forge & Front · v1.3
+# Forge & Front · v1.3.1
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.1.
 
 ## Guide
 - 110 seigneurs, 25 races et 319 entrées au catalogue. Les seigneurs disposent de 110 ensembles distincts de compositions.
@@ -123,3 +123,26 @@ Les références sont intégrées à progression.js et campaigns.js. Les fiches 
 ### Vérification
 
 guide-check.cjs compare les recommandations effectives aux tours 18, 40 et 90, avec recrutement automatique, adversaire neutre et niveau débutant. Les restrictions manuelles peuvent rendre plusieurs armées identiques ou incomplètes. Les tests Node ne vérifient ni la victoire en jeu ni la compatibilité exhaustive avec le patch 9.0.6.
+
+## Brouillon documentaire après la v1.3 · 26 décembre 2026
+
+Six fiches enrichies et cinq pages Creative Assembly distinctes dans CA_CAMPAIGNS. Les articles 82, 83 et 84 expliquent les mécaniques introduites avec Tides of Torment. Le billet 93 corrige notamment la Danse éternelle. Le fil 16440, déjà présent dans le guide, documente la récompense de victoire courte de N’Kari. Les règles sont repliées sous le conseil éditorial de stratégie.
+
+Barème du lot avant coefficients existants : 6 points pour une mécanique de campagne détaillée, 3 pour un correctif ou une récompense isolée. Les articles suivants du même domaine restent plafonnés à 4 points. Le score indique la documentation disponible, sans valider la composition proposée.
+
+Vidéo LMgL52TFxqU, transcription inaccessible le 26/12. Ne pas relancer à l’identique. Aucun point ni extrait ajouté. Couverture vidéo inchangée, 14 campagnes ciblées, 6 autres par guide de race, 10 vidéos uniques, 96 campagnes sans passage spécifique.
+
+## Brouillon documentaire 1.3.1 · deuxième lot du 26 décembre 2026
+
+La comparaison avec le commit 1247cdc porte sur campaignReferences, et non sur tous les liens du site. L’index passe de 6 à 37 seigneurs et de 5 à 13 pages officielles distinctes. Sur les 33 fiches modifiées, 31 entrent dans cet index et 2 sont complétées. Les 33 récompenses de victoire courte sont isolées des règles de départ. Elles proviennent du même correctif 9.0.5, compté une seule fois par fiche. Elles ne valident pas les quantités d’unités conseillées.
+
+- Sources de campagne intégrées dans evidence.js, chemins relatifs à la communauté Creative Assembly. Billets 105, 103, 36 et 49 pour les Glottkin, Neferata, Gorbad et Ostankya. Billet 101 pour les corrections de Nakai et Grom. Fil 16723 pour les corrections 9.0.6, dont la victoire longue des Glottkin. Fil 16440 pour les récompenses 9.0.5.
+- Hommes-lézards. Le billet 77 apporte un repère de race sans bonus de score. Le correctif 11329 détaille les particularités de Nakai, Tehenhauin et Oxyotl. Les versions 6.x et 8.x sont des repères historiques, sans validation exhaustive en 9.0.6.
+- Les recommandations de stratégie et d’investissement sont éditoriales. Les liens repliés rappellent la portée des règles. Les Jardins et les colonies de Dechala ont leurs propres étapes dans Province.
+- Aucune nouvelle vidéo comptée. Le texte accessible du guide général Glasp ya49D7EndXc n’offre pas d’horodatage vérifiable. Aucun nouvel essai effectué sur les vidéos précédemment bloquées. Couverture inchangée de 14 campagnes ciblées, 6 autres par guide de race et 10 vidéos uniques. Il reste 96 campagnes sans passage individuel.
+
+## Version 1.3.1 · publication des trois lots documentaires
+
+Le troisième lot ajoute 27 récompenses individuelles de victoire courte du correctif 9.0.5 et le billet de présentation d’Aislinn (Tides of Torment, billet 81). Les conseils de gestion sont des propositions éditoriales. Les chiffres de composition ne sont pas validés par ces récompenses. Le billet décrit les mécaniques à leur présentation, sans contrôle exhaustif en 9.0.6.
+
+L’index campaignReferences passe de 37 à 63 seigneurs sur 110 et de 13 à 14 pages officielles distinctes. Les 60 récompenses de victoire courte renvoient à une seule page. La couverture vidéo reste inchangée.

@@ -4,6 +4,117 @@ const SEGA='https://support.sega.com/hc/en-gb/articles/21453293116561-Immortal-E
 const PATCH='https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723';
 const PLANNER='https://totalwarhammerplanner.com/';
 const SCORE_DATE='22/12/2026';
+// Each entry refers to a named passage, not to the publisher's homepage.
+// Several articles by Creative Assembly remain a single publisher for scoring.
+const PATCH_905_PATH='forums/7-patch-notes-amp-announcements/threads/16440';
+const PATCH_906_PATH='forums/7-patch-notes-amp-announcements/threads/16723';
+const SPAWN_FIX='forums/7-patch-notes-amp-announcements/threads/11329-total-war-warhammer-iii-hotfix-6-3-1';
+const LIZARD_SPAWN=['blogs/77','6.3 · recrutements bénis','Les unités bénies demandent une ressource, Spawning Sequence. Une place dans la réserve ne suffit pas à payer le recrutement.',0,'race'];
+const SHORT_VICTORY={
+ tyrion:'Highborn Baladeer apporte du contrôle et du moral. Compare les provinces instables avant d’affecter ce suivant.',
+ alarielle:'Handmaiden réduit l’entretien. Vérifie ton solde après attribution avant d’engager un régiment de plus.',
+ alith:'Tu obtiens plusieurs Shadow Banners qui améliorent la portée et les dégâts perforants des tirs. Privilégie les tireurs qui visent les cibles blindées.',
+ eltharion:'Legacy of Moranian relève les plafonds des Mistwalkers, réduit leur entretien et les protège davantage. Réexamine les variantes dont tu avais atteint la limite.',
+ aislinn:'Les équipages des navires-dragons progressent plus vite et les constructions consomment moins de provisions. Compare les améliorations désormais accessibles sur chaque navire.',
+ belegar:'Rightful Home renforce les effets de croissance et d’entretien. Recalcule ton budget de garnison avant de lever une armée.',
+ alberic:'Experienced Buccaneer augmente les revenus portuaires. Compare le rendement des ports avant ton prochain investissement côtier.',
+ queek:'City of Pillars réduit davantage l’entretien. Vérifie le coût de ton front actuel avant de le renforcer.',
+ ikit:'La récompense apporte un peu plus de carburant de malepierre. Vérifie les améliorations accessibles à l’atelier avant de le dépenser.',
+ franz:'Biographer améliore les gains de prestige et d’expérience des unités. Profite des combats favorables pour former les recrues.',
+ gelt:'Scholar’s Aegis renforce la sauvegarde invulnérable de son porteur. Équipe en priorité un personnage souvent exposé.',
+ todbringer:'Brother of the Axe renforce le gain d’expérience. Vérifie le bénéficiaire dans la fiche du suivant avant de l’attribuer.',
+ skulltaker:'Vaincre des seigneurs rapporte plus d’essence de champion et le délai de voyage diminue. Compare deux cibles en tenant compte du trajet de retour.',
+ kugath:'Plaguefly Amulet apporte davantage de résistance physique. Face à des attaques magiques, ne compte pas sur cette protection.',
+ tamurkhan:'Kurgan Storyteller accélère le gain d’expérience des personnages de toute la faction. Fais participer tes nouveaux héros aux combats maîtrisés.',
+ throgg:'Almost Intelligent raccourcit légèrement le délai de Call the Monstrous Horde à partir du palier III. Vérifie son retour avant une offensive.',
+ kostaltyn:'Orthodoxy Support réduit le coût et la durée de tous les chantiers de la faction. Revois les projets coûteux laissés en attente.',
+ malekith:'Ruthless Ambition réduit aussi le coût des bâtiments principaux des colonies et capitales provinciales. Compare les montées de niveau en attente.',
+ hellebron:'Cauldron of Blood raccourcit le délai du rite Sacrifice to Khaine. Vérifie sa disponibilité avant la prochaine bataille décisive.',
+ malus:'Warmaster’s Reward rend le Rite of the Warmaster moins cher et plus fréquent. Vérifie son coût actualisé avant de réserver ton budget.',
+ greasus:'Bean Counter réduit le coût des exigences du tyran et raccourcit les délais des paliers III et IV. Compare les délais avant de choisir une exigence.',
+ skrag:'Gore-Gnoblar Gang réduit légèrement le coût des offrandes à la Grande Gueule dans toute la faction. Vérifie ce que ton stock permet désormais.',
+ golgfag:'Bountiful Contracts améliore le butin après bataille et les gains d’expérience des unités contre les cibles de contrat. À risque égal, privilégie ces cibles.',
+ khalida:'Lybaras the Magnificent augmente davantage la croissance. Vérifie les prochains paliers de colonie avant de conserver un bâtiment de croissance.',
+ arkhan:'Vizier of Khemri relève les plafonds de toutes les unités vampiriques accessibles. Vérifie les places disponibles avant de modifier ton recrutement.',
+ archaon:'La capacité des Épées du Chaos augmente de trois au lieu de deux. Vérifie les possibilités de recrutement avant de libérer des places.',
+ belakor:'Path Through Shadows augmente la mobilité de toutes tes armées et réduit encore le délai de The Curser’s Boon. Recalcule la portée de tes renforts avant de partir.',
+ nkari:'Le suivant Great Tempter augmente le budget et la capacité de séduction. Vérifie ces limites avant de chercher à neutraliser une unité coûteuse.',
+ masque:'Great Tempter augmente la capacité et le budget de séduction. Cherche en priorité les troupes qui gêneraient le passage de tes Démonettes.',
+ dechala:'Great Tempter améliore notamment le budget de corruption des unités. Compare le coût à la menace que tu écartes de tes flancs.',
+ drycha:'The Council of Beasts augmente la capacité des esprits sauvages. Réévalue tes réserves avant de remplacer des Dryades.',
+ glottkin:'Grotesque Gardener raccourcit les cycles des Jardins de Corruption. Consulte la prochaine étape avant de remplacer des troupes perdues.',
+ neferata:'Mistress of Silence augmente le gain de Manipulation par tour et son plafond. Réévalue alors les actions coûteuses du réseau.',
+ gorbad:'Da Planner accélère la recherche. Compare les nouvelles dates de fin avant de choisir la prochaine technologie.',
+ ostankya:'The Motherland’s Embrace réduit le temps et le coût de construction des chaînes Animal Den et Haunted Forest. Profite du bonus pour les développer dans tes provinces sûres.',
+ mazda:'La capacité de Gardes du Temple bénis augmente et les bâtiments géomantiques coûtent moins cher. Vérifie la réserve avant de retirer tes vétérans.',
+ kroq:'Le plafond des Lanciers saurus bénis avec boucliers augmente. Vérifie leur disponibilité avant de modifier ta première ligne.',
+ tehenhauin:'Tu peux accueillir davantage de cohortes et de tirailleurs skinks bénis. Les sacrifices à Sotek coûtent moins cher et son rite revient plus vite.',
+ tiktaqto:'Les capacités de bataille liées aux Téradons gagnent des utilisations. Le délai du rite de Tzunki diminue. Contrôle les charges restantes avant de retirer tes volants.',
+ gorrok:'Tu peux recruter davantage de Lanciers saurus bénis avec boucliers. Le rite de Résilience coûte moins cher et revient plus vite.',
+ nakai:'Le rite de Maîtrise devient moins cher et plus fréquent. Compare aussi le tribut de tes vassaux et le nouveau coût du rite d’Allégeance.',
+ oxyotl:'La capacité supplémentaire vise les Caméléons bénis et leurs variantes de traqueurs. Vérifie aussi les gemmes reçues avant de choisir un sanctuaire.',
+ elspeth:'Gunnery Master augmente les schémas obtenus en bataille. Revois tes priorités de dépenses après les combats importants.',
+ arbaal:'Mark of Khorne’s Regard donne une utilisation supplémentaire de Eye of Khorne et réduit son délai. Garde une activation pour les renforts.',
+ epidemius:'Persistent Symptoms ajoute un tour aux pestes. Vérifie la date de fin avant de dépenser des infections pour renouveler la même maladie.',
+ skarsnik:'New Home améliore la croissance dans toute la faction. Vérifie quelles villes atteindront leur prochain palier en premier.',
+ grom:'Old Knives réduit davantage les coûts en ferraille. Compare plusieurs améliorations avant de tout dépenser sur une seule unité.',
+ isabella:'Sanguine Steward relève le plafond de soins en bataille des héros vampires. Il faut encore une source de soins pour en profiter.',
+ ghorst:'Corpse Carter améliore le gain de cadavres et réduit les pertes pendant leur acheminement vers la capitale. Compare la réserve locale aux besoins de la capitale.',
+ vlad:'Drakenhof Loyalist étend le contrôle à toute la faction et améliore croissance et revenus. Revérifie les provinces instables avant d’y immobiliser une armée.',
+ kemmler:'Wraithbringer accorde une sauvegarde générale aux spectres à pied et montés à la place de leur résistance physique. Réévalue leur rôle face aux attaques magiques.',
+ mannfred:'Immortal Insight réduit davantage les dépenses liées aux repaires vampires. Compare leur coût aux besoins de recrutement.',
+ noctilus:'Zombie Carpenter ne réduit plus le temps et le coût des bâtiments de navire. Il favorise désormais le mouvement de campagne et la survie des Colosses nécrofex.',
+ aranessa:'Lucky Chanties augmente notamment les gains des cartes au trésor. Compare le détour nécessaire au butin que tu pourrais obtenir en continuant la campagne.',
+ zhao:'Foreign Ventures augmente la capacité maximale et le prix de vente des cargaisons. Vérifie la nouvelle limite avant d’envoyer ta prochaine caravane.',
+ thorek:'Forge Assistant renforce la réduction du coût de fabrication en or du serment. Revérifie les objets accessibles avant de dépenser ta réserve.',
+ lokhir:'Anlec Slave-Builders ne réduit plus le temps de construction. Il favorise le rite de sacrifice à Anath Raema et les capacités militaires des Arches noires.',
+ rakarth:'Beast Baiters réduit l’entretien des monstres. Recalcule ton budget avant de remplacer tes unités économiques.',
+ wulfhart:'La récompense inclut deux batteries Helstorm, deux Tanks à vapeur et deux unités de Chevaliers demigriffons. Consulte tes renforts avant de payer des doublons.',
+ thorgrim:'Le cycle de l’Âge des rancunes commence avec davantage de progression. Recalcule le chemin restant avant de lancer une guerre pour atteindre un palier.'
+};
+const CA_CAMPAIGNS={
+ aislinn:[['blogs/81-tides-of-torment-meet-aislinn','Tides of Torment · avant-postes et colonies','Les avant-postes dans les colonies cédées aux princes elfes produisent la ressource Dedication. Elle finance notamment le déblocage de navires et de chaînes de bâtiments dans Asur Domination. Les colonies conservées servent à équiper la flotte.',6]],
+ glottkin:[
+  ['blogs/105-total-war-warhammer-iii-lords-of-the-end-times-meet-glottkin','9.0 · Jardins de Corruption','Le nombre de jardins est limité. Leur cycle donne accès à des démons de Nurgle en complément des bandes des Guerriers du Chaos.',6],
+  [PATCH_906_PATH,'9.0.6 · victoire longue','Seules les provinces impériales clés indiquées dans les objectifs doivent être contrôlées ou vassalisées. Il n’est plus nécessaire de couvrir tout l’Empire.',3]],
+ neferata:[
+  ['blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata','9.0 · réseau de pouvoir','Chez les factions que tu manipules, détruire une armée ou assassiner un héros réduit la dissimulation de tes cercles. Les opérations importantes demandent aussi de la capacité de Manipulation.',6],
+  [PATCH_906_PATH,'9.0.6 · lignées','Le Duc Rouge compte désormais comme Dragon de Sang pour l’objectif Mistress of the Bloodlines.',3]],
+ gorbad:[['blogs/36-omens-of-destruction-gorbad','6.0 · Da Plan','Les tactiques dépendent des unités réunies. Le rang du seigneur détermine combien peuvent être actives simultanément. Les objectifs propres aux tactiques et les victoires de Gorbad en ouvrent de nouvelles.',6]],
+ ostankya:[
+  ['blogs/49','6.1 · départ et hutte','Tu peux rester en Naggaroth ou rejoindre Plesk au début. Le départ à Plesk est présenté comme plus difficile. La hutte peut être bâtie à Bleak Fortress ou Volksgrad, à un seul emplacement à la fois.',6],
+  [PATCH_906_PATH,'9.0.6 · ingrédient','Vaincre une faction des Comtes Vampires ou conclure une alliance avec elle débloque également Nehekharan Spine. La correction concerne notamment les Royaumes du Chaos.',3]],
+ changeling:[[PATCH_906_PATH,'9.0.6 · cultes','Le correctif rétablit la construction des bâtiments de culte dans les colonies de type autel du Chaos et forteresse sombre.',3]],
+ grom:[['blogs/101-total-war-warhammer-iii-patch-8-1-release-notes','8.1 · Chaudron','Pour obtenir le jaune d’œuf d’araignée, le recrutement d’une Arachnarok de la variante Flinger est reconnu depuis ce correctif.',3]],
+ nakai:[[SPAWN_FIX,'6.3.1 · rites','Les rites de Nakai alimentent Spawning Sequence. Le gain a été relevé par rapport à la version 6.3.',3],['blogs/101-total-war-warhammer-iii-patch-8-1-release-notes','8.1 · temples','L’affichage du gain de Spawning Sequence du rituel Blessed Cold One Spears a été corrigé. Utilise la valeur indiquée dans la partie.',3]],
+ tehenhauin:[[SPAWN_FIX,'6.3.1 · rites de Sotek','Les rites participent à la réserve de Spawning Sequence. Le correctif renforce ce gain par rapport à la version 6.3.',3]],
+ oxyotl:[[SPAWN_FIX,'6.3.1 · missions et sanctuaires','Le gain de Spawning Sequence dépend de la difficulté des missions. Unearthed Sanctum et Grand Sanctum alimentent aussi cette ressource.',3]],
+
+ dechala:[
+  ['blogs/82','7.0 · Dechala','Un camp tire ses revenus d’une population limitée. Les forteresses servent au recrutement et les palais permettent notamment de recruter des Gardiens des Secrets.',6],
+  ['blogs/93','7.1 · correctif de Dechala','Mistress of Disciples concerne les captifs obtenus en bataille. Évite de la choisir pour améliorer les armées de disciples.',3]],
+ masque:[
+  ['blogs/84','7.0 · Danse éternelle','Les mouvements modifient les bonus de chaque armée. Les danses terminées peuvent être conservées dans le répertoire.',6],
+  ['blogs/93','7.1 · changement de danse','Revenir à une danse achevée réinitialise les choix. Une séquence enregistrée peut être chargée depuis le répertoire.',3]],
+ wulfrik:[['blogs/84','7.0 · Seafang','Depuis la mer, Wulfrik peut viser un port découvert. Le délai avant le prochain voyage dépend des troupes emmenées.',6]],
+ throgg:[['blogs/84','7.0 · Troll Empire','Les Trolls contribuent à la ressource Trollkind. Les bâtiments financés avec elle proposent des variantes qui dépendent de la région.',6]],
+ sayl:[['blogs/83','7.0 · rituel de Sayl','Les autels alimentent le rituel sombre. Pour débloquer les manipulations suivantes, il faut aussi vaincre les forces de l’Ordre correspondantes.',6]]
+};
+function campaignReferences(l){
+ const rows=[...(CA_CAMPAIGNS[l.id]||[])];
+ if(l.race==='lizards')rows.push(LIZARD_SPAWN);
+ if(SHORT_VICTORY[l.id])rows.push([PATCH_905_PATH,'9.0.5 · victoire courte',SHORT_VICTORY[l.id],3,'campaign','victory']);
+ return rows.map(([path,title,why,points,scope='campaign',context='campaign'])=>({
+  url:'https://community.creative-assembly.com/total-war/total-war-warhammer/'+path,
+  title:'Creative Assembly · '+title,scope,context,kind:scope==='race'?'Race · mécanique commune':'Campagne · règle officielle ciblée',points,
+  why:why+(path===PATCH_906_PATH?'':' Vérifie les valeurs dans ta version.')
+ }));
+}
+function officialNotes(l){
+ const refs=campaignReferences(l).filter(r=>r.context!=='victory');
+ if(!refs.length)return '';
+ return '<details class="fold"><summary>Règles de campagne · Creative Assembly</summary>'+refs.map(ref=>'<p>'+esc(ref.why)+' <a class="highlight" href="'+safeHref(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title.replace('Creative Assembly · ',''))+'</a></p>').join('')+'</details>';
+}
 function evidence(l){
  const rows=[
   {url:l.campaignUrl,title:'Guide Annex — '+l.name,kind:'Campagne · fiche individuelle',scope:'campaign',points:25,why:'Identité, mécaniques et contexte de campagne. Ne valide pas le build complet.'},
@@ -20,6 +131,7 @@ function evidence(l){
  if(skill)rows.push({url:skill,title:'TW Database · compétences 9.0.4',scope:'campaign',kind:'Données du jeu · rangs',points:0,why:'Repères de rang. Pas de validation du parcours complet ni de bonus de score.'});
  const recruit=RECRUIT_FACTS[l.race];
  if(recruit)rows.push({url:'https://twdatabase.com/buildings/'+recruit.slug,title:'TW Database · bâtiments 9.0.4',scope:'race',kind:'Données du jeu · recrutement',points:0,why:'Liens de race, variantes de faction à vérifier. Aucun bonus de score.'});
+ rows.push(...campaignReferences(l));
  const unique=rows.filter((r,i)=>rows.findIndex(x=>x.url===r.url)===i);
  // An additional source on the same publisher is not independent evidence.
  const domains=new Set();let subtotal=0;

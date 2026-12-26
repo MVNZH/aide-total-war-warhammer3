@@ -193,6 +193,16 @@ function provinceExamples(l,role,row){
  return row.roles.flatMap(role=>items.filter(b=>b.role===role).slice(0,role==='military'&&row.max>=3?2:1)).slice(0,2);
 }
 const SPECIAL_PROVINCES={
+ glottkin:{title:'Forteresses et Jardins de Corruption',intro:'Les jardins sont limités et leur recrutement suit un cycle. Le modèle d’armée couvre seulement les bandes du Chaos.',steps:[
+ ['Consolider la Norsca','Privilégie une forteresse pour établir une base. Ne dépense pas un jardin sur une route que tu vas abandonner.'],
+ ['Préparer un relais','Choisis une conquête proche du prochain front pour recruter des démons de Nurgle au fil des cycles.'],
+ ['Renouveler les pertes','Compare le prochain cycle à la distance de marche. Un renfort des bandes peut arriver plus vite qu’un démon.']
+ ]},
+ dechala:{title:'Camps, forteresses et palais',intro:'La population des camps est limitée. Les trois types de colonies ne suivent pas la même progression.',steps:[
+ ['Alimenter la conquête','Installe un Thrall Camp à l’arrière pour fournir des captifs. Sur une frontière menacée, préfère un Tormentors Hold pour défendre et recruter.'],
+ ['Préparer la relève','Investis dans un Pleasure Palace avant que tes premiers camps ne perdent leur productivité.'],
+ ['Soutenir les démons','Appuie le recrutement des Gardiens des Secrets sur tes palais. Vérifie le coût d’entretien avant de les multiplier.']
+ ]},
  changeling:{title:'Cultes et stratagèmes',intro:'Le Mystificateur ne développe pas ses provinces comme une faction classique.',steps:[['Implanter les premiers cultes','Développer les chaînes utiles à tes objectifs immédiats.'],['Étendre le réseau','Prioriser les cultes qui servent tes stratagèmes et ton économie.'],['Consolider la progression','Préparer les objectifs restants et les armées nécessaires.']]},
  nakai:{title:'Horde et territoires vassaux',intro:'Nakai développe sa horde plutôt qu’une capitale classique.',steps:[['Développer la horde','Investir dans les chaînes de recrutement de base.'],['Spécialiser la horde','Débloquer les unités employées dans tes armées.'],['Consolider les territoires','Soutenir et protéger les possessions des vassaux.']]},
  beastmen:{title:'Hordes et pierres de harde',intro:'Les Hommes-bêtes suivent une progression de horde et de capacités.',steps:[['Débloquer les troupes de base','Investir dans le recrutement de la horde.'],['Développer les pierres de harde','Sécuriser les objectifs de destruction et de rituel ; augmenter les capacités utiles.'],['Élargir les capacités','Débloquer les meilleures unités de ton build et les monstres.']]},
