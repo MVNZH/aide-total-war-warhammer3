@@ -107,6 +107,37 @@ tests+=14;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
 state.search='';state.sort='reliable';let html=drawChooser();assert(html.includes('89/100'),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
+// Compare the actual recommendations, ignoring object key order.
+for(const turn of [18,40,90]){
+ const signatures=new Map();
+ for(const l of LORDS){
+  const units=recommend(l,turn,autoTier(turn),'balanced',[],false,null,'beginner').units;
+  const signature=JSON.stringify(Object.entries(units).sort());
+  assert(!signatures.has(signature),'duplicate '+turn+' '+l.id+' '+signatures.get(signature));
+  signatures.set(signature,l.id);
+  tests++;
+ }
+}
+for(const l of LORDS){
+ const plan=PROGRESSION[l.id],specific=INDIVIDUAL_PLANS[l.id];
+ assert(!plan.scope?.includes('partagé'),'shared plan '+l.id);
+ if(specific){
+  const [name,rank,reason,tip,,red]=specific;
+  const row=plan.steps.find(([a,b])=>a<=rank&&rank<=b);
+  assert(row[2].includes(name)||row[3].includes(name),'skill not in correct range '+l.id);
+  assert(row[4]===reason&&l.armyTip===tip,'reason missing '+l.id);
+  if(red.length)assert(red[2].every(k=>getUnit(l,k)&&l.builds.some(b=>b[k])),'invalid skill target '+l.id);
+  tests++;
+ }
+ for(const u of DB[l.race].units){
+  const normal=RECRUIT_FACTS[l.race].rows[u.id];
+  const other=alternativeHint(l,u.id)||viaRaiseDead(l,u.id);
+  assert(normal||other,'missing method '+l.id+' '+u.id);
+  assert(recruitmentHint(l,u.id)&&(!other||unitReference(l,u.id).includes('https://')),'missing access '+l.id+' '+u.id);
+  tests++;
+ }
+ if(l.race==='coast')assert(available(l,5).some(u=>u.id==='free')===(l.id==='aranessa'),'Sartosa restriction');
+}
 assert(warnings===0,'incomplete baseline armies '+warnings);
 for(const id of ['nkari','dechala','masque','drycha']){
  const lord=LORDS.find(l=>l.id===id);

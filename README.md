@@ -1,12 +1,12 @@
-# Forge & Front · v1.2
+# Forge & Front · v1.3
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.2.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.
 
 ## Guide
-- 110 seigneurs, 25 races et 308 entrées au catalogue. Les seigneurs disposent de 58 ensembles distincts de compositions.
+- 110 seigneurs, 25 races et 319 entrées au catalogue. Les seigneurs disposent de 110 ensembles distincts de compositions.
 - Indice de documentation 0–100 avec références et explication des limitations.
 - Indice de plaisir sur 5 avec demi-points, cinq critères : originalité (25 %), armées (25 %), adversaires (20 %), progression (20 %), faible répétitivité (10 %). Appréciation éditoriale ; avis communautaires non représentatifs.
 - Choix selon niveau, difficulté, tour, disponibilité, adversaire et préférences ; tier lists, composition, formation, compétences et bâtiments.
@@ -101,3 +101,25 @@ Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node 
 - TW Database 9.0.4, fiches individuelles /skill-planner/ pour nkari, the-masque-of-slaanesh, dechala-the-denied-one et drycha. Les fiches /units/ documentent les accès conditionnels, notamment malevolent-dryads, malevolent-tree-kin et malevolent-treeman. Le niveau III pour les Lémures de Drycha correspond au chemin documenté. La présence d’un bâtiment spécial dans la partie reste à vérifier.
 - Le Cultiste de Slaanesh dispose d’une chaîne de culte. La capacité de bande des Guerriers du Chaos ne garantit pas la disponibilité immédiate. Quatre entrées des Comtes Vampires renvoient à la méthode générale de levée des morts, sans coût individuel confirmé. Elles restent hors du décompte des chaînes.
 - Sources officielles complémentaires, sans bonus de score. Refonte des Comtes Vampires (https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata), récompenses de victoire courte 9.0.5 (https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16440). La lecture de la note 9.0.6 (https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723-total-war-warhammer-iii-patch-9-0-6) ne confirme pas à elle seule chaque donnée 9.0.4.
+
+## Version 1.3
+
+Les 79 parcours ajoutés associent une compétence choisie pour le seigneur, son rang, une raison et une armée en trois phases. Ils réutilisent les prérequis communs des branches de campagne. Pour 78 de ces parcours, une branche de soutien est rapprochée du nombre de régiments concernés. Le parcours de Be’lakor conserve les priorités de campagne. Les quatre paliers sont des repères, sans prétendre distribuer tous les points.
+
+Les choix de jeu, les quantités, les notes de tier et les seuils conseillés sont éditoriaux. Chaque arbre est accessible depuis la fiche via TW Database 9.0.4. Les noms français des nouvelles unités sont indicatifs. Le libellé anglais et la référence permettent une vérification. Pas de hausse automatique du score ni de vidéo ajoutée.
+
+### Recrutement
+
+Sur les 319 entrées, 288 disposent d’une chaîne de race. Les 31 autres sont distinguées dans les fiches.
+
+- Comtes Vampires, quatre levées des morts et le cas d’Isabella. Le coût et les conditions propres à la campagne restent à vérifier.
+- Empire, deux domaines de magie. Wizard’s Conclave permet le recrutement des sorciers de bataille sans confirmer le domaine proposé. Hommes-lézards, Kroak reste un héros unique.
+- Rois des Tombes, le rite de Tahoth est cité dans le correctif officiel 6.3.1. Son coût et ses conditions actuelles restent à contrôler.
+- Nurgle, dix entrées avec une réserve cyclique. La capacité du Lesser Garden of Blight ne détermine pas les unités fournies à chaque stade. Les dix correspondances individuelles manquent.
+- Guerriers du Chaos, douze entrées. Fighters’ Lodge, Horse Barn et Giant’s Hollow augmentent des capacités locales. Neuf variantes restent à vérifier en détail dans les bandes et promotions. Les Dragons-ogres sont une nouvelle entrée.
+
+Les références sont intégrées à progression.js et campaigns.js. Les fiches de bâtiments https://twdatabase.com/buildings/nurgle et https://twdatabase.com/buildings/warriors-of-chaos couvrent les effets de capacité. Pour le rite, voir https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/11329-total-war-warhammer-iii-hotfix-6-3-1.
+
+### Vérification
+
+guide-check.cjs compare les recommandations effectives aux tours 18, 40 et 90, avec recrutement automatique, adversaire neutre et niveau débutant. Les restrictions manuelles peuvent rendre plusieurs armées identiques ou incomplètes. Les tests Node ne vérifient ni la victoire en jeu ni la compatibilité exhaustive avec le patch 9.0.6.

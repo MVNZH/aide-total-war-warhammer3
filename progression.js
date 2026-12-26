@@ -361,17 +361,11 @@ function rankAdvice(l,lv){
 const RAISE_DEAD_IDS=new Set(['zombie','skel','spear','bats']);
 function viaRaiseDead(l,id){return l.race==='vampires'&&RAISE_DEAD_IDS.has(id)}
 function recruitmentHint(l,id){
+ const alternative=alternativeHint(l,id);if(alternative)return esc(alternative);
  if(viaRaiseDead(l,id))return 'Levée des morts · vérifie les cadavres de la province et le coût affiché. Capacité exacte à vérifier.';
  const f=RECRUIT_FACTS[l.race],names=f?.rows[id];
  if(l.id==='drycha'&&DRYCHA_ACCESS[id])return esc(DRYCHA_ACCESS[id][1]);
  if(l.id==='malakai'&&VESSEL_ROUTES[id])return esc(names[0]+' / dirigeable · '+VESSEL_ROUTES[id]);
- if(!names&&l.race==='empire'&&['life','light'].includes(id))return 'Wizard’s Conclave · 1 (sorciers de bataille, domaine précis à vérifier)';
- if(!names&&id==='kroak')return 'Personnage unique · accès de campagne à vérifier, pas de chaîne ordinaire confirmée';
- if(!names&&id==='isabella')return 'Personnage lié à Vlad · vérifie tes personnages de départ';
- if(!names&&l.race==='vampires')return 'Consulte les morts à relever sur place. Disponibilité exacte à vérifier.';
- if(l.race==='warriors'&&id==='war')return 'Fighters’ Lodge I · augmente la capacité locale des Guerriers du Chaos. Vérifie la réserve de bande avant de construire.';
- if(!names&&l.race==='warriors')return 'Vérifie le recrutement local et les promotions de bande. Accès exact à confirmer.';
- if(!names&&l.race==='nurgle')return 'Consulte la réserve et le cycle actuel. Chaîne exacte à confirmer.';
  return names?esc(names.join(' / ')):'Mode de recrutement à vérifier';
 }
 function recruitmentList(l){
@@ -427,6 +421,13 @@ function empireStep(l,rank){
 // Only exact roster-name matches in three-rank skills requiring Inspiring Presence.
 const LINE_BONUSES={"rows":[[["Combined Elites",["spears","archers","riders","seaguard"]],["Bow Master",["archers","seaguard","sisters"]],["Master Strategist",["swordmaster","phoenix"]]],[["Sure Aim",["pbow","cross","celestial"]],["Eastern Fires",["ironhail","crane"]],["Mighty Charge",["lancers"]],["Stone Gaze",["sentinel"]]],[["Sacred Guardian",["guard","krox"]],["Hunt Leader",["carno"]],["Beast Driver",["steg"]]],[["Daemonic Inspiration",["daemon"]],["Hellish Stride",["hell"]],["Gratifying Charge",["heart"]]],[["Skulltakers",["blood","exalted","crushers"]],["Ferocious Hunters",["hounds"]],["Hellforged Engines",["skull"]]],[["Firing Drills",["kos","arm","strel"]],["Best of the Court",["tzar"]],["Relentless Chargers",["der","wing"]],["Creatures of the Land",["bear","elem"]],["Skilled Craftsmen",["grom"]]],[["Armour of Malady",["nurg","plague","for"]],["Bubonic Buzzers",["fly"]]],[["Accursed Horrors",["blue","pink","ex"]],["Myriad Servants",["for","scream","spawn"]],["Many-Coloured Fires",["flam"]]],[["Armour of Malady",["nurg","plague","for"]],["Bubonic Buzzers",["fly"]],["Filth Incarnate",["beast","soul","unclean"]]],[["Daemonic Inspiration",["daemon"]],["Hellish Stride",["hell"]],["Gratifying Charge",["heart"]],["Princely Chariots",["chariot"]],["Frenzied Revelry",["fiends"]]],[["Scrappy Fighters",["gnob"]],["Tools of Destruction",["scrap","lead","blast"]]],[["Scrappy Fighters",["gnob"]]],[["Axe Lord",["miners","warriors","longbeards"]]],[["Axe Lord",["miners","warriors","longbeards"]],["Thunderer",["q","thunder"]],["Tradition & Innovation",["gyro"]],["Fire & Fury",["flame"]],["Grimnir's Heirs",["iron","hammer"]]],[["Riderz",["squig"]]],[["Riderz",["squig"]],["Da Big Ladz",["troll","spider"]]],[["Peasant Proficiency",["bow"]],["Worshippers of the Grail",["pil"]],["Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]],["Guardians of the Lady",["hippo"]]],[["Peasant Proficiency",["bow"]],["Worshippers of the Grail",["pil"]]],[["Peasant Proficiency",["bow"]],["Worshippers of the Grail",["pil"]],["Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],[["Piercing Thorns",["et","dry"]],["Bolts of the Forest",["glade","way"]],["Striking Branches",["rider","wild"]],["Swinging Boughs",["ward"]],["Ancient Bark",["kin","treeman"]],["Wings of the Forest",["dragon"]]],[["Piercing Thorns",["et","dry"]],["Bolts of the Forest",["glade","way"]],["Striking Branches",["rider","wild"]],["Swinging Boughs",["ward"]]],[["Militia Master",["spears","archers","seaguard"]],["Bow Master",["archers","seaguard","sisters"]]],[["Militia Master",["spears","archers","seaguard"]],["Bow Master",["archers","seaguard","sisters"]],["Cavalry Master",["riders"]],["Vanguard Master",["princes"]],["Master Strategist",["swordmaster","phoenix"]]],[["Line Breaker",["spear","bleak","cors"]],["Sheafmaster",["cors"]],["Raid Leader",["rider","shade"]]],[["Line Breaker",["spear","bleak","cors"]],["Sheafmaster",["cors"]],["Raid Leader",["rider","shade"]],["Lash Master",["hydra","dragon"]]],[["Line Breaker",["spear","bleak","cors"]],["Sheafmaster",["cors"]]],[["Pack Leader",["clan"]],["Infiltrator",["sling"]],["Blastmaster",["jezzail"]]],[["Pack Leader",["clan"]]],[["Held Together by Screws",["depth"]],["Reanimated Marksman",["gun"]],["Rotten Death",["prom","necro","lev"]]],[["Held Together by Screws",["depth"]],["Reanimated Marksman",["gun"]]]],"link":{"tyrion":0,"miao":1,"gorrok":2,"nkari":3,"skarbrand":4,"katarin":5,"zhao":1,"kugath":6,"kairos":7,"kostaltyn":5,"boris":5,"ostankya":5,"yuan":1,"bhashiva":1,"tamurkhan":8,"epidemius":8,"changeling":7,"masque":9,"greasus":10,"skrag":11,"golgfag":11,"thorgrim":12,"ungrim":13,"belegar":13,"grombrindal":13,"grimgor":14,"skarsnik":14,"grom":15,"gorbad":15,"louen":16,"alberic":17,"repanse":18,"orion":19,"durthu":19,"sisters":20,"teclis":21,"alarielle":22,"alith":22,"eltharion":22,"aislinn":22,"morathi":23,"hellebron":24,"malus":25,"lokhir":23,"rakarth":25,"queek":26,"skrolk":27,"snikch":26,"throt":26,"tretch":26,"harkon":28,"aranessa":29,"cylostra":29}};
 function lineAdvice(l){
+ const focused=INDIVIDUAL_PLANS[l.id]?.[5];
+ if(focused?.length){
+  const [root,bonus,ids]=focused,army=rec().units;
+  const n=ids.reduce((total,id)=>total+(army[id]||0),0);
+  const advice=n>=4?'Ce noyau justifie jusqu’à 3 points si tu le conserves.':n?'Un premier point suffit si ces troupes restent minoritaires.':'Diffère ce bonus tant que ces unités sont absentes.';
+  return '<div class="lesson spaced"><strong>'+esc(root)+' → '+esc(bonus)+'</strong><p>'+n+' régiment(s) visés dans l’armée proposée. '+advice+'</p><small>Seuil conseillé par le guide, sans condition de jeu supplémentaire.</small></div>';
+ }
  const rows=LINE_BONUSES.rows[LINE_BONUSES.link[l.id]];
  if(!rows)return '';
  const counts=rec().units;
@@ -645,9 +646,16 @@ for(const [race,rows] of Object.entries(LOCAL_ROUTES)){
 }
 const VESSEL_ROUTES={warriors:'Bunks · 1',longbeards:'Barracks · 3',q:'Billets · 2',thunder:'Arms Store · 1',flame:'Arms Store · 1',troll:'Arms Locker · 2',grudge:'Compact Forge · 1',cannon:'Streamlined Smelters · 2',organ:'Automated Foundry · 3',gyro:'Engineering Workbench · 1',slayer:'Hardened Hull · 2',giantSlayer:'Rune Inscribed Frame · 3'};
 function unitReference(l,id){
+ const key=l.race+'/'+id;
+ if(key==='tomb/casket')return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/11329-total-war-warhammer-iii-hotfix-6-3-1">Rite · Creative Assembly 6.3.1</a>';
+ const special=reinforcementSources[key]||({'lizards/kroak':'units/lord-kroak','vampires/isabella':'units/isabella-von-carstein'})[key];
+ if(special||alternativeHint(l,id)){
+  const path=special||'buildings/'+RECRUIT_FACTS[l.race].slug;
+  const label=path.startsWith('buildings/')?'Bâtiments de race':'Fiche d’unité';
+  return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="'+safeHref('https://twdatabase.com/'+path)+'">'+label+' · 9.0.4</a>';
+ }
  if(viaRaiseDead(l,id))return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata">Refonte 9.0 · Creative Assembly</a>';
  const u=getUnit(l,id);
- if(l.race==='warriors'&&id==='war')return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://twdatabase.com/buildings/warriors-of-chaos">Fighters’ Lodge · 9.0.4</a>';
  const variant=l.id==='drycha'?DRYCHA_ACCESS[id]:null;
  if(l.race==='slaanesh'&&id==='cult')return ' <a class="highlight" target="_blank" rel="noopener noreferrer" href="https://twdatabase.com/buildings/slaanesh">Chaîne Devotee</a>';
  const override={big:'orc-big-uns',spears:l.race==='slaanesh'?'devoted-marauders-of-slaanesh-spears':undefined,exalted:'exalted-daemonettes-of-slaanesh',spear:l.race==='skaven'?'clanrat-spears':undefined,doom:l.race==='skaven'?'doomwheel':undefined};
@@ -706,4 +714,69 @@ for(const [id,rows] of Object.entries(spiritPaths)){
  const plan=PROGRESSION[id];
  plan.scope='Parcours de seigneur';
  plan.steps=rows.map((row,i)=>[[1,10,17,29][i],[9,16,28,50][i],...row]);
+}
+
+// Les voies de campagne gardent leurs propres prérequis. Les bonus d’armée
+// sont proposés uniquement pour les familles visées par la fiche du seigneur.
+const prerequisites={nakai:'Legendary Warrior',tiktaqto:'Drop Sphere of Tepok',arkhan:'Vengeful',noctilus:'The Hunger',cylostra:'Ghosts of the Past'};
+for(const l of LORDS){
+ const profile=INDIVIDUAL_PLANS[l.id];
+ if(!profile)continue;
+ const [skill,rank,reason,tip,,red]=profile,plan=PROGRESSION[l.id];
+ const [start,gate,extra]=plan.steps;
+ const pre=prerequisites[l.id];
+ const pick='Rang '+rank+' · '+skill+' ×1'+(pre?' après '+pre:'');
+ const support=red.length?red[0]+' ×1 → '+red[1]+' ×1 à 3':'';
+ const route=start[3],unlock=gate[3];
+ const units=red.length?red[2].map(k=>getUnit(l,k).name).join(' ou '):'';
+ const redPick=support+' si ton noyau reste composé de '+units;
+ const mentorship=[29,50,'Mentor · 1 point aux rangs 30, 40 et 50 si utile','Priorité aux bonus de combat encore incomplets si tu joues avec peu de personnages.','Mentor aide à former les héros intégrés et les autres seigneurs actifs. '+tip];
+ plan.scope='Parcours de seigneur';
+ plan.steps=[
+  [1,9,start[2],rank<=9?pick:route,rank<=9?reason:start[4]],
+  rank<=9?[10,16,route,red.length?redPick:unlock,start[4]]:
+   rank<=16?[10,16,pick,redPick,reason]:[10,16,unlock,redPick,gate[4]],
+  rank>16?[17,28,pick,extra[2]+' si nécessaire',reason]:
+   red.length?[17,28,'Après les quatre points de branche · '+unlock,extra[2]+' si nécessaire',gate[4]]:extra,
+  mentorship
+ ];
+ if(!RANK_FACTS[l.id].skills.some(([name])=>name===skill)){
+  RANK_FACTS[l.id].skills.push([skill,rank,({tyrion:['Bloodline of Aenarion'],taurox:['Orgy of Slaughter'],tehenhauin:['Promises of Reconstruction']})[l.id]||[]]);
+  RANK_FACTS[l.id].skills.sort((a,b)=>a[1]-b[1]);
+ }
+}
+const reinforcementSources={};
+for(const [race,id,,,,,,,chain,slug] of REINFORCEMENTS){
+ reinforcementSources[race+'/'+id]=slug.includes('/')?slug:'units/'+slug;
+ if(race!=='warriors')RECRUIT_FACTS[race].rows[id]=[chain];
+}
+// Un gain de capacité, un héros ou un rite ne valent pas une chaîne de recrutement vérifiée.
+const alternativeRoutes={
+ empire:{life:'Wizard’s Conclave I · recrutement des sorciers de bataille. Vérifie que le domaine de la Vie est proposé.',light:'Wizard’s Conclave I · recrutement des sorciers de bataille. Vérifie que le domaine de la Lumière est proposé.'},
+ lizards:{kroak:'Héros unique · vérifie la présence de Kroak dans ta campagne avant de lui réserver une place. Conditions exactes à vérifier.'},
+ vampires:{isabella:'Partenaire de Vlad dans ce modèle. Vérifie sa présence comme héroïne dans tes personnages de départ.'},
+ tomb:{casket:'Rite de Tahoth · cherche ensuite l’Arche dans tes réserves. Rite documenté en 6.3.1, coût et délai à vérifier en 9.0.6.'},
+ warriors:{
+  war:'Fighters’ Lodge I · capacité locale des Guerriers du Chaos. Consulte le stock de la région.',
+  knight:'Horse Barn I · capacité locale des Chevaliers du Chaos. Vérifie le stock avant de déplacer ton armée.',
+  dragonOgre:'Giant’s Hollow III · capacité locale de Dragons-ogres. Vérifie la réserve et la faction.',
+  great:'Consulte les Maraudeurs disponibles et leurs variantes dans les bandes locales.',
+  dog:'Consulte les bêtes de la réserve locale. Ne compte pas sur une promotion de fantassins.',
+  halb:'Examine les variantes de Guerriers du Chaos dans les promotions avant de prévoir les hallebardes.',
+  gw:'Vérifie la variante à armes lourdes dans les promotions de bande avant de remplacer tes boucliers.',
+  troll:'Consulte la réserve locale de monstres avant de réserver une place aux Trolls.',
+  chosen:'Inspecte les promotions de tes vétérans avant de prévoir des Élus.',
+  chgw:'Vérifie les variantes d’Élus à armes lourdes dans les promotions. Garde tes vétérans disponibles.',
+  chhal:'Vérifie les promotions vers les Élus à hallebardes. Conserve une ligne anti-large en attendant.',
+  champ:'Consulte la réserve et les promotions avant de prévoir des Aspirants champions.'
+ }
+};
+for(const u of DB.nurgle.units){
+ if(RECRUIT_FACTS.nurgle.rows[u.id])continue;
+ (alternativeRoutes.nurgle??={})[u.id]='Vérifie la réserve pour « '+u.name+' » et le prochain stade du cycle. Lesser Garden of Blight I augmente la capacité globale de 3. Le stade qui fournit cette unité reste à vérifier.';
+}
+function alternativeHint(l,id){
+ const value=alternativeRoutes[l.race]?.[id];
+ if(!value)return '';
+ return value+(l.race==='warriors'&&!['war','knight','dragonOgre'].includes(id)?' Conditions exactes à vérifier.':'');
 }
