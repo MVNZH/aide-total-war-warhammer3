@@ -3,7 +3,7 @@ const GUILD='https://warhammerguild.com/reviews/total-war-warhammer-3-legendary-
 const SEGA='https://support.sega.com/hc/en-gb/articles/21453293116561-Immortal-Empires-DLC-Ownership-Guide';
 const PATCH='https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723';
 const PLANNER='https://totalwarhammerplanner.com/';
-const SCORE_DATE='22/12/2026';
+const SCORE_DATE='26/12/2026';
 // Each entry refers to a named passage, not to the publisher's homepage.
 // Several articles by Creative Assembly remain a single publisher for scoring.
 const PATCH_905_PATH='forums/7-patch-notes-amp-announcements/threads/16440';
@@ -11,6 +11,8 @@ const PATCH_906_PATH='forums/7-patch-notes-amp-announcements/threads/16723';
 const SPAWN_FIX='forums/7-patch-notes-amp-announcements/threads/11329-total-war-warhammer-iii-hotfix-6-3-1';
 const LIZARD_SPAWN=['blogs/77','6.3 · recrutements bénis','Les unités bénies demandent une ressource, Spawning Sequence. Une place dans la réserve ne suffit pas à payer le recrutement.',0,'race'];
 const SHORT_VICTORY={
+ bhashiva:'Daughter of Prophecy apporte de l’expérience aux unités chaque tour dans toute la faction. Garde tes recrues en sécurité pendant leur formation.',
+ nagash:'The Undying King augmente le nombre de sceaux que tu peux renforcer dans la pyramide. Revois les options disponibles avant ton prochain investissement.',
  tyrion:'Highborn Baladeer apporte du contrôle et du moral. Compare les provinces instables avant d’affecter ce suivant.',
  alarielle:'Handmaiden réduit l’entretien. Vérifie ton solde après attribution avant d’engager un régiment de plus.',
  alith:'Tu obtiens plusieurs Shadow Banners qui améliorent la portée et les dégâts perforants des tirs. Privilégie les tireurs qui visent les cibles blindées.',
@@ -100,18 +102,72 @@ const CA_CAMPAIGNS={
  throgg:[['blogs/84','7.0 · Troll Empire','Les Trolls contribuent à la ressource Trollkind. Les bâtiments financés avec elle proposent des variantes qui dépendent de la région.',6]],
  sayl:[['blogs/83','7.0 · rituel de Sayl','Les autels alimentent le rituel sombre. Pour débloquer les manipulations suivantes, il faut aussi vaincre les forces de l’Ordre correspondantes.',6]]
 };
+// Traits attachés au personnage reçu, jamais au seigneur de départ.
+const REWARD_CHARACTERS={
+ khazrak:'Le Seigneur des Bêtes rend les Ungors, Gors et Bestigors indémoralisables à partir du rang 7. Regroupe tes vétérans sous ses ordres.',
+ taurox:'Le Minotaure de guerre donne la vigueur parfaite aux Minotaures. Confie-lui les charges répétées.',
+ malagor:'Le Grand Chaman ajoute des attaques magiques à son armée. Réserve-la aux ennemis qui résistent aux dégâts physiques.',
+ ungrim:'Le seigneur réduit l’entretien de son armée et agit sur les coûts des bâtiments de soutien militaire dans toute la faction. Revois tes chantiers avant de dépenser.',
+ louen:'Le seigneur renforce la charge des chevaliers et leur protection. Regroupe les chevaliers que tu sais dégager après le choc.',
+ fay:'La Prophétesse renforce la magie et apporte une barrière à son armée. Fais souffler les unités touchées avant de les renvoyer en mêlée.',
+ orion:'Le seigneur sylvain améliore la portée et la puissance des tirs. Confie-lui tes archers et garde un couloir de repli.',
+ durthu:'L’Homme-arbre vénérable réduit le commandement ennemi. Concentre la pression là où la ligne adverse commence à céder.',
+ sisters:'La magicienne agit sur les réserves et la récupération des vents de magie. Vérifie la réserve avant de recruter un autre lanceur de sorts.',
+ volkmar:'L’Archidiacre augmente le butin de bataille. Fais-le participer aux offensives plutôt que de le laisser en garnison.',
+ 'daemon-prince':'Le seigneur exalté est immunisé au contournement et améliore la défense de son armée. Ses unités ont toujours besoin de protéger leurs flancs.',
+ boris:'Le Boyard renforce la défense de charge de l’infanterie et les attaques de flanc de la cavalerie. Fixe l’ennemi de face avant de charger sur le côté.',
+ azhag:'Le chef de guerre orque apporte la frénésie à son infanterie. Soutiens son commandement pour conserver cet avantage.',
+ wurrzag:'Le Grand Chaman gobelin agit sur les réserves magiques et la résistance physique de son armée. Méfie-toi des attaques magiques.',
+ harkon:'L’amiral ne perd pas de loyauté et réduit l’entretien de son armée. Compare son coût pour tenir un front éloigné.',
+ cylostra:'L’amiral réduit le commandement adverse dans sa région. Fais-le accompagner une attaque contre des troupes déjà fragiles.',
+ sigvald:'Le Gardien des Secrets exalté modifie le budget de séduction et la capacité des unités offertes. Vérifie ces limites avant de recruter.',
+ azazel:'Le Gardien des Secrets exalté agit sur le coût et la capacité de séduction. Compare le coût des troupes que tu veux soustraire à l’ennemi.',
+ festus:'Le Grand Immonde exalté renforce les Porte-pestes ordinaires et exaltés de son armée. Réunis-les sous son commandement.',
+ valkia:'Le Buveur de Sang exalté dispose de vigueur parfaite et d’attaques enflammées. Contrôle les résistances de sa cible avant le duel.',
+ vilitch:'Le Duc du Changement exalté améliore la barrière de son armée. Fais tourner tes unités avant que les dégâts ne touchent leurs points de vie.',
+ miao:'Le seigneur Shugengan apporte la frénésie à son armée et limite la fatigue. Confie-lui des troupes qui prolongent le combat.',
+ yuan:'Le général céleste réduit l’entretien de son armée et lui donne l’immunité à la psychologie. Utilise-le contre les ennemis qui provoquent la terreur.'
+};
+const DWARF_FORGE_DLC='https://store.steampowered.com/app/2059190/Total_War_WARHAMMER_III__Forge_of_the_Chaos_Dwarfs/';
+const EXTRA_CA={
+ skarbrand:['blogs/37','Omens of Destruction · recrutement','Le contenu de Khorne donne notamment accès aux Skullreapers et au Bloodspeaker. Vérifie le DLC avant de planifier leur recrutement.'],
+ katarin:[PATCH_905_PATH,'9.0.5 · récompense','Une fois Ice Court Apprenticeships obtenu, les sorts de Glace coûtent moins de vents et reviennent plus vite. Réévalue ta rotation de sorts.'],
+ kairos:['blogs/49','6.1 · fragments de sorcellerie','Deux emplacements de sorts communs au départ, puis un emplacement tous les cinq niveaux jusqu’au dernier emplacement rare au niveau 20. Adapte les sorts à la prochaine bataille.'],
+ kholek:['blogs/23','5.1 · héros','Karanak fait partie des héros accessibles en campagne à Kholek. Vérifie ses conditions de recrutement avant de lui réserver une place.'],
+ malakai:['blogs/15','Thrones of Decay · recrutement','Le Spirit of Grungni soutient le recrutement et peut intervenir en bataille. Les préparatifs des aventures améliorent des machines de guerre ciblées.'],
+ repanse:['blogs/53','6.0 · désert','Si une armée est déjà immunisée à l’attrition du désert, entrer en ville ne lui donne pas les réserves d’eau. Vérifie la durée de ton immunité avant de quitter la région.'],
+ morghur:[PATCH_905_PATH,'9.0.5 · objectif','Pour l’objectif de l’Arbre des Âges, capture et occupe la colonie. La raser ne répond plus à cette condition.'],
+ teclis:['blogs/88','Tides of Torment · magie','Le trait initial inclut Mastery of the Elemental Winds. La refonte privilégie la magie et ne donne pas de spécialisation supplémentaire aux Maîtres des Épées.'],
+ morathi:[PATCH_905_PATH,'9.0.5 · victoire longue','Fais progresser quatre héroïnes Sorcières au rang 20. Les seigneurs Sorcières suprêmes ne remplissent plus cet objectif.'],
+ skrolk:['blogs/110','9.0 · unités','Les effets de faction renforcent les Pusbags et le Cauldron of a Thousand Poxes. Contrôle leur disponibilité avant de modifier ton armée.'],
+ snikch:[PATCH_905_PATH,'9.0.5 · réputation','Pour le critère de réputation des clans, vise une relation Honoured en victoire courte et une Exalted en victoire longue.'],
+ throt:['blogs/110','9.0 · laboratoire','Les Stormfiends bénéficient des effets de Throt et acceptent des mutations de monstres au laboratoire. Compare les améliorations avant de recycler une unité expérimentée.'],
+ tretch:[PATCH_906_PATH,'9.0.6 · Vermines de choc','L’effet de seigneur de Tretch s’applique aussi aux régiments de renom de Vermines de choc. Compare-les aux troupes ordinaires avant de dépenser.'],
+ thanquol:['blogs/106','Lords of the End Times · plans','Garde de la malepierre en réserve. Les autres clans peuvent fournir des stratagèmes pour contrer les complications d’un plan en cours.'],
+ settra:['blogs/78','6.3 · confédération','Une victoire militaire peut permettre de confédérer Khatep ou Khalida. Pour cette dernière, le Culte mortuaire offre aussi une voie sans bataille.'],
+ khatep:['blogs/78','6.3 · confédération','Khalida peut être confédérée après une défaite militaire ou via le Culte mortuaire. Compare le coût du culte à celui d’une guerre.'],
+ imrik:['https://store.steampowered.com/app/1209121/Total_War_WARHAMMER_II__Imrik/','WH II · repère historique','Les rencontres permettent de rallier des dragons uniques après un combat. Confirme les conditions dans Empires Immortels avant de préparer une expédition.',0],
+ grombrindal:['https://store.steampowered.com/app/506190/Total_War_WARHAMMER__Grombrindal_The_White_Dwarf/','WH I · repère historique','Le dilemme Living Ancestor permet de choisir entre Grimnir, Valaya et Grungni. Compare les effets affichés dans ta version de WH III.',0],
+ astragoth:[DWARF_FORGE_DLC,'Forge of the Chaos Dwarfs · profil','Lanceur de sorts en armure, Astragoth dispose de sorts de plusieurs domaines. Garde-le mobile pour soutenir la portion de ligne menacée.',0],
+ drazhoath:[DWARF_FORGE_DLC,'Forge of the Chaos Dwarfs · monture','Drazhoath peut monter Cinderbreath, son Bale Taurus. Avant de survoler le front, repère les tireurs qui menacent la monture.',0],
+ zhatan:[DWARF_FORGE_DLC,'Forge of the Chaos Dwarfs · économie commune','Les avant-postes miniers utilisent de la main-d’œuvre pour produire les matières premières des constructions avancées. Les convois permettent d’échanger des armes contre des ressources.',0,'race'],
+ grimgor:['blogs/53','6.0 · Waaagh! commune','Une cible plus puissante offre de meilleures récompenses. Compare le risque à la valeur des unités ou du butin. Le recrutement de Waaagh! est séparé des régiments de renom.',0,'race']
+};
 function campaignReferences(l){
  const rows=[...(CA_CAMPAIGNS[l.id]||[])];
+ const reward=REWARD_CHARACTERS[l.id], extra=EXTRA_CA[l.id];
+ if(reward)rows.push([PATCH_905_PATH,'9.0.5 · personnage de récompense','Après la victoire qui débloque ce personnage de rang 20, son trait lui appartient. '+reward,3,'campaign','reward']);
+ if(extra)rows.push([extra[0],extra[1],extra[2],extra[3]??3,extra[4]||'campaign']);
  if(l.race==='lizards')rows.push(LIZARD_SPAWN);
  if(SHORT_VICTORY[l.id])rows.push([PATCH_905_PATH,'9.0.5 · victoire courte',SHORT_VICTORY[l.id],3,'campaign','victory']);
  return rows.map(([path,title,why,points,scope='campaign',context='campaign'])=>({
-  url:'https://community.creative-assembly.com/total-war/total-war-warhammer/'+path,
+  url:path.startsWith('https://store.steampowered.com/app/')?path:'https://community.creative-assembly.com/total-war/total-war-warhammer/'+path,
   title:'Creative Assembly · '+title,scope,context,kind:scope==='race'?'Race · mécanique commune':'Campagne · règle officielle ciblée',points,
   why:why+(path===PATCH_906_PATH?'':' Vérifie les valeurs dans ta version.')
  }));
 }
 function officialNotes(l){
- const refs=campaignReferences(l).filter(r=>r.context!=='victory');
+ const refs=campaignReferences(l).filter(r=>r.context==='campaign');
  if(!refs.length)return '';
  return '<details class="fold"><summary>Règles de campagne · Creative Assembly</summary>'+refs.map(ref=>'<p>'+esc(ref.why)+' <a class="highlight" href="'+safeHref(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title.replace('Creative Assembly · ',''))+'</a></p>').join('')+'</details>';
 }
@@ -124,7 +180,7 @@ function evidence(l){
  if(l.sega)rows.push({url:SEGA,title:'SEGA — accès aux DLC',kind:'Campagne · officiel, disponibilité',scope:'campaign',points:5,why:'Confirme la présence du seigneur dans le guide de propriété du contenu. Ne valide pas une stratégie.'});
  if(l.source&&l.source!==l.campaignUrl)rows.push({url:l.source,title:'Référence complémentaire — '+l.name,kind:'Campagne · guide/données',scope:'campaign',points:12,why:'Source complémentaire ciblée. Le poids dépend de sa distinction avec le guide principal.'});
  if(SKILLREFS[l.id])rows.push({url:SKILLREFS[l.id].url,title:'Arbre de compétences — '+l.name,kind:'Campagne · données de compétences',scope:'campaign',points:10,why:'Vérifie certains intitulés et effets de compétences ; pas tout l’ordre des points.'});
- for(const v of relevantVideos(l))if(v.notes)rows.push({url:v.url,title:v.title,kind:(v.scope==='race'?'Race':'Campagne')+' · vidéo, extraits transcrits',scope:v.scope||'campaign',points:v.points||2,why:'Conseils contextualisés et horodatés. Contexte et version selon la fiche vidéo. Ne valide pas l’ensemble du guide.'});
+ for(const v of relevantVideos(l))if(v.notes?.length)rows.push({url:v.url,title:v.title,kind:(v.scope==='race'?'Race':'Campagne')+' · vidéo, extraits transcrits',scope:v.scope||'campaign',points:v.points||2,why:'Conseils contextualisés et horodatés. Contexte et version selon la fiche vidéo. Ne valide pas l’ensemble du guide.'});
  if(l.id==='bhashiva')rows.push({url:BHASHIVA_OFFICIAL,title:'Creative Assembly — présentation de Bhashiva (8.0)',kind:'Campagne · officiel, mécaniques',scope:'campaign',points:12,why:'Confirme les reliques du Tiger Court, les faveurs et limites de recrutement de Shang-Yang et les chaînes de constructions propres à la campagne.'});
  if(l.id==='nagash')rows.push({url:NAGASH_OFFICIAL,title:'Creative Assembly — présentation de Nagash',kind:'Campagne · officiel, mécaniques',scope:'campaign',points:12,why:'Confirme le fonctionnement distinct des nécropoles, des colonies secondaires et de l’énergie nécromantique.'});
  const skill=PROGRESSION[l.id]?.url||(RANK_FACTS[l.id]?'https://twdatabase.com/skill-planner/'+RANK_FACTS[l.id].slug:null);
@@ -166,7 +222,18 @@ const HIGH_ELF_NOTES={
 function highElfVideo(id){
  return {...HIGH_ELF_GUIDE,notes:HIGH_ELF_NOTES[id]};
 }
+// Métadonnées de sélection uniquement. Aucun point sans passage transcrit.
+function pendingGuide(id,title){
+ return {url:'https://www.youtube.com/watch?v='+id,title,status:'Piste à vérifier · transcription horodatée indisponible. Version annoncée par le créateur le cas échéant, mods non vérifiés. Hors score.'};
+}
 const VIDEO_CANDIDATES={
+ neferata:[pendingGuide('zoxDBZqBDXI','Tytan Prime Gaming — premier tour, septembre 2026'),pendingGuide('9JwyvfQzM5I','SHARKBITE — cinq premiers tours, septembre 2026')],
+ kroq:[pendingGuide('E9lU9r8Yy6Q','SusaVile TW — dix premiers tours, 8.0')],
+ malus:[pendingGuide('tdYtx120NCc','SusaVile TW — dix premiers tours, 8.0')],
+ wulfhart:[pendingGuide('M1AQowjtNIE','Tytan Prime Gaming — premier tour, 8.1.1')],
+ skulltaker:[pendingGuide('5UcER6L5OXQ','Tytan Prime Gaming — premier tour, août 2026')],
+ belegar:[pendingGuide('IpRy8PtmOX4','Tytan Prime Gaming — premier tour, Tides of Torment')],
+ dechala:[pendingGuide('JSYJ4pAgpe8','The Sour Pirate — vingt premiers tours, décembre 2025')],
  ...Object.fromEntries(Object.keys(HIGH_ELF_NOTES).map(id=>[id,[highElfVideo(id)]])),
  gelt:[{url:'https://www.youtube.com/watch?v=VMvh-I10edk',title:'SusaVile TW — les 10 premiers tours (8.0, juin 2026)',status:'Extraits de transcription automatique analysés ; patch 8.0.',points:2,notes:[[30,'army','L’auteur préfère une armée équilibrée ; une armée de personnages est une spécialisation ultérieure.'],[41,'province','Il attire l’attention sur le monument de niveau III lié à la maîtrise des sorts dans la première colonie conquise. Vérifie sa présence si tu restes en Cathay.'],[61,'army','Des ogres disponibles localement peuvent aider à poursuivre les unités ennemies ; ce recrutement dépend de la région.']]}],
  ikit:[{url:'https://www.youtube.com/watch?v=waofTKNNq88',title:'SusaVile TW — les 10 premiers tours (8.1, juillet 2026)',status:'Transcription automatique récupérée (41 min), passages analysés le 23/12/2026 ; difficulté légendaire/très difficile. Version antérieure.',points:3,notes:[[107,'army','Des esclaves et des rats des clans forment un écran peu coûteux ; les Jezzails et Ratlings ciblent de préférence les troupes sans boucliers.'],[169,'army','Le ralentissement des Ratlings donne davantage de temps aux autres tireurs pour infliger des dégâts avant le contact.'],[305,'province','Au palier II, le créateur privilégie la chaîne des équipes d’armes pour accéder aux lance-feu et aux Broyeurs à malepierre ; vérifie les déblocages du patch et les DLC.'],[1629,'army','Les Broyeurs peuvent immobiliser les cibles pour faciliter les tirs ; active leurs capacités au bon moment et attention aux dégâts amis.'],[269,'skills','Privilégie la Foudre de malepierre tôt : le créateur s’en sert régulièrement dans les premières batailles.'],[1981,'skills','L’ingénierie est intéressante si tu utilises des Broyeurs à malepierre ; sinon, les sorts restent une alternative.'],[2349,'province','Préserve un stock de nourriture : une montée en niveau accélérée par abandon de colonie n’est pas indispensable et peut fragiliser le commandement.']]}],
@@ -207,6 +274,8 @@ function documentationCoverage(l){
  const names=DB[l.race].units;
  const linked=names.filter(u=>RECRUIT_FACTS[l.race]?.rows[u.id]).length;
  const scope=PROGRESSION[l.id]?PROGRESSION[l.id].scope||'Parcours conseillé':RANK_FACTS[l.id]?'Rangs partiels':'À documenter';
- const videos=relevantVideos(l).filter(v=>v.notes);
- return '<div class="lesson"><strong>Couverture de la fiche</strong><p>Compétences · '+scope+'<br>Recrutement · '+linked+'/'+names.length+' entrées reliées à une chaîne de race'+(l.race==='vampires'?' · 4 autres par levée des morts (méthode de race)':'')+'<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
+ const videos=relevantVideos(l).filter(v=>v.notes?.length);
+ const refs=campaignReferences(l);
+ const basis=refs.some(r=>r.scope==='campaign')?'Source officielle ciblée · portée précisée ci-dessous':refs.length?'Mécanique officielle de race uniquement':'Référence officielle à compléter';
+ return '<div class="lesson"><strong>Couverture de la fiche</strong><p>'+basis+'<br>Compétences · '+scope+'<br>Recrutement · '+linked+'/'+names.length+' entrées reliées à une chaîne de race'+(l.race==='vampires'?' · 4 autres par levée des morts (méthode de race)':'')+'<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
 }

@@ -75,19 +75,39 @@ change({dataset:{control:'provinceRank'},value:'2'});
 check(state.provinceRank===2&&drawProvince(lord()).includes('Au niveau II, priorité'),'secondary rank selection works');
 for(const [id,p] of Object.entries(PROGRESSION)){check(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#','skill source');}
 for(const p of Object.values(HERO_PROGRESSION))check(safeHref(p.url)!=='#','hero source');
-for(const id of new Set([...Object.keys(CA_CAMPAIGNS),...Object.keys(SHORT_VICTORY)])){
+for(const id of new Set([...Object.keys(CA_CAMPAIGNS),...Object.keys(SHORT_VICTORY),...Object.keys(REWARD_CHARACTERS),...Object.keys(EXTRA_CA)])){
  check(LORDS.some(l=>l.id===id),'known campaign '+id);
  const l=LORDS.find(x=>x.id===id),refs=campaignReferences(l),ev=evidence(l);
- check(!!victoryNote(l)===!!SHORT_VICTORY[id],'short victory scope '+id);
- check(!officialNotes(l).includes(PATCH_905_PATH),'short victory separate '+id);
+ check(!!victoryNote(l)===!!(SHORT_VICTORY[id]||REWARD_CHARACTERS[id]),'short victory scope '+id);
+ if(SHORT_VICTORY[id]||REWARD_CHARACTERS[id])check(!officialNotes(l).includes(PATCH_905_PATH),'short victory separate '+id);
  if(l.race==='lizards')check(refs.some(r=>r.scope==='race'&&r.points===0),'shared mechanic '+id);
  check(new Set(refs.map(r=>r.url)).size===refs.length,'duplicate official article '+id);
  for(const ref of refs)check(safeHref(ref.url)!=='#'&&ev.rows.filter(r=>r.url===ref.url).length===1,'official reference '+id);
  check(ev.rows.filter(r=>r.url.includes('community.creative-assembly.com')).slice(1).every(r=>r.points<=4),'publisher cap '+id);
 }
+for(const l of LORDS){
+ const refs=campaignReferences(l);
+ check(refs.length>0,'missing official context '+l.id);
+ check(refs.every(x=>x.scope!=='race'||x.points===0),'shared reference scored '+l.id);
+ if(REWARD_CHARACTERS[l.id])check(victoryNote(l).includes('Personnage obtenu')&&!officialNotes(l).includes(REWARD_CHARACTERS[l.id]),'reward isolation '+l.id);
+}
+for(const [id,[rank,skill,why,choices]] of Object.entries(BUILD_SYNERGIES)){
+ const l=LORDS.find(x=>x.id===id);
+ check(synergyAdvice(l,null,rank-1).includes('À préparer')&&synergyAdvice(l,null,rank).includes('Option dès'),'skill threshold '+id);
+ check(!synergyAdvice(l,{}),'empty composition '+id);
+ for(const key of Object.keys(choices)){
+  check(!!RECRUIT_FACTS[l.race].rows[key]&&synergyAdvice(l,{[key]:1}).includes('9.0.4'),'unit and building '+id+' '+key);
+  check(!synergyAdvice(l,{[key]:0}),'excluded unit '+id+' '+key);
+ }
+}
+for(const id of ['zhatan','grimgor']){
+ const l=LORDS.find(x=>x.id===id);
+ check(documentationCoverage(l).includes('de race uniquement'),'scope visible '+id);
+}
+check(!RECRUIT_FACTS.chorfs.rows.lab.some(x=>x.startsWith('Workshop')),'no goblin labourers via Workshop');
 for(const l of LORDS)for(const v of relevantVideos(l)){
  check(safeHref(v.url)!=='#','video source');
- check(!!v.notes===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
+ check(!!v.notes?.length===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
  for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province','skills','strategy'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
 }
 for(const id of Object.keys(VIDEO_CANDIDATES))check(LORDS.some(l=>l.id===id),'known video lord '+id);

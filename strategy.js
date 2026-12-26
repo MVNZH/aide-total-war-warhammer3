@@ -248,8 +248,8 @@ function drawGeneralStrategy(){
  return '<section class="intro"><p class="kicker">Stratégie</p><h1>Académie</h1><p>Les principes communs à toutes les campagnes, avec leurs conditions et leurs limites.</p></section>'+buttons+(tab==='campaign'?campaign:tab==='battle'?terrain+formations:practice)+'<details class="evidence-detail spaced"><summary>Sources et méthode de la bibliothèque</summary><div class="evidence-body"><p class="note">Principes documentés et synthèses éditoriales. Les vidéos générales dont seuls le titre et les chapitres sont vérifiés restent des pistes à analyser, pas des transcriptions. Elles ne gonflent pas l’indice individuel des seigneurs.</p>'+Object.values(STRATEGY_SOURCES).map(s=>'<p><a href="'+safeHref(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.title)+'</a><br><span class="note">'+esc(s.status)+'</span></p>').join('')+'</div></details>';
 }
 function victoryNote(l){
- const ref=campaignReferences(l).find(r=>r.context==='victory');
- return ref?'<details class="fold"><summary>Après une victoire courte</summary><p>'+esc(ref.why)+'</p><a class="highlight" href="'+safeHref(ref.url)+'" target="_blank" rel="noopener noreferrer">Creative Assembly · 9.0.5</a></details>':'';
+ const ref=campaignReferences(l).find(r=>r.context==='victory'||r.context==='reward');
+ return ref?'<details class="fold"><summary>'+(ref.context==='reward'?'Personnage obtenu en récompense de victoire':'Après une victoire courte')+'</summary><p>'+esc(ref.why)+'</p><a class="highlight" href="'+safeHref(ref.url)+'" target="_blank" rel="noopener noreferrer">Creative Assembly · 9.0.5</a></details>':'';
 }
 function campaignPriority(l,turn,fronts,economy,readiness){
  const race=RACE_CAMPAIGN[l.race]||['Consolider les objectifs de ta faction.','Vérifie les mécaniques propres à ton seigneur avant de négocier ou de conquérir.'];

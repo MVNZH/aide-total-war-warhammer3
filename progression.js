@@ -654,6 +654,9 @@ const LOCAL_ROUTES={
 for(const [race,rows] of Object.entries(LOCAL_ROUTES)){
  for(const [id,label] of Object.entries(rows))RECRUIT_FACTS[race].rows[id]=[label];
 }
+// TW Database 9.0.4 · chaînes locales distinctes de l’avant-poste allié.
+RECRUIT_FACTS.chorfs.rows.lab.push('Foundations · 1');
+RECRUIT_FACTS.chorfs.rows.orc.push('Foundations · 1','Workshop · 1');
 const VESSEL_ROUTES={warriors:'Bunks · 1',longbeards:'Barracks · 3',q:'Billets · 2',thunder:'Arms Store · 1',flame:'Arms Store · 1',troll:'Arms Locker · 2',grudge:'Compact Forge · 1',cannon:'Streamlined Smelters · 2',organ:'Automated Foundry · 3',gyro:'Engineering Workbench · 1',slayer:'Hardened Hull · 2',giantSlayer:'Rune Inscribed Frame · 3'};
 function unitReference(l,id){
  const key=l.race+'/'+id;
@@ -789,4 +792,28 @@ function alternativeHint(l,id){
  const value=alternativeRoutes[l.race]?.[id];
  if(!value)return '';
  return value+(l.race==='warriors'&&!['war','knight','dragonOgre'].includes(id)?' Conditions exactes à vérifier.':'');
+}
+
+// Les conditions d’accès viennent des fiches TW Database 9.0.4.
+// Les arbitrages sont éditoriaux. Chaque clé désigne une unité du catalogue local.
+const BUILD_SYNERGIES={
+ grimgor:[12,'Best of Da Best → Black Orc Wrecking Ball','Améliore la charge et les dégâts perforants des Orques noirs de son armée. Attends d’en aligner plusieurs pour investir dans le second talent.',{black:'Black Orc Barracks III donne accès aux Orques noirs et à leur variante à armes lourdes. Garde des troupes moins coûteuses pour protéger leurs flancs.'}],
+ malakai:[12,'Inventor → Tinkerer','Inventor ouvre le recrutement des maîtres ingénieurs dans toutes les provinces. Tinkerer facilite le remplacement des pertes des machines et accélère le rechargement de l’artillerie.',{organ:'Foundry III débloque les canons-orgues. Réserve-leur des couloirs de tir face aux groupes qui approchent.',cannon:'Gunsmith’s Forge II débloque les canons. Garde-les pour les grandes cibles et les duels à distance.',grudge:'Siege Workshop I suffit pour les catapultes des rancunes. Conserve-les si le relief gêne le tir direct.'}],
+ throt:[12,'Remouldered → Master of the Mutated','Le premier choix augmente la vie de Throt. Le suivant protège notamment les Rats-ogres et les Stormfiends contre les tirs et améliore leur mêlée.',{rats:'Pits of the Packmasters II débloque les Rats-ogres. Laisse les Guerriers des clans fixer la cible avant de charger sur son flanc.'}],
+ kairos:[14,'Oracle of Eternity → Thaumaturgic Rejuvenation','La seconde compétence réduit de 25 % le délai de recharge de la barrière et améliore de 25 % sa vitesse de recharge pour l’armée. Décroche avant que la barrière ne tombe.',{pink:'Flicker of Potential II ouvre les Horreurs roses. Alterne deux lignes de tir pour laisser la barrière se reformer.'}],
+ teclis:[7,'Sublime Focus → Potential Energy','Sublime Focus réduit les risques de fiasco et augmente la capacité de réserve. Potential Energy augmente encore cette capacité. Si tu ne remplis jamais la réserve, diffère ce second choix.',{}],
+ imrik:[12,'Caledor Incumbent → Vaul’s Armaments','Privilégie cette branche si toute la ligne subit des dégâts. Elle renforce l’armure et la résistance aux sorts de l’armée. Minaithnir arrive au rang 14 indépendamment du recrutement des dragons.',{dragon:'Dragon Tower II ou Dragon Keep II selon la chaîne disponible pour le Dragon stellaire. Sa présence dans l’armée ne dépend pas du rang de la monture d’Imrik.'}],
+ astragoth:[12,'Basalt Body → Architect of Evil','Réduit le coût en armements des capacités de centaures-taureaux et l’entretien des Centaures-taureaux lacérateurs dans cette armée. À privilégier si tu les gardes.',{bull:'Monster Pens II pour les armes lourdes. Lava Fields I donne déjà la variante de base. Attends le deuxième palier si tu recherches précisément les armes lourdes.'}],
+ drazhoath:[12,'Towering Heights → We Are Legion','Towering Heights réduit localement les coûts de construction de 15 % et la durée d’un tour, avec un minimum d’un tour. We Are Legion réduit ensuite le coût en armements des capacités de la Garde infernale.',{fire:'Iron Level III pour les glaives de feu. Dégage leur axe de tir avant d’ajouter un autre régiment.',guard:'Ore Level II suffit pour la Garde infernale ordinaire. Ne monte au palier suivant que si tu vises une variante qui le demande.'}],
+ zhatan:[12,'Brutality of Zharr → Subjugator','Le premier bonus contre les grandes cibles concerne Zhatan. Subjugator augmente la main-d’œuvre et le butin après bataille. Prends-le si les mines manquent de bras et que tu combats souvent.',{fire:'Iron Level III débloque les glaives de feu. Protège les tireurs du débordement avec Zhatan si de grandes unités approchent.',guard:'Ore Level II débloque la Garde infernale. Son rôle est de retenir l’ennemi à distance des machines.'}],
+ grombrindal:[10,'Time of the Ancestors','Réduit de dix tours l’intervalle entre les événements Living Ancestor. Prends-le tôt si tu comptes profiter de plusieurs cycles.',{}]
+};
+function synergyAdvice(l,units,level){
+ const entry=BUILD_SYNERGIES[l.id];if(!entry)return '';
+ const [rank,skill,why,choices]=entry;
+ const id=units&&Object.keys(choices).find(key=>units[key]>0);
+ if(units&&!id)return '';
+ const title=units?'Recrutement · '+getUnit(l,id).name:(level<rank?'À préparer pour le rang ':'Option dès le rang ')+rank+' · '+skill;
+ const url=units?'https://twdatabase.com/buildings/'+RECRUIT_FACTS[l.race].slug:PROGRESSION[l.id].url;
+ return '<details class="fold"><summary>'+esc(title)+'</summary><p>'+esc(units?choices[id]:why)+'</p><p class="note">'+(units?'Chiffre romain = rang dans la chaîne. ':'Rang de la première compétence. Respecte les prérequis. ')+'<a class="highlight" href="'+safeHref(url)+'" target="_blank" rel="noopener noreferrer">TW Database · 9.0.4</a></p></details>';
 }
