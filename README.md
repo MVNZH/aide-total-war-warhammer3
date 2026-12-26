@@ -1,9 +1,9 @@
-# Forge & Front · v1.0
+# Forge & Front · v1.1
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Publication publique autorisée sur le projet Warhammer ; aucun changement d’hébergement ou de droits d’accès requis.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.1.
 
 ## Guide
 - 110 seigneurs, 25 races et 301 unités/personnages sélectionnés ; 10 plans personnalisés et 100 modèles de race à adapter.
@@ -75,3 +75,18 @@ Assistant Bataille : instructions à copier dans ChatGPT avec une capture d’é
 - Les sauvegardes restent locales au navigateur et au site. Pour reprendre une campagne créée sur un autre site, utiliser l’export puis l’import JSON dans Mes parties.
 
 Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node audit-check.cjs`, `node guide-check.cjs`, `node learning-check.cjs` et `node strategy-check.cjs`.
+
+## Brouillon documentaire — 26/12/2026
+- Une vidéo supplémentaire, Colonel Damneders, *High Elves Campaign Guide 2026* (13/02/2026). Sept passages propres à Tyrion, Teclis, Alarielle, Alith Anar, Eltharion, Imrik et Aislinn. Le guide partagé entre sept campagnes compte comme une seule vidéo. Aucun bonus attribué aux autres seigneurs par simple appartenance à la race.
+- Recoupement officiel pour les actions d’alliance de Tyrion, le choix de départ de Teclis et l’économie des navires-dragons d’Aislinn : [notes de la 7.0](https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/84-total-war-warhammer-iii-patch-7-0-introducing-the-free-content-and-the-masque) et [présentation officielle d’Aislinn](https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/81-tides-of-torment-meet-aislinn). Les fiches de campagne existantes permettent un recoupement général des quatre autres mécaniques, sans validation indépendante des choix tactiques. Le patch exact, la difficulté et les mods éventuels de la vidéo restent non confirmés.
+- Total local attendu : 14 seigneurs documentés spécifiquement, 6 autres couverts par le guide Nains, 10 vidéos uniques exploitées, 96 seigneurs restant sans extrait individuel.
+
+## Version 1.1 du 26 décembre 2026
+
+- Le stockage local conserve le format v1. Chaque import crée de nouvelles copies. Identifiant actif par onglet, verrou Web Locks si disponible, détection des révisions périmées, copie brute avant remplacement des données illisibles. Sans Web Locks, deux écritures simultanées restent possibles. Exporter régulièrement.
+- Les adresses mémorisent la rubrique et le seigneur, sans y exposer la campagne. Les données privées restent locales.
+- Onze parcours de compétences conseillés, dont les six seigneurs de l’Empire. Pour 98 autres seigneurs, relevés partiels de compétences et montures. Les Glottkin restent à documenter. Une sélection de compétences rouges est rapprochée du nom anglais des unités du catalogue pour 53 seigneurs. Les prérequis, conflits et rangs ne sont pas exhaustifs.
+- Les données TW Database 9.0.4 renvoient à /skill-planner/{slug}, /buildings/{race} et /units/{slug} sur https://twdatabase.com. Les liens figurent dans les fiches. Le rang dans une chaîne et le niveau de la colonie sont différents. 243 liens de recrutement sur 303 entrées. Les variantes spéciales et DLC demandent une vérification en jeu. La compatibilité avec 9.0.6 n’est pas établie.
+- Vérification Empire par fiches d’unités (suffixes de /units/) : huntsmen, flagellants, handgunners, halberdiers, crossbowmen, greatswords, empire-knights, reiksguard, demigryph-knights-halberds, great-cannons, helstorm-rocket-battery et steam-tank. Les niveaux de colonie proposés sont des repères éditoriaux. Les deux nouvelles unités sont filtrées par prudence en mode sans DLC.
+- 44 ensembles de compositions. Les changements éditoriaux s’appuient sur les spécialités déjà décrites, le catalogue et les arbres, sans prétendre à une validation en jeu. Les 10 vidéos du brouillon précédent sont conservées.
+- Tests Node : node audit-check.cjs, node guide-check.cjs, node learning-check.cjs, node strategy-check.cjs, node regression-check.cjs. Les scénarios de stockage utilisent des objets simulés. Reste à contrôler la concurrence réelle, Safari, les fenêtres étroites et les temps de chargement.

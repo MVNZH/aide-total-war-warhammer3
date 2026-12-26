@@ -7,55 +7,121 @@ function snapshot(){const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,ch
 function normalizeCampaign(x){
  if(!isRecord(x)||!saveName(own(x,'name'))||!isRecord(own(x,'data'))||!LORDS.some(l=>l.id===own(x.data,'lordId')))return null;
  const raw=JSON.stringify(x.data);if(raw.length>200000)return null;
- return {name:saveName(x.name),data:sanitizeSaved(raw),updated:int(own(x,'updated'),0,8640000000000000,0)};
+ return {id:typeof x.id==='string'&&/^[a-z0-9-]{1,80}$/i.test(x.id)?x.id:newId(),name:saveName(x.name),data:sanitizeSaved(raw),updated:int(own(x,'updated'),0,8640000000000000,0)};
 }
 function readCampaigns(raw){
  if(typeof raw!=='string'||raw.length>MAX_SAVE_BYTES)throw Error('Fichier trop volumineux ou invalide.');
  const obj=JSON.parse(raw);
  if(!isRecord(obj)||obj.format!=='forge-front-campaigns'||obj.version!==1||!Array.isArray(obj.campaigns)||obj.campaigns.length>MAX_SAVES)throw Error('Format de sauvegarde non reconnu.');
- const result=obj.campaigns.map(normalizeCampaign);
+ const seen=new Set();
+ const result=obj.campaigns.map((x,i)=>{
+  const c=normalizeCampaign(x);if(!c)return null;
+  if(!x.id)c.id='legacy-'+i+'-'+c.updated;
+  if(seen.has(c.id))throw Error('Identifiants en double.');
+  seen.add(c.id);return c;
+ });
  if(result.some(x=>!x))throw Error('Une campagne est invalide : aucun import effectué.');
  return result;
 }
 function encodeCampaigns(items){return JSON.stringify({format:'forge-front-campaigns',version:1,campaigns:items})}
 let campaigns=[];let campaignStorageAvailable=true;
-function initCampaigns(){try{const raw=localStorage.getItem(SAVES_KEY);if(raw!==null)campaigns=readCampaigns(raw)}catch{campaignStorageAvailable=false}}
+const SESSION_KEY=SAVES_KEY+'-active',BACKUP_KEY=SAVES_KEY+'-recovery';
+function newId(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)}
+function activeItem(){return campaigns.find(x=>x.id===activeSave)}
+function activate(id){activeSave=id;try{if(id)sessionStorage.setItem(SESSION_KEY,id);else sessionStorage.removeItem(SESSION_KEY)}catch{}}
+function readLocal(){
+ const raw=localStorage.getItem(SAVES_KEY);
+ return raw===null?[]:readCampaigns(raw);
+}
+function initCampaigns(){
+ try{campaigns=readLocal()}catch{campaignStorageAvailable=false;return}
+ try{activate(sessionStorage.getItem(SESSION_KEY));if(activeItem())Object.assign(state,activeItem().data);else activate(null)}catch{}
+}
 function storeCampaigns(items){
  if(items.length>MAX_SAVES)throw Error('Limite de 50 campagnes atteinte.');
  const raw=encodeCampaigns(items);if(raw.length>MAX_SAVE_BYTES)throw Error('Limite de stockage atteinte.');
  localStorage.setItem(SAVES_KEY,raw);campaigns=items;campaignStorageAvailable=true;
 }
+function transaction(work){
+ const run=()=>{
+  const raw=localStorage.getItem(SAVES_KEY);
+  let list=[];
+  if(raw!==null)try{list=readCampaigns(raw)}catch{
+   campaignStorageAvailable=false;
+   const old=localStorage.getItem(BACKUP_KEY);
+   if(old!==null&&old!==raw)throw Error('Sauvegarde illisible. Télécharge les deux originaux avant de continuer.');
+   localStorage.setItem(BACKUP_KEY,raw);
+  }
+  work(list);
+ };
+ return globalThis.navigator?.locks?.request? navigator.locks.request(SAVES_KEY,run):run();
+}
 function saveCurrent(name){
  const n=saveName(name);if(!n)throw Error('Donne un nom à ta campagne.');
- const item={name:n,data:snapshot(),updated:Date.now()};
- storeCampaigns([...campaigns,item]);activeSave=campaigns.length-1;
+ const item={id:newId(),name:n,data:snapshot(),updated:Date.now()};
+ return transaction(list=>{storeCampaigns([...list,item]);activate(item.id)});
+}
+function pauseSaving(){
+ activate(null);saveNotice='Campagne modifiée ou supprimée ailleurs. Enregistre une copie ou reprends la version récente.';
 }
 function autosaveCampaign(){
- if(activeSave===null||!campaigns[activeSave])return;
- try{const items=campaigns.slice();items[activeSave]={...items[activeSave],data:snapshot(),updated:Date.now()};storeCampaigns(items)}catch{saveNotice='Échec de la sauvegarde automatique : exporte tes campagnes.'}
+ const id=activeSave;if(!id)return;
+ const data=snapshot();
+ function fail(){saveNotice='Échec de la sauvegarde automatique. Crée une copie ou exporte tes campagnes.';activate(null);refreshStatus()}
+ try{return transaction(list=>{
+  if(id!==activeSave)return;
+  const item=list.find(x=>x.id===id);
+  if(!item||item.updated!==activeItem()?.updated||item.data.lordId!==data.lordId){campaigns=list;pauseSaving();refreshStatus();return}
+  item.data=data;item.updated=Math.max(Date.now(),item.updated+1);storeCampaigns(list);
+ })?.catch(fail)}catch{fail()}
+}
+function saveStatus(){return activeItem()?'Campagne · '+activeItem().name+' · sauvegarde automatique':saveNotice||'Guide libre · aucune campagne active'}
+function refreshStatus(){const node=document.querySelector('#save-status');if(node)node.textContent=saveStatus()}
+window.addEventListener?.('storage',e=>{
+ if(e.key!==SAVES_KEY&&e.key!==null)return;
+ try{
+  const list=readLocal();
+  if(activeSave&&list.find(x=>x.id===activeSave)?.updated!==activeItem()?.updated)pauseSaving();
+  campaigns=list;campaignStorageAvailable=true;
+ }catch{campaignStorageAvailable=false;activate(null);saveNotice='Stockage illisible. Consulte Mes parties.'}
+ if(state.view==='saves'){const name=$('#save-name')?.value;render();if(name)$('#save-name').value=name}
+ refreshStatus();
+});
+function recoveryButtons(){
+ try{return [[BACKUP_KEY,'Copie de secours'],[SAVES_KEY,'Original illisible']].map(([key,title])=>
+ (key===BACKUP_KEY||!campaignStorageAvailable)&&localStorage.getItem(key)!==null?'<button class="secondary" data-action="campaign-recover" data-kind="'+(key===BACKUP_KEY?'backup':'raw')+'">Télécharger · '+title+'</button>':'').join('')}catch{return ''}
 }
 function restoreCampaign(i){
  if(!Number.isInteger(i)||!campaigns[i])return;
  const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{view:'guide',tab:'home',spellLore:'',skillChar:'lord',editor:false,role:'all',onlyAvailable:false});
- activeSave=i;persist();
+ activate(campaigns[i].id);saveNotice="";
 }
 function drawSaves(){
  return '<section class="intro"><h1>Mes campagnes</h1><p>Retrouve tes parties sur ce navigateur ou transfère-les sur un autre appareil avec un fichier JSON.</p></section>'+
- '<div class="box"><h2>Enregistrer la partie actuelle</h2><p class="small-text spaced">'+esc(lord().name)+' · Tour '+state.turn+'</p><div class="field spaced"><label for="save-name">Nom de campagne</label><input id="save-name" maxlength="80" placeholder="Ma campagne '+esc(lord().name)+'"></div><div class="row-actions"><button class="secondary" data-action="campaign-save">Enregistrer une nouvelle copie</button></div><p class="note">'+(activeSave!==null&&campaigns[activeSave]?'Sauvegarde automatique : '+esc(campaigns[activeSave].name):'Aucune campagne active. Les copies restent indépendantes.')+'</p></div>'+
+ '<div class="box"><h2>Enregistrer la partie actuelle</h2><p class="small-text spaced">'+esc(lord().name)+' · Tour '+state.turn+'</p><div class="field spaced"><label for="save-name">Nom de campagne</label><input id="save-name" maxlength="80" placeholder="Ma campagne '+esc(lord().name)+'"></div><div class="row-actions"><button class="secondary" data-action="campaign-save">Enregistrer une nouvelle copie</button></div><p class="note">'+(activeSave!==null&&activeItem()?'Sauvegarde automatique : '+esc(activeItem().name):'Aucune campagne active. Les copies restent indépendantes.')+'</p></div>'+
  '<div class="section-title"><h2>Campagnes enregistrées</h2><small>'+campaigns.length+'/'+MAX_SAVES+'</small></div>'+
- (campaigns.length?'<div class="grid">'+campaigns.map((c,i)=>'<div class="box"><h3>'+esc(c.name)+'</h3><p class="small-text">'+esc(LORDS.find(l=>l.id===c.data.lordId)?.name)+' · Tour '+c.data.turn+'</p><p class="note">'+(i===activeSave?'Campagne active · ':'')+esc(new Date(c.updated).toLocaleDateString('fr-FR'))+'</p><div class="row-actions"><button class="secondary" data-action="campaign-open" data-index="'+i+'">Reprendre</button><button class="plain" data-action="campaign-remove" data-index="'+i+'">Supprimer</button></div></div>').join('')+'</div>':'<p class="empty">Aucune campagne enregistrée.</p>')+
- '<div class="box spaced"><h2>Sauvegarde portable</h2><div class="row-actions"><button class="secondary" data-action="campaign-export" '+(!campaigns.length?'disabled':'')+'>Exporter mes campagnes</button></div><div class="field spaced"><label for="campaign-import">Importer un fichier JSON (ajoute des copies)</label><input type="file" id="campaign-import" accept=".json,application/json"></div><p class="note">Aucun compte, aucune transmission. Attention : effacer les données du site ou utiliser un autre navigateur efface ou sépare les sauvegardes. Exporte régulièrement tes campagnes.</p><p role="status" class="note">'+esc(saveNotice||(!campaignStorageAvailable?'Stockage indisponible ou illisible.':'') )+'</p></div>';
+ (campaigns.length?'<div class="grid">'+campaigns.map((c,i)=>'<div class="box"><h3>'+esc(c.name)+'</h3><p class="small-text">'+esc(LORDS.find(l=>l.id===c.data.lordId)?.name)+' · Tour '+c.data.turn+'</p><p class="note">'+(c.id===activeSave?'Campagne active · ':'')+esc(new Date(c.updated).toLocaleDateString('fr-FR'))+'</p><div class="row-actions"><button class="secondary" data-action="campaign-open" data-id="'+c.id+'">Reprendre</button><button class="plain" data-action="campaign-remove" data-id="'+c.id+'">Supprimer</button></div></div>').join('')+'</div>':'<p class="empty">Aucune campagne enregistrée.</p>')+
+ '<div class="box spaced"><h2>Sauvegarde portable</h2><div class="row-actions"><button class="secondary" data-action="campaign-export" '+(!campaigns.length?'disabled':'')+'>Exporter mes campagnes</button></div><div class="field spaced"><label for="campaign-import">Importer un fichier JSON (ajoute des copies)</label><input type="file" id="campaign-import" accept=".json,application/json"></div><p class="note">Aucun compte, aucune transmission. Attention : effacer les données du site ou utiliser un autre navigateur efface ou sépare les sauvegardes. Exporte régulièrement tes campagnes.</p>'+recoveryButtons()+'<p role="status"  class="note">'+esc(saveNotice||(!campaignStorageAvailable?'Stockage indisponible ou illisible.':'') )+'</p></div>';
 }
 async function handleCampaignAction(b){
  const act=b.dataset.action;if(!act?.startsWith('campaign-'))return false;
  try{
-  if(act==='campaign-save'){saveCurrent($('#save-name').value);saveNotice='Campagne enregistrée.'}
-  if(act==='campaign-open'){restoreCampaign(Number(b.dataset.index));scrollTop()}
+  if(act==='campaign-save'){await saveCurrent($('#save-name').value);saveNotice='Campagne enregistrée.'}
+  if(act==='campaign-open'){restoreCampaign(campaigns.findIndex(c=>c.id===b.dataset.id));scrollTop()}
   if(act==='campaign-remove'){
-   const i=Number(b.dataset.index);if(!Number.isInteger(i)||!campaigns[i])return true;
+   const i=campaigns.findIndex(c=>c.id===b.dataset.id);if(!Number.isInteger(i)||!campaigns[i])return true;
    if(!window.confirm('Supprimer cette sauvegarde locale ?'))return true;
-   storeCampaigns(campaigns.filter((_,idx)=>idx!==i));if(activeSave===i)activeSave=null;else if(activeSave!==null&&activeSave>i)activeSave--;
+   const item=campaigns[i];
+   await transaction(list=>{
+    if(list.find(c=>c.id===item.id)?.updated!==item.updated)throw Error('La campagne a changé. Vérifie-la avant suppression.');
+    storeCampaigns(list.filter(c=>c.id!==item.id));if(activeSave===item.id)activate(null);
+   });
    saveNotice='Sauvegarde supprimée.';
+  }
+  if(act==='campaign-recover'){
+   const raw=localStorage.getItem(b.dataset.kind==='backup'?BACKUP_KEY:SAVES_KEY);
+   if(raw===null)return true;
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'text/plain'}));a.download='forge-front-recuperation.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
   if(act==='campaign-export'){
    const url=URL.createObjectURL(new Blob([encodeCampaigns(campaigns)],{type:'application/json'}));
@@ -67,7 +133,7 @@ async function handleCampaignAction(b){
 async function importCampaignFile(el){
  try{
   const f=el.files?.[0];if(!f)return;if(f.size>MAX_SAVE_BYTES)throw Error('Fichier trop volumineux.');
-  const items=readCampaigns(await f.text());storeCampaigns([...campaigns,...items]);saveNotice=items.length+' campagne(s) importée(s), sans écrasement.';
+  const items=readCampaigns(await f.text()).map(c=>({...c,id:newId()}));await transaction(list=>storeCampaigns([...list,...items]));saveNotice=items.length+' campagne(s) importée(s), sans écrasement.';
  }catch(e){saveNotice='Import refusé : '+String(e.message).slice(0,150)}
  render();
 }

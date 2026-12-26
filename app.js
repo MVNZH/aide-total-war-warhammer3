@@ -50,13 +50,13 @@ function field(name,label,html,extra=''){return '<div class="field '+extra+'"><l
 function select(name,list,value){return '<select id="'+name+'" data-control="'+name+'">'+options(list,value)+'</select>'}
 function scrollTop(){window.scrollTo({top:0,behavior:'instant'})}
 function go(view,top=true){state.view=view;render();if(top)scrollTop()}
-function chooseLord(id){if(!LORDS.some(l=>l.id===id))return;if(activeSave!==null){const fresh=sanitizeSaved(JSON.stringify({lordId:id,level:state.level,turn:1}));Object.assign(state,fresh)}activeSave=null;state.provinceRole='capital';state.provinceRank='auto';Object.assign(state,{strategyArmy:'auto',strategyTerrain:'unknown',strategyEnemyFocus:'auto',formationChoice:'auto',strategyFronts:'unknown',strategyEconomy:'unknown',strategyReadiness:'unknown',spellLore:''});state.lordId=id;state.view='guide';state.tab='home';showCampaignContext=false;state.enemy='balanced';state.skillChar='lord';state.role='all';state.onlyAvailable=false;state.editor=false;persist();render();scrollTop()}
+function chooseLord(id){if(!LORDS.some(l=>l.id===id))return;if(activeSave||state.lordId!==id)resetLord(id);activate(null);state.provinceRole='capital';state.provinceRank='auto';Object.assign(state,{strategyArmy:'auto',strategyTerrain:'unknown',strategyEnemyFocus:'auto',formationChoice:'auto',strategyFronts:'unknown',strategyEconomy:'unknown',strategyReadiness:'unknown',spellLore:''});state.lordId=id;state.view='guide';state.tab='home';showCampaignContext=false;state.enemy='balanced';state.skillChar='lord';state.role='all';state.onlyAvailable=false;state.editor=false;persist();render();scrollTop()}
 function setTab(tab){if(!TAB.some(t=>t[0]===tab))return;state.tab=tab;render()}
 let extraFilters=false,showCampaignContext=false;
 function crest(l){return '<span aria-hidden="true" class="heraldry crest-'+l.race+'"></span>'}
 function drawChooser(){
  const target={beginner:1,intermediate:2,advanced:3}[state.level]||1;
- const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr');
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'\s–-]+/g,'').toLocaleLowerCase('fr');
  const q=norm(state.search.trim());
  let list=LORDS.filter(l=>(!q||norm(l.name+' '+l.faction+' '+getRace(l).name+' '+getRace(l).style+' '+l.desc).includes(q))&&(state.diff==='all'||l.difficulty===Number(state.diff))&&(state.race==='all'||l.race===state.race));
  const score=l=>Math.abs(l.difficulty-target)*10-l.fun;
@@ -105,9 +105,9 @@ function drawEditor(l,r){
  return '<div class="box spaced" id="army-editor"><div class="box-head"><h2>Ton armée actuelle</h2><span class="count">'+(n+1)+'/20</span></div><p class="small-text">Renseigne les unités déjà recrutées pour comparer les priorités.</p><div class="row-actions"><button class="secondary" data-action="load-rec">Partir de la recommandation</button><button class="plain" data-action="clear-army">Vider</button></div><div class="editor spaced">'+(a.length?a.map(u=>'<div class="editrow"><span class="unit-title">'+esc(u.name)+'<small>'+ROLE[u.role].label+'</small></span><button data-edit="'+u.id+'" data-delta="-1" '+(!(v[u.id]>0)?'disabled':'')+' aria-label="Retirer '+esc(u.name)+'">−</button><span class="num">'+(v[u.id]||0)+'</span><button data-edit="'+u.id+'" data-delta="1" '+((n>=19||!okIds.has(u.id)||(['kroak','isabella'].includes(u.id)&&v[u.id]))?'disabled':'')+' aria-label="Ajouter '+esc(u.name)+'">+</button></div>').join(''):'<p class="muted">Aucune unité disponible à ce niveau.</p>')+'</div><div class="section-title"><h2>Priorités de recrutement</h2></div>'+(diff.length?'<div class="changes">'+diff.map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id)?.name||x.id)+'</span>').join('')+'</div>':'<p class="small-text">Ta composition correspond au plan.</p>')+'<p class="note spaced">Sauvegardé sur ce navigateur.</p></div>'
 }
 function drawArmy(l){
- const r=rec(),u=r.units,n=sum(u)+1,enemy=OPPONENTS[state.enemy],adjust=r.adjustments,blockedWarning=r.unfilled.length?'Le roster sélectionné ne permet pas de compléter cette armée à ce niveau. Ajuste le niveau de recrutement ou les disponibilités ; le jeu peut proposer d’autres unités.':'';
+ const r=rec(),u=r.units,n=sum(u)+1,enemy=OPPONENTS[state.enemy],blockedWarning=r.unfilled.length?'Le roster sélectionné ne permet pas de compléter cette armée à ce niveau. Ajuste le niveau de recrutement ou les disponibilités ; le jeu peut proposer d’autres unités.':'';
  return '<button class="jump-map secondary" data-action="jump-map">Voir le placement en bataille</button><details class="lesson rationale"><summary>Pourquoi cette armée ?</summary><p>'+esc(l.tip)+' '+esc(enemy.why)+(r.learning.length?' Pour ton niveau, un sorcier de soutien suffit ici : moins de magie à gérer, davantage de troupes faciles à utiliser.':'')+'</p></details>'+ (blockedWarning?'<div class="warning">'+blockedWarning+'</div>':'')+
- '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>Composition conseillée</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+armyProfile(l,u,'Composition conseillée')+(adjust.length?'<p class="note spaced">Adaptation : '+adjust.map(x=>esc(getUnit(l,x.from).name)+' remplacé par '+esc(getUnit(l,x.to).name)).join(' ; ')+'.</p>':'')+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
+ '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>Composition conseillée</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+armyProfile(l,u,'Composition conseillée')+matchupAdvice(l,r,enemy)+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
  '<div class="box future"><div class="box-head"><h2>Prochaine évolution</h2></div>'+future(l,u,r)+'</div></div><div class="stack">'+formation(l,u)+'</div></div>'+(state.editor?drawEditor(l,r):'')+videoAdvice(l,'army')
 }
 function drawTiers(l){
@@ -128,20 +128,20 @@ function drawSkills(l){
 }
 function drawProvince(l){
  const r=getRace(l),t=tier(),recruits=Object.entries(rec().units).filter(([id])=>getUnit(l,id).tier===t).map(([id])=>getUnit(l,id).name);
- return drawProvinceProgression(l)+videoAdvice(l,'province')+'<details class="evidence-detail spaced"><summary>Technologies et recrutement</summary><div class="evidence-body"><h3>Technologies à privilégier</h3><ol class="steps">'+r.tech.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ol>'+(recruits.length?'<h3 class="spaced">Recrutement à ce palier</h3><p>'+esc(recruits.join(' · '))+'</p>':'')+'</div></details>';
+ return drawProvinceProgression(l)+recruitmentList(l)+videoAdvice(l,'province')+'<details class="evidence-detail spaced"><summary>Technologies et recrutement</summary><div class="evidence-body"><h3>Technologies à privilégier</h3><ol class="steps">'+r.tech.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ol>'+(recruits.length?'<h3 class="spaced">Recrutement à ce palier</h3><p>'+esc(recruits.join(' · '))+'</p>':'')+'</div></details>';
 }
-function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:drawContextStrategy,tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return context(l)+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
+function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:l=>drawContextStrategy(l)+videoAdvice(l,'strategy'),tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return '<p id="save-status" class="note" role="status">'+esc(saveStatus())+'</p>'+context(l)+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
 function drawSources(){
  const coverage=videoCoverage();
  const raceCounts=Object.entries(DB).map(([id,r])=>{const ls=LORDS.filter(l=>l.race===id),es=ls.map(evidence);return '<div class="race-source"><strong>'+esc(r.name)+'</strong><span>'+ls.length+' seigneur(s) · '+Math.min(...es.map(e=>e.rows.length))+'–'+Math.max(...es.map(e=>e.rows.length))+' références / campagne</span><a href="https://wh3.ninja/races/'+esc(r.slug)+'" target="_blank" rel="noopener noreferrer">Roster</a></div>'}).join('');
- return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · patch 9.0.6 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. '+LORDS.filter(l=>!l.template).length+' guides personnalisés, '+LORDS.filter(l=>l.template).length+' modèles éditoriaux de race avec contexte propre au seigneur. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Couverture vidéo</h3><p class="muted">'+coverage.direct+' / '+LORDS.length+' seigneurs bénéficient d’extraits transcrits ciblés ; '+coverage.shared+' autres profitent de guides de race. '+coverage.videos+' vidéos analysées. '+coverage.remaining+' seigneurs restent à documenter individuellement, dont '+coverage.candidates+' avec des vidéos repérées mais non analysées. Dernier lot : '+VIDEO_RESEARCH_DATE+'.</p><p class="note">Les avis vidéo enrichissent les guides ; seuls les passages effectivement consultés et résumés sont pris en compte. Les notes ne reproduisent pas les transcriptions intégrales.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
+ return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · v1.1 · référence 9.0.6 · arbres et bâtiments 9.0.4 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. '+LORDS.filter(l=>!l.template).length+' guides personnalisés, '+LORDS.filter(l=>l.template).length+' modèles éditoriaux de race avec contexte propre au seigneur. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Couverture vidéo</h3><p class="muted">'+coverage.direct+' / '+LORDS.length+' seigneurs bénéficient d’extraits transcrits ciblés ; '+coverage.shared+' autres profitent de guides de race. '+coverage.videos+' vidéos analysées. '+coverage.remaining+' seigneurs restent à documenter individuellement, dont '+coverage.candidates+' avec des vidéos repérées mais non analysées. Dernier lot : '+VIDEO_RESEARCH_DATE+'.</p><p class="note">Les avis vidéo enrichissent les guides ; seuls les passages effectivement consultés et résumés sont pris en compte. Les notes ne reproduisent pas les transcriptions intégrales.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
 }
-function render(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawGeneralStrategy():drawGuide()}
+function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawGeneralStrategy():drawGuide()}
 function change(el){const key=el.dataset.control;if(key){
  if(key==='magicUser'&&magicChoices(lord()).some(x=>x.id===el.value)){state.skillChar=el.value;state.spellLore=''}
  else if(['onlyAvailable','noDlc'].includes(key))state[key]=el.checked;
- else if(key==='turn')state.turn=clamp(el.value,1,999);
- else if(key==='skillLevel')state.skillLevel=clamp(el.value,1,50);
+ else if(key==='turn')state.turn=Math.round(clamp(el.value,1,999));
+ else if(key==='skillLevel')state.skillLevel=Math.round(clamp(el.value,1,50));
  else if(key==='provinceRole'&&PROVINCE_ROLES.some(([id])=>id===el.value)){state.provinceRole=el.value;state.provinceRank=cleanProvinceRank(state.provinceRank,state.provinceRole)}
  else if(key==='provinceRank'&&['auto','1','2','3','4','5'].includes(el.value))state.provinceRank=cleanProvinceRank(el.value==='auto'?'auto':Number(el.value),state.provinceRole);
  else if(key==='level'&&['beginner','intermediate','advanced'].includes(el.value))state[key]=el.value;
@@ -194,4 +194,50 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(act==='clear-army'){state.custom[lord().id]={};state.formationChoice='auto';persist();render();return}
  if(act==='copy'){const l=lord(),r=rec(),message=l.name+' · Tour '+state.turn+'\n1 × '+l.name+'\n'+Object.entries(r.units).map(([id,n])=>n+' × '+getUnit(l,id).name).join('\n');try{await navigator.clipboard.writeText(message);$('#copy-status').textContent='Composition copiée.'}catch{const t=document.createElement('textarea');t.value=message;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();$('#copy-status').textContent=ok?'Composition copiée.':'Copie indisponible.'}}
 });
-initCampaigns();render();
+
+
+function route(){
+ if(state.view==='guide')return '#guide/'+lord().id+'/'+state.tab;
+ if(state.view==='strategy')return '#academie/'+state.strategySection;
+ return ({choose:'#campagnes',saves:'#parties',sources:'#sources'})[state.view];
+}
+function followRoute(){
+ const [page,id,tab,extra]=location.hash.slice(1).split('/');
+ state.view='choose';
+ if(!id&&['parties','sources'].includes(page))state.view=page==='parties'?'saves':'sources';
+ if(page==='academie'&&!tab&&GENERAL_STRATEGY_SECTIONS.some(([k])=>k===id)){
+  state.strategySection=id;state.view='strategy';
+ }
+ const l=LORDS.find(x=>x.id===id);
+ if(page==='guide'&&l&&!extra&&guideSections(l).some(([k])=>k===tab)){
+  if(id!==state.lordId){activate(null);resetLord(id)}
+  state.view='guide';state.tab=tab;
+  if(tab==='magic'&&!magicChoices(l).some(x=>x.id===state.skillChar))state.skillChar=magicChoices(l)[0]?.id||'lord';
+ }
+ if(location.hash!==route())history.replaceState(null,'',route());
+ render();scrollTop();
+}
+function resetLord(id){
+ Object.assign(state,sanitizeSaved(JSON.stringify({lordId:id,level:state.level,noDlc:state.noDlc,excluded:state.excluded,custom:activeSave?{}:state.custom,turn:1})),{skillChar:'lord',spellLore:'',editor:false,role:'all',onlyAvailable:false});
+ saveNotice='';showCampaignContext=false;
+}
+let lastScreen='';
+function render(){
+ const path=route(),same=path===lastScreen;
+ if(typeof history!=='undefined'&&location.hash!==path)history.pushState(null,'',path);
+ const details=()=>Array.from(document.querySelectorAll('#app details'));
+ const label=d=>d.querySelector('summary')?.textContent;
+ const expanded=new Set(same?details().filter(d=>d.open).map(label):[]);
+ const focus=same&&document.activeElement;
+ lastScreen=path;
+ paint();
+ if(expanded.size)for(const d of details())if(expanded.has(label(d)))d.open=true;
+ if(focus?.id)document.getElementById(focus.id)?.focus({preventScroll:true});
+ else if(focus?.dataset)for(const k of ['unit','tab','edit','action','char']){
+  if(!focus.dataset[k])continue;
+  const replacement=Array.from(document.querySelectorAll('[data-'+k+']')).find(b=>b.dataset[k]===focus.dataset[k]&&b.dataset.delta===focus.dataset.delta);
+  replacement?.focus({preventScroll:true});break;
+ }
+}
+initCampaigns();
+if(typeof history!=='undefined'){window.addEventListener('hashchange',followRoute);followRoute()}else render();

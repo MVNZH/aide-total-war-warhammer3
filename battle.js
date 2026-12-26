@@ -9,7 +9,7 @@ function battleText(x,max,required=true){
 }
 function parseBattle(raw){
  if(typeof raw!=='string'||raw.length>50000)throw Error('JSON trop volumineux (50 000 caractères maximum).');
- const x=JSON.parse(raw.trim());if(!isRecord(x)||own(x,'version')!==1)throw Error('Version de format non reconnue.');
+ let x;try{x=JSON.parse(raw.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i,'$1'))}catch{throw Error('Copie le bloc JSON complet, de la première accolade à la dernière.')}if(!isRecord(x)||own(x,'version')!==1)throw Error('Version de format non reconnue.');
  const groups=own(x,'units');
  if(!Array.isArray(groups)||!groups.length||groups.length>40)throw Error('La liste des unités doit contenir 1 à 40 groupes.');
  const units=groups.map(u=>{

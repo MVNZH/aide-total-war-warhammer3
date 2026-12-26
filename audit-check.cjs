@@ -35,10 +35,10 @@ state.turn=18;saveCurrent('Gelt test');state.turn=31;autosaveCampaign();
 check(campaigns[0].data.turn===31,'automatic save');
 activeSave=null;state.turn=9;saveCurrent('Deuxième partie');
 check(campaigns[0].data.turn===31&&campaigns[1].data.turn===9,'isolated slots');
-restoreCampaign(0);check(state.turn===31&&activeSave===0,'restore slot');
+restoreCampaign(0);check(state.turn===31&&activeSave===campaigns[0].id,'restore slot');
 const exported=readCampaigns(encodeCampaigns(campaigns));
 check(exported.length===2&&exported[1].data.turn===9,'export/import roundtrip');
-storeCampaigns([...campaigns,...exported]);check(campaigns.length===4,'import appends');
+storeCampaigns([...campaigns,...exported.map(c=>({...c,id:newId()}))]);check(campaigns.length===4,'import appends');
 const malicious=normalizeCampaign({name:bad,data:{lordId:'gelt',turn:99999,enemy:'__proto__',custom:{gelt:{spears:19,cross:19}}}});
 check(malicious.data.turn===18&&malicious.data.enemy==='balanced','import sanitization');
 storeCampaigns([...campaigns,malicious]);check(!drawSaves().includes('<img'),'escaped save name');
@@ -78,7 +78,7 @@ for(const p of Object.values(HERO_PROGRESSION))check(safeHref(p.url)!=='#','hero
 for(const l of LORDS)for(const v of relevantVideos(l)){
  check(safeHref(v.url)!=='#','video source');
  check(!!v.notes===evidence(l).rows.some(r=>r.url===v.url),'video score provenance');
- for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province','skills'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
+ for(const n of v.notes||[])check(Number.isInteger(n[0])&&n[0]>=0&&['army','province','skills','strategy'].includes(n[1])&&safeHref(v.url+'&t='+n[0]+'s')!=='#','timestamped video');
 }
 for(const id of Object.keys(VIDEO_CANDIDATES))check(LORDS.some(l=>l.id===id),'known video lord '+id);
 for(const race of Object.keys(RACE_VIDEOS))check(Object.hasOwn(DB,race),'known video race '+race);
@@ -117,7 +117,7 @@ const originalTitle=mockTitle.textContent;handleDeploymentAction('deployment-uni
 handleDeploymentAction('deployment-close',{});check(!mockDialog.open&&deploymentPreview===null,'deployment closes');
 document.querySelector=oldQuery;
 console.log(JSON.stringify({securityChecks:tests,funDistribution:distribution,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','alberic','tretch'].includes(l.id)).map(l=>({lord:l.name,fun:l.fun}))}));
-`,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
+`,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}});
 const html=fs.readFileSync('./index.html','utf8');
 assert(html.includes('Content-Security-Policy'));assert(!html.includes('unsafe-inline'));assert(!html.includes('unsafe-eval'));assert(html.includes('connect-src \'none\''));assert(html.includes('name="referrer" content="no-referrer"'));
 const contents=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');

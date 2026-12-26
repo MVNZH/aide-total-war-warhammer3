@@ -53,7 +53,7 @@ function armyProfile(l,units,label){
  const [title,why]=armyInsight(p);
  const artilleryTip=p.artillery?question('Mes pièces sont-elles protégées ?',p.front<=2?'Tu as peu d’unités de ligne. Si tes pièces sont attaquées, quelle unité peut intervenir sans exposer le reste de l’armée ? Une position près d’un obstacle peut réduire le nombre de côtés à surveiller.':'La première ligne couvre surtout l’avant. Si une unité rapide passe derrière, compare le temps nécessaire à ta réserve pour la rejoindre au temps qu’elle mettra à atteindre tes pièces.'):'';
 
- return '<section class="profile-box"><div class="box-head"><h3>Profil de l’armée</h3><small>'+esc(label)+'</small></div><div class="meters">'+metrics.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b><progress value="'+n+'" max="'+(p.total+1)+'">'+n+'</progress></div>').join('')+'</div>'+question(title,why)+artilleryTip+'<details class="how"><summary>Comment lire ce profil ?</summary><p>Chaque barre compte les unités concernées sur '+(p.total+1)+' emplacements occupés. Les catégories se recoupent. Le tir inclut l’artillerie, le flanc compte les unités mobiles. « Contre les grands » indique les réponses possibles du guide, sans garantir un bonus anti-large. Les lanceurs incluent le seigneur si sa magie est documentée. Ces effectifs ne mesurent ni les dégâts ni la résistance.</p></details></section>';
+ return '<section class="profile-box"><div class="box-head"><h3>Profil de l’armée</h3><small>'+esc(label)+'</small></div><div class="meters">'+metrics.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b><progress value="'+n+'" max="'+(p.total+1)+'">'+n+'</progress></div>').join('')+'</div>'+'<p class="note">Microgestion estimée · '+(p.mobile+p.caster+Number(magic)>=6?'élevée — alterne les ordres entre les ailes et les sorts':p.mobile+p.caster+Number(magic)>=3?'modérée — regroupe les unités mobiles':'limitée — surveille surtout le premier contact')+'</p>'+question(title,why)+artilleryTip+'<details class="how"><summary>Comment lire ce profil ?</summary><p>Chaque barre compte les unités concernées sur '+(p.total+1)+' emplacements occupés. Les catégories se recoupent. Le tir inclut l’artillerie, le flanc compte les unités mobiles. « Contre les grands » indique les réponses possibles du guide, sans garantir un bonus anti-large. Les lanceurs incluent le seigneur si sa magie est documentée. Ces effectifs ne mesurent ni les dégâts ni la résistance.</p></details></section>';
 }
 const ROLE_LESSONS={
  front:'Si la ligne tient déjà jusqu’à la fin des tirs, quel autre rôle pourrait profiter du budget ?',
@@ -69,7 +69,7 @@ const ROLE_LESSONS={
 function illustratedRoster(l,units){
  const rows=Object.entries(units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role));
  function tile(u,n){
-  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:l.name)+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+(u.dlc?' · DLC':''):'Seigneur légendaire')+'</small><span class="read-why">Pourquoi ?</span></span>'+(u?grade(l,u):'')+'</summary><div><p>'+esc(u?reason(l,u,OPPONENTS[state.enemy]):l.tip)+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:l.desc)+'</p></div></details>';
+  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:l.name)+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+(u.dlc?' · DLC':''):'Seigneur légendaire')+'</small><small>'+esc(u?u.why:l.desc)+'</small><span class="read-why">Évolution et détails</span></span>'+(u?grade(l,u):'')+'</summary><div><p>'+(u?esc(KEEP_RULE[u.role])+'</p><p>Recrutement possible · '+recruitmentHint(l,u.id)+' (rang de chaîne, 9.0.4, variante à vérifier)':esc(l.tip))+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:l.desc)+'</p></div></details>';
  }
  return '<div class="troops">'+tile(null,1)+rows.map(([id,n])=>tile(getUnit(l,id),n)).join('')+'</div>';
 }
@@ -101,4 +101,27 @@ function switchGuide(key){
   render();
  }else setTab(key);
  scrollTop();
+}
+
+const KEEP_RULE={
+ front:'Garde cette ligne tant que tes tireurs ont le temps de faire feu. Si elle rompt, renforce le secteur qui cède.',
+ shock:'Si le choc échoue de face, attends le contact puis attaque de côté avant de recruter plus lourd.',
+ archer:'Garde le tir en cloche si la ligne masque tes tirs directs. Face aux armures, compare la perforation.',
+ gun:'Si le terrain bloque les tirs, dégage un couloir ou préfère un tir en cloche.',
+ artillery:'Si tes pièces sont atteintes avant de tirer, ajoute une réserve avant une batterie supplémentaire.',
+ mobile:'Si tu oublies les manœuvres, regroupe une aile et remplace les groupes difficiles à suivre.',
+ monster:'Si les lances arrêtent tes charges, engage-les avec la ligne et décale le monstre.',
+ hero:'Conserve-le si son soutien profite au noyau de ton armée.',
+ caster:'Si les Vents manquent, garde les sorts qui changent le combat et évite les rôles en double.'
+};
+function matchupAdvice(l,r,enemy){
+ if(state.enemy==='balanced')return '';
+ const base=recommend(l,state.turn,tier(),'balanced',blocked(),state.noDlc,null,state.level);
+ const changes=diffBuild(base.units,r.units);
+ const names=changes.map(({id,n})=>(n>0?'+':'')+n+' '+getUnit(l,id).name).join(' · ');
+ const match=Object.keys(r.units).map(id=>getUnit(l,id)).filter(u=>fit(u,enemy)).sort((a,b)=>fit(b,enemy)-fit(a,enemy))[0];
+ const reason=changes.length?'La priorité change dans les rôles disponibles.':match?'La composition couvre déjà une partie de la menace.':'Aucun échange accessible ne renforce clairement le même rôle. Adapte le placement.';
+ return '<div class="lesson spaced"><strong>'+esc(enemy.name)+' · '+esc(names||'Composition conservée')+'</strong><p>'+esc(enemy.why)+'</p><p>'+esc(reason)+' '+esc(enemy.tip||'')+'</p>'+
+ changes.filter(x=>x.n>0).map(x=>'<p>'+esc(getUnit(l,x.id).name)+' — '+esc(getUnit(l,x.id).why)+'</p>').join('')+
+ (!changes.length&&match?'<p>'+esc(match.name)+' — '+esc(match.why)+'</p>':'')+'</div>';
 }

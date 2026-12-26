@@ -1,0 +1,37 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const script=Array.from(fs.readFileSync('index.html','utf8').matchAll(/<script src="([a-z]+\.js)\?/g),m=>fs.readFileSync(m[1],'utf8')).join('\n');
+const storage=()=>({getItem(k){return this[k]??null},setItem(k,v){this[k]=v},removeItem(k){delete this[k]}});
+const localStorage=storage(),key='forge-front-campaigns-v1';
+function openTab(sessionStorage=storage(),hash=''){
+ const location={hash},history={stack:[],pushState(_,t,h){location.hash=h;this.stack.push(h)},replaceState(_,t,h){location.hash=h}};
+ const app={innerHTML:''},document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener(){}};
+ const box=vm.createContext({console,URL,location,history,document,window:{addEventListener(){},scrollTo(){},confirm(){return true}},sessionStorage,localStorage});
+ const run=s=>vm.runInContext(s,box);run(script);return run;
+}
+(async()=>{
+ const session=storage(),a=openTab(session),b=openTab();
+ a("state.turn=33;saveCurrent('A')");b("saveCurrent('B')");
+ const list=()=>JSON.parse(localStorage[key]).campaigns;
+ assert.deepEqual(list().map(x=>x.name),['A','B']);
+ const c=openTab(session);c('state.turn=50;persist()');assert.equal(list()[0].data.turn,50);
+ a('state.turn=99;persist()');assert.equal(list()[0].data.turn,50);assert.equal(a('activeSave'),null);
+ await b("handleCampaignAction({dataset:{action:'campaign-remove',id:activeSave}})");
+ c('state.turn=51;persist()');assert.equal(list().length,1);
+ c("chooseLord('throgg');switchGuide('army')");assert.equal(c('location.hash'),'#guide/throgg/army');
+ assert.equal(openTab(storage(),c('location.hash'))('state.tab'),'army');
+ c("history.stack.pop();location.hash=history.stack.at(-1);followRoute()");assert.equal(c("state.tab"),'home');
+ assert.equal(openTab(storage(),'#guide/unknown/army')('state.view'),'choose');
+ assert.equal(c("state.search='hommes lezards';drawChooser().includes('Nakai')"),true);
+ c("change({dataset:{control:'turn'},value:'12.7'})");assert.equal(c('state.turn'),13);
+ const battle={version:1,terrain:'plaine',units:[{side:'ally',zone:'front-centre',role:'front',count:3,name:'Ligne',why:'Tenir'}],steps:['Attendre'],uncertainties:[]};
+ assert.equal(c('parseBattle('+JSON.stringify('```json\n'+JSON.stringify(battle)+'\n```')+').units[0].count'),3);
+ localStorage[key]='illisible';openTab()("saveCurrent('C')");assert.equal(localStorage[key+'-recovery'],'illisible');
+ localStorage[key]=JSON.stringify({format:'forge-front-campaigns',version:1,campaigns:[{name:'v1',data:{lordId:'gelt',turn:20}}]});
+ const d=openTab();d("restoreCampaign(0);state.turn=25;persist()");assert.equal(list()[0].data.turn,25);assert.ok(list()[0].id);
+ assert.equal(d("new Set(LORDS.filter(l=>l.race==='empire').map(l=>JSON.stringify(l.builds))).size"),6);
+ assert.equal(d("LORDS.every(l=>l.builds.every(b=>sum(b)===19&&Object.values(b).every(x=>x>0)))"),true);
+ for(const [id,unit,turn] of [['throgg','troll',18],['nakai','krox',40],['oxyotl','cham',18],['wulfhart','huntsmen',40],['volkmar','flagellants',18],['elspeth','guns',18]]){
+  assert.ok(d("recommend(LORDS.find(l=>l.id==='"+id+"'),"+turn+",autoTier("+turn+"),'balanced').units."+unit)>0,id);
+ }
+ console.log('OK · persistence, conflicts, routes, inputs, v1, battle and roster');
+})().catch(err=>{console.error(err);process.exitCode=1});

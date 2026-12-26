@@ -44,7 +44,7 @@ function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverri
      if(to.id===id||['caster','hero'].includes(to.role))continue;
      // Keep the formation structurally intact: same category or one mobile reserve.
      const same=to.role===from.role||(['gun','archer','artillery'].includes(to.role)&&['gun','archer','artillery'].includes(from.role))||(['shock','monster','mobile'].includes(to.role)&&['shock','monster','mobile'].includes(from.role));
-     if(!same||fit(to,enemy)===0)continue;
+     if(!same||fit(to,enemy)===0||playerLevel==='beginner'&&to.role!==from.role)continue;
      if((out[to.id]||0)>=7)continue;
      const score=fit(to,enemy)*4+ranks(to)-ranks(from)-(out[to.id]||0)*.35;
      if(score>3)candidates.push({id,to:to.id,score})

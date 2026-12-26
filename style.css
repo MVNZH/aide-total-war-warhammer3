@@ -555,3 +555,4 @@ nav.tabs{display:none}
 .portal .emblem{width:45px}
 }
 @media(max-width:365px){.header nav .navbtn{font-size:.72rem;white-space:normal}.guide-head .guide-top .heraldry{width:36px}.guide-head .guide-top h1{font-size:1.13rem}}
+.map-stage{overflow:auto;max-height:62dvh;overscroll-behavior:contain}.map-stage .study-map{min-width:920px;max-height:none}#save-status{margin:8px 0;overflow-wrap:anywhere}.reliability{flex-wrap:wrap}

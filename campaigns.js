@@ -4,7 +4,7 @@ const verifiedSlugs=["tzarina-katarin","miao-ying","zhao-ming","skarbrand","kuga
 const priorIds=new Set(LORDS.map(l=>l.id));
 const campaignRows=`
 katarin|Tzarina Katarin|kislev|Cour de Glace|2|5|Magie de glace et troupes hybrides : ralentis pour prolonger les tirs.
-miao|Miao Ying|cathay|Provinces du Nord|1|4|Grande Bastion et défense par le tir.
+miao|Miao Ying|cathay|Provinces du Nord|1|4|Grand Bastion et défense par le tir.
 zhao|Zhao Ming|cathay|Provinces de l’Ouest|1|4|Commerce et alchimie ; combine sa mêlée de dragon avec le soutien des tireurs.
 skarbrand|Skarbrand|khorne|Exilés de Khorne|3|5|Enchaîne les batailles.
 kugath|Ku’gath Plaguefather|nurgle|Poxmakers of Nurgle|3|4|Pestes et attrition ; regroupe les troupes pour exploiter son soutien.
@@ -152,4 +152,42 @@ for(let i=0;i<campaignRows.length;i++){
  if(id==='drycha'){builds.splice(0,3,build('dry:19'),build('dry:8 kin:11'),build('dry:5 kin:10 treeman:4'))}
  if(id==='ghorst'){builds.splice(0,3,build('zombie:12 skel:3 bats:2 necro:2'),build('zombie:12 grave:3 horror:2 necro:2'),build('zombie:10 gravegw:4 horror:3 necro:2'))}
  LORDS.push({id,name,race,faction,difficulty:+diff,fun:+fun,desc:focus,neighbors:'À sélectionner d’après ta carte de campagne',source:campaignUrl,campaignUrl,template:true,sega:!officialMissing.has(id),builds,skills:['Mouvement de campagne et capacités utiles à ton rôle (mêlée, magie ou commandement). '+focus,'Ligne rouge des unités que tu emploies réellement ; compétences uniques de campagne accessibles.','Résistance et spécialisation du personnage ; bonus liés aux unités élites conservées.'],tip:focus+' Le modèle de race ci-dessous est un point de départ à ajuster.',limit:[rp?.limit,specialLimits[id]].filter(Boolean).join(' ')});
+}
+
+// Editorial alternatives. Names / recruitment gates: TW Database 9.0.4, Empire.
+DB.empire.units.push(
+ U('huntsmen','Chasseurs','Huntsmen','archer',3,'A','large range','Garde un angle sur les grandes cibles et décroche avant le contact.',true),
+ U('flagellants','Flagellants','Flagellants','shock',2,'A','infantry','Engage-les après la ligne pour limiter les pertes sous les tirs.',true)
+);
+const personalBuilds={
+ elspeth:['spears:6 swords:2 guns:4 cross:2 mortar:3 knights:1 priest:1','halberds:6 guns:6 cannon:3 mortar:1 reik:1 priest:1 life:1','halberds:5 guns:6 rocket:3 cannon:2 tank:1 demi:1 priest:1'],
+ wulfhart:['spears:6 swords:2 cross:7 knights:2 captain:1 mortar:1','halberds:5 huntsmen:6 cross:2 reik:2 cannon:2 captain:1 life:1','halberds:5 huntsmen:6 guns:2 demi:2 cannon:2 life:1 priest:1'],
+ volkmar:['spears:5 swords:4 flagellants:3 cross:4 knights:2 mortar:1','halberds:5 flagellants:4 guns:4 cannon:2 reik:2 life:1 captain:1','halberds:5 flagellants:4 guns:3 rocket:2 demi:2 tank:1 life:1 captain:1'],
+ todbringer:['spears:6 swords:4 cross:5 knights:2 mortar:1 captain:1','halberds:5 greatswords:4 guns:4 reik:2 cannon:2 captain:1 life:1','halberds:5 greatswords:4 guns:3 demi:3 rocket:2 life:1 captain:1']
+};
+for(const [id,plans] of Object.entries(personalBuilds))LORDS.find(l=>l.id===id).builds=plans.map(build);
+
+// Shifts preserve the other roles and total slots. Recruitment is filtered by recommend().
+const signatureShifts={
+ throgg:['mar:2 dog:1 spear:1 troll:+4','bers:2 mar:1 troll:+3','champ:2 skin:1 troll:+3'],
+ khalida:['skel:2 bow:+2','ush:1 chariot:1 bow:+2','ush:2 bow:+2'],
+ grom:['boy:5 gob:+5','big:4 boy:2 night:+3 gob:+3','black:4 big:3 night:+5 gob:+2'],
+ queek:['slave:2 clan:+2','ratling:3 jezzail:1 storm:+4','ratling:2 jezzail:1 storm:+3'],
+ oxyotl:['saurus:4 cham:+4','saurus:4 cham:+4','saurus:4 steg:1 cham:+5'],
+ tehenhauin:['saurus:4 skink:+3 skirm:+1','saurus:5 skink:+5','saurus:4 skink:+2 cham:+2'],
+ nakai:['saurus:2 krox:+2','saurus:4 krox:+4','saurus:3 krox:+3'],
+ rakarth:['bleak:2 hydra:+2','cors:2 hydra:+2','exec:2 hydra:+2'],
+ imrik:['','','sisters:2 dragon:+2']
+};
+for(const [id,phases] of Object.entries(signatureShifts)){
+ const l=LORDS.find(x=>x.id===id);
+ phases.forEach((s,i)=>{
+  if(!s)return;
+  const plan=l.builds[i];
+  for(const entry of s.split(' ')){
+   const [key,delta]=entry.split(':');
+   plan[key]=(plan[key]||0)+(delta.startsWith('+')?Number(delta):-Number(delta));
+   if(!plan[key])delete plan[key];
+  }
+ });
 }
