@@ -556,3 +556,19 @@ nav.tabs{display:none}
 }
 @media(max-width:365px){.header nav .navbtn{font-size:.72rem;white-space:normal}.guide-head .guide-top .heraldry{width:36px}.guide-head .guide-top h1{font-size:1.13rem}}
 .map-stage{overflow:auto;max-height:62dvh;overscroll-behavior:contain}.map-stage .study-map{min-width:920px;max-height:none}#save-status{margin:8px 0;overflow-wrap:anywhere}.reliability{flex-wrap:wrap}
+
+/* Army — compact recruitment and overall rankings */
+.army-ranks{border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.army-ranks>summary{padding:11px 13px;color:#ebc681;font-weight:600;line-height:1.5}
+.army-ranks[open]{padding:0 12px 10px}
+.army-ranks[open]>summary{margin:0 -12px}
+.rank-switch{display:grid;grid-template-columns:1fr 1.25fr;gap:4px}
+.rank-switch button{min-width:0;min-height:44px;padding:5px;border-radius:6px;border:1px solid transparent;background:#12191f;color:#c5cdd3;font-size:.875rem}
+.rank-switch [aria-pressed=true]{border-color:#95764b;background:#342c21;color:#ffdfa3}
+.army-ranks .note{margin:9px 0;font-size:.875rem;line-height:1.45}
+.rank-line{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:baseline;gap:6px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rank-line>div{display:flex;flex-wrap:wrap;gap:6px 14px}
+.rank-line small,.rank-line strong{color:#bac6ce}
+.rank-line.rank-now strong{color:#ffda90}
+.rank-pick{display:flex;align-items:center;gap:6px;max-width:100%}
+.army-ranks .grade{width:32px;height:24px;font-size:.875rem}

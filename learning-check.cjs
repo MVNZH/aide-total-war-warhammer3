@@ -14,6 +14,11 @@ for(const l of LORDS){
  for(const turn of [1,35,90]){
   state.turn=turn;
   const r=rec();
+  const ranking=armyTierRows(l,r.units),panel=armyTierPanel(l,r.units);
+  const pool=available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role));
+  check(ranking.length===pool.length&&pool.every(u=>ranking.some(x=>x.u.id===u.id)),'rank pool '+l.id);
+  check(ranking.every((x,i)=>x.base===gradeFor(l,x.u)&&(!i||x.rank<=ranking[i-1].rank)&&x.label.endsWith('+')===!!r.units[x.u.id]),'rank order '+l.id);
+  check(panel.includes('data-ranks="all" hidden')&&panel.split('class="rank-pick"').length-1===[1,2,3,4,5].reduce((n,t)=>n+Math.min(2,pool.filter(u=>u.tier===t).length),0),'rank overview '+l.id);
   check(!drawOverview(l).includes('undefined'),'overview '+l.id);
   for(const a of currentTactics(l,r.units).ranks.choices){
    const plan=deploymentPlan(l,r.units,'balanced',a.id,'forest');

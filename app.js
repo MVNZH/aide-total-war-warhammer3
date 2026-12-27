@@ -117,8 +117,38 @@ function armyHeading(l,u){
 function drawArmy(l){
  const r=rec(),u=r.units,n=sum(u)+1,enemy=OPPONENTS[state.enemy],blockedWarning=r.unfilled.length?'Le roster sélectionné ne permet pas de compléter cette armée à ce niveau. Ajuste le niveau de recrutement ou les disponibilités ; le jeu peut proposer d’autres unités.':'';
  return '<button class="jump-map secondary" data-action="jump-map">Voir le placement en bataille</button><details class="lesson rationale"><summary>Pourquoi cette armée ?</summary><p>'+esc(l.tip)+' '+esc(enemy.why)+(r.learning.length?' Pour ton niveau, un sorcier de soutien suffit ici : moins de magie à gérer, davantage de troupes faciles à utiliser.':'')+'</p></details>'+ (blockedWarning?'<div class="warning">'+blockedWarning+'</div>':'')+
- '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>'+armyHeading(l,u)+'</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+accessNote(l,r)+(l.armyTip?'<p class="note">'+esc(l.armyTip)+'</p>':'')+synergyAdvice(l,u)+armyProfile(l,u,armyHeading(l,u))+matchupAdvice(l,r,enemy)+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
+ '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>'+armyHeading(l,u)+'</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+accessNote(l,r)+(l.armyTip?'<p class="note">'+esc(l.armyTip)+'</p>':'')+synergyAdvice(l,u)+armyProfile(l,u,armyHeading(l,u))+matchupAdvice(l,r,enemy)+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+armyTierPanel(l,u)+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
  '<div class="box future"><div class="box-head"><h2>Prochaine évolution</h2></div>'+future(l,u,r)+'</div></div><div class="stack">'+formation(l,u)+'</div></div>'+(state.editor?drawEditor(l,r):'')+videoAdvice(l,'army')
+}
+// The letter is the catalogue grade. The suffix describes use in this guide only.
+function armyTierRows(l,units){
+ return available(l,5,blocked(),state.noDlc)
+  .filter(u=>u.role!=='hero'&&u.role!=='caster')
+  .map(u=>{
+   const base=gradeFor(l,u);
+   const usage=units[u.id]>0?1:l.builds.some(build=>build[u.id]>0)?0:-1;
+   return {u,base,label:base+(usage>0?'+':usage<0?'−':''),rank:GR[base]*3+usage};
+  }).sort((a,b)=>b.rank-a.rank||a.u.tier-b.u.tier||a.u.name.localeCompare(b.u.name,'fr'));
+}
+function armyTierPanel(l,units){
+ const rows=armyTierRows(l,units),current=tier(),levels=['','I','II','III','IV','V'];
+ const badge=r=>'<span class="grade '+r.base+'">'+r.label+'</span>';
+ const picks=levels.map((level,i)=>{
+  const best=rows.filter(r=>r.u.tier===i).slice(0,2);
+  if(!best.length)return '';
+  return '<div class="rank-line'+(i===current?' rank-now':'')+'"><strong>Niv. '+level+'</strong><div>'+
+   best.map(r=>'<span class="rank-pick">'+badge(r)+'<span>'+esc(r.u.name)+'</span></span>').join('')+'</div></div>';
+ }).join('');
+ const groups=[...new Set(rows.map(r=>r.label))].map(label=>{
+  const group=rows.filter(r=>r.label===label);
+  return '<div class="rank-line">'+badge(group[0])+'<div>'+group.map(({u})=>'<span>'+esc(u.name)+' <small>· '+levels[u.tier]+'</small></span>').join('')+'</div></div>';
+ }).join('');
+ return '<details class="army-ranks spaced"><summary>À découvrir · Meilleures unités</summary>'+
+ (rows.length?'<div class="rank-switch" role="group" aria-label="Classement des unités"><button type="button" data-ranking="picks" aria-pressed="true">Par niveau</button><button type="button" data-ranking="all" aria-pressed="false">Classement général</button></div>'+
+ '<div data-ranks="picks"><p class="note">Jusqu’à deux nouveautés par niveau de recrutement. Niveau actuel · '+levels[current]+'.</p>'+picks+'</div>'+
+ '<div data-ranks="all" hidden><p class="note">Tous niveaux · du meilleur tier au plus situationnel. À tier égal, les unités sont ex æquo.</p>'+groups+'</div>'+
+ '<p class="note">La lettre évalue le rôle. <b>+</b> dans la composition conseillée, lettre seule dans une autre phase, <b>−</b> hors des compositions types.</p><button class="plain" data-tab="tiers">Comparer les unités →</button>':
+ '<p class="note">Aucun régiment disponible avec tes exclusions.</p>')+'</details>';
 }
 function drawTiers(l){
  const r=getRace(l),t=tier(),ex=blocked(),avail=available(l,t,ex,state.noDlc).map(u=>u.id),rows=r.units.map(u=>lordUnit(l,u)).filter(u=>(u.id!=='free'||l.id==='aranessa')&&(!state.onlyAvailable||avail.includes(u.id))&&(state.role==='all'||u.role===state.role));
@@ -211,6 +241,12 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(handleSelection(e))return;if(e.target.dataset.control!=='search')return;const position=e.target.selectionStart;state.search=e.target.value.slice(0,100);state.visible=18;render();const i=$('#search');i.focus();try{i.setSelectionRange(position,position)}catch{}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-view],.study-map [data-slot]');if(!b)return;
+ if(b.dataset.ranking){
+  const box=b.closest('.army-ranks');
+  for(const button of box.querySelectorAll('[data-ranking]'))button.setAttribute('aria-pressed',String(button===b));
+  for(const panel of box.querySelectorAll('[data-ranks]'))panel.hidden=panel.dataset.ranks!==b.dataset.ranking;
+  return
+ }
  if(b.dataset.view){if(b.dataset.view==='guide')state.tab='home';e.preventDefault();go(b.dataset.view);return}
  if(b.dataset.lord){chooseLord(b.dataset.lord);return}
  if(b.dataset.tab){switchGuide(b.dataset.tab);return}

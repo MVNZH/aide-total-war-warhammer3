@@ -13,6 +13,15 @@ function openTab(sessionStorage=storage(),hash=''){
 }
 (async()=>{
  const tap=openTab(storage(),'#guide/gelt/army');
+ const ranks=openTab(storage(),'#guide/miao/army');
+ assert.ok(ranks("drawGuide().includes('army-ranks')"));
+ ranks(`const switches=['picks','all'].map(ranking=>({dataset:{ranking},closest:s=>s==='.army-ranks'?rankBox:switches.find(b=>b.dataset.ranking===ranking),setAttribute(k,v){this[k]=v}}));
+ const panels=switches.map(b=>({dataset:{ranks:b.dataset.ranking}}));
+ const rankBox={querySelectorAll:s=>s==='[data-ranking]'?switches:panels};`);
+ for(const i of [1,0]){
+  ranks('fire("click",switches['+i+'])');
+  assert.ok(ranks('panels.every((p,j)=>p.hidden===(j!=='+i+')&&switches[j]["aria-pressed"]===String(j==='+i+'))'));
+ }
  tap(`let focusCount=0;
  document.getElementById=()=>({focus(){focusCount++}});
  function picker(id,value){
