@@ -38,7 +38,7 @@ function sanitizeSaved(raw){
  return clean;
 }
 let saved=sanitizeSaved(null);try{saved=sanitizeSaved(localStorage.getItem(STORAGE))}catch{}
-const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',sort:'recommended',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'home',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
+const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'home',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
 function persist(){try{const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
 function tier(){return state.tier==='auto'?autoTier(state.turn):clamp(state.tier,1,5)}
@@ -75,24 +75,52 @@ function campaignControls(count){
   return '<fieldset><legend>'+title+'</legend><div class="filter-options options-'+key+'">'+buttons+'</div></fieldset>';
  }).join('');
  const reset='<button class="plain" data-action="reset-filters">Réinitialiser</button>';
- if(!extraFilters)return active.length||state.search||state.sort!=='recommended'?'<div class="filter-options active-picks">'+active.join('')+reset+'</div>':'';
+ if(!extraFilters)return active.length||state.search||campaignOrder.length?'<div class="filter-options active-picks">'+active.join('')+reset+'</div>':'';
  return '<section class="campaign-options box"><p class="note">Choisis une ou plusieurs races et difficultés. Les notes minimales se cumulent.</p>'+groups+
   '<div class="filter-actions">'+reset+'<button class="secondary" data-action="show-results">Voir '+count+' résultat'+(count===1?'':'s')+'</button></div></section>';
+}
+const campaignOrder=[];
+const orderLabels={fun:'Amusement',reliable:'Documentation',easy:'Facilité'};
+const levelKeys=['all','beginner','intermediate','advanced'];
+function campaignRanking(target){
+ const criteria={
+  fun:(a,b)=>b.fun-a.fun,
+  reliable:(a,b)=>evidence(b).score-evidence(a).score,
+  easy:(a,b)=>a.difficulty-b.difficulty
+ };
+ return (a,b)=>{
+  for(const key of campaignOrder){
+   const delta=criteria[key](a,b);
+   if(delta)return delta;
+  }
+  return Math.abs(a.difficulty-target)-Math.abs(b.difficulty-target)||b.fun-a.fun;
+ };
+}
+function campaignRankingControls(){
+ const selected=[...campaignFilters.difficulty];
+ const value=selected.length>1?'multi':levelKeys[Number(selected[0]||0)];
+ const levels=[['all','Tous niveaux'],['beginner','Débutant'],['intermediate','Intermédiaire'],['advanced','Avancé']];
+ if(value==='multi')levels.push(['multi','Plusieurs niveaux']);
+ return field('campaignLevel','Niveau recherché',select('campaignLevel',levels,value))+
+  '<button class="filter-switch secondary" data-action="filters" aria-expanded="'+extraFilters+'">Filtres</button></div>'+
+  '<div class="filter-options order-picks" role="group" aria-label="Priorités de classement"><strong>Classer par</strong>'+
+  Object.entries(orderLabels).map(([key,title])=>{
+   const pos=campaignOrder.indexOf(key);
+   return '<button id="order-'+key+'" data-action="rank-campaigns" data-order="'+key+'" aria-pressed="'+(pos>=0)+'">'+(pos>=0?(pos+1)+' · ':'')+title+'</button>';
+  }).join('')+'</div>'+
+  (campaignOrder.length?'<p class="note order-summary">'+(selected.length?selected.sort().map(i=>difficulty[i]).join(' ou '):'Tous niveaux')+' · '+campaignOrder.map(k=>orderLabels[k]).join(' puis ')+(campaignOrder.length>1?' (à égalité)':'')+'</p>':'');
 }
 function drawChooser(){
  const target={beginner:1,intermediate:2,advanced:3}[state.level]||1;
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'\s–-]+/g,'').toLocaleLowerCase('fr');
  const q=norm(state.search.trim());
  let list=LORDS.filter(l=>(!q||norm(l.name+' '+l.faction+' '+getRace(l).name+' '+getRace(l).style+' '+l.desc).includes(q))&&matchesCampaign(l));
- const score=l=>Math.abs(l.difficulty-target)*10-l.fun;
- list.sort((a,b)=>state.sort==='reliable'?evidence(b).score-evidence(a).score||score(a)-score(b):state.sort==='fun'?b.fun-a.fun||a.difficulty-b.difficulty:state.sort==='easy'?a.difficulty-b.difficulty||b.fun-a.fun:score(a)-score(b));
- const extraCount=Object.values(campaignFilters).reduce((n,group)=>n+group.size,0);
+ list.sort(campaignRanking(target));
+ const extraCount=Object.values(campaignFilters).reduce((n,group)=>n+group.size,0)+campaignOrder.length;
  return '<section class="intro panorama"><p class="kicker">Empires immortels</p><h1>Choisis ton seigneur</h1><p>Trouve la campagne qui correspond à ton style de jeu.</p></section>'+
  '<div class="filter-panel multi-panel '+(extraFilters?'expanded':'')+'">'+
  field('search','Rechercher un seigneur','<input id="search" data-control="search" type="search" maxlength="100" placeholder="Nom, faction ou style de jeu…" value="'+esc(state.search)+'">','seek')+
- field('level','Ton niveau',select('level',[['beginner','Débutant'],['intermediate','Intermédiaire'],['advanced','Avancé']],state.level))+
- '<button class="filter-switch secondary" data-action="filters" aria-expanded="'+extraFilters+'">Filtres'+(extraCount?' ('+extraCount+')':'')+'</button>'+
- field('sort','Trier par',select('sort',[['recommended','Adapté à mon niveau'],['fun','Amusement'],['easy','Facilité'],['reliable','Documentation']],state.sort),'sort-choice')+'</div>'+campaignControls(list.length)+
+ campaignRankingControls()+campaignControls(list.length)+
  '<div class="section-title roster-title"><h2 tabindex="-1">'+(q||extraCount?'Sélection de seigneurs':'Seigneurs recommandés')+'</h2><small aria-live="polite">'+list.length+' / '+LORDS.length+'</small></div><div class="grid">'+
  (list.length?list.slice(0,state.visible).map(l=>'<button class="lord-card faction-'+l.race+'" data-lord="'+l.id+'"><span class="lord-title">'+crest(l)+'<span><small>'+esc(getRace(l).name)+'</small><strong>'+esc(l.name)+'</strong></span></span><span class="lord-copy">'+esc(l.desc)+'</span><span class="metrics">'+badge(l)+'</span><span class="card-foot"><span>'+esc(getRace(l).style)+'</span>'+evidenceBadge(l)+'</span></button>').join(''):'<div class="empty">Aucun seigneur pour ces filtres. Retire un critère ou réinitialise la recherche.</div>')+
  '</div>'+(list.length>state.visible?'<div class="more-row"><button class="secondary" data-action="more">Afficher plus ('+(list.length-state.visible)+' restants)</button></div>':'')+'<p class="note spaced">Indice documentaire : <span class="key-score high">70–100 élevé</span> · <span class="key-score medium">45–69 moyen</span> · <span class="key-score low">0–44 faible</span>. Il ne mesure pas une probabilité de victoire. <button class="plain" data-view="sources">Méthode</button></p><p class="note spaced">Plaisir : pondération de cinq critères, distincte de la difficulté. Les notes sont des appréciations éditoriales, pas un sondage.</p>';
@@ -225,7 +253,14 @@ function change(el){const key=el.dataset.control;if(key){
  else if(key==='provinceRole'&&PROVINCE_ROLES.some(([id])=>id===el.value)){state.provinceRole=el.value;state.provinceRank=cleanProvinceRank(state.provinceRank,state.provinceRole)}
  else if(key==='provinceRank'&&['auto','1','2','3','4','5'].includes(el.value))state.provinceRank=cleanProvinceRank(el.value==='auto'?'auto':Number(el.value),state.provinceRole);
  else if(key==='level'&&['beginner','intermediate','advanced'].includes(el.value))state[key]=el.value;
- else if(key==='sort'&&['recommended','fun','easy','reliable'].includes(el.value))state[key]=el.value;
+ else if(key==='campaignLevel'&&levelKeys.includes(el.value)){
+  campaignFilters.difficulty.clear();
+  if(el.value!=='all'){
+   campaignFilters.difficulty.add(String(levelKeys.indexOf(el.value)));
+   state.level=el.value;
+   state.formationChoice='auto';
+  }
+ }
  else if(key==='tier'&&['auto','1','2','3','4','5'].includes(el.value))state[key]=el.value;
  else if(key==='enemy'&&Object.hasOwn(OPPONENTS,el.value))state[key]=el.value;
  else if(key==='role'&&(el.value==='all'||Object.hasOwn(ROLE,el.value)))state[key]=el.value;
@@ -241,7 +276,7 @@ function change(el){const key=el.dataset.control;if(key){
  else return;
  if(key==='enemy')state.strategyEnemyFocus='auto';
  if(['turn','tier','enemy','level','noDlc','strategyArmy','strategyTerrain','strategyEnemyFocus'].includes(key))state.formationChoice='auto';
- if(['search','sort','level'].includes(key))state.visible=18;
+ if(['search','campaignLevel','level'].includes(key))state.visible=18;
  persist();render();return
  }
  if(el.dataset.unit){let race=lord().race,ex=new Set(blocked());el.checked?ex.delete(el.dataset.unit):ex.add(el.dataset.unit);state.excluded[race]=Array.from(ex);state.formationChoice='auto';persist();render();return}
@@ -293,6 +328,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  const act=b.dataset.action;if(!act)return;
 
  if(act==='jump-map'){$('#placement')?.scrollIntoView?.({block:'start'});return}
+ if(act==='rank-campaigns'){
+  const key=b.dataset.order;
+  if(!Object.hasOwn(orderLabels,key))return;
+  const pos=campaignOrder.indexOf(key);
+  if(pos===-1)campaignOrder.push(key);else campaignOrder.splice(pos,1);
+  state.visible=18;render();return
+ }
  if(act==='campaign-filter'){
   const {group,value}=b.dataset;
   if(!campaignGroups.some(([key,,opts])=>key===group&&opts.some(([v])=>v===value)))return;
@@ -305,7 +347,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(act==='show-results'){extraFilters=false;render();const results=$('.roster-title h2');results?.focus?.({preventScroll:true});results?.scrollIntoView?.({block:'start'});return}
  if(act==='filters'){extraFilters=!extraFilters;render();$('.filter-switch')?.focus?.({preventScroll:true});return}
  if(act==='context'){showCampaignContext=!showCampaignContext;render();$('.context-switch')?.focus?.({preventScroll:true});return}
- if(act==='reset-filters'){Object.values(campaignFilters).forEach(set=>set.clear());Object.assign(state,{sort:'recommended',search:'',visible:18});render();$('.filter-switch')?.focus?.({preventScroll:true});return}
+ if(act==='reset-filters'){campaignOrder.length=0;Object.values(campaignFilters).forEach(set=>set.clear());Object.assign(state,{search:'',visible:18});render();$('.filter-switch')?.focus?.({preventScroll:true});return}
  if(act.startsWith('deployment-')){handleDeploymentAction(act,b);return}if(act.startsWith('battle-')){await handleBattleAction(act);return}if(act.startsWith('campaign-')){await handleCampaignAction(b);return}
  if(act==='general-strategy'&&GENERAL_STRATEGY_SECTIONS.some(([k])=>k===b.dataset.section)){state.strategySection=b.dataset.section;render();return}
  if(act==='open-context-strategy'){state.tab='strategy';go('guide');return}

@@ -109,7 +109,7 @@ assert(provinceExamples(gelt,'capital',provinceTimeline(gelt,'capital')[2]).some
 assert(videoAdvice(gelt,'army').includes('www.youtube.com'),'video advice visible');
 tests+=14;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
-state.search='';state.sort='reliable';let html=drawChooser();assert(html.includes('89/100'),'sort by score');
+state.search='';campaignOrder.push('reliable');let html=drawChooser();campaignOrder.pop();assert(html.includes('89/100'),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
 // Compare the actual recommendations, ignoring object key order.
 for(const turn of [18,40,90]){

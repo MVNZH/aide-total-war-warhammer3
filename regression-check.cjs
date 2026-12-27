@@ -26,6 +26,17 @@ function openTab(sessionStorage=storage(),hash=''){
  assert.ok(filters("chooseFilter('race','empire');!drawChooser().includes('Balthasar Gelt')"));
  assert.ok(filters("chooseFilter('difficulty','2');drawChooser().includes('Aucun seigneur')"));
  assert.ok(filters("chooseFilter(null,null,'reset-filters');drawChooser().includes('110 / 110')"));
+ filters(`function rankBy(order){const b={dataset:{action:'rank-campaigns',order},closest:()=>b};fire('click',b)}
+ function resultIds(){state.visible=110;return Array.from(drawChooser().matchAll(/data-lord="([^"]+)"/g),m=>m[1])}
+ change({dataset:{control:'campaignLevel'},value:'intermediate'});
+ rankBy('fun')`);
+ assert.equal(filters("resultIds().join()"),filters("LORDS.filter(l=>l.difficulty===2).sort((a,b)=>b.fun-a.fun).map(l=>l.id).join()"));
+ filters("rankBy('reliable')");
+ assert.equal(filters("resultIds().join()"),filters("LORDS.filter(l=>l.difficulty===2).sort((a,b)=>b.fun-a.fun||evidence(b).score-evidence(a).score).map(l=>l.id).join()"));
+ filters("rankBy('fun');rankBy('fun')");
+ assert.equal(filters("resultIds().join()"),filters("LORDS.filter(l=>l.difficulty===2).sort((a,b)=>evidence(b).score-evidence(a).score||b.fun-a.fun).map(l=>l.id).join()"));
+ filters("chooseFilter(null,null,'reset-filters')");
+ assert.equal(filters("resultIds().length"),110);
  const tap=openTab(storage(),'#guide/gelt/army');
  const ranks=openTab(storage(),'#guide/miao/army');
  assert.ok(ranks("drawGuide().includes('army-ranks')"));
