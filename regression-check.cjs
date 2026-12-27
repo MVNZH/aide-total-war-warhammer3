@@ -12,6 +12,20 @@ function openTab(sessionStorage=storage(),hash=''){
  const run=s=>vm.runInContext(s,box);run(script);return run;
 }
 (async()=>{
+ const filters=openTab();
+ filters(`function chooseFilter(group,value,action='campaign-filter'){
+  const b={dataset:{group,value,action},closest:()=>b};fire('click',b)
+ }
+ chooseFilter(null,null,'filters');
+ chooseFilter('race','empire');chooseFilter('race','dwarfs');
+ chooseFilter('difficulty','1');chooseFilter('difficulty','2');chooseFilter('rating','fun');chooseFilter('rating','docs');`);
+ assert.equal(filters("LORDS.filter(matchesCampaign).map(l=>l.id).sort().join(',')"),'gelt,thorek');
+ assert.ok(filters("drawChooser().includes('Voir 2 résultats')"));
+ assert.ok(filters("state.search='gelt';drawChooser().includes('1 / 110')"));
+ assert.ok(filters("state.search='';chooseFilter(null,null,'show-results');drawChooser().includes('Retirer Empire')"));
+ assert.ok(filters("chooseFilter('race','empire');!drawChooser().includes('Balthasar Gelt')"));
+ assert.ok(filters("chooseFilter('difficulty','2');drawChooser().includes('Aucun seigneur')"));
+ assert.ok(filters("chooseFilter(null,null,'reset-filters');drawChooser().includes('110 / 110')"));
  const tap=openTab(storage(),'#guide/gelt/army');
  const ranks=openTab(storage(),'#guide/miao/army');
  assert.ok(ranks("drawGuide().includes('army-ranks')"));

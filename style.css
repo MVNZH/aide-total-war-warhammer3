@@ -593,3 +593,27 @@ nav.tabs{display:none}
 .decision>.decision-more>summary,.decision>.reflection>summary{padding:12px 0;min-height:44px;line-height:1.4;font-size:.94rem;font-weight:600}
 .decision>.decision-more[open],.decision>.reflection[open]{padding-bottom:14px}
 @media(max-width:540px){.decision .form-grid{grid-template-columns:minmax(0,1fr);gap:8px}.decision-main{padding:13px}.decision-main h3{font-size:1.1rem}}
+
+/* Campagnes : choix multiples */
+.filter-panel.multi-panel{grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) auto;margin-bottom:14px}
+.multi-panel .filter-switch{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;order:4}
+.multi-panel .filter-switch[aria-expanded=true]{border-color:#d6ad66;color:#f8d69c}
+.campaign-options,.active-picks{margin-bottom:20px}
+.campaign-options fieldset{margin:0;padding:0;min-width:0;border:0}
+.campaign-options legend{padding:0;margin:14px 0 7px;font-size:.95rem;font-weight:650}
+.filter-options,.filter-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.filter-options button{padding:7px 12px;border:1px solid #49525b;background:#141a20;border-radius:8px;color:#dce1e6;font-size:.9rem;min-height:40px}
+.filter-options button[aria-pressed=true],.active-picks button:not(.plain){color:#fce0a7;background:#392f21;border-color:#ad8b52}
+.filter-options button[aria-pressed=true]::before{content:'✓ '}
+.filter-options button:hover{border-color:#d6ad66}
+.filter-actions{justify-content:space-between;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:850px){
+ .filter-panel.multi-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .multi-panel .seek,.multi-panel .sort-choice{grid-column:1/-1}
+ .multi-panel .filter-switch{order:initial}
+ .multi-panel:not(.expanded) .sort-choice{display:none}
+ .filter-options button,.filter-actions button{min-height:44px}
+ .campaign-options fieldset:last-of-type .filter-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:34vh;overflow-y:auto;padding:3px}
+ .campaign-options fieldset:last-of-type button{overflow-wrap:anywhere;padding:6px}
+}
+.roster-title h2[tabindex]{scroll-margin-top:100px}
