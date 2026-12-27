@@ -38,12 +38,13 @@ U('reik','Reiksguard','Reiksguard','mobile',3,'A','fast infantry artillery','Cav
 U('demi','Demi-griffons (hallebardes)','Demigryph Knights (Halberds)','mobile',4,'S','fast large armor','Intercepte les monstres et la cavalerie lourde.'),
 U('mortar','Mortiers','Mortars','artillery',2,'B','infantry range','Économiques contre l’infanterie serrée ; éviter les tirs amis.'),
 U('cannon','Grands canons','Great Cannons','artillery',3,'A','large armor range','Précision contre monstres et artillerie ennemie.'),
-U('rocket','Batteries Tonnerre de feu','Helstorm Rocket Battery','artillery',4,'S','infantry range','Très fortes sur les groupes de troupes à distance.'),
+U('rocket','Batteries Tonnerre de feu','Helstorm Rocket Battery','artillery',4,'S','infantry range','Bombarde les rangs serrés à longue portée. Change de cible avant le contact avec tes troupes.'),
+U('helblaster','Canons Feu d’enfer','Helblaster Volley Guns','artillery',4,'A','armor large','Tir direct perforant. Place-les face à une trouée pour frapper les cibles blindées en approche.'),
 U('tank','Tank à vapeur','Steam Tank','front',5,'S','hold armor large','Point d’ancrage mobile et résistant, coûteux.'),
 U('priest','Prêtre-guerrier','Warrior Priest','hero',2,'A','hold hero support','Buffs de combat et ligne de mêlée.'),
-U('life','Sorcier de jade','Jade Wizard (Life)','caster',2,'S','support heal hero','Soins particulièrement rentables sur les unités de forte valeur.'),
+U('life','Sorcier de jade','Jade Wizard','caster',2,'S','support heal hero','Soins particulièrement rentables sur les unités de forte valeur.'),
 U('light','Sorcier de lumière','Light Wizard','caster',2,'A','hold support hero large','Contrôle pour donner du temps aux tireurs.'),
-U('fire','Sorcier flamboyant','Bright Wizard (Fire)','caster',2,'A','infantry hero','Dégâts de zone pour éliminer les masses.'),
+U('fire','Sorcier flamboyant','Bright Wizard','caster',2,'A','infantry hero','Dégâts de zone pour éliminer les masses.'),
 U('captain','Capitaine impérial','Empire Captain','hero',2,'B','hold hero','Soutien de mêlée et protection du centre.'),
 U('pistol','Pistoliers','Pistoliers','mobile',1,'B','fast artillery','Harcèlement et détournement des menaces rapides.')
 ],[
@@ -96,7 +97,7 @@ H('Seigneur Shugengan','Alternative','Sorciers de seigneur comme solution de com
 skaven:R('Skavens','skaven','♟','Tirs & embuscades',[
 U('slave','Esclaves skavens','Skavenslaves','front',1,'C','cheap hold','Sacrifiables pour ralentir l’ennemi.'),
 U('clan','Guerriers des clans','Clanrats','front',1,'B','hold cheap','Protection économique des armes, éviter de trop investir en mêlée.'),
-U('spear','Guerriers des clans (lances)','Clanrats (Spears)','front',1,'B','hold large cheap','Protège les équipes contre les grosses cibles.'),
+U('spear','Guerriers des clans (lances)','Clanrat Spears','front',1,'B','hold large cheap','Protège les équipes contre les grosses cibles.'),
 U('sling','Coureurs nocturnes','Night Runners','archer',2,'B','fast infantry','Harcèlement à faible coût.'),
 U('ratling','Mittra-rats','Ratling Guns','gun',2,'S','infantry armor range','Dégâts soutenus ; couloirs indispensables. DLC.',true),
 U('jezzail','Jezzails à malepierre','Warplock Jezzails','gun',3,'S','large armor range','Longue portée contre seigneurs et monstres. DLC.',true),
@@ -104,7 +105,7 @@ U('warp','Lance-feu','Warpfire Throwers','gun',2,'A','infantry armor','Combustio
 U('plague','Catapultes de la peste','Plagueclaw Catapults','artillery',3,'S','infantry range','Éliminent l’infanterie en masse et obligent l’ennemi à avancer.'),
 U('cannon','Canons à malefoudre','Warp Lightning Cannons','artillery',3,'A','large armor range','Contre les monstres et cibles blindées.'),
 U('storm','Vermines de choc (hallebardes)','Stormvermin (Halberds)','front',3,'A','hold large armor','Écran solide contre cavalerie et grandes unités.'),
-U('doom','Roues infernales','Doomwheels','mobile',5,'A','fast armor infantry','Perturbent les formations et les tireurs.'),
+U('doom','Roues infernales','Doomwheel','mobile',5,'A','fast armor infantry','Perturbent les formations et les tireurs.'),
 U('engi','Ingénieur technomage','Warlock Engineer','caster',2,'S','hero support range','Buffs de tir et magie de ruine.'),
 U('priest','Prêtre de la peste','Plague Priest','caster',2,'S','hero hold infantry','Invocations qui fixent temporairement l’ennemi.')
 ],[
@@ -147,7 +148,7 @@ U('black','Chevaliers noirs','Black Knights','mobile',3,'A','fast artillery infa
 U('vargh','Vargheists','Vargheists','mobile',3,'A','fast armor artillery','Attaque rapide des points faibles.'),
 U('blood','Chevaliers de sang','Blood Knights','mobile',4,'S','fast large armor','Cavalerie d’élite, puissante contre gros adversaires.'),
 U('terror','Terrorgheist','Terrorgheist','monster',5,'S','fast large','Menace mobile contre les grosses cibles.'),
-U('isabella','Isabella von Carstein','Isabella von Carstein (hero)','caster',1,'S','heal hero support','Compagne de Vlad : soutien et magie des Vampires, particulièrement utile à ses côtés.'),
+U('isabella','Isabella von Carstein','Isabella von Carstein','caster',1,'S','heal hero support','Compagne de Vlad : soutien et magie des Vampires, particulièrement utile à ses côtés.'),
 U('necro','Nécromancien','Necromancer','caster',2,'S','hero heal support','Restauration et soutien des morts-vivants.'),
 U('wight','Roi Revenant','Wight King','hero',2,'A','hero hold armor','Fixe les menaces près de la masse de troupes.')
 ],[
@@ -158,12 +159,12 @@ H('Isabella (avec Vlad)','Héros légendaire','Vlad et Isabella bénéficient d�
 ],[['Capitale','Croissance puis recrutement des Gardes des cryptes, cavalerie et héros.'],['Villes secondaires','Revenu et contrôle de la corruption ; évite d’étendre ton front trop vite.'],['Recrutement','Réserve de ressources pour relever des morts et remplacer les pertes.'],['Héros','Obtenir les personnages de soutien avant de multiplier les unités d’élite.']],['Économie / soutien des morts-vivants','Bonus d’infanterie','Cavalerie et monstres'],'melee'),
 slaanesh:R('Slaanesh','slaanesh','◇','Vitesse & flancs',[
 U('marauder','Maraudeurs dévoués','Devoted Marauders of Slaanesh','front',1,'B','hold cheap','Base mortelle pour fixer l’ennemi avant la manœuvre.'),
-U('spears','Maraudeurs dévoués (lances)','Devoted Marauders (Spears)','front',1,'A','hold large','Écran anti-large, permet aux unités rapides de choisir leurs combats.'),
+U('spears','Maraudeurs dévoués (lances)','Devoted Marauders of Slaanesh (Spears)','front',1,'A','hold large','Écran anti-large, permet aux unités rapides de choisir leurs combats.'),
 U('daemon','Démonettes','Daemonettes of Slaanesh','shock',1,'A','armor infantry fast','Très bons dégâts perforants, fragiles si seules face au tir.'),
 U('hell','Hellstriders','Hellstriders of Slaanesh','mobile',1,'A','fast large artillery','Pression précoce sur les flancs et tireurs.'),
 U('furies','Furies du Chaos','Chaos Furies (Slaanesh)','mobile',1,'B','fast artillery','Désorganisent l’artillerie non protégée.'),
 U('chariot','Chars de Slaanesh','Seeker Chariots','mobile',2,'A','fast infantry','Charges sur l’infanterie légère ou déjà fixée.'),
-U('exalted','Démonettes exaltées','Exalted Daemonettes','shock',3,'S','armor infantry fast','Très forte attaque contre infanterie, si protégées des tirs.'),
+U('exalted','Démonettes exaltées','Exalted Daemonettes of Slaanesh','shock',3,'S','armor infantry fast','Très forte attaque contre infanterie, si protégées des tirs.'),
 U('heart','Crève-cœurs','Heartseekers of Slaanesh','mobile',3,'S','fast armor infantry','Attaque de flanc et chasse des unités isolées.'),
 U('fiends','Bêtes de Slaanesh','Fiends of Slaanesh','monster',3,'S','fast armor infantry','Menace rapide et forte contre les troupes prises de côté.'),
 U('keeper','Gardien des Secrets','Keeper of Secrets','monster',4,'S','fast armor large','Monstre de mêlée mobile et puissant ; éviter l’anti-large concentré.'),
@@ -200,7 +201,7 @@ const build=(s)=>Object.fromEntries(s.split(' ').map(x=>{const [id,n]=x.split(':
 const L=(id,name,race,faction,difficulty,fun,desc,neighbors,source,builds,skills,tip)=>({id,name,race,faction,difficulty,fun,desc,neighbors,source,builds:builds.map(build),skills,tip});
 const LORDS=[
 L('thorek','Thorek Ironbrow','dwarfs','Expédition d’Ironbrow',2,5,'Apprends à placer une ligne défensive et à exploiter des arbalétriers puissants.','Hommes-lézards, Orques, morts-vivants, Khorne','https://twdatabase.com/factions/ironbrows-expedition',['warriors:8 q:7 grudge:3 thane:1','longbeards:5 q:8 grudge:3 cannon:1 eng:1 flame:1','iron:5 q:5 organ:2 flame:2 cannon:1 troll:1 eng:1 thane:1 rune:1'],['Mobilité de campagne, puis runes utiles dès qu’elles sont accessibles.','Ligne rouge : améliorations des arbalétriers et de l’artillerie réellement utilisés.','Compétences uniques de Thorek et runes ; privilégie ses synergies plutôt que des remplacements automatiques.'],'Une base d’arbalétriers reste pertinente très tard avec Thorek.'),
-L('gelt','Balthasar Gelt','empire','Ordre doré',2,5,'Magie du Métal, Collèges de magie et puissance de feu.','Grand Cathay, Ogres, Chaos, selon ton choix de campagne','https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/14If',['spears:7 cross:6 guns:3 mortar:2 knights:1','halberds:5 guns:5 cross:3 mortar:2 knights:2 life:1 light:1','tank:3 halberds:4 guns:5 rocket:3 demi:1 life:1 light:1 fire:1'],['Sorts du Métal efficaces, mouvement et gestion des Vents.','Compétences de réduction du coût des sorts, bonus des Collèges puis ligne rouge du tir.','Compétences uniques, monture et amélioration de l’artillerie/tireurs utilisés.'],'Les sorciers partagent les Vents de magie ; plus de sorciers donne de la flexibilité, pas une réserve indépendante.'),
+L('gelt','Balthasar Gelt','empire','Ordre doré',2,5,'Magie du Métal, Collèges de magie et puissance de feu.','Grand Cathay, Ogres, Chaos, selon ton choix de campagne','https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/14If',['spears:7 cross:6 guns:3 mortar:2 knights:1','halberds:5 guns:5 cross:3 mortar:2 knights:2 life:1 light:1','tank:3 halberds:4 guns:5 rocket:2 helblaster:1 demi:1 life:1 light:1 fire:1'],['Sorts du Métal efficaces, mouvement et gestion des Vents.','Compétences de réduction du coût des sorts, bonus des Collèges puis ligne rouge du tir.','Compétences uniques, monture et amélioration de l’artillerie/tireurs utilisés.'],'Les sorciers partagent les Vents de magie ; plus de sorciers donne de la flexibilité, pas une réserve indépendante.'),
 L('franz','Karl Franz','empire','Reikland',3,5,'Armée polyvalente, diplomatie impériale et guerres sur plusieurs fronts.','Comtes Vampires, Hommes-bêtes, Peaux-vertes, Chaos','https://guideannex.com/game/total-war-warhammer-3/lords/karl-franz/',['spears:6 swords:2 cross:6 mortar:2 knights:2 priest:1','halberds:5 greatswords:2 guns:5 reik:3 cannon:2 life:1 priest:1','halberds:4 greatswords:2 guns:4 demi:3 rocket:2 cannon:1 tank:1 life:1 priest:1'],['Mouvement de campagne et ligne rouge des unités de départ.','Bonus de commandement et de la Reiksguard si elle est utilisée.','Compétences uniques, résistance, Serre-de-Mort lorsque disponible et bonus de l’armée finale.'],'Les arquebusiers et artillerie gagnent les combats si la ligne leur donne le temps de tirer.'),
 L('tyrion','Tyrion','elves','Eataine',1,4,'Bon choix pour apprendre la ligne, les archers et la cavalerie.','Slaanesh, Hauts Elfes, Elfes noirs','https://guideannex.com/game/total-war-warhammer-3/lords/tyrion/',['spears:8 archers:9 riders:2','spears:5 seaguard:4 archers:5 bolt:2 riders:1 noble:1 mage:1','phoenix:5 sisters:6 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1'],['Mouvement puis buffs de lanciers et archers.','Compétences uniques et de commandement, résistance au corps à corps.','Bonus rouges des unités élites de ta nouvelle composition.'],'Commence par une ligne d’archers rentable, puis remplace-la uniquement si le gain justifie le coût.'),
 L('miao','Miao Ying','cathay','Provinces du Nord',1,4,'Armée de tir équilibrée, harmonie et défense du Grand Bastion.','Norsca, Chaos, Skavens, Cathay','https://guideannex.com/game/total-war-warhammer-3/lords/miao-ying/',['peasants:7 pbow:8 jade:2 cannon:1 lancers:1','jade:5 jadehal:2 cross:7 cannon:2 lancers:1 alchemist:1 astromancer:1','guard:5 celestial:6 crane:2 rocket:2 cannon:1 sentinel:1 alchemist:1 lancers:1'],['Sorts et soutien de Miao, mobilité.','Bonus de tir et ligne défensive, puis forme du dragon adaptée à la bataille.','Complète compétences uniques et renforts des unités célestes.'],'Garde des unités Yin et Yang proches ; les groupes dispersés perdent en efficacité.'),
@@ -211,19 +212,32 @@ L('nkari','N’Kari','slaanesh','Séducteurs de Slaanesh',3,5,'Très rapide et a
 L('skarbrand','Skarbrand','khorne','Exilés de Khorne',3,5,'Combat agressif et rythme soutenu, sans microgestion magique.','Orques, Nains, Hommes-lézards, morts-vivants','https://guideannex.com/game/total-war-warhammer-3/lords/skarbrand/',['warrior:8 blood:7 hounds:3 furies:1','warrior:5 exalted:7 spawn:2 hounds:3 skull:1 gore:1','warrior:5 exalted:5 crushers:3 minotaur:2 thirster:2 skull:1 gore:1'],['Mouvement et survivabilité, dégâts de mêlée.','Compétences uniques, bonus d’infanterie et de mobilité.','Développe la résistance et les unités d’élite réellement utilisées.'],'Aucun sorcier : la pression simultanée et les charges latérales remplacent le contrôle par magie.')
 ];
 const OPPONENTS={
-balanced:{name:'Adversaire inconnu / armée mixte',tags:[],why:'Garde un équilibre entre protection, dégâts et réponses aux grandes cibles.',tip:'Repère avant la bataille la cavalerie, les tirs et les grandes menaces.'},
-undead:{name:'Comtes Vampires / morts-vivants',tags:['infantry','armor'],why:'Les hordes et soins récompensent les dégâts de zone, la perforation et l’élimination des personnages de soutien.',tip:'Fixe la masse et concentre les dégâts sur les menaces prioritaires ; ne compte pas uniquement sur la fuite.'},
+balanced:{name:'Armée polyvalente',tags:[],why:'Garde un équilibre entre protection, dégâts et réponses aux grandes cibles.',tip:'Repère avant la bataille la cavalerie, les tirs et les grandes menaces.'},
+undead:{name:'Comtes Vampires',tags:['infantry','armor'],why:'Les hordes et soins récompensent les dégâts de zone, la perforation et l’élimination des personnages de soutien.',tip:'Fixe la masse et concentre les dégâts sur les menaces prioritaires ; ne compte pas uniquement sur la fuite.'},
 lizards:{name:'Hommes-lézards',tags:['large','armor'],why:'Infanterie cuirassée et monstres nécessitent perforation, anti-large et contrôle.',tip:'Garde les unités anti-large en réserve et concentre les tirs sur un monstre à la fois.'},
 greenskins:{name:'Peaux-vertes',tags:['infantry','large'],why:'Beaucoup de troupes de mêlée et parfois des monstres : dégâts de zone et réponse anti-large.',tip:'Fais absorber la première charge par la ligne avant de concentrer tes dégâts.'},
 skaven:{name:'Skavens',tags:['fast','artillery'],why:'Les tirs et machines skavens deviennent dangereux si tu les laisses travailler. La mobilité est précieuse.',tip:'Neutralise les armes et protège tes propres tireurs contre les invocations et attaques de flanc.'},
-empire:{name:'Empire / Grand Cathay / Kislev',tags:['fast','artillery','armor'],why:'Armes combinées : il faut une réponse aux tirs à distance et à la cavalerie.',tip:'Évite de rester statique sous l’artillerie ennemie si elle a l’avantage.'},
-dwarfs:{name:'Nains / Nains du Chaos',tags:['armor','fast','artillery'],why:'Armures et tirs puissants : la perforation et la pression sur les flancs rapportent.',tip:'Réduis le temps passé sous le tir et attaque les lignes de feu depuis plusieurs directions.'},
-elves:{name:'Hauts Elfes / Elfes noirs / Elfes sylvains',tags:['fast','shield','artillery'],why:'De bons tireurs et unités mobiles punissent les groupes lents exposés.',tip:'Protège tes troupes fragiles et menace les tireurs avec la mobilité.'},
-slaanesh:{name:'Slaanesh / Bretonnie',tags:['large','hold','shield'],why:'Les charges rapides et flancs exigent des unités qui tiennent, notamment anti-large.',tip:'Conserve des réserves sur les côtés ; évite un flanc non couvert.'},
-chaos:{name:'Guerriers du Chaos / Khorne',tags:['armor','large'],why:'Infanterie lourdement blindée et grandes menaces demandent de la perforation et du contrôle.',tip:'Ne gaspille pas tes meilleurs tirs sur une cible peu dangereuse.'},
+empire:{name:'Empire',tags:['fast','artillery','armor'],why:'Armes combinées : il faut une réponse aux tirs à distance et à la cavalerie.',tip:'Évite de rester statique sous l’artillerie ennemie si elle a l’avantage.'},
+dwarfs:{name:'Nains',tags:['armor','fast','artillery'],why:'Armures et tirs puissants : la perforation et la pression sur les flancs rapportent.',tip:'Réduis le temps passé sous le tir et attaque les lignes de feu depuis plusieurs directions.'},
+elves:{name:'Hauts Elfes',tags:['fast','shield','artillery'],why:'De bons tireurs et unités mobiles punissent les groupes lents exposés.',tip:'Protège tes troupes fragiles et menace les tireurs avec la mobilité.'},
+slaanesh:{name:'Slaanesh',tags:['large','hold','shield'],why:'Les charges rapides et flancs exigent des unités qui tiennent, notamment anti-large.',tip:'Conserve des réserves sur les côtés ; évite un flanc non couvert.'},
+chaos:{name:'Guerriers du Chaos',tags:['armor','large'],why:'Infanterie lourdement blindée et grandes menaces demandent de la perforation et du contrôle.',tip:'Ne gaspille pas tes meilleurs tirs sur une cible peu dangereuse.'},
 nurgle:{name:'Nurgle',tags:['infantry','armor','large'],why:'La durée et les soins favorisent Nurgle ; concentre tes dégâts et évite les combats dispersés.',tip:'Choisis une cible et détruis-la avant que les soins ne compensent les dégâts.'},
 ogres:{name:'Royaumes Ogres',tags:['large','armor','hold'],why:'Beaucoup de grandes unités et charges puissantes : anti-large, tenue de ligne et tirs perforants.',tip:'Renforce les ailes ; absorbe les charges puis concentre les tirs.'},
 tzeentch:{name:'Tzeentch',tags:['fast','artillery','shield'],why:'Menaces à distance, barrières et magie : protège les troupes et exerce une pression mobile.',tip:'Évite de disperser les dégâts sur des cibles qui peuvent régénérer leurs barrières.'},
+cathay:{name:'Grand Cathay',tags:['artillery','fast','armor'],why:'Une ligne de tir protégée te force à réduire le temps passé à découvert.',tip:'Contourne les gardes avant de viser les batteries.'},
+kislev:{name:'Kislev',tags:['shield','large'],why:'Des tireurs capables de se défendre au contact compliquent les charges isolées.',tip:'Avance à couvert et garde une réserve contre les ours.'},
+chorfs:{name:'Nains du Chaos',tags:['armor','artillery','large'],why:'Prépare une réponse aux machines et aux gardes blindés.',tip:'Ne gaspille pas tes tirs perforants sur les écrans bon marché.'},
+darkelves:{name:'Elfes noirs',tags:['shield','fast','large'],why:'Les arbalètes punissent une approche à découvert.',tip:'Menace leurs flancs et surveille les monstres.'},
+wood:{name:'Elfes sylvains',tags:['fast','shield'],why:'Les tireurs mobiles peuvent étirer ta ligne.',tip:'Ferme les issues avec deux groupes au lieu de poursuivre en file.'},
+bretonnia:{name:'Bretonnie',tags:['large','hold','armor'],why:'Les chevaliers sont dangereux si tu les laisses relancer leurs charges.',tip:'Garde des lances aux ailes et bloque leur sortie.'},
+khorne:{name:'Khorne',tags:['armor','hold','large'],why:'Une mêlée prolongée contre leurs combattants lourds peut coûter cher.',tip:'Ralentis la charge et concentre les tirs avant le contact.'},
+beastmen:{name:'Hommes-bêtes',tags:['large','hold','infantry'],why:'Une attaque sur plusieurs axes peut isoler tes soutiens.',tip:'Raccourcis le front et protège les deux ailes.'},
+daemons:{name:'Démons du Chaos',tags:[],why:'Les quatre dieux offrent des armées très différentes. Garde une base polyvalente.',tip:'Précise la menace observée avant de spécialiser tes troupes.'},
+norsca:{name:'Norsca',tags:['large','hold'],why:'Les attaques de monstres peuvent percer un centre trop mince.',tip:'Garde une seconde ligne près des tireurs.'},
+tomb:{name:'Rois des Tombes',tags:['large','infantry'],why:'Il faut séparer les constructions massives de leur écran de squelettes.',tip:'Réserve les tirs précis aux grandes cibles.'},
+legions:{name:'Légions des morts-vivants',tags:['infantry','large'],why:'Une masse de troupes peut dissimuler des menaces plus coûteuses.',tip:'Fixe la ligne et vise les soutiens accessibles.'},
+coast:{name:'Côte Vampire',tags:['artillery','fast','large'],why:'Leurs pièces peuvent tirer pendant que les zombies te retiennent.',tip:'Approche par un angle couvert et contourne leur écran.'},
 other:{name:'Autre faction',tags:[],why:'Adapte la composition à ce que contient réellement l’armée ennemie.',tip:'Cherche dans la tier list des réponses aux unités massives, au blindage ou aux tirs.'}
 };
 const ROLE={front:{label:'Ligne',symbol:'▰',color:'#9aa9be'},shock:{label:'Choc',symbol:'✚',color:'#d8a878'},archer:{label:'Tir indirect',symbol:'↗',color:'#76b9a5'},gun:{label:'Tir direct',symbol:'↟',color:'#7eb0d9'},artillery:{label:'Artillerie',symbol:'◉',color:'#c6a9dc'},mobile:{label:'Flanc',symbol:'»',color:'#e4c27c'},monster:{label:'Monstre',symbol:'◆',color:'#d59f99'},hero:{label:'Héros',symbol:'✦',color:'#d9c17b'},caster:{label:'Magie',symbol:'✧',color:'#bca5ed'}};

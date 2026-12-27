@@ -144,3 +144,41 @@ Les chiffres ci-dessous décrivent la documentation du site. Les colonnes de sco
 [s23]: https://store.steampowered.com/app/1209121/Total_War_WARHAMMER_II__Imrik/
 [s24]: https://store.steampowered.com/app/2059190/Total_War_WARHAMMER_III__Forge_of_the_Chaos_Dwarfs/
 [s25]: https://store.steampowered.com/app/506190/Total_War_WARHAMMER__Grombrindal_The_White_Dwarf/
+
+## Contrôle des armées du 27 décembre 2026
+
+Référence de départ 55f98c7. Les 320 entrées correspondent au catalogue du guide, qui couvre une sélection du jeu. Rapprochement des noms anglais avec les fiches de race de TW Database, base communautaire. Comparaison après suppression des espaces, de la casse et des signes de ponctuation. 319 correspondances de libellé et une catégorie générique conservée pour le Nécromancien des Comtes Vampires, qui existe en plusieurs variantes. Une correspondance de nom ne prouve ni le recrutement local, ni les statistiques, ni le classement.
+
+La dernière colonne compte les compositions modifiées par rapport au plan polyvalent, pour chaque seigneur aux tours 18, 40 et 90 en recrutement automatique, niveau intermédiaire, sans exclusions, face à chaque faction. Une adaptation de placement seule ne compte pas comme un changement d’effectif.
+
+| Catalogue et source | Version consultée | Entrées | Plans adaptés / testés |
+|---|---|---:|---:|
+| [Nains](https://twdatabase.com/races/dwarfs) | 9.0.6 | 18 | 231 / 450 |
+| [Empire](https://twdatabase.com/races/empire) | 9.0.6 | 22 | 210 / 450 |
+| [Hauts Elfes](https://twdatabase.com/races/high-elves) | 9.0.6 | 13 | 168 / 525 |
+| [Grand Cathay](https://twdatabase.com/races/grand-cathay) | 9.0.6 | 15 | 117 / 300 |
+| [Skavens](https://twdatabase.com/races/skaven) | 9.0.4 | 16 | 190 / 525 |
+| [Hommes-lézards](https://twdatabase.com/races/lizardmen) | 9.0.6 | 15 | 241 / 525 |
+| [Comtes Vampires](https://twdatabase.com/races/vampire-counts) | 9.0.6 | 15 | 283 / 450 |
+| [Slaanesh](https://twdatabase.com/races/slaanesh) | 9.0.6 | 13 | 52 / 225 |
+| [Khorne](https://twdatabase.com/races/khorne) | 9.0.6 | 12 | 24 / 225 |
+| [Hommes-bêtes](https://twdatabase.com/races/beastmen) | 9.0.6 | 11 | 159 / 300 |
+| [Bretonnie](https://twdatabase.com/races/bretonnia) | 9.0.6 | 11 | 87 / 300 |
+| [Nains du Chaos](https://twdatabase.com/races/chaos-dwarfs) | 9.0.6 | 11 | 22 / 225 |
+| [Démons du Chaos](https://twdatabase.com/races/daemons-of-chaos) | 9.0.4 | 10 | 16 / 75 |
+| [Elfes noirs](https://twdatabase.com/races/dark-elves) | 9.0.6 | 12 | 131 / 450 |
+| [Peaux-vertes](https://twdatabase.com/races/greenskins) | 9.0.6 | 14 | 229 / 450 |
+| [Kislev](https://twdatabase.com/races/kislev) | 9.0.6 | 11 | 137 / 300 |
+| [Norsca](https://twdatabase.com/races/norsca) | 9.0.6 | 10 | 80 / 225 |
+| [Nurgle](https://twdatabase.com/races/nurgle) | 9.0.4 | 11 | 59 / 225 |
+| [Royaumes Ogres](https://twdatabase.com/races/ogre-kingdoms) | 9.0.4 | 12 | 77 / 225 |
+| [Rois des Tombes](https://twdatabase.com/races/tomb-kings) | 9.0.6 | 11 | 93 / 300 |
+| [Tzeentch](https://twdatabase.com/races/tzeentch) | 9.0.6 | 10 | 78 / 150 |
+| [Légions des morts-vivants](https://twdatabase.com/races/undead-legions) | 9.0.6 | 9 | 32 / 75 |
+| [Côte Vampire](https://twdatabase.com/races/vampire-coast) | 9.0.6 | 13 | 58 / 300 |
+| [Guerriers du Chaos](https://twdatabase.com/races/warriors-of-chaos) | 9.0.6 | 13 | 408 / 675 |
+| [Elfes sylvains](https://twdatabase.com/races/wood-elves) | 9.0.6 | 12 | 111 / 300 |
+
+Les effectifs sont des propositions éditoriales. Les indicateurs de rôle se recoupent et ne simulent ni les dégâts ni le coût. Les adaptations ordinaires préservent les pièces, les personnages et au moins un régiment de chaque type. Elles visent les fonctions peu représentées, en limitant les changements à un, deux ou trois selon le niveau du joueur. Les seuils de deux réponses mobiles et quatre autres réponses sont des repères du guide. La menace observée prime sur la faction. Le réglage mixte revient au plan polyvalent.
+
+Pour Gelt, le plan tardif vise deux [batteries](https://twdatabase.com/units/helstorm-rocket-battery) et un [Feu d’enfer](https://twdatabase.com/units/helblaster-volley-guns). Les deux fiches 9.0.6 indiquent Engineer’s Workshop, chaîne des Forges au rang 3 dans une capitale IV. Les portées de base de 480 et 290 m motivent leur complémentarité. Le partage 3/0 contre les masses ou 1/2 contre les grandes cibles suppose trois emplacements disponibles et les deux types accessibles. Vérifier les lignes de vue. Ces quantités ne sont ni obligatoires ni validées par des essais en jeu.

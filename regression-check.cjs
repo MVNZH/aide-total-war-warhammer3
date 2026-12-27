@@ -62,6 +62,14 @@ function openTab(sessionStorage=storage(),hash=''){
  assert.equal(tap('state.level'),'advanced');
  tap("fire('change',picker('tier','4'));flush()");
  assert.equal(tap('state.tier'),'4');
+ tap("state.turn=90;fire('change',picker('enemy','ogres'));flush()");
+ assert.ok(tap("rec().units.rocket===1&&rec().units.helblaster===2"));
+ tap("fire('change',picker('strategyEnemyFocus','mass'));flush()");
+ assert.ok(tap("rec().units.rocket===3&&snapshot().strategyEnemyFocus==='mass'&&snapshot().enemy==='ogres'"));
+ tap("fire('change',picker('enemy','balanced'));flush()");
+ assert.ok(tap("rec().units.rocket===2&&rec().units.helblaster===1&&state.strategyEnemyFocus==='auto'"));
+ assert.ok(tap(`['enemy','strategyEnemyFocus'].every(k=>drawGuide().split('id="'+k+'"').length===2)`));
+ tap("state.turn=18");
  tap("fire('keydown',current);fire('change',picker('tier','2'))");
  assert.equal(tap('state.tier'),'2');assert.equal(tap('focusCount'),1);
  tap("fire('pointerdown',current);fire('input',picker('guide-section','province'));flush()");

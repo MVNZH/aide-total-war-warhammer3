@@ -115,13 +115,15 @@ const KEEP_RULE={
  caster:'Si les Vents manquent, garde les sorts qui changent le combat et évite les rôles en double.'
 };
 function matchupAdvice(l,r,enemy){
- if(state.enemy==='balanced')return '';
+ const guns=l.id==='gelt'&&r.units.rocket&&r.units.helblaster;
+ const note=l.id==='gelt'&&r.units.rocket===3?'<p class="note spaced">Troisième batterie facultative pour les rangs serrés. Si tu as déjà le Feu d’enfer, garde-le pour couvrir une trouée.</p>':guns?'<p class="note spaced">Les roquettes dispersent les rangs serrés. Le Feu d’enfer exige un couloir de tir dégagé. '+(r.units.rocket===2?'Réserve la troisième batterie aux masses d’infanterie.':'Concentre les tirs directs sur une grande cible à la fois.')+'</p>':'';
+ if(state.enemy==='balanced'&&state.strategyEnemyFocus==='auto')return note;
  const base=recommend(l,state.turn,tier(),'balanced',blocked(),state.noDlc,null,state.level);
  const changes=diffBuild(base.units,r.units);
  const names=changes.map(({id,n})=>(n>0?'+':'')+n+' '+getUnit(l,id).name).join(' · ');
  const match=Object.keys(r.units).map(id=>getUnit(l,id)).filter(u=>fit(u,enemy)).sort((a,b)=>fit(b,enemy)-fit(a,enemy))[0];
- const reason=changes.length?'La priorité change dans les rôles disponibles.':match?'La composition couvre déjà une partie de la menace.':'Aucun échange accessible ne renforce clairement le même rôle. Adapte le placement.';
- return '<div class="lesson spaced"><strong>'+esc(enemy.name)+' · '+esc(names||'Composition conservée')+'</strong><p>'+esc(enemy.why)+'</p><p>'+esc(reason)+' '+esc(enemy.tip||'')+'</p>'+
+ const reason=changes.length?'Écart avec le plan polyvalent.':match?'La composition couvre déjà une partie de la menace.':'Garde cette base et ajuste le placement avant de recruter.';
+ return note+'<div class="lesson spaced"><strong>'+esc(enemy.name)+' · '+esc(names||'Composition conservée')+'</strong><p>'+esc(enemy.why)+'</p><p>'+esc(reason)+' '+esc(enemy.tip||'')+'</p>'+
  changes.filter(x=>x.n>0).map(x=>'<p>'+esc(getUnit(l,x.id).name)+' — '+esc(getUnit(l,x.id).why)+'</p>').join('')+
  (!changes.length&&match?'<p>'+esc(match.name)+' — '+esc(match.why)+'</p>':'')+'</div>';
 }

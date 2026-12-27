@@ -17,7 +17,7 @@ function sanitizeSaved(raw){
  clean.level=['beginner','intermediate','advanced'].includes(own(v,'level'))?v.level:'beginner';
  clean.turn=int(own(v,'turn'),1,999,18);clean.skillLevel=int(own(v,'skillLevel'),1,50,1);
  clean.tier=['auto','1','2','3','4','5',1,2,3,4,5].includes(own(v,'tier'))?String(v.tier):'auto';
- clean.enemy=typeof own(v,'enemy')==='string'&&Object.hasOwn(OPPONENTS,v.enemy)?v.enemy:'balanced';
+ clean.enemy=own(v,'enemy')!=='other'&&typeof own(v,'enemy')==='string'&&Object.hasOwn(OPPONENTS,v.enemy)?v.enemy:'balanced';
  clean.strategyArmy=cleanArmySource(own(v,"strategyArmy"));clean.strategyTerrain=cleanTerrain(own(v,"strategyTerrain"));clean.strategyEnemyFocus=cleanEnemyFocus(own(v,"strategyEnemyFocus"));clean.formationChoice=cleanFormation(own(v,"formationChoice"));clean.strategyFronts=cleanFronts(own(v,"strategyFronts"));clean.strategyEconomy=cleanEconomy(own(v,"strategyEconomy"));clean.strategyReadiness=cleanReadiness(own(v,"strategyReadiness"));
  clean.noDlc=own(v,'noDlc')===true;clean.cityPlans=cleanCities(own(v,'cityPlans'));clean.provinceRole=cleanProvinceRole(own(v,'provinceRole'));clean.provinceRank=cleanProvinceRank(own(v,'provinceRank'),clean.provinceRole);
  for(const [race,r] of Object.entries(DB)){
@@ -43,7 +43,7 @@ function persist(){try{const {lordId,level,turn,tier,enemy,noDlc,excluded,custom
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
 function tier(){return state.tier==='auto'?autoTier(state.turn):clamp(state.tier,1,5)}
 function blocked(){return state.excluded[lord().race]||[]}
-function rec(){return recommend(lord(),state.turn,tier(),state.enemy,blocked(),state.noDlc,null,state.level)}
+function rec(){return recommend(lord(),state.turn,tier(),state.enemy,blocked(),state.noDlc,null,state.level,state.strategyEnemyFocus)}
 function options(list,value){return list.map(([v,label])=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(label)+'</option>').join('')}
 function badge(l){return '<span class="tag '+(['','easy','medium','hard'][l.difficulty])+'">'+difficulty[l.difficulty]+'</span><span class="fun" title="Indice de plaisir éditorial pondéré sur cinq critères">★ '+funNumber(l.fun)+'/5 plaisir</span>'}
 function field(name,label,html,extra=''){return '<div class="field '+extra+'"><label for="'+name+'">'+label+'</label>'+html+'</div>'}
@@ -129,7 +129,7 @@ function context(l){const t=tier(),auto=state.tier==='auto',home=state.tab==='ho
  return '<section class="guide-head faction-'+l.race+'"><div class="guide-top">'+crest(l)+'<div><p class="sub">'+esc(getRace(l).name)+' · '+esc(l.faction)+'</p><h1>'+esc(l.name)+'</h1></div><button class="back" data-view="choose" aria-label="Changer de seigneur">Changer<span> de seigneur</span></button></div>'+
  '<div class="identity"><span class="tag '+(['','easy','medium','hard'][l.difficulty])+'">'+difficulty[l.difficulty]+'</span>'+funDetail(l)+evidenceDetail(l)+'</div></section>'+(l.limit?'<p class="warning">'+esc(l.limit)+'</p>':'')+
  '<button class="context-switch'+(['skills','province'].includes(state.tab)?' compact-config':'')+'" data-action="context" aria-expanded="'+showCampaignContext+'">Tour '+state.turn+' · Recrutement '+ROMAN[t]+(combat&&state.enemy!=='balanced'?' · '+esc(OPPONENTS[state.enemy].name):'')+'<strong>Réglages</strong></button><div class="campaign-config '+(showCampaignContext?'expanded':'')+'">'+
- '<div class="guide-context '+(combat?'':'peace')+'">'+field('turn','Tour actuel','<input id="turn" data-control="turn" type="number" min="1" max="999" inputmode="numeric" value="'+state.turn+'">')+field('tier','Recrutement accessible',select('tier',[['auto','Auto (niv. '+autoTier(state.turn)+')'],[1,'Niveau I'],[2,'Niveau II'],[3,'Niveau III'],[4,'Niveau IV'],[5,'Niveau V']],state.tier))+(combat?field('enemy','Adversaire (facultatif)',select('enemy',Object.entries(OPPONENTS).map(([k,v])=>[k,v.name]),state.enemy),'enemy-field'):'')+field('level','Mon niveau',select('level',Object.entries(PLAYER_LEVELS),state.level))+'</div>'+
+ '<div class="guide-context '+(combat&&state.tab!=='army'?'':'peace')+'">'+field('turn','Tour actuel','<input id="turn" data-control="turn" type="number" min="1" max="999" inputmode="numeric" value="'+state.turn+'">')+field('tier','Recrutement accessible',select('tier',[['auto','Auto (niv. '+autoTier(state.turn)+')'],[1,'Niveau I'],[2,'Niveau II'],[3,'Niveau III'],[4,'Niveau IV'],[5,'Niveau V']],state.tier))+(combat&&state.tab!=='army'?planField():'')+field('level','Mon niveau',select('level',Object.entries(PLAYER_LEVELS),state.level))+'</div>'+
  '<div class="context-meta"><span>'+(auto?'Niveau estimé d’après le tour. ':'Niveau de recrutement renseigné. ')+(combat?'Joueur · '+PLAYER_LEVELS[state.level]:'')+'</span><button class="plain" data-tab="tiers">Disponibilités</button></div></div>'+
  (home?'':guideNav(l))
 }
@@ -147,7 +147,7 @@ function formation(l,units){
 }
 function future(l,current,recommendation){
  const nextTurn=state.turn<=20?35:state.turn<=55?70:Math.max(state.turn,90),nextTier=Math.min(5,Math.max(tier()+1,autoTier(nextTurn))),nextPhase=Math.min(2,recommendation.phase+1);
- const next=recommend(l,nextTurn,nextTier,state.enemy,blocked(),state.noDlc,nextPhase,state.level),diff=diffBuild(current,next.units);
+ const next=recommend(l,nextTurn,nextTier,state.enemy,blocked(),state.noDlc,nextPhase,state.level,state.strategyEnemyFocus),diff=diffBuild(current,next.units);
  if(!diff.length)return '<p class="muted small-text">Ta composition actuelle est déjà proche du projet suivant. Vérifie le coût d’entretien et le contexte avant d’investir.</p>';
  return '<p class="small-text">Objectif indicatif : '+(nextPhase===recommendation.phase?'meilleure disponibilité':phaseName[nextPhase].toLowerCase())+', recrutement niveau '+nextTier+'.</p><div class="changes spaced">'+diff.slice(0,8).map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id).name)+'</span>').join('')+'</div><p class="note spaced">Remplace progressivement, seulement si l’unité débloquée améliore le rôle recherché sans ruiner ton économie. Recalcule après chaque guerre ou déblocage.</p>'
 }
@@ -165,10 +165,18 @@ function accessNote(l,r){
 function armyHeading(l,u){
  return l.id==='drycha'&&u.dry&&Object.keys(u).length===1?'Exemple limité aux Dryades':'Composition conseillée';
 }
+function planField(){
+ const choices=Object.entries(OPPONENTS).filter(([id])=>!['balanced','other'].includes(id)).map(([id,f])=>[id,f.name]).sort((a,b)=>a[1].localeCompare(b[1],'fr'));
+ const list=options([['balanced','Polyvalente · toutes factions']],state.enemy)+'<optgroup label="Contre une faction">'+options(choices,state.enemy)+'</optgroup>';
+ return field('enemy','Plan d’armée','<select id="enemy" data-control="enemy">'+list+'</select>','enemy-field');
+}
+function threatField(){
+ return field('strategyEnemyFocus','Menace observée',select('strategyEnemyFocus',Object.entries(ENEMY_FOCUS).map(([id,f])=>[id,f.name]),state.strategyEnemyFocus),'strategy-wide');
+}
 function drawArmy(l){
- const r=rec(),u=r.units,n=sum(u)+1,enemy=OPPONENTS[state.enemy],blockedWarning=r.unfilled.length?'Le roster sélectionné ne permet pas de compléter cette armée à ce niveau. Ajuste le niveau de recrutement ou les disponibilités ; le jeu peut proposer d’autres unités.':'';
- return '<button class="jump-map secondary" data-action="jump-map">Voir le placement en bataille</button><details class="lesson rationale"><summary>Pourquoi cette armée ?</summary><p>'+esc(l.tip)+' '+esc(enemy.why)+(r.learning.length?' Pour ton niveau, un sorcier de soutien suffit ici : moins de magie à gérer, davantage de troupes faciles à utiliser.':'')+'</p></details>'+ (blockedWarning?'<div class="warning">'+blockedWarning+'</div>':'')+
- '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>'+armyHeading(l,u)+'</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+accessNote(l,r)+(l.armyTip?'<p class="note">'+esc(l.armyTip)+'</p>':'')+synergyAdvice(l,u)+armyProfile(l,u,armyHeading(l,u))+matchupAdvice(l,r,enemy)+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+armyTierPanel(l,u)+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
+ const r=rec(),u=r.units,n=sum(u)+1,enemy=tacticalEnemy(state.enemy,state.strategyEnemyFocus),blockedWarning=r.unfilled.length?'Le roster sélectionné ne permet pas de compléter cette armée à ce niveau. Ajuste le niveau de recrutement ou les disponibilités ; le jeu peut proposer d’autres unités.':'';
+ return '<div class="army-plan">'+planField()+threatField()+'</div><button class="jump-map secondary" data-action="jump-map">Voir le placement en bataille</button><details class="lesson rationale"><summary>Pourquoi cette armée ?</summary><p>'+esc(l.tip)+' '+esc(enemy.why)+(r.learning.length?' Le plan privilégie les régiments disponibles pour limiter les héros à recruter et les capacités à gérer.':'')+'</p></details>'+ (blockedWarning?'<div class="warning">'+blockedWarning+'</div>':'')+
+ '<div class="dashboard"><div class="stack"><div class="box"><div class="box-head"><div><h2>'+armyHeading(l,u)+'</h2><p class="small-text">'+phaseName[r.phase]+' · Tour '+state.turn+'</p></div><span class="count">'+n+'/20</span></div>'+'<p class="note">Effectif total visé, seigneur compris. Garde tes vétérans si leur rôle est déjà couvert.</p>'+accessNote(l,r)+(l.armyTip?'<p class="note">'+esc(l.armyTip)+'</p>':'')+matchupAdvice(l,r,enemy)+synergyAdvice(l,u)+armyProfile(l,u,armyHeading(l,u))+(r.sub.length?'<p class="note spaced">'+r.sub.length+' type(s) remplacé(s) selon le niveau de recrutement et tes exclusions.</p>':'')+armyTierPanel(l,u)+'<div class="spaced">'+illustratedRoster(l,u)+'</div><p class="note spaced">Illustrations par rôle. Les coûts réels dépendent de ta campagne.</p><div class="row-actions"><button class="secondary" data-action="copy">Copier la composition</button><button class="plain" data-action="editor">'+(state.editor?'Masquer mon armée':'Comparer à mon armée')+'</button></div><p id="copy-status" class="note" role="status"></p></div>'+
  '<div class="box future"><div class="box-head"><h2>Prochaine évolution</h2></div>'+future(l,u,r)+'</div></div><div class="stack">'+formation(l,u)+'</div></div>'+(state.editor?drawEditor(l,r):'')+videoAdvice(l,'army')
 }
 // The letter is the catalogue grade. The suffix describes use in this guide only.

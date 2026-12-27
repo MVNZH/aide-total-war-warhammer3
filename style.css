@@ -626,3 +626,8 @@ nav.tabs{display:none}
  .order-picks strong{width:100%}
  .order-picks button{flex:1 1 auto;padding:6px 8px;font-size:.85rem}
 }
+
+.army-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.army-plan .field{min-width:0;grid-column:auto}
+.army-plan select{width:100%;max-width:100%}
+@media(max-width:620px){.army-plan{grid-template-columns:minmax(0,1fr)}}

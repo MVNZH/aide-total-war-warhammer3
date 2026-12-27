@@ -17,46 +17,74 @@ function eligiblePhase(l,tier,phase){
  if(phase===2&&tier<3)return 1;
  return phase
 }
-function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverride=null,playerLevel='intermediate'){
- const enemy=OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),recipe=l.builds[eligiblePhase(l,tier,phase)],avail=available(l,tier,excluded,withoutDlc),byId=new Map(avail.map(u=>[u.id,u]));
+function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverride=null,playerLevel='intermediate',focus='auto'){
+ const enemy=typeof tacticalEnemy==='function'?tacticalEnemy(enemyKey,focus):OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),recipe=l.builds[eligiblePhase(l,tier,phase)],avail=available(l,tier,excluded,withoutDlc),byId=new Map(avail.map(u=>[u.id,u]));
  const out={},sub=[],unfilled=[];
  const bump=(id,n)=>{out[id]=(out[id]||0)+n};
  const ranks=u=>GR[gradeFor(l,u)]||0;
+ for(const [id,n] of Object.entries(recipe))if(byId.has(id))bump(id,n);
+ const planned=id=>out[id]||0;
  function replacement(u){
-  const pool=avail.filter(v=>(!['hero','caster'].includes(v.role)||v.role===u.role)&&(!['kroak','isabella'].includes(v.id)||!out[v.id]&&!recipe[v.id]));
-  return pool.map(v=>({v,score:(v.role===u.role?14:0)+((['archer','gun','artillery'].includes(v.role)&&['archer','gun','artillery'].includes(u.role))?6:0)+(v.role==='front'&&u.role==='monster'?4:0)+ranks(v)*2+fit(v,enemy)*2+v.tags.filter(t=>u.tags.includes(t)).length-(out[v.id]||0)*.35})).sort((a,b)=>b.score-a.score)[0]?.v;
+  const pool=avail.filter(v=>(v.role!=='artillery'||u.role==='artillery'&&planned(v.id)<2)&&
+   (!['hero','caster'].includes(v.role)||!planned(v.id))&&(!['hero','caster'].includes(v.role)||v.role===u.role)&&(!['kroak','isabella'].includes(v.id)||!out[v.id]&&!recipe[v.id]));
+  return pool.map(v=>({v,score:(v.role===u.role?14:0)+((['archer','gun','artillery'].includes(v.role)&&['archer','gun','artillery'].includes(u.role))?6:0)+(v.role==='front'&&u.role==='monster'?4:0)+ranks(v)*2+v.tags.filter(t=>u.tags.includes(t)).length-(out[v.id]||0)*.35})).sort((a,b)=>b.score-a.score)[0]?.v;
  }
  for(const [id,n] of Object.entries(recipe)){
-  if(byId.has(id)){bump(id,n);continue}
+  if(byId.has(id))continue
   const u=getUnit(l,id);let counts={};
   if(!u)continue;
   for(let i=0;i<n;i++){const alt=replacement(u);if(alt){bump(alt.id,1);counts[alt.id]=(counts[alt.id]||0)+1}else unfilled.push(id)}
   if(Object.keys(counts).length)sub.push({from:id,to:counts,reason:'Non disponible à ce niveau de recrutement ou selon tes exclusions.'});
  }
  const adjustments=[],learning=[];
+ for(const [id,n] of Object.entries(out)){
+  if(n<2||!['caster','hero'].includes(byId.get(id).role))continue;
+  const pick=avail.filter(v=>v.role==='front'&&out[v.id]).sort((a,b)=>out[a.id]-out[b.id]||ranks(b)-ranks(a))[0];
+  if(pick){out[id]=1;bump(pick.id,n-1);learning.push({from:id,to:pick.id});}
+ }
  // A simpler plan keeps useful magic without overwhelming a beginner.
  if(playerLevel==='beginner'&&['gelt','miao'].includes(l.id)){
   const casters=Object.entries(out).filter(([id])=>getUnit(l,id)?.role==='caster');
-  if(casters.length>1){for(const [id,n] of casters.slice(1)){const pick=avail.filter(v=>['front','archer','gun'].includes(v.role)).sort((a,b)=>ranks(b)-ranks(a)+(out[a.id]||0)*.15-(out[b.id]||0)*.15)[0];if(pick){delete out[id];bump(pick.id,n);learning.push({from:id,to:pick.id});}}}
+  if(casters.length>1){for(const [id,n] of casters.slice(1)){const pick=avail.filter(v=>['front','archer','gun'].includes(v.role)&&v.id!=='tank').sort((a,b)=>ranks(b)-ranks(a)+Number(!!out[b.id])-Number(!!out[a.id])+(out[a.id]||0)*.15-(out[b.id]||0)*.15)[0];if(pick){delete out[id];bump(pick.id,n);learning.push({from:id,to:pick.id});}}}
+ }
+ const swap=(from,to)=>{
+  if(!--out[from])delete out[from];
+  bump(to,1);adjustments.push({from,to});
+ };
+ if(l.id==='gelt'&&phase===2&&out.rocket===2&&out.helblaster===1){
+  if(focus==='mass')swap('helblaster','rocket');
+  else if(focus==='monsters'||focus==='auto'&&enemyKey==='ogres')swap('rocket','helblaster');
  }
  if(enemy.tags.length){
-  for(let k=0;k<(playerLevel==='advanced'?3:playerLevel==='beginner'?1:2);k++){
-   let candidates=[];
+  const limit=playerLevel==='advanced'?3:playerLevel==='beginner'?1:2;
+  const needs=enemy.tags.filter(t=>!['hold','range'].includes(t));
+  const coverage=t=>Object.entries(out).reduce((n,[id,count])=>n+(byId.get(id).tags.includes(t)?count:0),0);
+  while(adjustments.length<limit){
+   const gaps=needs.filter(t=>coverage(t)<(t==='artillery'||t==='fast'?2:4));
+   if(!gaps.length)break;
+   let best;
    for(const [id,n] of Object.entries(out)){
-    if(n<=1)continue;const from=getUnit(l,id);if(!from||['caster','hero'].includes(from.role)||fit(from,enemy)>0)continue;
+    const from=byId.get(id);
+    if(n<=1||['caster','hero','artillery'].includes(from.role)||adjustments.some(a=>a.to===id))continue;
     for(const to of avail){
-     if(to.id===id||['caster','hero'].includes(to.role))continue;
-     // Keep the formation structurally intact: same category or one mobile reserve.
-     const same=to.role===from.role||(['gun','archer','artillery'].includes(to.role)&&['gun','archer','artillery'].includes(from.role))||(['shock','monster','mobile'].includes(to.role)&&['shock','monster','mobile'].includes(from.role));
-     if(!same||fit(to,enemy)===0||playerLevel==='beginner'&&to.role!==from.role)continue;
-     if((out[to.id]||0)>=7)continue;
-     const score=fit(to,enemy)*4+ranks(to)-ranks(from)-(out[to.id]||0)*.35;
-     if(score>3)candidates.push({id,to:to.id,score})
+     const reserve=to.role!==from.role;
+     if(reserve){
+      if(adjustments.length||n<4||!['shock','monster','mobile','front','gun','archer'].includes(from.role))continue;
+      if(!['mobile','shock','monster','gun','archer','front'].includes(to.role))continue;
+      if(from.role==='front'&&Object.entries(out).reduce((a,[key,c])=>a+(byId.get(key).role==='front'?c:0),0)<=5)continue;
+      if(playerLevel==='beginner'&&!out[to.id]&&to.role!=='front')continue;
+     }
+     if(to.id===id||ranks(to)<ranks(from)-1||(out[to.id]||0)>=6)continue;
+     const gains=gaps.filter(t=>to.tags.includes(t)&&!from.tags.includes(t));
+     if(!gains.length||reserve&&!gains.some(t=>coverage(t)<2))continue;
+     const losses=from.tags.filter(t=>!to.tags.includes(t));
+     if(losses.some(t=>needs.includes(t)&&coverage(t)<=4||['large','armor','hold','shield','fast','infantry'].includes(t)&&coverage(t)<=2))continue;
+     const score=gains.length*5-(reserve?3:0)+ranks(to)-ranks(from)-(out[to.id]||0)*.3;
+     if(!best||score>best.score)best={id,to:to.id,score};
     }
    }
-   const best=candidates.sort((a,b)=>b.score-a.score)[0];if(!best)break;
-   out[best.id]--;if(!out[best.id])delete out[best.id];bump(best.to,1);
-   adjustments.push({from:best.id,to:best.to});
+   if(!best)break;
+   swap(best.id,best.to);
   }
  }
  return {units:out,phase,unfilled,sub,adjustments,learning,tier,available:avail}

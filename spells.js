@@ -216,7 +216,7 @@ function drawSpellGuide(l,c){
   if(c&&/sorcier|mage|sorts|magie/i.test(c.role)&&c.name!=='Aucun sorcier')return '<p class="note spaced">Sorts précis non vérifiés pour ce personnage ; consulte son arbre.</p>';
   return '';
  }
- const chosen=options.includes(state.spellLore)?state.spellLore:options[0],p=SPELL_LORES[chosen],enemy=OPPONENTS[state.enemy];
+ const chosen=options.includes(state.spellLore)?state.spellLore:options[0],p=SPELL_LORES[chosen],enemy=tacticalEnemy(state.enemy,state.strategyEnemyFocus);
  const current=enemy.tags.length?p.spells.find(s=>s[2].split(' ').some(t=>enemy.tags.includes(t))):null;
  const source='<a class="highlight" href="'+safeHref(p.url)+'" target="_blank" rel="noopener noreferrer">Fiche sorts (9.0.4)</a> · <a class="highlight" href="'+safeHref(SPELL_SYSTEM_URL)+'" target="_blank" rel="noopener noreferrer">Vents et surincantation</a>'+(chosen==='stealth'?' · <a class="highlight" href="'+safeHref(PATCH)+'" target="_blank" rel="noopener noreferrer">Correctifs 9.0.6</a>':'');
  return '<div class="spell-guide spaced"><h3>Sorts à privilégier · '+esc(p.label)+'</h3>'+(options.length>1?field('spellLore','Domaine (choisis celui présent dans ton arbre)',select('spellLore',options.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+

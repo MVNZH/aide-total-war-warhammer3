@@ -180,7 +180,8 @@ const signatureShifts={
  rakarth:['bleak:2 hydra:+2 spear:2 rider:+2','cors:2 hydra:+2','exec:2 hydra:+2'],
  imrik:['','','sisters:2 dragon:+2']
 };
-for(const [id,phases] of Object.entries(signatureShifts)){
+function applyArmyShifts(shifts){
+for(const [id,phases] of Object.entries(shifts)){
  const l=LORDS.find(x=>x.id===id);
  phases.forEach((s,i)=>{
   if(!s)return;
@@ -192,6 +193,8 @@ for(const [id,phases] of Object.entries(signatureShifts)){
   }
  });
 }
+}
+applyArmyShifts(signatureShifts);
 
 // TW Database 9.0.4. Grades and quantities are editorial. Local availability
 // still depends on the active campaign and building variant.
@@ -325,3 +328,20 @@ for(const l of LORDS){
  l.builds=profile[4].map(build);
  l.armyTip=profile[3];
 }
+
+applyArmyShifts({
+ yuan:['','cannon:2 jadehal:+1 crane:+1',''],
+ drazhoath:['','magma:2 war:+1 hb:+1',''],
+ zhatan:['','','dread:2 bull:+1 guard:+1'],
+ noctilus:['','carr:2 mort:1 pole:+1 hand:+2','necro:2 depth:+1 prom:+1'],
+ aranessa:['','mort:1 pole:+1',''],
+ cylostra:['','mort:1 pole:+1',''],
+ kugath:['','','soul:2 beast:+1 fly:+1'],
+ malagor:['','','cygor:1 cent:+1'],
+ thorek:['grudge:1 q:+1','grudge:1 thunder:+1',''],
+ ikit:['','','plague:1 cannon:+1'],
+ skrolk:['','','plague:1 monks:+1'],
+ tretch:['','','plague:1 storm:+1'],
+ thanquol:['','','plague:1 warp:+1'],
+ elspeth:['mortar:1 spears:+1','','rocket:1 helblaster:+1'],
+});

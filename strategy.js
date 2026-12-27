@@ -20,7 +20,7 @@ const TERRAINS={
  shallow:{name:'Eau peu profonde / marais',tip:'Vérifie les effets affichés au survol du terrain pour tes unités. Préfère un sol stable si tes troupes subissent des pénalités.'}
 };
 const ENEMY_FOCUS={
- auto:{name:'Auto · selon la faction',tags:null,tip:''},
+ auto:{name:'Auto · selon le plan',tags:null,tip:''},
  mass:{name:'Infanterie nombreuse',tags:['infantry'],tip:'Fixe les groupes ; concentre les dégâts de zone et garde une réserve.'},
  cavalry:{name:'Cavalerie / unités rapides',tags:['fast','large'],tip:'Protège les deux ailes et maintiens des unités capables d’intercepter les charges.'},
  monsters:{name:'Monstres / grandes cibles',tags:['large','armor'],tip:'Concentre tes dégâts sur une grande menace à la fois et garde les anti-grandes cibles à portée.'},
@@ -31,7 +31,7 @@ const ENEMY_FOCUS={
 const cleanEnemyFocus=id=>typeof id==='string'&&Object.hasOwn(ENEMY_FOCUS,id)?id:'auto';
 function tacticalEnemy(key,focus='auto'){
  const e=OPPONENTS[key]||OPPONENTS.balanced,f=ENEMY_FOCUS[cleanEnemyFocus(focus)];
- return f.tags===null?e:{...e,name:e.name+' · '+f.name,tags:f.tags,tip:f.tip};
+ return f.tags===null?e:{...e,name:key==='balanced'?f.name:e.name+' · '+f.name,tags:f.tags,tip:f.tip,why:'La menace observée prime sur le profil de faction.'};
 }
 // Use only existing, explicitly documented campaign guide synergies, not inferred stats.
 const LORD_TACTICS={
@@ -110,7 +110,7 @@ function tacticAdvice(x,expand=false){return '<div class="tactic-advice"><div cl
 function tacticControls(l,tactics,showFormation=true){
  const sourceOptions=[['auto','Auto · '+tactics.army.label],['recommended','Composition conseillée'],['custom','Mon armée actuelle']];
  const choice=tactics.ranks.choices.some(x=>x.id===state.formationChoice)?state.formationChoice:'auto';
- return '<div class="strategy-controls">'+field('strategyArmy','Armée du plan',select('strategyArmy',sourceOptions,state.strategyArmy))+field('strategyTerrain','Terrain',select('strategyTerrain',Object.entries(TERRAINS).map(([id,t])=>[id,t.name]),state.strategyTerrain))+field('strategyEnemyFocus','Menace adverse réelle',select('strategyEnemyFocus',Object.entries(ENEMY_FOCUS).map(([id,f])=>[id,f.name]),state.strategyEnemyFocus),'strategy-wide')+(showFormation?field('formationChoice','Placement en bataille',select('formationChoice',formationOptions(tactics.ranks),choice),'strategy-wide'):'')+'</div>';
+ return '<div class="strategy-controls">'+field('strategyArmy','Armée du plan',select('strategyArmy',sourceOptions,state.strategyArmy))+field('strategyTerrain','Terrain',select('strategyTerrain',Object.entries(TERRAINS).map(([id,t])=>[id,t.name]),state.strategyTerrain))+(state.tab==='army'?'':threatField())+(showFormation?field('formationChoice','Placement en bataille',select('formationChoice',formationOptions(tactics.ranks),choice),'strategy-wide'):'')+'</div>';
 }
 function currentTactics(l,recommended){const army=tacticalArmy(l,recommended);return {army,ranks:selectTactic(l,army.units)};}
 const RACE_CAMPAIGN={

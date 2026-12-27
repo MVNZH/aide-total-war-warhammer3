@@ -90,7 +90,46 @@ for(const l of LORDS){
 }
 for(const [id,p] of Object.entries(SPELL_LORES)){assert(p.spells.length>=3&&new Set(p.spells.map(x=>x[0])).size===p.spells.length&&safeHref(p.url)!=='#','lore schema '+id);tests++}
 for(const [id,p] of Object.entries(MIXED_SPELLS)){assert(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#'&&p.spells.length>=3,'mixed lore '+id);tests++}
+for(const [id,turn,unit,expected] of [['yuan',40,'cannon',2],['noctilus',40,'carr',2],['drazhoath',40,'magma',3],['kugath',90,'soul',3],['gelt',90,'tank',3],['elspeth',90,'rocket',2]]){
+ const l=LORDS.find(x=>x.id===id);
+ assert(recommend(l,turn,autoTier(turn),'balanced',[],false,null,'beginner').units[unit]===expected,'final recipe '+id);
+}
+const factionKeys=Object.keys(OPPONENTS).filter(k=>!['balanced','other'].includes(k));
+assert(factionKeys.length===25&&Object.values(DB).every(r=>factionKeys.some(k=>OPPONENTS[k].name===r.name)),'one opponent per race');
+for(const [id,race] of Object.entries(DB)){
+ const ids=new Set();
+ for(const u of race.units){
+  assert(!ids.has(u.id)&&u.en&&u.name&&u.why&&ROLE[u.role]&&u.tags.length&&GR[u.grade]&&u.tier>=1&&u.tier<=5,'unit '+id+'/'+u.id);
+  ids.add(u.id);
+ }
+}
+for(const l of LORDS){
+ for(const turn of [18,40,90]){
+  const t=autoTier(turn);
+  const base=recommend(l,turn,t,'balanced');
+  const count=units=>Object.entries(units).reduce((a,[id,n])=>a+(getUnit(l,id).role==='artillery'?n:0),0);
+  for(const key of factionKeys){
+   const r=recommend(l,turn,t,key);
+   assert(count(r.units)===count(base.units),'artillery inflation '+l.id+'/'+key);
+   assert(Object.keys(base.units).every(id=>r.units[id]>0),'lost core unit '+l.id+'/'+key);
+   assert(JSON.stringify(recommend(l,turn,t,key,[],false,null,'intermediate','mixed').units)===JSON.stringify(base.units),'mixed override '+l.id);
+   tests++;
+  }
+ }
+}
 const gelt=LORDS.find(l=>l.id==='gelt'),thorek=LORDS.find(l=>l.id==='thorek'),malekith=LORDS.find(l=>l.id==='malekith');
+for(const level of Object.keys(PLAYER_LEVELS)){
+ for(const [key,focus,rockets,volleys] of [['balanced','auto',2,1],['ogres','auto',1,2],['ogres','mass',3,0],['ogres','mixed',2,1],['skaven','monsters',1,2]]){
+  const u=recommend(gelt,90,4,key,[],false,null,level,focus).units;
+  assert(u.rocket===rockets&&(u.helblaster||0)===volleys&&sum(u)===19,'Gelt '+level+'/'+focus);
+  for(const ban of ['rocket','helblaster']){
+   const limited=recommend(gelt,90,4,key,[ban],true,null,level,focus);
+   assert(!limited.units[ban]&&sum(limited.units)===19,'excluded '+ban);
+  }
+  const low=recommend(gelt,90,3,key,[],false,null,level,focus).units;
+  assert(!low.rocket&&!low.helblaster,'early artillery');
+ }
+}
 assert(drawPreciseSkills(gelt,null,15).includes('Prochaine monture · rang 16 : Quicksilver'),'Gelt future mount');
 assert(drawPreciseSkills(gelt,null,16).includes('rang 16 : Quicksilver'),'Gelt current mount');
 assert(drawPreciseSkills(thorek,null,9).includes('rang 9 : Anvil of Doom'),'Thorek mount');
