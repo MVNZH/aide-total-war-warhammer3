@@ -77,7 +77,7 @@ function drawChooser(){
 function context(l){const t=tier(),auto=state.tier==='auto',home=state.tab==='home',combat=['army','strategy','skills','magic'].includes(state.tab);
  return '<section class="guide-head faction-'+l.race+'"><div class="guide-top">'+crest(l)+'<div><p class="sub">'+esc(getRace(l).name)+' · '+esc(l.faction)+'</p><h1>'+esc(l.name)+'</h1></div><button class="back" data-view="choose" aria-label="Changer de seigneur">Changer<span> de seigneur</span></button></div>'+
  '<div class="identity"><span class="tag '+(['','easy','medium','hard'][l.difficulty])+'">'+difficulty[l.difficulty]+'</span>'+funDetail(l)+evidenceDetail(l)+'</div></section>'+(l.limit?'<p class="warning">'+esc(l.limit)+'</p>':'')+
- '<button class="context-switch" data-action="context" aria-expanded="'+showCampaignContext+'">Tour '+state.turn+' · Niv. '+t+(combat&&state.enemy!=='balanced'?' · '+esc(OPPONENTS[state.enemy].name):'')+'<strong>Réglages</strong></button><div class="campaign-config '+(showCampaignContext?'expanded':'')+'">'+
+ '<button class="context-switch'+(['skills','province'].includes(state.tab)?' compact-config':'')+'" data-action="context" aria-expanded="'+showCampaignContext+'">Tour '+state.turn+' · Recrutement '+ROMAN[t]+(combat&&state.enemy!=='balanced'?' · '+esc(OPPONENTS[state.enemy].name):'')+'<strong>Réglages</strong></button><div class="campaign-config '+(showCampaignContext?'expanded':'')+'">'+
  '<div class="guide-context '+(combat?'':'peace')+'">'+field('turn','Tour actuel','<input id="turn" data-control="turn" type="number" min="1" max="999" inputmode="numeric" value="'+state.turn+'">')+field('tier','Recrutement accessible',select('tier',[['auto','Auto (niv. '+autoTier(state.turn)+')'],[1,'Niveau I'],[2,'Niveau II'],[3,'Niveau III'],[4,'Niveau IV'],[5,'Niveau V']],state.tier))+(combat?field('enemy','Adversaire (facultatif)',select('enemy',Object.entries(OPPONENTS).map(([k,v])=>[k,v.name]),state.enemy),'enemy-field'):'')+field('level','Mon niveau',select('level',Object.entries(PLAYER_LEVELS),state.level))+'</div>'+
  '<div class="context-meta"><span>'+(auto?'Niveau estimé d’après le tour. ':'Niveau de recrutement renseigné. ')+(combat?'Joueur · '+PLAYER_LEVELS[state.level]:'')+'</span><button class="plain" data-tab="tiers">Disponibilités</button></div></div>'+
  (home?'':guideNav(l))
@@ -122,8 +122,11 @@ function drawArmy(l){
 }
 // The letter is the catalogue grade. The suffix describes use in this guide only.
 function armyTierRows(l,units){
- return available(l,5,blocked(),state.noDlc)
-  .filter(u=>u.role!=='hero'&&u.role!=='caster')
+ const pool=available(l,5,blocked(),state.noDlc).filter(u=>u.role!=='hero'&&u.role!=='caster');
+ return rankedUnits(l,units,pool);
+}
+function rankedUnits(l,units,pool){
+ return pool
   .map(u=>{
    const base=gradeFor(l,u);
    const usage=units[u.id]>0?1:l.builds.some(build=>build[u.id]>0)?0:-1;
@@ -152,23 +155,37 @@ function armyTierPanel(l,units){
 }
 function drawTiers(l){
  const r=getRace(l),t=tier(),ex=blocked(),avail=available(l,t,ex,state.noDlc).map(u=>u.id),rows=r.units.map(u=>lordUnit(l,u)).filter(u=>(u.id!=='free'||l.id==='aranessa')&&(!state.onlyAvailable||avail.includes(u.id))&&(state.role==='all'||u.role===state.role));
- return '<div class="section-title"><h2>Meilleures unités · '+esc(r.name)+'</h2></div><p class="muted">Tier S = exceptionnel pour son rôle ; A = très rentable ; B = bon ; C = situationnel. Niveau I–V = recrutement, distinct de la note.</p>'+
+ const ranked=rankedUnits(l,rec().units,rows);
+ const groups=[...new Set(ranked.map(row=>row.label))];
+ return '<div class="section-title"><h2>Meilleures unités · '+esc(r.name)+'</h2></div><p class="muted">S exceptionnel · A très rentable · B bon · C situationnel.</p><p class="note"><b>+</b> Composition conseillée · Lettre seule dans une autre phase · <b>−</b> Hors des compositions types.</p>'+
  '<div class="box spaced"><div class="form-grid">'+field('role','Rôle',select('role',[['all','Tous les rôles'],...Object.entries(ROLE).map(([k,v])=>[k,v.label])],state.role))+'<div class="field"><span class="field-label">Mes disponibilités</span><label class="toggle"><input type="checkbox" data-control="onlyAvailable" '+(state.onlyAvailable?'checked':'')+'> Seulement les unités accessibles</label><label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Exclure les unités DLC signalées</label></div></div><p class="note spaced">Décoche une unité indisponible dans ta partie : elle sera exclue des recommandations. Les DLC indiqués ne sont pas exhaustifs.</p></div>'+
- '<div class="tiers spaced">'+(['S','A','B','C','D'].map(g=>{const units=rows.filter(u=>gradeFor(l,u)===g);return units.length?'<div class="tier-row"><span class="tier-rank '+g+'">'+g+'</span><div class="tier-content">'+units.map(u=>{const ok=avail.includes(u.id);return '<div class="tier-asset '+(!ok?'disabled':'')+'"><div class="unit-title">'+esc(u.name)+' <small>'+esc(u.en)+' · '+ROLE[u.role].label+' · Niv. '+u.tier+(u.dlc?' · DLC':'')+'</small><p class="tier-why">'+esc(u.why)+'</p></div><div><div class="'+(ok?'available':'locked')+'">'+(ok?'Accessible':'Non retenue')+'</div></div><input type="checkbox" data-unit="'+u.id+'" aria-label="Autoriser '+esc(u.name)+'" '+(!ex.includes(u.id)?'checked':'')+' title="Autoriser cette unité"></div>'}).join('')+'</div></div>':''}).join('')||'<p class="empty">Aucune unité pour ces filtres.</p>')+'</div><p class="note spaced">Les notes sont des choix éditoriaux par faction et rôle, pas des statistiques de victoire. Consulte le roster détaillé pour les variantes et DLC : <a class="highlight" href="https://wh3.ninja/races/'+r.slug+'" target="_blank" rel="noopener noreferrer">WH3 Ninja</a>.</p>'
+ '<div class="tiers spaced">'+(groups.map(label=>{
+  const group=ranked.filter(row=>row.label===label);
+  return '<div class="tier-row"><span class="tier-rank '+group[0].base+'">'+label+'</span><div class="tier-content">'+group.map(({u})=>{const ok=avail.includes(u.id);return '<div class="tier-asset '+(!ok?'disabled':'')+'"><div class="unit-title">'+esc(u.name)+' <small>'+esc(u.en)+' · '+ROLE[u.role].label+' · Niv. '+u.tier+(u.dlc?' · DLC':'')+'</small><p class="tier-why">'+esc(u.why)+'</p></div><div><div class="'+(ok?'available':'locked')+'">'+(ok?'Accessible':'Non retenue')+'</div></div><input type="checkbox" data-unit="'+u.id+'" aria-label="Autoriser '+esc(u.name)+'" '+(!ex.includes(u.id)?'checked':'')+' title="Autoriser cette unité"></div>'}).join('')+'</div></div>'}).join('')||'<p class="empty">Aucune unité pour ces filtres.</p>')+'</div><p class="note spaced">Les notes sont des choix éditoriaux par faction et rôle, pas des statistiques de victoire. Consulte le roster détaillé pour les variantes et DLC : <a class="highlight" href="https://wh3.ninja/races/'+r.slug+'" target="_blank" rel="noopener noreferrer">WH3 Ninja</a>.</p>'
 }
 function charactersFor(l){const chars=getRace(l).characters;const extra=l.race==='empire'?[H('Sorcier flamboyant','Sorcier — Feu','Dégâts de zone.','Sorts de zone et gestion des Vents.'),H('Capitaine impérial','Héros de mêlée','Protège les tireurs.','Défense personnelle et soutien.')]:[];return [...chars,...extra,...(EXTRA_CHARACTERS[l.race]||[])].filter(h=>(l.id!=='valkia'||!h.role.includes('Sorcier'))&&(l.id==='gorrok'||!h.name.includes('Kroak'))&&(l.id==='vlad'||!h.name.includes('Isabella')))}
 function drawChars(l){return drawCharacterTiers(l,charactersFor(l))}
 function drawSkills(l){
- const chars=charactersFor(l),idx=state.skillChar==='lord'?-1:Number(state.skillChar),c=chars[idx],isLord=idx<0||!c,lv=state.skillLevel;
- const parts=isLord?l.skills:[c.skill,'Soutien au rôle principal : complète les compétences qui améliorent le groupe qu’il accompagne.','Résistance et compétences uniques accessibles ; complète ce qui manque réellement à l’armée.'];
- const stage=lv<=12?0:lv<=28?1:2;
- const reference=isLord?SKILLREFS[l.id]:null;const detailed=skillPlanFor(l,isLord?null:c);
- return '<div class="section-title"><h2>Compétences à privilégier</h2></div><div class="box"><div class="form-grid">'+field('skillChar','Personnage',select('skillChar',[['lord',l.name],...chars.map((h,i)=>[String(i),h.name])],state.skillChar))+field('skillLevel','Niveau actuel','<input id="skillLevel" data-control="skillLevel" type="number" min="1" max="50" value="'+lv+'" inputmode="numeric">')+'</div>'+skillChoice(l,isLord?null:c)+(isLord?synergyAdvice(l,null,lv):'')+(!detailed?'<div class="lesson spaced"><strong>Au niveau '+lv+', priorité</strong><p>'+esc(parts[stage])+'</p></div>':'')+(detailed?drawPreciseSkills(l,isLord?null:c,lv):drawPreciseSkills(l,isLord?null:c,lv)+'<details class="fold"><summary>Progression complète</summary>'+parts.map((p,i)=>'<div class="skill-row"><span class="level">Niv. '+['1–12','13–28','29–50'][i]+'</span><div><h3>'+['Poser les bases','Spécialiser le personnage','Compléter le build'][i]+'</h3><p>'+esc(p)+'</p></div></div>').join('')+'</details>')+drawSpellGuide(l,isLord?null:c)+(!detailed&&reference?'<div class="section-title"><h2>Compétences concrètes</h2></div>'+reference.examples.map(([name,why])=>'<div class="skill-row"><span class="level">À repérer</span><div><h3>'+esc(name)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+'<p class="note">Intitulés et effets observés dans la base de données (9.0.4 pour TW Database). Vérifie les prérequis et le nom localisé dans ton jeu. <a class="highlight" href="'+safeHref(reference.url)+'" target="_blank" rel="noopener noreferrer">Source de l’arbre</a>.</p>':'')+'<p class="note spaced">Itinéraire de compétences par niveau, pas une attribution point par point validée. Les héros ont des arbres et prérequis différents. Vérifie l’ordre exact dans le planificateur.</p><div class="row-actions"><a class="secondary" href="https://totalwarhammerplanner.com/" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre exact</a></div></div>'+
- '<div class="lesson spaced"><strong>Comment raisonner</strong><p>Une compétence rouge n’a de valeur que si tu recrutes les unités qu’elle améliore. Un sorcier doit apprendre ses sorts principaux avant de cumuler les bonus. Un héros assigné hors de l’armée ne profite pas des mêmes compétences.</p></div>'+(isLord?videoAdvice(l,'skills'):'')
+ const chars=charactersFor(l),c=chars[Number(state.skillChar)]||null,lv=state.skillLevel;
+ const plan=skillPlanFor(l,c);
+ const controls=field('skillChar','Personnage',select('skillChar',[['lord',l.name],...chars.map((h,i)=>[String(i),h.name])],state.skillChar))+
+  field('skillLevel','Niveau actuel','<input id="skillLevel" data-control="skillLevel" type="number" min="1" max="50" value="'+lv+'" inputmode="numeric">');
+ const fallback=plan?'':focusCard('Conseil général · arbre à vérifier',c?c.skill:l.skills[lv<=12?0:lv<=28?1:2],
+  c&&spellOptions(l,c).length?'Choisis un effet qui manque à ton armée pour éviter de doubler un sort déjà disponible.':'Privilégie un bonus que ce personnage utilisera souvent dans son rôle actuel.');
+ const magic=magicChoices(l).some(m=>m.id===state.skillChar);
+ const more=skillChoice(l,c)+(c?'':synergyAdvice(l,null,lv)+videoAdvice(l,'skills'))+
+  '<p class="note">Les points sont des cibles par tranche de niveaux. Déduis ceux déjà investis et vérifie les prérequis.</p><a class="highlight" href="https://totalwarhammerplanner.com/" target="_blank" rel="noopener noreferrer">Consulter le planificateur</a>';
+ return '<section class="box decision"><h2>Compétences à privilégier</h2><div class="form-grid">'+controls+'</div>'+
+  fallback+drawPreciseSkills(l,c,lv)+foldGuide('Adapter le choix à mon armée',more)+
+  (magic?'<button class="plain" data-tab="magic">Voir les '+(l.race==='dwarfs'?'runes':'sorts')+' de ce personnage →</button>':'')+'</section>';
 }
 function drawProvince(l){
- const r=getRace(l),t=tier(),recruits=Object.entries(rec().units).filter(([id])=>getUnit(l,id).tier===t).map(([id])=>getUnit(l,id).name);
- return drawProvinceProgression(l)+synergyAdvice(l,rec().units)+(['dechala','glottkin','ostankya','changeling'].includes(l.id)?officialNotes(l):'')+recruitmentList(l)+videoAdvice(l,'province')+'<details class="evidence-detail spaced"><summary>Technologies et recrutement</summary><div class="evidence-body"><h3>Technologies à privilégier</h3><ol class="steps">'+r.tech.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ol>'+(recruits.length?'<h3 class="spaced">Recrutement à ce palier</h3><p>'+esc(recruits.join(' · '))+'</p>':'')+'</div></details>';
+ const r=getRace(l),units=rec().units,t=tier();
+ const recruits=Object.keys(units).filter(id=>getUnit(l,id).tier===t).map(id=>getUnit(l,id).name);
+ const extra=synergyAdvice(l,units)+(['dechala','glottkin','ostankya','changeling'].includes(l.id)?officialNotes(l):'')+
+  recruitmentList(l)+videoAdvice(l,'province')+'<h3>Technologies à privilégier</h3><ol class="steps">'+r.tech.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ol>'+
+  (recruits.length?'<p>Recrutement de niveau '+ROMAN[t]+' · '+esc(recruits.join(' · '))+'</p>':'');
+ return '<section class="box decision">'+drawProvinceProgression(l)+foldGuide('Recrutement et technologies',extra)+'</section>';
 }
 function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:l=>drawContextStrategy(l)+videoAdvice(l,'strategy'),tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return '<p id="save-status" class="note" role="status">'+esc(saveStatus())+'</p>'+context(l)+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
 function drawSources(){

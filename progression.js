@@ -48,20 +48,29 @@ const HERO_PROGRESSION={
  'Ingénieur technomage':P('Ingénieur technomage','warlock-engineer',[],[[1,10,'Standardised Firing Drill → Arms Dealer ×3','Complète le soutien aux tireurs','Cadence et munitions profitent aux nombreuses équipes d’armes.'],[11,25,'Warp Lightning / Howling Warpgale si présents','Économise les Vents pour les sorts réellement nécessaires','Contrôle des menaces et soutien au tir.'],[26,50,'Complète le soutien au tir','Vérifie les options de campagne et de défense','Évite les compétences redondantes.']])
 };
 function skillPlanFor(l,char){return char?HERO_PROGRESSION[char.name]||null:PROGRESSION[l.id]||null}
+function foldGuide(title,body){
+ return '<details class="decision-more"><summary>'+esc(title)+'</summary>'+body+'</details>';
+}
+function focusCard(label,action,why,next=''){
+ return '<div class="decision-main"><span>'+esc(label)+'</span><h3>'+esc(action)+'</h3>'+
+  (next?'<p class="decision-next"><strong>Ensuite</strong> '+esc(next)+'</p>':'')+'<p class="decision-why">'+esc(why)+'</p></div>';
+}
 function drawPreciseSkills(l,c,lv){
- const plan=skillPlanFor(l,c);if(!plan&&!c&&RANK_FACTS[l.id])return rankAdvice(l,lv)+lineAdvice(l);if(!plan)return '<div class="lesson spaced"><strong>Arbre détaillé à documenter</strong><p>Le conseil ci-dessous décrit les effets à rechercher, pas des noms ou des niveaux de déblocage vérifiés. Montures : vérifie la première ligne de l’arbre et équipe-les dans la fiche du personnage selon son rôle.</p></div>';
+ const plan=skillPlanFor(l,c);if(!plan)return foldGuide('Arbre détaillé à documenter','<p>Les noms et rangs restent à vérifier en jeu. Pour les montures, consulte la première ligne de l’arbre.</p>');
  const chosen=plan.steps.find(s=>lv>=s[0]&&lv<=s[1])||plan.steps[plan.steps.length-1];
  const eligible=plan.mounts.filter(m=>m[0]<=lv),next=plan.mounts.find(m=>m[0]>lv),last=eligible[eligible.length-1];
- const alert=plan.alerts.filter(a=>a[0]===0||(a[0]<=lv&&lv-a[0]<=3));
+ const alert=plan.alerts.filter(a=>a[0]>0&&a[0]<=lv&&lv-a[0]<=3);
  const row=(s)=>'<div class="skill-row '+(s===chosen?'current-priority':'')+'"><span class="level">Niv. '+s[0]+'–'+s[1]+'</span><div><h3>'+esc(s[2])+'</h3><p><strong>Puis : </strong>'+esc(s[3])+'</p><p>'+esc(s[4])+'</p></div></div>';
  const facts=!c&&RANK_FACTS[l.id];
  const extra=facts?rankAdvice(l,lv)+lineAdvice(l):'';
- return (plan.scope?'<p class="note">'+esc(plan.scope)+' · points cibles, déduis les points déjà acquis.</p>':'')+'<div class="lesson spaced"><strong>Priorité au niveau '+lv+'</strong><p>'+esc(chosen[2])+' — '+esc(chosen[4])+'</p><p><strong>Puis </strong>'+esc(chosen[3])+'</p></div>'+
- (last?'<div class="priority-alert"><strong>Monture disponible à partir du rang '+last[0]+' : '+esc(last[1])+'</strong><p>'+esc(last[2])+' Vérifie si elle est déjà obtenue et équipée ; ne dépense pas de point si le jeu la donne automatiquement.</p></div>':'')+
- (next?'<div class="priority-alert"><strong>Prochaine monture · rang '+next[0]+' : '+esc(next[1])+'</strong><p>'+esc(next[2])+'</p></div>':'')+
- alert.map(a=>'<div class="priority-alert"><strong>'+(a[0]?'Rang '+a[0]:'Choix à vérifier')+' · '+esc(a[1])+'</strong><p>'+esc(a[2])+'</p></div>').join('')+
- '<details class="fold"><summary>Ordre conseillé des compétences</summary>'+plan.steps.map(row).join('')+'</details>'+extra+
- '<details class="evidence-detail"><summary>Déblocages et source</summary><div class="evidence-body">'+(plan.mounts.length?plan.mounts.map(m=>'<p><strong>Rang '+m[0]+' — '+esc(m[1])+'</strong> : '+esc(m[2])+'</p>').join(''):'<p>Monture non documentée dans ce guide.</p>')+plan.alerts.map(a=>'<p><strong>'+(a[0]?'Rang '+a[0]:'Choix à vérifier')+' — '+esc(a[1])+'</strong> : '+esc(a[2])+'</p>').join('')+'<p class="note">Intitulés anglais et déblocages documentés sur la base de jeu 9.0.4 ; les plages de progression, l’ordre et les points cibles sont des recommandations, non un build vérifié point par point. Les points déjà investis, traits, DLC et prérequis peuvent modifier l’ordre réel.</p><a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre source du personnage</a></div></details>';
+ const sources='<div class="evidence-body">'+(plan.mounts.length?plan.mounts.map(m=>'<p><strong>Rang '+m[0]+' — '+esc(m[1])+'</strong> : '+esc(m[2])+'</p>').join(''):'<p>Monture non documentée dans ce guide.</p>')+plan.alerts.map(a=>'<p><strong>'+(a[0]?'Rang '+a[0]:'Choix à vérifier')+' — '+esc(a[1])+'</strong> : '+esc(a[2])+'</p>').join('')+'<p class="note">Intitulés anglais et déblocages documentés sur la base de jeu 9.0.4 ; les plages de progression, l’ordre et les points cibles sont des recommandations, non un build vérifié point par point. Les points déjà investis, traits, DLC et prérequis peuvent modifier l’ordre réel.</p><a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre source du personnage</a></div>';
+ const mount=last&&(!next||lv===last[0]||next[0]-lv>2)?last:next;
+ const notice=mount?'<p class="decision-hint"><strong>'+(mount===next?'Prochaine monture · rang ':'Monture disponible à partir du rang ')+mount[0]+' : '+esc(mount[1])+'</strong> · '+esc(mount[2])+'</p>':'';
+ const persistent=plan.alerts.filter(a=>a[0]===0);
+ const warnings=(persistent.length?foldGuide('Choix à vérifier · '+persistent[0][1],persistent.map(a=>'<p>'+esc(a[2])+'</p>').join('')):'')+alert.map(a=>'<p class="decision-hint"><strong>'+esc(a[1])+'</strong> · '+esc(a[2])+'</p>').join('');
+ const route=(plan.scope?'<p class="note">'+esc(plan.scope)+'</p>':'')+plan.steps.map(row).join('');
+ return focusCard('Parcours conseillé · niveaux '+chosen[0]+' à '+chosen[1],chosen[2],chosen[4],chosen[3])+
+  notice+warnings+foldGuide('Progression complète',route)+foldGuide('Montures, prérequis et sources',extra+sources);
 }
 /* Settlement-level requirements below are from WHIII Honga pages. Chain names use English
    to avoid fabricated French localisation. The recommended order is a design judgement. */
@@ -165,7 +174,7 @@ function provinceTimeline(l,role){
  const [basic,mid,late]=provinceFocus(l);
  if(role==='capital')return [
  ProvinceRow(1,1,'Poser les bases','Monter le bâtiment principal dès que possible ; croissance si disponible, puis une chaîne de recrutement pour le groupe suivant — '+basic+'.',['growth','military']),
- ProvinceRow(2,2,'Débloquer l’armée du début','Améliorer la capitale et développer la chaîne adaptée au groupe suivant — '+basic+'. Ajouter un revenu si un emplacement reste libre.',['military','income']),
+ ProvinceRow(2,2,'Former le noyau de ton armée','Développe le recrutement de tes troupes de base — '+basic+'. Si tu peux déjà les recruter à proximité, privilégie les revenus.',['military','income']),
  ProvinceRow(3,3,'Spécialiser la capitale','Viser '+mid+' ; ajouter une chaîne de héros si elle apporte un bénéfice à ta composition.',['military','hero']),
  ProvinceRow(4,4,'Accéder aux unités avancées','Monter uniquement les chaînes nécessaires à ta prochaine composition : '+late+'.',['military','hero']),
  ProvinceRow(5,5,'Finaliser le centre militaire','Achever les chaînes d’élite et de héros utiles. Remplacer la croissance excédentaire par des revenus ou une chaîne manquante si la province est entièrement développée.',['military','hero','income'])
@@ -216,8 +225,11 @@ const SPECIAL_PROVINCES={
 };
 function specialProvince(l){return SPECIAL_PROVINCES[l.id]||SPECIAL_PROVINCES[l.race]||null}
 function drawSpecialProvince(l,plan){
- const phase=stageOf(state.turn);
- return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><h3>'+esc(plan.title)+'</h3><p class="note">'+esc(plan.intro)+'</p><div class="lesson spaced"><strong>'+phaseName[phase]+' · Tour '+state.turn+'</strong><p>'+esc(plan.steps[phase][0])+'. '+esc(plan.steps[phase][1])+'</p></div><div class="section-title"><h2>Ordre conseillé</h2></div>'+plan.steps.map(([title,why],i)=>'<div class="skill-row '+(i===phase?'current-priority':'')+'"><span class="level">'+['Début','Milieu','Fin'][i]+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+'<p class="note spaced">Guide indicatif adapté aux mécaniques de cette faction. Les déblocages exacts et la version du jeu font foi.'+(l.id==='nagash'?' <a class="highlight" href="'+safeHref(NAGASH_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':'')+'</p></div>';
+ const phase=stageOf(state.turn),[action,why]=plan.steps[phase];
+ const rows=plan.steps.map(([title,reason],i)=>'<div class="skill-row '+(i===phase?'current-priority':'')+'"><span class="level">'+['Début','Milieu','Fin'][i]+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(reason)+'</p></div></div>').join('');
+ return '<h2>'+esc(plan.title)+'</h2>'+focusCard(phaseName[phase]+' · Tour '+state.turn,action,why)+
+  '<p class="decision-hint">'+esc(plan.intro)+'</p>'+foldGuide('Ordre conseillé des constructions',rows+
+  (l.id==='nagash'?'<a class="highlight" href="'+safeHref(NAGASH_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':''));
 }
 function drawProvinceProgression(l){
  const special=specialProvince(l);if(special)return drawSpecialProvince(l,special);
@@ -227,10 +239,30 @@ function drawProvinceProgression(l){
  const rows=timeline.map(row=>'<div class="skill-row '+(row===current?'current-priority':'')+'"><span class="level">Niv. '+ROMAN[row.min]+(row.max>row.min?'–'+ROMAN[row.max]:'')+'</span><div><h3>'+esc(row.title)+'</h3><p>'+esc(row.why)+'</p>'+exampleLinks(row)+'</div></div>').join('');
  const cav=l.id==='bhashiva'?'Les structures militaires de base recrutent les guerriers tigres ; les unités cathayennes passent par des structures militaires avancées modifiées. Développe le Tiger Court (reliques) et les limites de recrutement via les faveurs de Shang-Yang. Les chaînes de villages tigres ont leurs propres bonus. Les paliers exacts restent à vérifier en jeu.':PROVINCE_CAVEATS[l.race]||'';
  const landmarks=l.race==='dwarfs'?'<p class="note">Exemples de monuments : '+[LANDMARKS['karak izor'],LANDMARKS['mount gunbad']].map(b=>'<a class="highlight" href="'+safeHref(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.name)+'</a>').join(' · ')+'</p>':'';
- return '<div class="section-title"><h2>Bâtiments à privilégier</h2></div><div class="box"><div class="form-grid">'+field('provinceRole','Colonie',select('provinceRole',PROVINCE_ROLES,role))+field('provinceRank','Niveau actuel de la colonie',select('provinceRank',[['auto','Auto · estimation selon le tour'],...ROMAN.slice(1,max+1).map((r,i)=>[String(i+1),'Niveau '+r])],String(choice)))+'</div><p class="note spaced">'+esc(PROVINCE_TITLES[role])+' · '+phaseName[stageOf(state.turn)]+' · Tour '+state.turn+'. '+(choice==='auto'?'Le niveau '+ROMAN[rank]+' est estimé ; sélectionne ton niveau réel.':'Niveau '+ROMAN[rank]+' renseigné.')+'</p><div class="lesson spaced"><strong>Au niveau '+ROMAN[rank]+', priorité</strong><p>'+esc(current.title)+' — '+esc(current.why)+'</p>'+exampleLinks(current)+(role!=='capital'?'':l.race==='empire'?empireStep(l,rank):recruitmentPriority(l,rank))+'</div>'+cityChoice(l,role,rank)+'<details class="fold"><summary>Ordre conseillé des constructions</summary>'+rows+'</details>'+
- (cav?'<div class="lesson spaced"><strong>À retenir pour '+esc(getRace(l).name)+'</strong><p>'+esc(cav)+'</p>'+landmarks+(l.id==='bhashiva'?' <a class="highlight" href="'+safeHref(BHASHIVA_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':'')+'</div>':'')+
- '<p class="note spaced">Les trois villes secondaires correspondent à des rôles à répartir, pas à un ordre imposé. Si tu n’en as qu’une, combine croissance et revenu ; privilégie un monument ou une ressource locale lorsque c’est plus utile. Les noms anglais documentés indiquent des chaînes à repérer, pas la disponibilité de tous leurs paliers. Vérifie les emplacements et les niveaux en jeu.</p></div>'+
- '<div class="lesson spaced"><strong>Comment raisonner</strong><p>Une seule province militaire bien développée suffit souvent au début. Dans les autres provinces sûres, préfère les revenus et les ressources aux casernes répétées. Ne sacrifie la croissance qu’une fois le développement utile terminé.</p></div>';
+ const controls=field('provinceRole','Colonie',select('provinceRole',PROVINCE_ROLES,role))+
+  field('provinceRank','Niveau de la colonie',select('provinceRank',[['auto','Auto · '+ROMAN[provinceRank(role,'auto',state.turn)]+' estimé'],...ROMAN.slice(1,max+1).map((r,i)=>[String(i+1),'Niveau '+r])],String(choice)));
+ const example=provinceExamples(l,role,current).find(b=>b.role===current.roles[0]);
+ const capital=role==='capital',empire=capital&&l.race==='empire';
+ const recruit=capital&&!empire&&rank>1?recruitmentPriority(l,rank):null;
+ let action=current.title,why=current.why,hint='';
+ if(empire&&rank>1){
+  const step=empireStep(l,rank),split=step.indexOf('. ');
+  if(split>0){action=step.slice(0,split);why=step.slice(split+2)}else why=step;
+ }else if(recruit){
+  action=recruit.name+' · recrutement';
+  why=recruit.why;
+  hint='<p class="decision-hint"><strong>Chaîne à repérer</strong> '+recruitmentHint(l,recruit.id)+'</p>';
+ }else if(example){
+  hint='<p class="decision-hint"><strong>Chaîne à repérer</strong> · '+esc(example.name)+'</p>';
+ }
+ const context=
+  (empire?'<p>'+esc(empireStep(l,rank))+'</p><small>TW Database 9.0.4 · disponibilité locale à vérifier.</small>':'')+
+  (recruit?unitReference(l,recruit.id):'')+
+  (cav?'<p>'+esc(cav)+'</p>'+landmarks+(l.id==='bhashiva'?'<a class="highlight" href="'+safeHref(BHASHIVA_OFFICIAL)+'" target="_blank" rel="noopener noreferrer">Source officielle</a>':''):'')+
+  '<p class="note">Les villes secondaires représentent des rôles. Si tu n’en as qu’une, combine croissance et revenus. Vérifie le palier local des chaînes dans le jeu.</p>';
+ return '<h2>Bâtiments à privilégier</h2><div class="form-grid">'+controls+'</div>'+
+  focusCard('Au niveau '+ROMAN[rank]+', priorité'+(choice==='auto'?' · estimation':''),action,why)+hint+
+  cityChoice(l,role,rank)+foldGuide('Ordre conseillé des constructions',rows+context);
 }
 
 // TW Database 9.0.4. Partial rank gates only. Never infer a full build from a rank.
@@ -425,7 +457,7 @@ function empireStep(l,rank){
   l.id==='franz'?'Menagerie si tes ailes peuvent exploiter des demi-griffons. Sinon, conserve ta cavalerie existante.':'Engineer’s Workshop si tu veux des batteries de roquettes. Face à peu de cibles groupées, garde tes canons.',
   'Engineer’s Guildhall si tu veux un Tank à vapeur. Si ta ligne tient, consacre plutôt cet emplacement à une capacité qui manque.'
  ];
- return '<p>'+esc(steps[rank-1])+'</p><small>Exemples de recrutement · TW Database 9.0.4 · disponibilité locale à vérifier.</small>';
+ return steps[rank-1];
 }
 
 // Only exact roster-name matches in three-rank skills requiring Inspiring Presence.
@@ -692,8 +724,7 @@ function recruitmentPriority(l,rank){
  const matches=Object.keys(counts).filter(id=>gates[id]===rank).sort((a,b)=>counts[b]-counts[a]);
  const id=preferences[l.id]?.find(k=>matches.includes(k))||matches[0];
  if(!id)return '';
- const u=getUnit(l,id);
- return '<p><strong>'+esc(u.name)+' · '+recruitmentHint(l,id)+'</strong></p><p>'+esc(u.why)+' Si une autre ville assure déjà ce recrutement, garde cet emplacement pour une chaîne manquante.</p>'+unitReference(l,id);
+ return getUnit(l,id);
 }
 
 // TW Database 9.0.4. Les paliers sont des priorités éditoriales et non des prérequis.

@@ -572,3 +572,24 @@ nav.tabs{display:none}
 .rank-line.rank-now strong{color:#ffda90}
 .rank-pick{display:flex;align-items:center;gap:6px;max-width:100%}
 .army-ranks .grade{width:32px;height:24px;font-size:.875rem}
+
+@media(max-width:720px){.tiers .tier-rank{font-size:1.125rem;white-space:nowrap}}
+
+/* Guide de progression */
+.compact-config.context-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;width:100%;margin-bottom:10px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:.9rem;color:var(--muted)}
+.compact-config strong,.decision summary{color:var(--accent)}
+.compact-config+.campaign-config:not(.expanded){display:none}
+.decision{max-width:820px;margin:18px auto;overflow-wrap:anywhere}
+.decision .form-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin:16px 0}
+.decision .field,.decision select{min-width:0;max-width:100%}
+.decision-main{border-left:3px solid #e4bc75;background:linear-gradient(105deg,#302b22,#202327);border-radius:8px;padding:16px 18px;margin:14px 0}
+.decision-main>span{font-size:.875rem;color:#f5cf90;font-weight:600}
+.decision-main h3{margin:6px 0;font-size:1.2rem;line-height:1.35;color:#fff4db}
+.decision-main p,.decision-hint{margin:6px 0 0;line-height:1.5;color:#e3e7ea}
+.decision-main .decision-why{border-top:1px solid #ffffff25;padding-top:10px;margin-top:12px}
+.decision-next strong,.decision-hint strong{color:#92d9c6;margin-right:6px}
+.decision-hint{margin:10px 0 14px;font-size:.95rem}
+.decision>.decision-more,.decision>.reflection{border:0;border-top:1px solid var(--line);background:none;margin:0;padding:0;border-radius:0}
+.decision>.decision-more>summary,.decision>.reflection>summary{padding:12px 0;min-height:44px;line-height:1.4;font-size:.94rem;font-weight:600}
+.decision>.decision-more[open],.decision>.reflection[open]{padding-bottom:14px}
+@media(max-width:540px){.decision .form-grid{grid-template-columns:minmax(0,1fr);gap:8px}.decision-main{padding:13px}.decision-main h3{font-size:1.1rem}}

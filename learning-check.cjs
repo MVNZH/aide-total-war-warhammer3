@@ -10,11 +10,18 @@ for(const l of LORDS){
  for(const [tab] of guideSections(l)){
   switchGuide(tab);check(app.innerHTML.includes(l.name)&&!app.innerHTML.includes('undefined'),'guide '+tab+' '+l.id);
  }
+ for(const screen of ['skills','province']){
+  switchGuide(screen);
+  check(app.innerHTML.split('class="decision-main"').length===2,'unique priority '+screen+l.id);
+  check(!app.innerHTML.includes('class="spell-guide')&&app.innerHTML.includes('class="decision-why"'),'focused advice '+screen+l.id);
+ }
  for(const m of magicChoices(l)){state.skillChar=m.id;const html=drawMagic(l);check(html.includes(esc(m.name))&&!html.includes('undefined'),'magic '+m.name)}
  for(const turn of [1,35,90]){
   state.turn=turn;
   const r=rec();
   const ranking=armyTierRows(l,r.units),panel=armyTierPanel(l,r.units);
+  const tiers=drawTiers(l).split('<span class="tier-rank ').slice(1);
+  check(ranking.every(x=>tiers.some(section=>section.startsWith(x.base+'">'+x.label+'</span>')&&section.includes('data-unit="'+x.u.id+'"'))),'consistent tiers '+l.id);
   const pool=available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role));
   check(ranking.length===pool.length&&pool.every(u=>ranking.some(x=>x.u.id===u.id)),'rank pool '+l.id);
   check(ranking.every((x,i)=>x.base===gradeFor(l,x.u)&&(!i||x.rank<=ranking[i-1].rank)&&x.label.endsWith('+')===!!r.units[x.u.id]),'rank order '+l.id);

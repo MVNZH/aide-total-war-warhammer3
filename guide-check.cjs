@@ -73,7 +73,11 @@ for(const l of LORDS){
   state.skillChar=String(row.index);state.spellLore='';
   const opts=spellOptions(l,row.c);
   assert(opts.every(k=>Object.hasOwn(SPELL_LORES,k)),'known lore '+row.c.name);
-  if(opts.length)for(const opt of opts){state.spellLore=opt;const html=drawSkills(l);assert(html.includes('Sorts à privilégier')&&html.includes(esc(SPELL_LORES[opt].spells[0][0])),'specific spells visible '+row.c.name+' '+opt);tests++}
+  if(opts.length)for(const opt of opts){state.spellLore=opt;
+   const skills=drawSkills(l);
+   assert(skills.includes('data-tab="magic"')&&!skills.includes('Sorts à privilégier'),'dedicated magic shortcut '+row.c.name);
+   const html=drawMagic(l);
+   assert(html.includes('value="'+row.index+'" selected')&&html.includes('Sorts à privilégier')&&html.includes(esc(SPELL_LORES[opt].spells[0][0])),'specific spells visible '+row.c.name+' '+opt);tests++}
   else {assert(drawSkills(l).includes('Compétences à privilégier'),'character skills render');tests++}
  }
  state.skillChar='lord';state.spellLore='';
