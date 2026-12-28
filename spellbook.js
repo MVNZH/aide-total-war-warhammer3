@@ -189,6 +189,12 @@ const SPELLBOOK={
 "Devolve":["-","-","A","affaiblir",4,"Ralentit, baisse l’attaque et le commandement pour 4 Vents."],
 "Traitor-Kin":["C","A","A","cible",11,"Blesse et ralentit chaque personnage ou monstre proche."],
 "Viletide":["B","C","-","zone",7,"Explosion bon marché contre une infanterie légère."],
+"Flensing Haar":["-","-","S","affaiblir",8,"Armure −30 sur cinq unités ennemies à la fois. À lancer juste avant tes volées."],
+"Ladrielle's Shroud":["-","-","C","renfort",4,"Protège une unité des poisons et autres effets de contact. Très situationnel."],
+"Mathlann's Spite":["-","A","B","cible",8,"Jusqu’à 600 dégâts sur un seul personnage ou monstre, qui ralentit de 30 %."],
+"Mistress of the Deeps":["-","-","A","invocation",13,"Invoque des Océanides, deux fois par bataille. Bloque une charge ou surprend des tireurs."],
+"The Writhing Mist":["-","-","S","affaiblir",10,"Zone de brume : ennemis défense −24 et commandement −8, tes troupes y sont cachées et mieux protégées des tirs."],
+"Walk Between Worlds":["-","-","A","renfort",6,"Résistance physique +55 % et vitesse +25 % sur une unité. Pour la sauver ou lancer sa charge."],
 };
 const LORE_SPELLS={"life":["Earth Blood","Regrowth","The Dwellers Below","Flesh to Stone","Awakening of the Wood","Shield of Thorns"],
 "fire":["Piercing Bolts of Burning","The Burning Head","Fireball","Flaming Sword of Rhuin","Flame Storm","Cascading Fire Cloak"],
@@ -220,6 +226,7 @@ const LORE_SPELLS={"life":["Earth Blood","Regrowth","The Dwellers Below","Flesh 
 "undeath":["Breath of Darkness","The Soulstealer","The Dark Riders","The Harbinger","The Abyssal Swarm","The Hand of Dust"],
 "itza":["Deliverance of Itza II","Deliverance of Itza III","Deliverance of Itza I"],
 "stealth":["Brittle Bone","Skitterleap","Black Whirlwind","Warp Stars","Armour of Darkness","Veil of Shadows"],
+"mists":["Flensing Haar","The Writhing Mist","Walk Between Worlds","Mathlann's Spite","Mistress of the Deeps","Ladrielle's Shroud"],
 "wild":["Mantle of Ghorok","Devolve","Bray-Scream","Traitor-Kin","Savage Dominion","Viletide"],
 "vcoast":["Invocation of Nehek","Wind of Death","Vanhel's Danse Macabre","Drowned Dead","Gaze of Nagash","Curse of Years"],
 "greyPlague":["Plague","The Dreaded Thirteenth Spell","Wither","Vermintide","Bless with Filth","Pestilent Breath"],
@@ -245,7 +252,7 @@ const SPELL_KINDS={zone:'Zone',cible:'Dégâts ciblés',projectile:'Projectile',
 {
  // Lore pages and individual trees now list everything the game gives, best spells first.
  const lore=(label,slug)=>({label,url:'https://twdatabase.com/spells/'+slug,spells:[]});
- Object.assign(SPELL_LORES,{wild:lore('Sauvage','lore-of-the-wild'),vcoast:lore('Vampires (côte)','lore-of-vampires'),greyPlague:lore('Peste (Seigneur gris)','skaven-spells-of-plague'),greyRuin:lore('Ruine (Seigneur gris)','skaven-spells-of-ruin')});
+ Object.assign(SPELL_LORES,{wild:lore('Sauvage','lore-of-the-wild'),vcoast:lore('Vampires (côte)','lore-of-vampires'),greyPlague:lore('Peste (Seigneur gris)','skaven-spells-of-plague'),greyRuin:lore('Ruine (Seigneur gris)','skaven-spells-of-ruin'),mists:lore('Brumes','lore-of-mists')});
  const tags=s=>[...(s[0]!=='-'?['infantry']:[]),...(s[1]!=='-'?['large']:[]),...({soin:['heal'],renfort:['support'],affaiblir:['armor'],controle:['fast'],invocation:['hold']}[s[3]]||[])].join(' ')||'support';
  const row=n=>[n,SPELLBOOK[n][5],tags(SPELLBOOK[n])];
  for(const [k,list] of Object.entries(LORE_SPELLS))SPELL_LORES[k].spells=list.map(row);

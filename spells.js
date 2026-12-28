@@ -201,6 +201,7 @@ const SPELL_RUNE_URL='https://twdatabase.com/skill-planner/thorek-ironbrow';
 const SPELL_SYSTEM_URL='https://guideannex.com/game/total-war-warhammer-3/mechanics/magic/';
 function spellOptions(l,c){
  if(c?.name==='Nécromancien'&&l.race==='undead')return ['undeath','vampires'];
+ if(c?.lores)return c.lores;
  return c?(Object.hasOwn(CHAR_LORES,c.name)?CHAR_LORES[c.name]:[]):(Object.hasOwn(LORD_LORES,l.id)?LORD_LORES[l.id]:[]);
 }
 function drawSpellGuide(l,c){

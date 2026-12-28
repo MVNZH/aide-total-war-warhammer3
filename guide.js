@@ -154,6 +154,7 @@ function skillPath(text,main){
  '<li class="'+(main?'main':'')+'"><span class="g-skill"><strong>'+esc(t.name)+'</strong>'+(FR_NAMES[t.name]?'<small data-original>'+esc(t.name)+'</small>':'')+'</span><span class="g-pts">'+(t.rank?'<em>rang '+t.rank+'</em>':'')+'<b>×'+esc(t.points)+'</b></span>'+(t.cond?'<small class="g-cond">'+esc(t.cond)+'</small>':'')+'</li>').join('');
 }
 const cleanWhy=t=>String(t||'').replace(/Le point initial ne compte pas dans les quatre\. ?/g,'').replace(/Mentor aide à former les héros intégrés et les autres seigneurs actifs\. ?/g,'').trim();
+const mountLine=m=>m?.length?'<div class="g-mounts"><strong>Montures</strong>'+m.map(x=>'<span>'+(x[0]>1?'<em>rang '+x[0]+'</em> ':'')+esc(x[1])+'</span>').join('')+'</div>':'';
 function memberPicker(l,id,rows){return '<div class="g-controls">'+field(id,'Personnage',select(id,rows,state.skillChar))+'</div>'}
 function drawSkills2(l){
  const chars=charactersFor(l),c=chars[Number(state.skillChar)]||null,plan=skillPlanFor(l,c);
@@ -163,12 +164,14 @@ function drawSkills2(l){
  const p=tacticProfile(l,rec().units);
  const think=c?gThink('Ce personnage se bat-il dans ton armée, ou agit-il sur la carte ?','Une compétence de bataille sert peu si tu l’utilises surtout sur la carte de campagne. Choisis selon son vrai rôle.'):
  gThink('Quelle branche rouge prendre en premier ?','Celle qui touche le plus de régiments. Ton armée conseillée compte '+p.front+' unités de ligne et '+p.ranged+' de tir ou d’artillerie. Un bonus qui n’en touche que deux passe après une compétence personnelle ou de déplacement.');
+ if(!plan&&c.keys?.length)return picker+mountLine(c.mounts)+'<section class="box">'+gTitle(c.name,'À prendre en premier')+'<p class="g-lead">'+nb(characterRating(l,c,rec().units).why)+'</p><ol class="g-path g-keys">'+c.keys.map(([rank,name,effect])=>'<li class="main"><span class="g-skill"><strong>'+esc(name)+'</strong>'+(FR_NAMES[name]&&FR_NAMES[name]!==name?'<small data-original>'+esc(name)+'</small>':'')+'</span>'+(rank>1?'<span class="g-pts"><em>rang '+rank+'</em></span>':'')+'<p>'+nb(effect)+'</p></li>').join('')+'</ol>'+toMagic+'</section>'+think+
+ '<details class="g-fold"><summary>Source de ces compétences</summary><p>Noms, rangs, effets et montures : tables du jeu 9.0.6. Le choix et l’ordre sont ceux du guide. Certaines demandent des points dans la même ligne avant.</p><a class="highlight" href="'+safeHref(CHAR_DATA)+'" target="_blank" rel="noopener noreferrer">Données du jeu ↗</a></details>';
  if(!plan){
   const parts=c.skill.split(/, puis | puis |, | ; /).map(x=>x.replace(/\.$/,'').trim()).filter(Boolean);
   return picker+'<section class="box">'+gTitle(c.name,'Priorités')+'<p class="g-lead">'+esc(firstSentence(c.why))+'</p><ol class="g-path">'+parts.map((x,i)=>'<li class="'+(i?'':'main')+'"><span class="g-skill"><strong>'+esc(x[0].toUpperCase()+x.slice(1))+'</strong></span></li>').join('')+'</ol><p class="note">Le guide n’a pas encore l’arbre nommé de ce personnage. Suis cet ordre de thèmes en jeu.</p>'+toMagic+'</section>'+think;
  }
  const alerts=plan.alerts.filter(a=>!/^Immortality/.test(a[1]));
- return picker+(plan.mounts.length?'<div class="g-mounts"><strong>Montures</strong>'+plan.mounts.map(m=>'<span><em>rang '+m[0]+'</em> '+esc(m[1])+'</span>').join('')+'</div>':'')+
+ return picker+mountLine(plan.mounts)+
  '<section class="box">'+gTitle('Ordre des compétences','De haut en bas')+'<div class="g-steps">'+plan.steps.map(([a,b,main,next,why])=>'<article><header>Niveaux<strong>'+a+'–'+b+'</strong></header><div><ol class="g-path">'+skillPath(main,true)+skillPath(next,false)+'</ol><p>'+esc(cleanWhy(why))+'</p></div></article>').join('')+'</div>'+
  (alerts.length?'<div class="g-note"><strong>Choix importants</strong>'+alerts.map(a=>'<p><b>'+esc(a[1])+'</b>'+(a[0]?' · rang '+a[0]:'')+' — '+esc(a[2])+'</p>').join('')+'</div>':'')+toMagic+'</section>'+think+
  '<details class="g-fold"><summary>Source de cet arbre</summary><p>Noms et rangs : TW Database 9.0.4. L’ordre est un conseil : vérifie les prérequis en jeu.</p><a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre complet ↗</a></details>'+(c?'':videoAdvice(l,'skills'));
@@ -216,7 +219,7 @@ function drawMagic2(l){
 
 /* Personnages */
 function charRows(l,rows){
- return '<div class="g-list">'+rows.map(({c,index,grade,why})=>'<button type="button" class="g-row g-flat" data-char="'+index+'">'+art(chief(c)?'command':spellOptions(l,c).length?'caster':'hero')+'<span class="g-main"><strong>'+esc(c.name)+'</strong><small>'+esc(c.role.replace(/^Seigneur secondaire(?: — )?/,'Seigneur ').trim())+(c.dlc?' · DLC '+esc(c.dlc):'')+'</small><p>'+esc(plain(why.replace(' À recruter pour commander une autre armée, pas comme héros de celle-ci.','')))+'</p></span>'+gTier(grade)+'</button>').join('')+'</div>';
+ return '<div class="g-list">'+rows.map(({c,index,grade,why})=>'<button type="button" class="g-row g-flat" data-char="'+index+'">'+art(chief(c)?'command':spellOptions(l,c).length?'caster':'hero')+'<span class="g-main"><strong>'+esc(c.name)+'</strong>'+(c.en&&c.en!==c.name?'<small data-original>'+esc(c.en)+'</small>':'')+'<small>'+esc(c.role.replace(/^Seigneur secondaire(?: — )?/,'Seigneur · ').replace(/ · $/,'').trim())+(charDlc(l,c)?' · DLC '+esc(charDlc(l,c)):'')+'</small><p>'+nb(plain(why.replace(' À recruter pour commander une autre armée, pas comme héros de celle-ci.','')))+'</p></span>'+gTier(grade)+'</button>').join('')+'</div>';
 }
 function charGroup(l,title,note,rows){
  if(!rows.length)return '';

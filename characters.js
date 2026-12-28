@@ -55,7 +55,7 @@ const CHAR_GRADES={
 const CHAR_TIER_METHOD='https://guideannex.com/game/total-war-warhammer-3/mechanics/lords-vs-heroes/';
 function characterRating(l,c,units){
  const roles=roleCount(l,units),shoot=(roles.archer||0)+(roles.gun||0)+(roles.artillery||0),name=c.name;
- let grade=CHAR_GRADES[l.race]?.[name]||'A',why=c.why;
+ let grade=CHAR_GRADES[l.race]?.[name]||c.grade||'A',why=c.why;
  if(['Maître ingénieur','Ingénieur impérial','Maître ingénieur impérial','Master Warlock','Ingénieur technomage','Artilleur revenant','Castellan infernal'].includes(name)){
   if(shoot>=5){grade='S';why+=' Particulièrement rentable avec '+shoot+' régiments de tir dans ce plan.'}
   else {grade='A';why+=' À privilégier quand ton armée aura davantage de tireurs.'}
@@ -67,7 +67,8 @@ function characterRating(l,c,units){
   if(name==='Chaman orque'||name==='Chef orque noir'){grade='B';why+=' Vérifie notamment les restrictions d’accès de ta campagne.'}
  }
  if(l.id==='valkia'&&name==='Sorcier du Chaos')grade='B';
- if(state.noDlc&&c.dlc){grade='B';why+=' DLC signalé : non prioritaire avec ton filtre actuel.'}
+ if(c.notes?.[l.id]){grade=c.notes[l.id][0];why+=' '+c.notes[l.id][1]}
+ if(state.noDlc&&charDlc(l,c)){grade='B';why+=' DLC signalé : non prioritaire avec ton filtre actuel.'}
  if(name==='Seigneur Kroak')why+=' Unique, à obtenir par la campagne ; ne peut pas être recruté en série.';
  if(name==='Isabella (avec Vlad)')why+=' Uniquement dans la configuration de campagne correspondante.';
  if(c.role.includes('Seigneur secondaire'))why+=' À recruter pour commander une autre armée, pas comme héros de celle-ci.';
@@ -80,6 +81,6 @@ function drawCharacterTiers(l,chars){
  const rows=characterTierRows(l,chars,rec().units);
  return '<div class="section-title"><h2>Personnages · tier list</h2></div><p class="note">S : priorité pour ce build · A : très bon · B : situationnel. Tous les types sont comparés selon leur apport à la campagne, pas leur duel en mêlée.</p><div class="box spaced"><div class="box-head"><div><h3>'+esc(l.name)+'</h3><p class="small-text">Seigneur de campagne déjà choisi</p></div><button class="secondary char-skill-button" data-char="lord">Compétences</button></div><p class="small-text">'+esc(l.tip)+'</p></div><div class="tiers spaced">'+['S','A','B'].map(g=>{
   const list=rows.filter(x=>x.grade===g);
-  return list.length?'<div class="tier-row"><span class="tier-rank '+g+'">'+g+'</span><div class="tier-content">'+list.map(({c,index,why})=>'<div class="tier-asset char-tier-asset"><div class="unit-title">'+esc(c.name)+'<small>'+esc(c.role)+(c.dlc?' · DLC '+esc(c.dlc):'')+'</small><p class="tier-why">'+esc(why)+'</p>'+(c.source?'<a class="note highlight" href="'+safeHref(c.source)+'" target="_blank" rel="noopener noreferrer">Fiche personnage</a>':'')+'</div><button class="secondary char-skill-button" data-char="'+index+'" aria-label="Compétences de '+esc(c.name)+'">Compétences</button></div>').join('')+'</div></div>':'';
+  return list.length?'<div class="tier-row"><span class="tier-rank '+g+'">'+g+'</span><div class="tier-content">'+list.map(({c,index,why})=>'<div class="tier-asset char-tier-asset"><div class="unit-title">'+esc(c.name)+'<small>'+esc(c.role)+(charDlc(l,c)?' · DLC '+esc(charDlc(l,c)):'')+'</small><p class="tier-why">'+esc(why)+'</p>'+(c.source?'<a class="note highlight" href="'+safeHref(c.source)+'" target="_blank" rel="noopener noreferrer">Fiche personnage</a>':'')+'</div><button class="secondary char-skill-button" data-char="'+index+'" aria-label="Compétences de '+esc(c.name)+'">Compétences</button></div>').join('')+'</div></div>':'';
  }).join('')+'</div>'+(l.race==='khorne'?'<p class="note spaced">Khorne n’a pas de sorcier conventionnel : privilégie le soutien de mêlée.</p>':'')+'<details class="evidence-detail spaced"><summary>Comment sont évalués les personnages ?</summary><div class="evidence-body"><p class="note">Sélection non exhaustive, notes éditoriales d’après le rôle, la synergie du seigneur et la composition recommandée. S ne signifie ni obligatoire, ni accessible sans DLC ou quête. Les deux types de seigneurs et héros diffèrent : un seigneur secondaire dirige une nouvelle armée. Plusieurs sorciers partagent la réserve de magie.</p><p class="note"><a href="'+safeHref(CHAR_TIER_METHOD)+'" target="_blank" rel="noopener noreferrer">Guide de recrutement des personnages</a> · <a href="'+safeHref('https://wh3.ninja/races/'+getRace(l).slug)+'" target="_blank" rel="noopener noreferrer">Données de la race</a>. Pas de taux de victoire ni de validation en jeu.</p></div></details>';
 }

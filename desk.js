@@ -16,7 +16,7 @@ function extraStaff(l){
  const aliases={scar:'Vétéran Scarifié',isabella:'Isabella (avec Vlad)',cult:'Cultiste',alluress:'Alluress (Ombres)',gore:'Bloodreaper'};
  return charactersFor(l).flatMap((c,i)=>{
   if(chief(c)||c.name==='Aucun sorcier'||known.some(u=>aliases[u.id]===c.name||u.name===c.name||u.name.startsWith(c.name+' (')))return [];
-  return [{id:'staff'+i,name:c.name,en:'',role:spellOptions(l,c).length?'caster':'hero',tags:['hero','support'],tier:1,grade:'B',why:c.why,staff:true}];
+  return [{id:'staff'+i,name:c.name,en:'',role:spellOptions(l,c).length?'caster':'hero',tags:['hero','support'],tier:1,grade:'B',why:c.why,staff:true,unique:c.unique}];
  });
 }
 function cleanDesk(raw,l,legacy={}){
@@ -29,7 +29,7 @@ function cleanDesk(raw,l,legacy={}){
   for(const u of [...getRace(l).units,...extraStaff(l)]){
    const unique=['kroak','isabella'].includes(u.id);
    if(unique&&(i||l.id!==(u.id==='kroak'?'gorrok':'vlad')))continue;
-   const n=Math.min(left,unique?1:19,int(own(a.roster,u.id),1,19,0));
+   const n=Math.min(left,unique||u.unique?1:19,int(own(a.roster,u.id),1,19,0));
    if(n){roster[u.id]=n;left-=n}
   }
   const members=['lord',...chars.map((_,j)=>String(j))];

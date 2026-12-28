@@ -1,4 +1,4 @@
-# Forge & Front · v2.3
+# Forge & Front · v2.4
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -201,3 +201,10 @@ L'interface du guide est dans `guide.js` et `guide.css`. Deux jeux de données s
 - Technologies (`tech.js`) : pour chaque seigneur, cinq ou six technologies de faction, quatre technologies qui renforcent les unités de son armée conseillée, et ses technologies réservées. Prérequis, coûts en ressource, conditions et effets proviennent des fichiers du jeu 9.0.6 (extraction Shazbot/WH3-Dump, commit ca81f8b). Le lien entre une technologie et une unité vient des ensembles d'unités du jeu, pas d'une estimation. Le classement et les noms français sont éditoriaux. Le Prince Démon n'a pas d'arbre dans ces fichiers ; Nagash le remplace par la Pyramide noire.
 - Faction (`faction.js`) : mécaniques communes et propres au seigneur (boussole Wu Xing, forge des Nains, rancunes, nourriture, chevalerie…), avec les paliers chiffrés quand les tables du jeu les donnent. Règles : aide intégrée du jeu 9.0.6. Conseils : éditoriaux.
 - Le texte déjà français de ces deux onglets est entouré de `<!--fr-->` pour échapper au remplacement automatique des noms anglais.
+
+## v2.4 · personnages complets
+- `roster.js` : 150 fiches ajoutées ou corrigées. Chaque seigneur voit les héros et les seigneurs de deuxième armée que les fichiers du jeu lui autorisent (`faction_agent_permitted_subtypes`) : de 4 à 23 selon la faction, contre 2 à 13 avant.
+- Pour chacun : rôle, note S/A/B, conseil, 2 à 5 compétences à viser avec leur rang et leur effet, montures, domaines de magie et DLC requis. Le DLC du seigneur choisi n’est pas signalé comme manquant.
+- Corrections : Drycha a ses propres seigneurs et sa propre lanceuse, le Prince Démon n’a pas de Cultiste, les Comtes Vampires recrutent des Seigneurs de lignée, Kroak est affiché chez tous les Hommes-lézards. Le domaine des Brumes est ajouté aux sorts.
+- Compétences, rangs, effets, sorts et accès viennent des tables du jeu 9.0.6. Les notes, les conseils et la plupart des noms français sont éditoriaux ; le nom anglais est affiché dessous. Les Maîtres de caravane et de convoi, qui ne mènent pas d’armée ordinaire, ne sont pas listés.
+- `learning-check.cjs` vérifie les listes, les accès, les sorts, les noms et les DLC des 110 seigneurs.

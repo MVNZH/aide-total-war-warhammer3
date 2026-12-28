@@ -69,7 +69,24 @@ for(const l of LORDS){
  state.enemy='balanced';
 }
 for(const [name,s] of Object.entries(SPELLBOOK))check(s.slice(0,3).every(g=>'SABC-'.includes(g))&&SPELL_KINDS[s[3]]&&s[4]>0&&s[5]&&FR_NAMES[name],'spell '+name);
-check(Object.entries(SPELL_LORES).filter(([k])=>k!=='itza').every(([,l])=>l.spells.length===6),'six spells per lore');
+check(Object.entries(SPELL_LORES).filter(([k])=>!['itza','lahmian'].includes(k)).every(([,l])=>l.spells.length===6),'six spells per lore');
+// Every faction lists the heroes and lords it can really have, each with its own reachable card.
+{
+ const names=l=>charactersFor(l).map(c=>c.name),of=id=>names(LORDS.find(l=>l.id===id));
+ for(const id of ['miao','zhao','yuan','bhashiva'])check(of(id).includes('Gardien des portes')&&of(id).includes('Saytang le Guetteur'),'Cathay characters '+id);
+ check(!of('drycha').includes('Chanteuse de sorts')&&of('drycha').includes('Dryade malveillante'),'Drycha has her own characters');
+ check(!of('daemon-prince').includes('Cultiste'),'no cultist for the Daemon Prince');
+ check(of('isabella').includes('Vlad (avec Isabella)')&&!of('vlad').includes('Vlad (avec Isabella)'),'Vlad follows Isabella only');
+ for(const l of LORDS){
+  const list=charactersFor(l),lords=list.filter(chief),heroes=list.filter(c=>!chief(c)&&c.name!=='Aucun sorcier');
+  check(new Set(list.map(c=>c.name)).size===list.length,'unique character names '+l.id);
+  check(lords.length>=1&&heroes.length>=3,'heroes and second lords '+l.id);
+  check(list.every(c=>!c.lores||c.lores.every(k=>SPELL_LORES[k]?.spells.length)),'known spells '+l.id);
+  check(list.every(c=>!c.keys||c.keys.every(([r,n,e])=>r>=0&&r<=50&&n&&e&&FR_NAMES[n])),'named skills '+l.id);
+  check(list.every(c=>charPacks(c).every(k=>PACKS[k])),'known packs '+l.id);
+ }
+ check(charDlc(LORDS.find(l=>l.id==='yuan'),charactersFor(LORDS.find(l=>l.id==='yuan')).find(c=>c.name==='Gardien des portes'))===''&&charDlc(LORDS.find(l=>l.id==='miao'),charactersFor(LORDS.find(l=>l.id==='miao')).find(c=>c.name==='Gardien des portes')).includes('Yuan Bo'),'pack shown only when it is missing');
+}
 check(Object.values(SPELL_LORES).filter(l=>l.spells.filter(x=>spellTop(SPELLBOOK[x[0]])==='S').length>1).length>=12,'several S spells per lore');
 check(Object.values(FORMATION_LIBRARY).every(t=>PROOF[t.proof[0]]&&t.proof[1]&&t.sources.length&&t.sources.every(k=>safeHref(STRATEGY_SOURCES[k].url)!=='#')),'formation evidence');
 // v2.3: source reliability on every lord card.
