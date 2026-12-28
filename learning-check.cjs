@@ -52,5 +52,25 @@ for(const l of LORDS){
   }
  }
 }
+// v2.2: full rosters, independent spell grades, enemy profiles, formation evidence.
+for(const l of LORDS){
+ state.lordId=l.id;state.enemy='balanced';
+ const all=available(l,5,blocked(),state.noDlc);tierRole='all';
+ check((tierListBody(l).match(/data-unit-info="/g)||[]).length===all.length,'every unit in the tier list '+l.id);
+ check(all.every(u=>!u.only||u.only.includes(l.id)),'units of another lord '+l.id);
+ check(all.every(u=>['hero','caster'].includes(u.role)||unitStats(l,u)?.length>=9),'unit figures '+l.id);
+ check(new Set(all.map(u=>u.name)).size===all.length,'distinct unit names '+l.id);
+ check(l.builds.every(b=>sum(b)===19&&Object.keys(b).every(id=>canField(l,getUnit(l,id)))),'army within the roster '+l.id);
+ for(const [id,e] of Object.entries(OPPONENTS))if(e.mix){
+  state.enemy=id;const html=drawArmy2(l);
+  check(html.includes('g-mix')&&!/undefined|NaN/.test(html),'enemy panel '+l.id+' '+id);
+  check(counterUnits(l,e.mix).length>=4,'answers '+l.id+' '+id);
+ }
+ state.enemy='balanced';
+}
+for(const [name,s] of Object.entries(SPELLBOOK))check(s.slice(0,3).every(g=>'SABC-'.includes(g))&&SPELL_KINDS[s[3]]&&s[4]>0&&s[5]&&FR_NAMES[name],'spell '+name);
+check(Object.entries(SPELL_LORES).filter(([k])=>k!=='itza').every(([,l])=>l.spells.length===6),'six spells per lore');
+check(Object.values(SPELL_LORES).filter(l=>l.spells.filter(x=>spellTop(SPELLBOOK[x[0]])==='S').length>1).length>=12,'several S spells per lore');
+check(Object.values(FORMATION_LIBRARY).every(t=>PROOF[t.proof[0]]&&t.proof[1]&&t.sources.length&&t.sources.every(k=>safeHref(STRATEGY_SOURCES[k].url)!=='#')),'formation evidence');
 console.log({tests})
 `,{console,URL,document,app,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}})

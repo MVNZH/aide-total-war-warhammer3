@@ -35,40 +35,100 @@ function guideTabs(l){
 }
 
 /* Armée */
+function unitStatChips(l,u){
+ const s=unitStats(l,u);if(!s)return '';
+ const chip=(label,value)=>'<span>'+label+' <b>'+value+'</b></span>';
+ return '<p class="g-stats">'+[
+  chip('Armure',s[0]),chip('Attaque',s[1]),chip('Défense',s[2]),chip('Dégâts',s[3]+(s[4]?' (dont '+s[4]+' perforants)':'')),
+  s[5]?chip('Contre les grandes cibles','+'+s[5]):'',s[6]?chip('Contre l’infanterie','+'+s[6]):'',chip('Charge',s[7]),chip('Vitesse',s[8]),
+  s[9]?chip('Portée',s[9]+' m')+chip('Tir',s[10]+(s[11]?' (dont '+s[11]+' perforants)':'')):''].join('')+'</p>';
+}
+const favourNote=(l,u)=>favourOf(l,u)?'<p class="g-favour">★ '+(-favourOf(l,u))+' % d’entretien en moins '+(favourOf(l,u)<=-20?': sa note monte d’un cran avec ton seigneur.':'avec ton seigneur.')+'</p>':'';
 function unitRow(l,u,n,change=0){
  const access=recruitmentHint(l,u.id);
- return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(ROLE_SHORT[u.role])+' · recrutement '+ROMAN[u.tier]+packLabel(l,u)+'</small></span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+
+ return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(ROLE_SHORT[u.role])+' · recrutement '+ROMAN[u.tier]+packLabel(l,u)+'</small></span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
  (change?'<p>Contre cet adversaire : '+(change>0?'+':'−')+Math.abs(change)+'.</p>':'')+
  '<dl><dt>À revoir quand</dt><dd>'+esc(KEEP_RULE[u.role])+'</dd><dt>Où le recruter</dt><dd>'+access+'</dd>'+(u.en?'<dt>Nom anglais</dt><dd data-original>'+esc(u.en)+'</dd>':'')+'</dl></div></details>';
 }
 function gChanges(l,diff){
  return '<p class="g-changes">'+diff.map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id).name)+'</span>').join('')+'</p>';
 }
+/* What you will face, and what answers it. */
+const MIX_LABELS=[['large','Grandes cibles'],['armor','Blindées'],['missile','Tireurs'],['artillery','Artillerie']];
+function counterReason(u,mix){
+ const has=t=>u.tags.includes(t),why=[];
+ if(has('large')&&mix.large>=35)why.push('fait mal aux grandes cibles');
+ if(has('infantry')&&mix.large<=60)why.push('découpe leur infanterie');
+ if(has('armor')&&mix.armor>=30)why.push('perce les armures');
+ if(u.role==='front'&&has('shield')&&mix.missile>=30)why.push('encaisse leurs tirs');
+ if(['mobile','monster'].includes(u.role)&&has('artillery')&&mix.artillery>=7)why.push('atteint leur artillerie');
+ const text=why.slice(0,2).join(' et ')||'solide dans tous les cas';
+ return text[0].toUpperCase()+text.slice(1);
+}
+function counterUnits(l,mix){
+ const count={},pool=available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role)&&(u.role!=='artillery'||u.tags.includes('armor')||mix.large<50));
+ return pool.map(u=>({u,score:enemyScore(l,u,mix)})).sort((a,b)=>b.score-a.score||a.u.tier-b.u.tier).filter(({u})=>{
+  const group=u.role==='artillery'?'artillery':SWAP_GROUP[u.role],base=u.en.replace(/ \(.*/,'');
+  if(count[group]>=({front:2,fire:2,shock:2}[group]||1)||count[base])return false;
+  count[group]=(count[group]||0)+1;count[base]=1;return true;
+ }).slice(0,6).map(x=>x.u);
+}
+function enemyBox(l,enemy,diff){
+ const mix=enemy.mix,skip=[mix.large<=25?'des lances contre les grandes cibles':'',mix.armor<=16?'des armes perforantes':'',mix.missile<=10?'des boucliers contre les tirs':''].filter(Boolean);
+ return '<div class="g-note g-enemy"><strong>Adversaire · '+esc(enemy.name)+'</strong><p>'+esc(enemy.why)+'</p>'+
+ '<div class="g-mix">'+MIX_LABELS.map(([k,label])=>'<label>'+label+'<progress max="100" value="'+mix[k]+'"></progress><b>'+mix[k]+' %</b></label>').join('')+'</div>'+
+ '<p>'+esc(enemy.tip)+'</p>'+(skip.length?'<p>Peu utile ici : '+skip.join(', ')+'.</p>':'')+
+ (diff.length?'<strong>Ce que tu changes</strong>'+gChanges(l,diff):'<p>Rien à changer : cette armée répond déjà à la menace.</p>')+
+ '<strong>Tes meilleures réponses</strong><ul class="g-answers">'+counterUnits(l,mix).map(u=>'<li>'+gTier(gradeFor(l,u))+'<span><b>'+esc(u.name)+'</b> <small>'+ROMAN[u.tier]+' · '+esc(counterReason(u,mix))+'</small></span></li>').join('')+'</ul>'+
+ '<small class="note">Parts calculées sur toutes les unités de cette faction. Son armée du moment peut être différente : regarde-la avant d’engager.</small></div>';
+}
+/* Tier list: every unit this lord can field, filtered by role. */
+const TIER_ROLES=[['all','Toutes'],['front','Ligne'],['shock','Choc'],['fire','Tir'],['artillery','Artillerie'],['mobile','Flanc'],['monster','Monstres'],['chars','Héros']];
+const tierRoleOf=u=>u.role==='archer'||u.role==='gun'?'fire':u.role==='hero'||u.role==='caster'?'chars':u.role;
+let tierRole='all';
+function tierListBody(l){
+ const mine=rec().units,all=available(l,5,blocked(),state.noDlc),roles=TIER_ROLES.filter(([k])=>k==='all'||all.some(u=>tierRoleOf(u)===k));
+ if(!roles.some(([k])=>k===tierRole))tierRole='all';
+ const shown=all.filter(u=>tierRole==='all'||tierRoleOf(u)===tierRole),fav=shown.some(u=>favourOf(l,u));
+ const lines=grades=>[...grades].map(g=>{
+  const us=shown.filter(u=>gradeFor(l,u)===g).sort((a,b)=>EMBLEMS.indexOf(a.role)-EMBLEMS.indexOf(b.role)||a.tier-b.tier||a.name.localeCompare(b.name,'fr'));
+  return us.length?'<div class="g-tierline">'+gTier(g)+'<div>'+us.map(u=>'<button type="button" class="g-chip'+(mine[u.id]?' on':'')+'" data-unit-info="'+u.id+'" aria-expanded="false">'+(favourOf(l,u)?'<span aria-label="Moins chère">★</span> ':'')+esc(u.name)+' <small>'+ROMAN[u.tier]+'</small></button>').join('')+'</div></div>':'';
+ }).join('');
+ return '<div class="g-filter" role="group" aria-label="Filtrer par rôle">'+roles.map(([k,label])=>'<button type="button" data-tier-role="'+k+'" aria-pressed="'+(k===tierRole)+'">'+label+' <small>'+(k==='all'?all.length:all.filter(u=>tierRoleOf(u)===k).length)+'</small></button>').join('')+'</div>'+
+ '<p class="g-legend"><b>S</b> exceptionnel · <b>A</b> très rentable · <b>B</b> bon · <b>C</b> situationnel. En doré : dans ton armée.'+(fav?' <b>★</b> : moins chère avec ton seigneur.':'')+' Touche une unité pour voir son rôle et ses chiffres.</p><div class="g-tiers">'+
+ (shown.length>60?lines('SA')+'<details class="g-fold"><summary>Voir les '+shown.filter(u=>!'SA'.includes(gradeFor(l,u))).length+' autres unités (B, C et D)</summary><div class="g-tiers">'+lines('BCD')+'</div></details>':lines('SABCD'))+'</div>';
+}
+function showTierRole(b){
+ const box=document.querySelector('#tier-list');if(!box)return;
+ tierRole=b.dataset.tierRole;box.innerHTML=frenchView(tierListBody(lord()));
+ box.querySelector('[data-tier-role="'+tierRole+'"]')?.focus();
+}
 function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
  const base=state.enemy==='balanced'?null:planFor(l,state.turn,'balanced').units,diff=base?diffBuild(base,r.units):[];
  const before=phase&&!base?diffBuild(planFor(l,PHASES_UI[phase-1][0],'balanced').units,r.units):[];
  const rows=Object.entries(r.units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role));
- const [ask,answer]=armyInsight(tacticProfile(l,r.units));
- const ranked=available(l,5,blocked(),state.noDlc).filter(u=>u.id!=='free'||l.id==='aranessa').map(u=>lordUnit(l,u));
+ const [ask,answer]=armyInsight(tacticProfile(l,r.units)),packs=racePacks(l);
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
  '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
  '<p class="g-lead">'+esc(plain(l.armyTip||l.tip))+'</p>'+roleBar(l,r.units)+
- (base?'<div class="g-note"><strong>Contre '+esc(enemy.name)+'</strong><p>'+esc(enemy.why)+'</p>'+(diff.length?gChanges(l,diff):'<p>Rien à changer : cette armée répond déjà à la menace.</p>')+'</div>':'')+
+ (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
- (r.unfilled.length?'<p class="warning">Le catalogue du guide ne permet pas de remplir les 20 emplacements à ce stade.</p>':'')+
+ (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
  accessNote(l,r)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n)).join('')+'</div></section>'+
  gLimit(l)+gThink(ask,answer)+
- '<section class="box">'+gTitle('Tier list des unités')+'<p class="g-legend"><b>S</b> exceptionnel · <b>A</b> très rentable · <b>B</b> bon · <b>C</b> situationnel. En doré : dans ton armée.</p><div class="g-tiers">'+
- ['S','A','B','C','D'].map(g=>{const us=ranked.filter(u=>gradeFor(l,u)===g).sort((a,b)=>a.tier-b.tier);return us.length?'<div class="g-tierline">'+gTier(g)+'<div>'+us.map(u=>'<button type="button" class="g-chip'+(r.units[u.id]?' on':'')+'" data-unit-info="'+u.id+'" aria-expanded="false">'+esc(u.name)+' <small>'+ROMAN[u.tier]+'</small></button>').join('')+'</div></div>':''}).join('')+'</div><div id="unit-info" aria-live="polite"></div></section>'+
- '<details class="g-fold" data-fold="dlc"><summary>Je n’ai pas tous les DLC</summary><p>Décoche ceux que tu n’as pas : les armées s’adaptent.</p>'+Object.entries(PACKS).map(([k,[name]])=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(name)+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC signalées</label></details>'+videoAdvice(l,'army');
+ '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
+ '<details class="g-fold" data-fold="dlc"><summary>Je n’ai pas tous les DLC</summary><p>Décoche ceux que tu n’as pas : les armées et la tier list s’adaptent.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
 }
 const toLeader=l=>l.name.startsWith('Les ')?'aux '+l.name.slice(4):l.name.startsWith('Le ')?'au '+l.name.slice(3):'à '+l.name;
 function showUnitInfo(b){
- const l=lord(),u=getUnit(l,b.dataset.unitInfo),box=document.querySelector('#unit-info');if(!u||!box)return;
+ const l=lord(),u=getUnit(l,b.dataset.unitInfo),line=b.closest('.g-tierline');if(!u||!line)return;
  const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('[data-unit-info]').forEach(x=>x.setAttribute('aria-expanded',String(x===b&&!open)));
- box.innerHTML=open?'':frenchView('<div class="g-note">'+gTier(gradeFor(l,u))+'<strong> '+esc(u.name)+'</strong><p>'+esc(u.why)+'</p><p class="note">'+esc(ROLE_SHORT[u.role])+' · recrutement '+ROMAN[u.tier]+packLabel(l,u)+' · '+recruitmentHint(l,u.id)+'</p></div>');
+ document.querySelector('#unit-info')?.remove();
+ if(open)return;
+ // The card opens right under the line of the unit that was touched, not at the bottom of a long list.
+ line.insertAdjacentHTML('afterend',frenchView('<div id="unit-info" class="g-note" aria-live="polite"><strong>'+gTier(gradeFor(l,u))+' '+esc(u.name)+'</strong><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+'<p class="note">'+esc(ROLE_SHORT[u.role])+' · recrutement '+ROMAN[u.tier]+packLabel(l,u)+' · '+recruitmentHint(l,u.id)+'</p>'+(u.en?'<p class="note" data-original>'+esc(u.en)+'</p>':'')+'</div>'));
 }
 
 /* Compétences. Paths are stored as text: « Rang 12 · Name ×1 → Other ×1 à 3 si … » */
@@ -115,27 +175,43 @@ function drawSkills2(l){
 }
 
 /* Sorts */
-const SPELL_KIND={heal:'Soin',infantry:'Contre l’infanterie',armor:'Contre les armures',large:'Contre les grands',hold:'Protection',fast:'Contrôle',support:'Soutien'};
-const SPELL_RANK=['S','A','B','C'];
-function spellCards(spells){
- return '<div class="g-list">'+spells.map(([name,why,tags],i)=>'<div class="g-row g-flat">'+gTier(SPELL_RANK[i]||'C')+'<span class="g-main"><strong>'+esc(name)+'</strong>'+(FR_NAMES[name]?'<small data-original>'+esc(name)+'</small>':'')+'<p>'+esc(why)+'</p></span><span class="g-kind">'+esc(SPELL_KIND[String(tags||'').split(' ')[0]]||'')+'</span></div>').join('')+'</div>';
+/* Each spell has its own grade: a lore can hold several S, for infantry as well as for large targets. */
+const spellScore=(s,mix)=>{const v={S:4,A:3,B:2,C:1,'-':0},large=mix.large/100;return v[s[0]]*(1-large)+v[s[1]]*large};
+function spellBest(names,enemy){
+ return names.filter(n=>/zone|cible|projectile/.test(SPELLBOOK[n][3])).filter(n=>spellScore(SPELLBOOK[n],enemy.mix)>=1.9).sort((a,b)=>spellScore(SPELLBOOK[b],enemy.mix)-spellScore(SPELLBOOK[a],enemy.mix)||SPELLBOOK[a][4]-SPELLBOOK[b][4]).slice(0,2);
 }
-const RUNES=[['Rune of Wrath & Ruin','Dégâts contre les groupes ennemis.','infantry'],['Rune of Slowness','Donne du temps aux tireurs en ralentissant une menace.','fast'],['Rune of Negation','Protège une unité importante sous pression, si la rune figure dans son arbre.','hold']];
+const spellUse=(label,letter)=>'SAB'.includes(letter)?'<span class="g-use '+letter+'">'+label+' <b>'+letter+'</b></span>':'';
+function spellCards(names,best=[]){
+ return '<div class="g-list">'+names.map(n=>{
+  const s=SPELLBOOK[n];
+  return '<div class="g-row g-flat g-spell'+(best.includes(n)?' on':'')+'">'+gTier(spellTop(s))+'<span class="g-main"><strong>'+esc(n)+'</strong>'+(FR_NAMES[n]?'<small data-original>'+esc(n)+'</small>':'')+'<p>'+esc(s[5])+'</p><span class="g-uses">'+spellUse('Infanterie',s[0])+spellUse('Grandes cibles',s[1])+(best.includes(n)?'<span class="g-use target">Contre ton adversaire</span>':'')+'</span></span><span class="g-kind">'+SPELL_KINDS[s[3]]+(s[4]?'<b>'+s[4]+' Vents</b>':'')+'</span></div>';
+ }).join('')+'</div>';
+}
+const RUNES=[
+ ['Rune of Wrath & Ruin','S','Dégâts sur un groupe ennemi serré. À lancer quand ta ligne le retient.','Zone'],
+ ['Rune of Slowness','S','Vitesse −45 % et charge −40 %. Casse une charge et laisse tirer tes arquebusiers plus longtemps.','Affaiblit'],
+ ['Rune of Negation','A','Toutes les résistances +40 % sur une unité que tout le monde attaque.','Renfort'],
+ ['Rune of Oath & Steel','A','Armure +30 pour les alliés proches. À lancer juste avant le choc.','Renfort'],
+ ['Rune of Breaking','B','Dégâts +25 % sur une unité. Pour les Marteliers ou les Tueurs au bon moment.','Renfort'],
+ ['Rune of Speed','B','Vitesse +45 % et attaque en hausse. Pour rattraper un ennemi ou quitter une zone de tir.','Renfort']];
+const runeCards=()=>'<div class="g-list">'+RUNES.map(([name,letter,why,kind])=>'<div class="g-row g-flat g-spell">'+gTier(letter)+'<span class="g-main"><strong>'+esc(name)+'</strong>'+(FR_NAMES[name]?'<small data-original>'+esc(name)+'</small>':'')+'<p>'+esc(why)+'</p></span><span class="g-kind">'+kind+'</span></div>').join('')+'</div>';
 function drawMagic2(l){
  const choices=magicChoices(l),sel=choices.find(x=>x.id===state.skillChar)||choices[0];
  if(!sel)return '<p class="box">Pas de magie pour cette faction.</p>';
  const c=sel.c,mixed=!c?MIXED_SPELLS[l.id]:null,runes=(!c&&l.id==='thorek')||['Forgerune','Seigneur des runes'].includes(c?.name),lores=spellOptions(l,c);
- const chosen=lores.includes(state.spellLore)?state.spellLore:lores[0],lore=SPELL_LORES[chosen];
- const spells=runes?RUNES:mixed?mixed.spells:lore?.spells,url=runes?SPELL_RUNE_URL:mixed?mixed.url:lore?.url;
- const picker='<div class="g-controls">'+field('magicUser','Lanceur',select('magicUser',choices.map(x=>[x.id,x.name]),sel.id))+(!mixed&&!runes&&lores.length>1?field('spellLore','Domaine',select('spellLore',lores.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+'</div>';
- if(!spells)return picker+drawSpellGuide(l,c);
- const enemy=OPPONENTS[state.enemy],best=enemy.tags.length?spells.find(s=>String(s[2]).split(' ').some(t=>enemy.tags.includes(t))):null;
- const tags=String(spells[0][2]).split(' ');
- const when=runes?'Lance-la quand l’ennemi est regroupé et déjà retenu par ta ligne. Les runes ne consomment pas les Vents de magie, mais elles ont un délai.':tags.includes('heal')?'Quand une unité de valeur est blessée et combat encore. Sur une unité presque intacte, une partie du soin est perdue.':tags.includes('infantry')?'Quand l’ennemi est regroupé et fixé au contact. S’il se disperse avant l’impact, la zone touche moins de cibles. Vérifie aussi le risque pour tes alliés.':'Quand la cible va rester au combat assez longtemps pour subir tout l’effet. Compare aussi avec le sort suivant : tes lanceurs partagent les mêmes Vents.';
- return picker+'<section class="box">'+gTitle(runes?'Runes à prendre':'Sorts à prendre',runes?'':mixed?'Arbre personnel':'Domaine · '+lore.label)+'<p class="g-legend">Du plus utile au plus situationnel.</p>'+spellCards(spells)+
- (best&&!runes?'<div class="g-note"><strong>Contre '+esc(enemy.name)+' : '+esc(best[0])+'</strong><p>'+esc(best[1])+'</p></div>':'')+
+ const chosen=lores.includes(state.spellLore)?state.spellLore:lores[0],lore=SPELL_LORES[chosen],enemy=OPPONENTS[state.enemy];
+ const names=runes?null:(mixed||lore)?.spells.map(s=>s[0]),url=runes?SPELL_RUNE_URL:mixed?mixed.url:lore?.url;
+ const picker='<div class="g-controls">'+field('magicUser','Lanceur',select('magicUser',choices.map(x=>[x.id,x.name]),sel.id))+(!mixed&&!runes&&lores.length>1?field('spellLore','Domaine',select('spellLore',lores.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+(runes||!names?'':gEnemy())+'</div>';
+ if(!runes&&!names)return picker+drawSpellGuide(l,c);
+ const best=!runes&&enemy.mix?spellBest(names,enemy):[],heals=names?.some(n=>SPELLBOOK[n][3]==='soin');
+ const when=runes?'Lance-la quand l’ennemi est regroupé et déjà retenu par ta ligne. Les runes ne consomment pas les Vents de magie, mais elles ont un délai.':
+ 'Attends que la cible ne bouge plus : un sort de zone rate une troupe qui marche. Vise le milieu du paquet, pas le bord, et regarde où sont tes alliés.'+(heals?' Pour un soin, attends que l’unité soit bien entamée : sur une unité presque intacte, une partie est perdue.':'');
+ return picker+'<section class="box">'+gTitle(runes?'Runes à prendre':'Sorts à prendre',runes?'':mixed?'Arbre personnel':'Domaine · '+lore.label)+
+ '<p class="g-legend">'+(runes?'Les meilleures en premier.':'<b>S</b> à prendre en premier · <b>A</b> très bon · <b>B</b> correct · <b>C</b> situationnel. Plusieurs sorts peuvent être S : un contre l’infanterie, un contre les grandes cibles, un soin.')+'</p>'+
+ (!runes&&enemy.mix?'<div class="g-note"><strong>Adversaire · '+esc(enemy.name)+'</strong><p>'+enemy.mix.large+' % de grandes cibles dans leurs unités. '+(best.length?'Garde tes Vents pour <b>'+esc(best[0])+'</b>'+(best[1]?', puis <b>'+esc(best[1])+'</b>':'')+'.':'Ici, aucun sort de dégâts ne les gêne vraiment : garde tes Vents pour <b>'+esc(names.find(n=>!/zone|cible|projectile/.test(SPELLBOOK[n][3]))||names[0])+'</b>.')+'</p></div>':'')+
+ (runes?runeCards():spellCards(names,best))+(mixed?.why?'<p class="note">'+esc(mixed.why)+'</p>':'')+
  '<button type="button" class="secondary" data-char="'+sel.id+'">Voir ses compétences →</button></section>'+gThink('Quand lancer ton premier sort ?',when)+
- '<details class="g-fold"><summary>Source de ces sorts</summary><p>Domaine : TW Database 9.0.4. L’ordre est un conseil éditorial.</p><a class="highlight" href="'+safeHref(url)+'" target="_blank" rel="noopener noreferrer">Fiche complète ↗</a></details>';
+ '<details class="g-fold"><summary>D’où viennent ces notes ?</summary><p>Liste des sorts, coûts et effets : tables du jeu 9.0.6. Les notes sont celles du guide : elles comparent les dégâts, la zone, le coût et ce que le jeu indique comme cible. Un sort de zone fixe vaut S si l’ennemi est bloqué dedans, beaucoup moins sinon.</p><a class="highlight" href="'+safeHref(url)+'" target="_blank" rel="noopener noreferrer">Fiche complète ↗</a></details>';
 }
 
 /* Personnages */
@@ -254,8 +330,8 @@ function drawStrategy2(l){
  '<div class="g-formations" role="group" aria-label="Formations">'+best.map(x=>'<button type="button" data-formation-pick="'+x.id+'" aria-pressed="'+(x.id===f.id)+'">'+gTier(x.grade)+esc(x.formation.name)+'</button>').join('')+'</div>'+
  '<p class="g-lead">'+esc(f.formation.why)+'</p><div class="g-board"><div>'+studyMap(plan,0)+'</div><ol class="g-orders">'+f.formation.steps.map((s,i)=>'<li><strong>'+['Place','Engage','Conclus'][i]+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol></div>'+
  '<button type="button" class="secondary deploy-open" data-action="deployment-open" aria-haspopup="dialog">Voir la carte unité par unité</button><dialog class="deployment-dialog" id="deployment-dialog" aria-labelledby="deployment-title"></dialog>'+
- (state.enemy==='balanced'?'':'<div class="g-note"><strong>Contre '+esc(enemy.name)+'</strong><p>'+esc(enemy.tip)+'</p></div>')+(state.strategyTerrain==='unknown'?'':'<div class="g-note"><strong>'+esc(TERRAINS[state.strategyTerrain].name)+'</strong><p>'+esc(TERRAINS[state.strategyTerrain].tip)+'</p></div>')+'</section>'+
- gThink('Qu’est-ce qui peut faire échouer ce plan ?',f.formation.risk)+
+ (state.enemy==='balanced'?'':'<div class="g-note"><strong>Adversaire · '+esc(enemy.name)+'</strong><p>'+esc(enemy.tip)+'</p></div>')+(state.strategyTerrain==='unknown'?'':'<div class="g-note"><strong>'+esc(TERRAINS[state.strategyTerrain].name)+'</strong><p>'+esc(TERRAINS[state.strategyTerrain].tip)+'</p></div>')+'</section>'+
+ gThink('Qu’est-ce qui peut faire échouer ce plan ?',f.formation.risk)+'<details class="g-fold"><summary>D’où vient cette formation ?</summary>'+proofNote(f.formation)+'</details>'+
  '<button type="button" class="g-link" data-view="strategy">Apprendre les principes dans l’Académie →</button>'+videoAdvice(l,'strategy');
 }
 
@@ -271,14 +347,15 @@ function drawAcademy(){
  const body={
   campaign:()=>'<section class="box">'+gTitle('Gagner la campagne','7 réflexes')+CAMPAIGN_LESSONS.map(lessonCard).join('')+'</section>',
   learning:()=>'<section class="box">'+gTitle('Gagner tes batailles','Du plus simple au plus dur')+BATTLE_LESSONS.slice().sort((a,b)=>a.level-b.level).map(lessonCard).join('')+'</section><section class="box">'+gTitle('Lire le terrain')+'<div class="g-three">'+Object.entries(TERRAINS).filter(([id])=>id!=='unknown').map(([,t])=>'<div><h3>'+esc(t.name)+'</h3><p>'+esc(t.tip)+'</p></div>').join('')+'</div></section>',
-  battle:()=>'<section class="box">'+gTitle('Les 12 formations','Touche pour voir le schéma')+Object.entries(FORMATION_LIBRARY).sort((a,b)=>a[1].level-b[1].level).map(([id,t])=>'<details class="g-lesson"><summary><span class="g-main"><strong>'+esc(t.name)+'</strong><p>'+esc(t.why)+'</p></span><em>'+learningLabel(t.level)+'</em></summary><div class="g-more g-board"><div>'+formationExample(id)+'</div><div><ol class="g-orders">'+t.steps.map((s,i)=>'<li><strong>'+['Place','Engage','Conclus'][i]+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol><p class="note"><b>Il te faut :</b> '+esc(t.requires)+'</p><p class="note"><b>Attention :</b> '+esc(t.risk)+'</p></div></div></details>').join('')+'</section>'
+  battle:()=>'<section class="box">'+gTitle('Les 12 formations','Touche pour voir le schéma')+'<p class="note">Chaque carte dit d’où vient la formation : '+Object.values(PROOF).map(x=>'« '+x+' »').join(', ')+'. Aucune n’a été testée en jeu par ce guide.</p>'+Object.entries(FORMATION_LIBRARY).sort((a,b)=>a[1].level-b[1].level).map(([id,t])=>'<details class="g-lesson"><summary><span class="g-main"><strong>'+esc(t.name)+'</strong><p>'+esc(t.why)+'</p></span><em>'+learningLabel(t.level)+'</em></summary><div class="g-more g-board"><div>'+formationExample(id)+'</div><div><ol class="g-orders">'+t.steps.map((s,i)=>'<li><strong>'+['Place','Engage','Conclus'][i]+'</strong><p>'+esc(s)+'</p></li>').join('')+'</ol><p class="note"><b>Il te faut :</b> '+esc(t.requires)+'</p><p class="note"><b>Attention :</b> '+esc(t.risk)+'</p>'+proofNote(t)+'</div></div></details>').join('')+'</section>'
  }[tab]();
  return '<div class="g"><section class="intro"><h1>Académie</h1><p>Les réflexes qui marchent avec tous les seigneurs.</p></section><div class="g-seg" role="group" aria-label="Thèmes">'+GENERAL_STRATEGY_SECTIONS.map(([k,label])=>'<button type="button" data-action="general-strategy" data-section="'+k+'" aria-pressed="'+(tab===k)+'"><strong>'+label+'</strong></button>').join('')+'</div>'+body+'</div>';
 }
 
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-phase-turn],[data-unit-info],[data-formation-pick]');if(!b)return;
+ const b=e.target.closest('[data-phase-turn],[data-unit-info],[data-tier-role],[data-formation-pick]');if(!b)return;
  if(b.dataset.unitInfo){showUnitInfo(b);return}
+ if(b.dataset.tierRole){showTierRole(b);return}
  if(b.dataset.phaseTurn){state.turn=Number(b.dataset.phaseTurn);state.tier='auto';state.formationChoice='auto'}
  else state.formationChoice=b.dataset.formationPick;
  persist();render();

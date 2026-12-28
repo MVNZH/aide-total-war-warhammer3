@@ -4,15 +4,39 @@ const stageOf=t=>t<=20?0:t<=55?1:2;
 const autoTier=t=>t<=20?2:t<=55?3:t<=85?4:5;
 const GR={S:5,A:4,B:3,C:2,D:1};
 const getRace=l=>DB[l.race];
+// Drycha fields the malevolent versions of the forest spirits. Their save ids stay the same.
+const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads',1],kin:['Lémures malveillants','Malevolent Tree Kin',3],treeman:['Homme-arbre malveillant','Malevolent Treeman',5]};
 function lordUnit(l,u){
- if(l.id!=='drycha'||!u||u.id!=='kin')return u;
- return {...u,tier:3};
+ const spirit=l.id==='drycha'&&u?DRYCHA_SPIRITS[u.id]:null;
+ return spirit?{...u,name:spirit[0],en:spirit[1],tier:spirit[2]}:u;
 }
 const getUnit=(l,id)=>lordUnit(l,getRace(l).units.find(u=>u.id===id)||(String(id).startsWith("staff")?extraStaff(l).find(u=>u.id===id):undefined));
 const phaseName=['Début de campagne','Milieu de campagne','Fin de campagne'];
-const gradeFor=(l,u)=>l.id==='thorek'&&u.id==='q'?'S':u.grade;
-function available(l,tier,excluded=[],withoutDlc=false){return getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>(u.id!=='free'||l.id==='aranessa')&&u.tier<=tier&&(!['savage','savageBig'].includes(u.id)||l.id==='wurrzag')&&!excluded.includes(u.id)&&(!withoutDlc||!u.dlc)&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&(l.id!=='skarsnik'||['gob','arch','wolf','squig','night','rock','doom'].includes(u.id))&&(l.id!=='drycha'||['dry','kin','treeman'].includes(u.id)))}
+// A unit that the lord or his faction makes at least 20 % cheaper gains one grade.
+const favourOf=(l,u)=>typeof LORD_FAVOURS==='undefined'?0:LORD_FAVOURS[l.id]?.[u.id]||0;
+const gradeFor=(l,u)=>l.id==='thorek'&&u.id==='q'?'S':favourOf(l,u)<=-20?({A:'S',B:'A',C:'B',D:'C'}[u.grade]||u.grade):u.grade;
+// Can this lord field this unit? Rosters come from the game's own permissions, plus the few story locks.
+const canField=(l,u)=>(!u.only||u.only.includes(l.id))&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&
+ (l.id==='wurrzag'||!/^Savage Orc/.test(u.en))&&(l.id!=='skarsnik'||!/\bOrcs?\b/.test(u.en));
+const ownsPack=(l,u)=>!u.dlc||!!u.packs?.includes(LORD_PACK[l.id]);
+const rosterOf=l=>getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>canField(l,u));
+function available(l,tier,excluded=[],withoutDlc=false){return rosterOf(l).filter(u=>u.tier<=tier&&!excluded.includes(u.id)&&(!withoutDlc||ownsPack(l,u)))}
 function fit(u,enemy){return u.tags.filter(t=>enemy.tags.includes(t)).length}
+/* How well a unit answers an enemy roster. mix: share of large, armoured, ranged… units, in % (see OPPONENTS). */
+function matchValue(u,mix){
+ const share=k=>mix[k]/100,has=t=>u.tags.includes(t),large=has('large'),mass=has('infantry'),L=share('large');
+ // A specialist still deals ordinary damage to the other half of the enemy army, hence the .45 floor.
+ let v=large&&mass?.95:large?L+(1-L)*.45:mass?1-L+L*.45:.5;
+ v+=has('armor')?share('armor')*.8:-share('armor')*.25;
+ if(u.role==='front'&&has('shield'))v+=share('missile')*.6;
+ if(['mobile','monster'].includes(u.role)&&has('artillery'))v+=share('artillery')*1.6+share('missile')*.3;
+ return v;
+}
+const enemyScore=(l,u,mix)=>matchValue(u,mix)+(GR[gradeFor(l,u)]||0)*.13;
+// Average of the 25 rosters: a swap must be justified by this enemy, not by a general preference.
+const AVERAGE_MIX={large:50,armor:35,missile:28,artillery:6,fly:11,fast:28};
+const specific=(u,mix)=>matchValue(u,mix)-matchValue(u,AVERAGE_MIX);
+const SWAP_GROUP={front:'front',shock:'shock',monster:'monster',archer:'fire',gun:'fire',mobile:'mobile'};
 function eligiblePhase(l,tier,phase){
  if(phase===2&&tier<3)return 1;
  return phase
@@ -55,36 +79,27 @@ function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverri
   if(focus==='mass')swap('helblaster','rocket');
   else if(focus==='monsters'||focus==='auto'&&enemyKey==='ogres')swap('rocket','helblaster');
  }
- if(enemy.tags.length){
-  const limit=playerLevel==='advanced'?3:playerLevel==='beginner'?1:2;
-  const needs=enemy.tags.filter(t=>!['hold','range'].includes(t));
-  const coverage=t=>Object.entries(out).reduce((n,[id,count])=>n+(byId.get(id).tags.includes(t)?count:0),0);
-  while(adjustments.length<limit){
-   const gaps=needs.filter(t=>coverage(t)<(t==='artillery'||t==='fast'?2:4));
-   if(!gaps.length)break;
+ if(enemy.mix){
+  // Move up to three blocks of regiments, inside the same role, toward units that suit this enemy better.
+  // Every unit of the plan stays present: the army is bent, not replaced.
+  let left=playerLevel==='advanced'?6:playerLevel==='beginner'?3:5;
+  const used=new Set(),heavy=u=>u.role==='monster'||u.tier===5,reach=u=>unitStats(l,u)?.[9]||0;let giants=2;
+  for(let block=0;block<3&&left>0;block++){
    let best;
    for(const [id,n] of Object.entries(out)){
-    const from=byId.get(id);
-    if(n<=1||['caster','hero','artillery'].includes(from.role)||adjustments.some(a=>a.to===id))continue;
+    const from=byId.get(id),group=SWAP_GROUP[from.role];
+    if(n<2||!group||used.has(id)||l.id==='drycha'&&DRYCHA_SPIRITS[id])continue;
     for(const to of avail){
-     const reserve=to.role!==from.role;
-     if(reserve){
-      if(adjustments.length||n<4||!['shock','monster','mobile','front','gun','archer'].includes(from.role))continue;
-      if(!['mobile','shock','monster','gun','archer','front'].includes(to.role))continue;
-      if(from.role==='front'&&Object.entries(out).reduce((a,[key,c])=>a+(byId.get(key).role==='front'?c:0),0)<=5)continue;
-      if(playerLevel==='beginner'&&!out[to.id]&&to.role!=='front')continue;
-     }
-     if(to.id===id||ranks(to)<ranks(from)-1||(out[to.id]||0)>=6)continue;
-     const gains=gaps.filter(t=>to.tags.includes(t)&&!from.tags.includes(t));
-     if(!gains.length||reserve&&!gains.some(t=>coverage(t)<2))continue;
-     const losses=from.tags.filter(t=>!to.tags.includes(t));
-     if(losses.some(t=>needs.includes(t)&&coverage(t)<=4||['large','armor','hold','shield','fast','infantry'].includes(t)&&coverage(t)<=2))continue;
-     const score=gains.length*5-(reserve?3:0)+ranks(to)-ranks(from)-(out[to.id]||0)*.3;
-     if(!best||score>best.score)best={id,to:to.id,score};
+     if(to.id===id||SWAP_GROUP[to.role]!==group||used.has('-'+to.id)||to.tier<from.tier-1||ranks(to)<ranks(from)-1)continue;
+     const room=heavy(to)?Math.min(giants,2-(out[to.id]||0)):7-(out[to.id]||0);
+     if(room<1||group==='fire'&&reach(to)<reach(from)-40)continue;
+     const gain=enemyScore(l,to,enemy.mix)-enemyScore(l,from,enemy.mix)+(out[to.id]?.12:0)-(favourOf(l,from)<=-20?.2:favourOf(l,from)?.1:0),why=specific(to,enemy.mix)-specific(from,enemy.mix);
+     if(gain>=.1&&why>=.12&&(!best||(gain+why)*Math.min(n-1,3)>best.value))best={id,to:to.id,n:Math.min(left,Math.ceil((n-1)*.6),room),value:(gain+why)*Math.min(n-1,3)};
     }
    }
    if(!best)break;
-   swap(best.id,best.to);
+   for(let i=0;i<best.n;i++)swap(best.id,best.to);
+   left-=best.n;if(heavy(byId.get(best.to)))giants-=best.n;used.add('-'+best.id);used.add(best.to);
   }
  }
  return {units:out,phase,unfilled,sub,adjustments,learning,tier,available:avail}

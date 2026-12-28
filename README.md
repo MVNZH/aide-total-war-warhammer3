@@ -1,4 +1,4 @@
-# Forge & Front · v2.1
+# Forge & Front · v2.2
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -166,6 +166,16 @@ Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six d�
 Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
 
 Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
+
+## v2.2 · sorts, unités, adversaires et sources des formations
+
+- Sorts (`spellbook.js`) : chaque sort a sa propre note contre l'infanterie, contre les grandes cibles et comme soutien. Avant, la note dépendait de la place dans une liste de quatre, donc un seul S par domaine. Les 187 sorts, les listes par seigneur et les coûts viennent des tables du jeu 9.0.6 ; les notes sont éditoriales. Domaine sauvage, Haute magie d'Eltharion et domaines du Seigneur gris ajoutés.
+- Unités (`units.js`) : 801 unités ajoutées (320 auparavant, 1 121 désormais, héros compris), filtrées pour chaque seigneur d'après les permissions militaires du jeu. Niveau, bâtiment, DLC et chiffres : tables du jeu. Rôle, note et conseil : éditoriaux. Une unité dont l'entretien baisse d'au moins 20 % grâce au seigneur ou à sa faction gagne une note.
+- Les qualités (anti-grande cible, perforant, bouclier…) des unités déjà présentes sont recalées sur les mêmes chiffres. Les identifiants de sauvegarde ne changent pas.
+- Armées : 171 armées réécrites pour s'appuyer sur les unités et les bonus de chaque seigneur. Technologies conseillées et compétence de ligne rouge recalculées avec les nouvelles armées.
+- Adversaires : `OPPONENTS` contient la part mesurée de grandes cibles, d'unités blindées, de tireurs, d'artillerie, d'unités volantes et rapides de chaque faction. `recommend` déplace jusqu'à cinq régiments, dans le même rôle, seulement si cet adversaire le justifie par rapport à la moyenne des 25 factions.
+- Formations : sources revérifiées. Chaque carte indique si la formation est décrite pour Warhammer III, pour la série, ou proposée par le guide.
+- Aucun de ces conseils n'a été testé en partie.
 
 ## v2.1 · bonus et malus de départ
 

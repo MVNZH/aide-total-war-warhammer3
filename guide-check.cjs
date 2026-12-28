@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','tech','effects','faction','guide','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const s=['data','expansion','campaigns','fun','evidence','engine','units','progression','saves','battle','characters','spells','spellbook','strategy','deployment','coach','desk','french','tech','effects','faction','guide','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(s+`\n
 let tests=0,warnings=0;
@@ -90,7 +90,7 @@ for(const l of LORDS){
 }
 for(const [id,p] of Object.entries(SPELL_LORES)){assert(p.spells.length>=3&&new Set(p.spells.map(x=>x[0])).size===p.spells.length&&safeHref(p.url)!=='#','lore schema '+id);tests++}
 for(const [id,p] of Object.entries(MIXED_SPELLS)){assert(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#'&&p.spells.length>=3,'mixed lore '+id);tests++}
-for(const [id,turn,unit,expected] of [['yuan',40,'cannon',2],['noctilus',40,'carr',2],['drazhoath',40,'magma',3],['kugath',90,'soul',3],['gelt',90,'tank',3],['elspeth',90,'rocket',2]]){
+for(const [id,turn,unit,expected] of [['yuan',40,'cannon',2],['noctilus',40,'carr',2],['drazhoath',40,'magma',3],['kugath',90,'soul',3],['gelt',90,'tank',3],['elspeth',90,'amethyst-ironsides',5]]){
  const l=LORDS.find(x=>x.id===id);
  assert(recommend(l,turn,autoTier(turn),'balanced',[],false,null,'beginner').units[unit]===expected,'final recipe '+id);
 }

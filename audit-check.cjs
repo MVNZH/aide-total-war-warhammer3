@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','tech','effects','faction','guide','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','units','progression','saves','battle','characters','spells','spellbook','strategy','deployment','coach','desk','french','tech','effects','faction','guide','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`

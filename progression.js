@@ -389,6 +389,8 @@ const RECRUIT_FACTS={"dwarfs":{"slug":"dwarfs","rows":{"grudge":["Compact Forge 
 "coast":{"slug":"vampire-coast","rows":{"mort":["Munitions Hut · 1","Bombards · 1"],"carr":["Cannonry Shed · 2","Carronades · 2"],"deck":["Lagoon of Drowned Sailors · 1","Spar Deck · 1"],"dogs":["Deckhands’ Boneyard · 2","Upper Deck · 2"],"pole":["Deckhands’ Boneyard · 2","Upper Deck · 2"],"depth":["Tomb of First Mates · 3","Weather Deck · 3"],"gun":["Holes in the Side · 1","Rusty Pistol-Trove · 1"],"hand":["Portholes · 2","Hoard of Filched Firearms · 2"],"prom":["Cargo Hold · 2","Mangrove of Monsters · 2"],"lev":["Bulk Cargo Hold · 3","Cape of Conjuring · 3"],"necro":["Composite Hull · 3","Great Altar of the Necrarchs · 1"]}},
 "warriors":{"slug":"warriors-of-chaos","rows":{"mar":["Soul Keep · 1"]}},
 "wood":{"slug":"wood-elves","rows":{"rider":["Muster Stone · 1"],"wild":["Grove of the Horse · 2"],"dragon":["Dragon Lair · 3"],"dry":["Haunted Groves · 1","Sacrificial Grounds · 1"],"kin":["Tribal Stones · 2"],"treeman":["Moonstone Clearing · 4"],"et":["Selathoi Gallery · 1"],"ward":["Tricksters Gallery · 2"],"star":["Glade Guard Hide · 1"],"way":["Waywatcher's Perch · 3"],"glade":["Worldroot Pathway · 1"]}}};
+// Buildings of the units added by units.js.
+for(const [race,rows] of Object.entries(UNIT_PLACES))Object.assign(RECRUIT_FACTS[race].rows,rows);
 function rankAdvice(l,lv){
  const f=RANK_FACTS[l.id];if(!f)return '';
  const near=f.skills.filter(x=>x[1]<=lv).at(-1)||f.skills[0];

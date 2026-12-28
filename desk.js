@@ -1,15 +1,12 @@
 /* One campaign, multiple army plans. Mirror only the selected force into the legacy guide. */
 const MISSIONS={campaign:'Conquête',guard:'Défense',support:'Renfort'};
 const FUNDS={low:'Économe · I–II',mid:'Modéré · I–III',high:'Libre · I–V'};
-const PACKS={
- hunter:['The Hunter & The Beast',1074320,'empire/huntsmen'],
- grim:['The Grim and the Grave',404013,'empire/flagellants'],
- queen:['The Queen & The Crone',779880,'elves/sisters','elves/shadow'],
- prophet:['The Prophet & The Warlock',965220,'skaven/ratling','skaven/jezzail'],
- silence:['The Silence & The Fury',1556110,'beastmen/ghorgon']
-};
-const packFor=(l,u)=>Object.keys(PACKS).find(k=>PACKS[k].includes(l.race+'/'+u.id));
-const packLabel=(l,u)=>u.dlc?' · DLC · '+esc(PACKS[packFor(l,u)]?.[0]||'accès à vérifier'):'';
+const PACKS=UNIT_PACKS;
+const packNames=u=>(u.packs||[]).map(k=>PACKS[k]).join(' ou ');
+// Several packs can open the same unit: it is out of reach only when all of them are unticked.
+const packMissing=u=>!!u.packs?.length&&u.packs.every(k=>missingPacks.has(k));
+const packLabel=(l,u)=>u.dlc?' · DLC · '+esc(packNames(u)||'accès à vérifier'):'';
+const racePacks=l=>Object.keys(PACKS).filter(k=>rosterOf(l).some(u=>u.packs?.includes(k)));
 let missingPacks=new Set();
 try{const raw=JSON.parse(localStorage.getItem('ff-packs'));if(Array.isArray(raw))missingPacks=new Set(raw.filter(k=>typeof k==='string'&&Object.hasOwn(PACKS,k)))}catch{}
 const chief=c=>c.role.includes('Seigneur')||['Seigneur Shugengan','Seigneur gris','Héraut de Tzeentch'].includes(c.name);
@@ -66,7 +63,7 @@ function pickMember(id){
  storeArmy();state.skillChar=id;state.skillLevel=force().ranks[id]||1;state.spellLore=force().lores[id]||'';
 }
 function unavailable(l,i){
- return [...new Set([...(state.excluded[l.race]||[]),...getRace(l).units.filter(u=>missingPacks.has(packFor(l,u))).map(u=>u.id),...(i?['kroak','isabella']:[])])];
+ return [...new Set([...(state.excluded[l.race]||[]),...getRace(l).units.filter(packMissing).map(u=>u.id),...(i?['kroak','isabella']:[])])];
 }
 function deskPlan(l,a,i,turn=state.turn,limit=tier(),phase=stageOf(turn)){
  const cap={low:2,mid:3,high:5}[a.budget];
@@ -133,7 +130,7 @@ function ffFold(id,icon,title,hint,body){
 }
 function ffPacks(l){
  return '<p>Décoche les extensions que tu ne possèdes pas. Le guide ajuste les propositions sur ce navigateur et garde tes unités saisies.</p>'+
- Object.entries(PACKS).map(([k,[name,app]])=>'<div class="ff-pack"><label><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(name)+'</label><a class="highlight" href="https://store.steampowered.com/app/'+app+'/" target="_blank" rel="noopener noreferrer">Steam ↗</a></div>').join('')+
+ racePacks(l).map(k=>'<div class="ff-pack"><label><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label></div>').join('')+
  '<label><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités signalées DLC</label><p class="note">Catalogue partiel. Les variantes, héros et accès de faction sont à contrôler en jeu.</p>'+
  getRace(l).units.filter(u=>u.dlc).map(u=>'<div class="ff-unit"><strong>'+esc(u.name)+'</strong>'+packLabel(l,u)+altBox(l,u)+'</div>').join('');
 }
