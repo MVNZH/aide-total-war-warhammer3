@@ -23,7 +23,7 @@ function drawOverview(l){
  const tips=[['Ma prochaine conquête sera-t-elle défendable ?', 'Compare le temps nécessaire pour revenir défendre ta province au gain de la conquête. '+(LORD_CAMPAIGN[l.id]||RACE_CAMPAIGN[l.race][1])],
  ['Qu’est-ce qui limite mon armée ?', armyInsight(tacticProfile(l,r.units))[1]],
  ['Que va changer ma prochaine amélioration ?', 'Compare le nombre de régiments qui en profiteront au coût de leur remplacement. Une unité vétérane qui remplit déjà son rôle peut rester utile. '+l.tip]];
- return '<section class="study-home"><div class="section-title"><h2>Mon guide</h2><span class="note">'+phaseName[phase]+'</span></div><div class="portals">'+shortcuts.map(([tab,icon,name,hint])=>'<button class="portal" data-tab="'+tab+'">'+art(icon)+'<span><strong>'+esc(name)+'</strong><small>'+esc(hint)+'</small></span></button>').join('')+'</div><div class="study-bottom"><div><h3>Jouer '+esc(l.name)+'</h3><p>'+esc(l.tip)+'</p></div>'+question(...tips[phase])+'</div></section>';
+ return drawDesk(l)+'<section class="study-home"><div class="section-title"><h2>Pour approfondir</h2><span class="note">'+phaseName[phase]+'</span></div><div class="portals">'+shortcuts.map(([tab,icon,name,hint])=>'<button class="portal" data-tab="'+tab+'">'+art(icon)+'<span><strong>'+esc(name)+'</strong><small>'+esc(hint)+'</small></span></button>').join('')+'</div><div class="study-bottom"><div><h3>Jouer '+esc(l.name)+'</h3><p>'+esc(l.tip)+'</p></div>'+question(...tips[phase])+'</div></section>';
 }
 function drawMagic(l){
  const choices=magicChoices(l),sel=choices.find(x=>x.id===state.skillChar)||choices[0];
@@ -69,7 +69,7 @@ const ROLE_LESSONS={
 function illustratedRoster(l,units){
  const rows=Object.entries(units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role));
  function tile(u,n){
-  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:l.name)+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+(u.dlc?' · DLC':''):'Seigneur légendaire')+'</small><small>'+esc(u?u.why:l.desc)+'</small><span class="read-why">Évolution et détails</span></span>'+(u?grade(l,u):'')+'</summary><div><p>'+(u?esc(KEEP_RULE[u.role])+'</p><p>Recrutement possible · '+recruitmentHint(l,u.id)+ (viaRaiseDead(l,u.id)||alternativeHint(l,u.id)?'':' (rang de chaîne, 9.0.4, variante à vérifier)')+unitReference(l,u.id):esc(l.tip))+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:l.desc)+'</p></div></details>';
+  return '<details class="troop"><summary>'+art(u?u.role:'command')+'<span><strong>'+n+' × '+esc(u?u.name:leaderName(l))+'</strong><small>'+(u?esc(ROLE[u.role].label)+' · Niv. '+ROMAN[u.tier]+packLabel(l,u):state.desk.index?'Commandant':'Seigneur légendaire')+'</small><small>'+esc(u?u.why:state.desk.index?charactersFor(l)[Number(force().leader)]?.why:l.desc)+'</small><span class="read-why">Évolution et détails</span></span>'+(u?grade(l,u):'')+'</summary><div>'+(u?altBox(l,u):'')+'<p>'+(u?esc(KEEP_RULE[u.role])+'</p><p>Recrutement possible · '+recruitmentHint(l,u.id)+ (viaRaiseDead(l,u.id)||alternativeHint(l,u.id)?'':' (rang de chaîne, 9.0.4, variante à vérifier)')+unitReference(l,u.id):esc(state.desk.index?charactersFor(l)[Number(force().leader)]?.skill:l.tip))+'</p><p>'+esc(u?ROLE_LESSONS[u.role]:state.desk.index?force().name:l.desc)+'</p></div></details>';
  }
  return '<div class="troops">'+tile(null,1)+rows.map(([id,n])=>tile(getUnit(l,id),n)).join('')+'</div>';
 }
@@ -97,7 +97,7 @@ function switchGuide(key){
  if(!guideSections(lord()).some(x=>x[0]===key))return;
  if(key==='magic'){
   state.tab='magic';
-  if(!magicChoices(lord()).some(x=>x.id===state.skillChar)){state.skillChar=magicChoices(lord())[0]?.id||'lord';state.spellLore=''}
+  if(!magicChoices(lord()).some(x=>x.id===state.skillChar)){pickMember(magicChoices(lord())[0]?.id||'lord')}
   render();
  }else setTab(key);
  scrollTop();
@@ -118,7 +118,7 @@ function matchupAdvice(l,r,enemy){
  const guns=l.id==='gelt'&&r.units.rocket&&r.units.helblaster;
  const note=l.id==='gelt'&&r.units.rocket===3?'<p class="note spaced">Troisième batterie facultative pour les rangs serrés. Si tu as déjà le Feu d’enfer, garde-le pour couvrir une trouée.</p>':guns?'<p class="note spaced">Les roquettes dispersent les rangs serrés. Le Feu d’enfer exige un couloir de tir dégagé. '+(r.units.rocket===2?'Réserve la troisième batterie aux masses d’infanterie.':'Concentre les tirs directs sur une grande cible à la fois.')+'</p>':'';
  if(state.enemy==='balanced'&&state.strategyEnemyFocus==='auto')return note;
- const base=recommend(l,state.turn,tier(),'balanced',blocked(),state.noDlc,null,state.level);
+ const base=deskPlan(l,{...force(),enemy:'balanced',strategyEnemyFocus:'auto'},state.desk.index);
  const changes=diffBuild(base.units,r.units);
  const names=changes.map(({id,n})=>(n>0?'+':'')+n+' '+getUnit(l,id).name).join(' · ');
  const match=Object.keys(r.units).map(id=>getUnit(l,id)).filter(u=>fit(u,enemy)).sort((a,b)=>fit(b,enemy)-fit(a,enemy))[0];

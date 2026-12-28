@@ -3,7 +3,7 @@ const SAVES_KEY='forge-front-campaigns-v1';
 const MAX_SAVES=50, MAX_SAVE_BYTES=5000000;
 let saveNotice='', activeSave=null;
 function saveName(v){return typeof v==='string'?v.trim().slice(0,80):''}
-function snapshot(){const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;return sanitizeSaved(JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}
+function snapshot(){storeArmy();const {desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;return sanitizeSaved(JSON.stringify({desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}
 function normalizeCampaign(x){
  if(!isRecord(x)||!saveName(own(x,'name'))||!isRecord(own(x,'data'))||!LORDS.some(l=>l.id===own(x.data,'lordId')))return null;
  const raw=JSON.stringify(x.data);if(raw.length>200000)return null;
@@ -35,7 +35,7 @@ function readLocal(){
 }
 function initCampaigns(){
  try{campaigns=readLocal()}catch{campaignStorageAvailable=false;return}
- try{activate(sessionStorage.getItem(SESSION_KEY));if(activeItem())Object.assign(state,activeItem().data);else activate(null)}catch{}
+ try{activate(sessionStorage.getItem(SESSION_KEY));if(activeItem())Object.assign(state,sanitizeSaved(JSON.stringify(activeItem().data)));else activate(null)}catch{}
 }
 function storeCampaigns(items){
  if(items.length>MAX_SAVES)throw Error('Limite de 50 campagnes atteinte.');
@@ -93,7 +93,7 @@ function recoveryButtons(){
 }
 function restoreCampaign(i){
  if(!Number.isInteger(i)||!campaigns[i])return;
- const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{view:'guide',tab:'home',spellLore:'',skillChar:'lord',editor:false,role:'all',onlyAvailable:false});
+ const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{view:'guide',tab:'home',editor:false,role:'all',onlyAvailable:false});
  activate(campaigns[i].id);saveNotice="";
 }
 function drawSaves(){

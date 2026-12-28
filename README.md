@@ -1,9 +1,9 @@
-# Forge & Front · v1.3.3
+# Forge & Front · v1.4
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
 ## Démarrer
-Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.3.3.
+Ouvrir `index.html` ou servir le dossier des fichiers statiques avec un serveur HTTP local. Sur le dépôt GitHub, les fichiers de l'application sont à la racine pour faciliter une éventuelle publication Pages. Version 1.4.
 
 ## Guide
 - 110 seigneurs, 25 races et 319 entrées au catalogue. Les seigneurs disposent de 110 ensembles distincts de compositions.
@@ -74,7 +74,7 @@ Assistant Bataille : instructions à copier dans ChatGPT avec une capture d’é
 - Carte agrandie interactive, sélection par régiment et trois phases illustrées. Les positions initiales restent fixes, les flèches et menaces sont indicatives.
 - Les sauvegardes restent locales au navigateur et au site. Pour reprendre une campagne créée sur un autre site, utiliser l’export puis l’import JSON dans Mes parties.
 
-Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node audit-check.cjs`, `node guide-check.cjs`, `node learning-check.cjs` et `node strategy-check.cjs`.
+Pour vérifier cette version à la racine du dépôt avec Node.js, lancer `node audit-check.cjs`, `node guide-check.cjs`, `node learning-check.cjs` ainsi que `node strategy-check.cjs`, `node regression-check.cjs` et `node desk-check.cjs`.
 
 ## Brouillon documentaire — 26/12/2026
 - Une vidéo supplémentaire, Colonel Damneders, *High Elves Campaign Guide 2026* (13/02/2026). Sept passages propres à Tyrion, Teclis, Alarielle, Alith Anar, Eltharion, Imrik et Aislinn. Le guide partagé entre sept campagnes compte comme une seule vidéo. Aucun bonus attribué aux autres seigneurs par simple appartenance à la race.
@@ -158,3 +158,11 @@ Les conseils contextuels concernent dix seigneurs. Les conseils de recrutement a
 ## Version 1.3.3 · menus déroulants
 
 Les menus du guide regroupent les événements tactiles d’un même choix et évitent de redonner automatiquement le focus au menu après sa reconstruction. La navigation au clavier conserve le focus. Les tests de régression simulent les événements. Le comportement sur iPhone reste à confirmer.
+
+## v1.4 · vue de jeu
+
+Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six décisions de départ. Le bouton « + Armée » crée une force indépendante, initialement défensive et économique. Le budget plafonne le recrutement conseillé, sans calculer le coût réel. Les compositions utilisent une base commune à la campagne, ajustée selon la mission, le budget et la menace. Les avis propres au seigneur légendaire concernent le commandant principal.
+
+Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
+
+Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.

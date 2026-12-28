@@ -35,22 +35,33 @@ function sanitizeSaved(raw){
   const check=own(own(v,'checks'),l.id);
   if(Array.isArray(check))clean.checks[l.id]=[...new Set(check.slice(0,32).filter(n=>Number.isInteger(n)&&n>=0&&n<DB[l.race].buildings.length))];
  }
+ clean.desk=cleanDesk(v.desk,LORDS.find(x=>x.id===clean.lordId),clean);
+ mirrorArmy(clean);
  return clean;
 }
 let saved=sanitizeSaved(null);try{saved=sanitizeSaved(localStorage.getItem(STORAGE))}catch{}
 const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'home',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
-function persist(){try{const {lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
+state.desk=saved.desk||cleanDesk({},lord());
+mirrorArmy(state);
+function persist(){storeArmy();try{const {desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
 function tier(){return state.tier==='auto'?autoTier(state.turn):clamp(state.tier,1,5)}
-function blocked(){return state.excluded[lord().race]||[]}
-function rec(){return recommend(lord(),state.turn,tier(),state.enemy,blocked(),state.noDlc,null,state.level,state.strategyEnemyFocus)}
+function blocked(){return unavailable(lord(),state.desk.index)}
+function rec(){return deskPlan(lord(),{...force(),enemy:state.enemy,strategyEnemyFocus:state.strategyEnemyFocus},state.desk.index)}
 function options(list,value){return list.map(([v,label])=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(label)+'</option>').join('')}
 function badge(l){return '<span class="tag '+(['','easy','medium','hard'][l.difficulty])+'">'+difficulty[l.difficulty]+'</span><span class="fun" title="Indice de plaisir éditorial pondéré sur cinq critères">★ '+funNumber(l.fun)+'/5 plaisir</span>'}
 function field(name,label,html,extra=''){return '<div class="field '+extra+'"><label for="'+name+'">'+label+'</label>'+html+'</div>'}
 function select(name,list,value){return '<select id="'+name+'" data-control="'+name+'">'+options(list,value)+'</select>'}
 function scrollTop(){window.scrollTo({top:0,behavior:'instant'})}
 function go(view,top=true){state.view=view;render();if(top)scrollTop()}
-function chooseLord(id){if(!LORDS.some(l=>l.id===id))return;if(activeSave||state.lordId!==id)resetLord(id);activate(null);state.provinceRole='capital';state.provinceRank='auto';Object.assign(state,{strategyArmy:'auto',strategyTerrain:'unknown',strategyEnemyFocus:'auto',formationChoice:'auto',strategyFronts:'unknown',strategyEconomy:'unknown',strategyReadiness:'unknown',spellLore:''});state.lordId=id;state.view='guide';state.tab='home';showCampaignContext=false;state.enemy='balanced';state.skillChar='lord';state.role='all';state.onlyAvailable=false;state.editor=false;persist();render();scrollTop()}
+function chooseLord(id){
+ if(!LORDS.some(l=>l.id===id))return;
+ if(activeSave||state.lordId!==id)resetLord(id);
+ else mirrorArmy(state);
+ activate(null);showCampaignContext=false;
+ Object.assign(state,{view:'guide',tab:'home',role:'all',onlyAvailable:false,editor:false});
+ persist();render();scrollTop()
+}
 function setTab(tab){if(!TAB.some(t=>t[0]===tab))return;state.tab=tab;render()}
 let extraFilters=false,showCampaignContext=false;
 function crest(l){return '<span aria-hidden="true" class="heraldry crest-'+l.race+'"></span>'}
@@ -147,13 +158,13 @@ function formation(l,units){
 }
 function future(l,current,recommendation){
  const nextTurn=state.turn<=20?35:state.turn<=55?70:Math.max(state.turn,90),nextTier=Math.min(5,Math.max(tier()+1,autoTier(nextTurn))),nextPhase=Math.min(2,recommendation.phase+1);
- const next=recommend(l,nextTurn,nextTier,state.enemy,blocked(),state.noDlc,nextPhase,state.level,state.strategyEnemyFocus),diff=diffBuild(current,next.units);
+ const next=deskPlan(l,force(),state.desk.index,nextTurn,nextTier,nextPhase),diff=diffBuild(current,next.units);
  if(!diff.length)return '<p class="muted small-text">Ta composition actuelle est déjà proche du projet suivant. Vérifie le coût d’entretien et le contexte avant d’investir.</p>';
  return '<p class="small-text">Objectif indicatif : '+(nextPhase===recommendation.phase?'meilleure disponibilité':phaseName[nextPhase].toLowerCase())+', recrutement niveau '+nextTier+'.</p><div class="changes spaced">'+diff.slice(0,8).map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id).name)+'</span>').join('')+'</div><p class="note spaced">Remplace progressivement, seulement si l’unité débloquée améliore le rôle recherché sans ruiner ton économie. Recalcule après chaque guerre ou déblocage.</p>'
 }
 function drawEditor(l,r){
- const v=state.custom[l.id]||{},n=sum(v),av=available(l,tier(),blocked(),state.noDlc),okIds=new Set(av.map(u=>u.id)),a=getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>okIds.has(u.id)||v[u.id]>0),diff=diffBuild(v,r.units);
- return '<div class="box spaced" id="army-editor"><div class="box-head"><h2>Ton armée actuelle</h2><span class="count">'+(n+1)+'/20</span></div><p class="small-text">Renseigne les unités déjà recrutées pour comparer les priorités.</p><div class="row-actions"><button class="secondary" data-action="load-rec">Partir de la recommandation</button><button class="plain" data-action="clear-army">Vider</button></div><div class="editor spaced">'+(a.length?a.map(u=>'<div class="editrow"><span class="unit-title">'+esc(u.name)+'<small>'+ROLE[u.role].label+'</small></span><button data-edit="'+u.id+'" data-delta="-1" '+(!(v[u.id]>0)?'disabled':'')+' aria-label="Retirer '+esc(u.name)+'">−</button><span class="num">'+(v[u.id]||0)+'</span><button data-edit="'+u.id+'" data-delta="1" '+((n>=19||!okIds.has(u.id)||(['kroak','isabella'].includes(u.id)&&v[u.id]))?'disabled':'')+' aria-label="Ajouter '+esc(u.name)+'">+</button></div>').join(''):'<p class="muted">Aucune unité disponible à ce niveau.</p>')+'</div><div class="section-title"><h2>Priorités de recrutement</h2></div>'+(diff.length?'<div class="changes">'+diff.map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id)?.name||x.id)+'</span>').join('')+'</div>':'<p class="small-text">Ta composition correspond au plan.</p>')+'<p class="note spaced">Sauvegardé sur ce navigateur.</p></div>'
+ const v=state.custom[l.id]||{},n=sum(v),av=[...available(l,tier(),blocked(),state.noDlc),...extraStaff(l)],okIds=new Set(av.map(u=>u.id)),a=[...getRace(l).units.map(u=>lordUnit(l,u)),...extraStaff(l)].filter(u=>okIds.has(u.id)||v[u.id]>0),diff=diffBuild(v,r.units);
+ return '<div class="box spaced" id="army-editor"><div class="box-head"><h2>Ton armée actuelle</h2><span class="count">'+(n+1)+'/20</span></div><p class="small-text">Renseigne les unités déjà recrutées pour comparer les priorités.</p><div class="row-actions"><button class="secondary" data-action="load-rec">Partir de la recommandation</button><button class="plain" data-action="clear-army">Vider</button></div><div class="editor spaced">'+(a.length?a.map(u=>'<div class="editrow"><span class="unit-title">'+esc(u.name)+'<small>'+ROLE[u.role].label+packLabel(l,u)+(u.staff?' · accès à vérifier':'')+'</small>'+altBox(l,u)+'</span><button data-edit="'+u.id+'" data-delta="-1" '+(!(v[u.id]>0)?'disabled':'')+' aria-label="Retirer '+esc(u.name)+'">−</button><span class="num">'+(v[u.id]||0)+'</span><button data-edit="'+u.id+'" data-delta="1" '+((n>=19||!okIds.has(u.id)||(['kroak','isabella'].includes(u.id)&&v[u.id]))?'disabled':'')+' aria-label="Ajouter '+esc(u.name)+'">+</button></div>').join(''):'<p class="muted">Aucune unité disponible à ce niveau.</p>')+'</div><div class="section-title"><h2>Priorités de recrutement</h2></div>'+(diff.length?'<div class="changes">'+diff.map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id)?.name||x.id)+'</span>').join('')+'</div>':'<p class="small-text">Ta composition correspond au plan.</p>')+'<p class="note spaced">Sauvegardé sur ce navigateur.</p></div>'
 }
 function accessNote(l,r){
  if(l.id==='drycha'&&r.units.dry&&Object.keys(r.units).length===1)
@@ -220,7 +231,7 @@ function drawTiers(l){
  '<div class="box spaced"><div class="form-grid">'+field('role','Rôle',select('role',[['all','Tous les rôles'],...Object.entries(ROLE).map(([k,v])=>[k,v.label])],state.role))+'<div class="field"><span class="field-label">Mes disponibilités</span><label class="toggle"><input type="checkbox" data-control="onlyAvailable" '+(state.onlyAvailable?'checked':'')+'> Seulement les unités accessibles</label><label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Exclure les unités DLC signalées</label></div></div><p class="note spaced">Décoche une unité indisponible dans ta partie : elle sera exclue des recommandations. Les DLC indiqués ne sont pas exhaustifs.</p></div>'+
  '<div class="tiers spaced">'+(groups.map(label=>{
   const group=ranked.filter(row=>row.label===label);
-  return '<div class="tier-row"><span class="tier-rank '+group[0].base+'">'+label+'</span><div class="tier-content">'+group.map(({u})=>{const ok=avail.includes(u.id);return '<div class="tier-asset '+(!ok?'disabled':'')+'"><div class="unit-title">'+esc(u.name)+' <small>'+esc(u.en)+' · '+ROLE[u.role].label+' · Niv. '+u.tier+(u.dlc?' · DLC':'')+'</small><p class="tier-why">'+esc(u.why)+'</p></div><div><div class="'+(ok?'available':'locked')+'">'+(ok?'Accessible':'Non retenue')+'</div></div><input type="checkbox" data-unit="'+u.id+'" aria-label="Autoriser '+esc(u.name)+'" '+(!ex.includes(u.id)?'checked':'')+' title="Autoriser cette unité"></div>'}).join('')+'</div></div>'}).join('')||'<p class="empty">Aucune unité pour ces filtres.</p>')+'</div><p class="note spaced">Les notes sont des choix éditoriaux par faction et rôle, pas des statistiques de victoire. Consulte le roster détaillé pour les variantes et DLC : <a class="highlight" href="https://wh3.ninja/races/'+r.slug+'" target="_blank" rel="noopener noreferrer">WH3 Ninja</a>.</p>'
+  return '<div class="tier-row"><span class="tier-rank '+group[0].base+'">'+label+'</span><div class="tier-content">'+group.map(({u})=>{const ok=avail.includes(u.id);return '<div class="tier-asset '+(!ok?'disabled':'')+'"><div class="unit-title">'+esc(u.name)+' <small>'+esc(u.en)+' · '+ROLE[u.role].label+' · Niv. '+u.tier+packLabel(l,u)+'</small><p class="tier-why">'+esc(u.why)+'</p>'+altBox(l,u)+'</div><div><div class="'+(ok?'available':'locked')+'">'+(ok?'Accessible':'Non retenue')+'</div></div><input type="checkbox" data-unit="'+u.id+'" aria-label="Autoriser '+esc(u.name)+'" '+(!ex.includes(u.id)?'checked':'')+' title="Autoriser cette unité"></div>'}).join('')+'</div></div>'}).join('')||'<p class="empty">Aucune unité pour ces filtres.</p>')+'</div><p class="note spaced">Les notes sont des choix éditoriaux par faction et rôle, pas des statistiques de victoire. Consulte le roster détaillé pour les variantes et DLC : <a class="highlight" href="https://wh3.ninja/races/'+r.slug+'" target="_blank" rel="noopener noreferrer">WH3 Ninja</a>.</p>'
 }
 function charactersFor(l){const chars=getRace(l).characters;const extra=l.race==='empire'?[H('Sorcier flamboyant','Sorcier — Feu','Dégâts de zone.','Sorts de zone et gestion des Vents.'),H('Capitaine impérial','Héros de mêlée','Protège les tireurs.','Défense personnelle et soutien.')]:[];return [...chars,...extra,...(EXTRA_CHARACTERS[l.race]||[])].filter(h=>(l.id!=='valkia'||!h.role.includes('Sorcier'))&&(l.id==='gorrok'||!h.name.includes('Kroak'))&&(l.id==='vlad'||!h.name.includes('Isabella')))}
 function drawChars(l){return drawCharacterTiers(l,charactersFor(l))}
@@ -246,15 +257,16 @@ function drawProvince(l){
   (recruits.length?'<p>Recrutement de niveau '+ROMAN[t]+' · '+esc(recruits.join(' · '))+'</p>':'');
  return '<section class="box decision">'+drawProvinceProgression(l)+foldGuide('Recrutement et technologies',extra)+'</section>';
 }
-function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:l=>drawContextStrategy(l)+videoAdvice(l,'strategy'),tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return '<p id="save-status" class="note" role="status">'+esc(saveStatus())+'</p>'+context(l)+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
+function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:l=>drawContextStrategy(l)+videoAdvice(l,'strategy'),tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return '<p id="save-status" data-original class="note" role="status">'+esc(saveStatus())+'</p>'+context(l)+(state.tab==='home'?'':languageChoice())+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
 function drawSources(){
  const coverage=videoCoverage();
  const raceCounts=Object.entries(DB).map(([id,r])=>{const ls=LORDS.filter(l=>l.race===id),es=ls.map(evidence);return '<div class="race-source"><strong>'+esc(r.name)+'</strong><span>'+ls.length+' seigneur(s) · '+Math.min(...es.map(e=>e.rows.length))+'–'+Math.max(...es.map(e=>e.rows.length))+' références / campagne</span><a href="https://wh3.ninja/races/'+esc(r.slug)+'" target="_blank" rel="noopener noreferrer">Roster</a></div>'}).join('');
  return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · v1.3.3 · référence 9.0.6 · arbres et bâtiments 9.0.4 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li><li>Les fiches de mécanique du nouveau lot valent 6 points pour une explication détaillée, 3 pour un correctif ou une récompense ciblée. Le rappel commun sur les unités bénies ne rapporte aucun point.</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. Chaque seigneur dispose de priorités de compétences et de trois compositions éditoriales. Les modèles de race restent utilisés pour les autres rubriques. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Couverture vidéo</h3><p class="muted">'+coverage.direct+' / '+LORDS.length+' seigneurs bénéficient d’extraits transcrits ciblés ; '+coverage.shared+' autres profitent de guides de race. '+coverage.videos+' vidéos analysées. '+coverage.remaining+' seigneurs restent à documenter individuellement, dont '+coverage.candidates+' avec des vidéos repérées mais non analysées. Dernier lot : '+VIDEO_RESEARCH_DATE+'.</p><p class="note">Les avis vidéo enrichissent les guides ; seuls les passages effectivement consultés et résumés sont pris en compte. Les notes ne reproduisent pas les transcriptions intégrales.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
 }
-function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawGeneralStrategy():drawGuide()}
+function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawGeneralStrategy():frenchView(drawGuide())}
 function change(el){const key=el.dataset.control;if(key){
- if(key==='magicUser'&&magicChoices(lord()).some(x=>x.id===el.value)){state.skillChar=el.value;state.spellLore=''}
+ if(deskChange(el,key))return;
+ if(key==='magicUser'&&magicChoices(lord()).some(x=>x.id===el.value)){pickMember(el.value)}
  else if(['onlyAvailable','noDlc'].includes(key))state[key]=el.checked;
  else if(key==='turn')state.turn=Math.round(clamp(el.value,1,999));
  else if(key==='skillLevel')state.skillLevel=Math.round(clamp(el.value,1,50));
@@ -279,7 +291,7 @@ function change(el){const key=el.dataset.control;if(key){
  else if(key==='strategyFronts'&&cleanFronts(el.value)===el.value)state[key]=el.value;
  else if(key==='strategyEconomy'&&cleanEconomy(el.value)===el.value)state[key]=el.value;
  else if(key==='strategyReadiness'&&cleanReadiness(el.value)===el.value)state[key]=el.value;
- else if(key==='skillChar'&&(el.value==='lord'||/^[0-9]{1,2}$/.test(el.value)&&Number(el.value)<charactersFor(lord()).length)){state[key]=el.value;state.spellLore=''}
+ else if(key==='skillChar'&&(el.value==='lord'||/^[0-9]{1,2}$/.test(el.value)&&Number(el.value)<charactersFor(lord()).length)){pickMember(el.value)}
  else if(key==='spellLore'&&spellOptions(lord(),state.skillChar==='lord'?null:charactersFor(lord())[Number(state.skillChar)]).includes(el.value))state.spellLore=el.value;
  else return;
  if(key==='enemy')state.strategyEnemyFocus='auto';
@@ -287,7 +299,7 @@ function change(el){const key=el.dataset.control;if(key){
  if(['search','campaignLevel','level'].includes(key))state.visible=18;
  persist();render();return
  }
- if(el.dataset.unit){let race=lord().race,ex=new Set(blocked());el.checked?ex.delete(el.dataset.unit):ex.add(el.dataset.unit);state.excluded[race]=Array.from(ex);state.formationChoice='auto';persist();render();return}
+ if(el.dataset.unit){let race=lord().race,ex=new Set(state.excluded[race]||[]);el.checked?ex.delete(el.dataset.unit):ex.add(el.dataset.unit);state.excluded[race]=Array.from(ex);state.formationChoice='auto';persist();render();return}
  if(el.dataset.check!==undefined){let key=lord().id,arr=new Set(state.checks[key]||[]),n=Number(el.dataset.check);el.checked?arr.add(n):arr.delete(n);state.checks[key]=Array.from(arr);persist();render()}
 }
 // Laisser le sélecteur natif terminer le geste avant de remplacer son DOM.
@@ -322,6 +334,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('input',e=>{if(handleSelection(e))return;if(e.target.dataset.control!=='search')return;const position=e.target.selectionStart;state.search=e.target.value.slice(0,100);state.visible=18;render();const i=$('#search');i.focus();try{i.setSelectionRange(position,position)}catch{}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-view],.study-map [data-slot]');if(!b)return;
+ if(b.dataset.desk){deskAction(b);return}
  if(b.dataset.ranking){
   const box=b.closest('.army-ranks');
   for(const button of box.querySelectorAll('[data-ranking]'))button.setAttribute('aria-pressed',String(button===b));
@@ -331,8 +344,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(b.dataset.view){if(b.dataset.view==='guide')state.tab='home';e.preventDefault();go(b.dataset.view);return}
  if(b.dataset.lord){chooseLord(b.dataset.lord);return}
  if(b.dataset.tab){switchGuide(b.dataset.tab);return}
- if(b.dataset.char!==undefined){if(state.skillChar!==b.dataset.char)state.spellLore='';state.skillChar=b.dataset.char;setTab('skills');scrollTop();return}
- if(b.dataset.edit){const l=lord(),id=b.dataset.edit,v=state.custom[l.id]||{},delta=Number(b.dataset.delta);if(!getUnit(l,id)||![1,-1].includes(delta)||(delta===1&&!available(l,tier(),blocked(),state.noDlc).some(u=>u.id===id)))return;if(delta===1&&(sum(v)>=19||(['kroak','isabella'].includes(id)&&v[id])))return;let n=Math.max(0,(v[id]||0)+delta);if(n)v[id]=n;else delete v[id];state.custom[l.id]=v;state.formationChoice='auto';persist();render();return}
+ if(b.dataset.char!==undefined){pickMember(b.dataset.char);persist();setTab('skills');scrollTop();return}
+ if(b.dataset.edit){const l=lord(),id=b.dataset.edit,v=state.custom[l.id]||{},delta=Number(b.dataset.delta);if(!getUnit(l,id)||![1,-1].includes(delta)||(delta===1&&![...available(l,tier(),blocked(),state.noDlc),...extraStaff(l)].some(u=>u.id===id)))return;if(delta===1&&(sum(v)>=19||(['kroak','isabella'].includes(id)&&v[id])))return;let n=Math.max(0,(v[id]||0)+delta);if(n)v[id]=n;else delete v[id];state.custom[l.id]=v;state.formationChoice='auto';persist();render();return}
  const act=b.dataset.action;if(!act)return;
 
  if(act==='jump-map'){$('#placement')?.scrollIntoView?.({block:'start'});return}
@@ -361,10 +374,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(act==='open-context-strategy'){state.tab='strategy';go('guide');return}
  if(act==='apply-tactic'&&currentTactics(lord(),rec().units).ranks.choices.some(x=>x.id===b.dataset.formation)){state.formationChoice=b.dataset.formation;state.tab='army';state.view='guide';persist();render();$('#placement')?.scrollIntoView?.({block:'start'});return}
  if(act==='more'){state.visible+=18;render();return}
+ if(act==='edit-tactical-army'&&state.tab==='home'&&state.view==='guide'){
+  const panel=$('[data-fold="units"]');panel.open=true;$('#army-editor')?.scrollIntoView?.({block:'start'});return
+ }
  if(act==='edit-tactical-army'){state.editor=true;state.view='guide';state.tab='army';render();$('#army-editor')?.scrollIntoView?.({block:'start'});return}
  if(act==='editor'){state.editor=!state.editor;render();return}
- if(act==='load-rec'){state.custom[lord().id]={...rec().units};state.formationChoice='auto';persist();render();return}
- if(act==='clear-army'){state.custom[lord().id]={};state.formationChoice='auto';persist();render();return}
+ if(act==='load-rec'){if(sum(state.custom[lord().id]||{})&&!window.confirm('Remplacer les effectifs saisis de cette armée par la composition conseillée ?'))return;state.custom[lord().id]={...rec().units};state.formationChoice='auto';persist();render();return}
+ if(act==='clear-army'){if(sum(state.custom[lord().id]||{})&&!window.confirm('Vider les effectifs de cette armée ?'))return;state.custom[lord().id]={};state.formationChoice='auto';persist();render();return}
  if(act==='copy'){const l=lord(),r=rec(),message=l.name+' · Tour '+state.turn+'\n1 × '+l.name+'\n'+Object.entries(r.units).map(([id,n])=>n+' × '+getUnit(l,id).name).join('\n');try{await navigator.clipboard.writeText(message);$('#copy-status').textContent='Composition copiée.'}catch{const t=document.createElement('textarea');t.value=message;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();$('#copy-status').textContent=ok?'Composition copiée.':'Copie indisponible.'}}
 });
 
@@ -385,7 +401,7 @@ function followRoute(){
  if(page==='guide'&&l&&!extra&&guideSections(l).some(([k])=>k===tab)){
   if(id!==state.lordId){activate(null);resetLord(id)}
   state.view='guide';state.tab=tab;
-  if(tab==='magic'&&!magicChoices(l).some(x=>x.id===state.skillChar))state.skillChar=magicChoices(l)[0]?.id||'lord';
+  if(tab==='magic'&&!magicChoices(l).some(x=>x.id===state.skillChar))pickMember(magicChoices(l)[0]?.id||'lord');
  }
  if(location.hash!==route())history.replaceState(null,'',route());
  render();scrollTop();
@@ -399,7 +415,7 @@ function render(){
  const path=route(),same=path===lastScreen;
  if(typeof history!=='undefined'&&location.hash!==path)history.pushState(null,'',path);
  const details=()=>Array.from(document.querySelectorAll('#app details'));
- const label=d=>d.querySelector('summary')?.textContent;
+ const label=d=>d.dataset.fold||d.querySelector('summary')?.textContent;
  const expanded=new Set(same?details().filter(d=>d.open).map(label):[]);
  const focus=same&&document.activeElement;
  const raceScroll=extraFilters&&same?$('.options-race')?.scrollTop:0;

@@ -4,8 +4,8 @@
 function deploymentPlan(l,units,enemyKey,formationId='line',terrain='unknown',enemyFocus='auto'){
  const pattern=isFormationId(formationId)?formationId:'line',style=FORMATION_LIBRARY[pattern];
  const groups=Object.fromEntries(Object.keys(ROLE).map(role=>[role,[]]));let slot=1;
- const lordTactics=LORD_TACTICS[l.id];
- const commander={slot,id:null,name:l.name,role:'command',tags:[],why:lordTactics?.why||'Soutiens le groupe central. Si ton seigneur est un combattant, engage-le au contact adapté ; s’il lance des sorts, garde-le protégé et à portée.'};
+ const lordTactics=state.desk.index?charactersFor(l)[Number(force().leader)]:LORD_TACTICS[l.id];
+ const commander={slot,id:null,name:leaderName(l),role:'command',tags:[],why:lordTactics?.why||'Soutiens le groupe central. Si ton seigneur est un combattant, engage-le au contact adapté ; s’il lance des sorts, garde-le protégé et à portée.'};
  for(const [id,n] of Object.entries(units)){const u=getUnit(l,id);if(!u||!Number.isInteger(n)||n<1||!Object.hasOwn(groups,u.role))continue;for(let i=0;i<n&&slot<20;i++)groups[u.role].push({slot:++slot,id,name:u.name,role:u.role,tags:u.tags})}
  const enemy=tacticalEnemy(enemyKey,enemyFocus),threat=enemy.tags.includes('fast')||enemy.tags.includes('large');
  const frontline=groups.front.slice(),shock=groups.shock.slice(),monsters=groups.monster.slice(),mobile=groups.mobile.slice(),gun=groups.gun;
