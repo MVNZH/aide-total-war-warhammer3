@@ -1246,8 +1246,10 @@ function frenchView(html){
   const words=Object.keys(FR_NAMES).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&'));
   frPattern=new RegExp('(^|[^\\p{L}0-9])('+words.join('|')+')(?![\\p{L}0-9])','gu');
  }
+ let keep=false; // Text between <!--fr--> and <!--/fr--> is already French.
  return html.split(/(<[^>]*>)/).map((part,i,parts)=>{
-  if(i%2||parts[i-1]?.includes('data-original')||!/[A-Z]/.test(part))return part;
+  if(part==='<!--fr-->')keep=true;else if(part==='<!--/fr-->')keep=false;
+  if(keep||i%2||parts[i-1]?.includes('data-original')||!/[A-Z]/.test(part))return part;
   return part.replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(frPattern,(_,start,key)=>start+FR_NAMES[key]).replace(/&(?!(?:lt|gt|quot|#39);)/g,'&amp;');
  }).join('');
 }

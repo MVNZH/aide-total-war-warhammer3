@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','app'];
+const files=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','tech','faction','guide','app'];
 const scripts=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(scripts+`
@@ -29,7 +29,7 @@ for(const raw of ['null','[]','{','{"__proto__":{"bad":true}}','"abc"','x'.repea
 state.search=bad;check(!drawChooser().includes('<img'),'search injection');
 state.lordId='gelt';state.search='';state.tab='army';state.view='guide';const h=drawGuide();
 check(!h.includes(' style="'),'inline style removed');
-check(h.includes('Pourquoi cette note ?')&&h.includes('Originalité de campagne'),'criteria visible');
+check(funDetail(lord()).includes('Originalité de campagne')&&h.includes('Sources de ce guide'),'criteria and sources available');
 const initial=snapshot();
 state.turn=18;saveCurrent('Gelt test');state.turn=31;autosaveCampaign();
 check(campaigns[0].data.turn===31,'automatic save');

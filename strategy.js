@@ -194,7 +194,7 @@ const BATTLE_LESSONS=[
 ];
 function learningLabel(n){return ['','Débutant','Intermédiaire','Avancé'][n]}
 function strategyLesson(item){return '<details class="strategy-lesson"><summary><strong>'+esc(item.name)+'</strong><span class="micro-tag">'+learningLabel(item.level)+'</span></summary><div class="strategy-lesson-body"><p>'+esc(item.body)+'</p><p class="note"><strong>Pourquoi :</strong> '+esc(item.why)+'</p>'+strategyRefs(item.sources)+'</div></details>'}
-const GENERAL_STRATEGY_SECTIONS=[['campaign','Campagne'],['battle','Batailles et terrain'],['learning','Progresser']];
+const GENERAL_STRATEGY_SECTIONS=[['campaign','Campagne'],['learning','Batailles'],['battle','Formations']];
 // Original, schematic examples: one block represents a tactical group, not a counted regiment.
 // Separate from deploymentPlan so illustrative rosters never modify the player's army.
 const FORMATION_EXAMPLE_ROLES={

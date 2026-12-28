@@ -1,4 +1,4 @@
-# Forge & Front · v1.4
+# Forge & Front · v2.0
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -166,3 +166,15 @@ Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six d�
 Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
 
 Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
+
+## v2.0 · refonte de la présentation
+
+L'interface du guide est dans `guide.js` et `guide.css`. Deux jeux de données s'ajoutent : `tech.js` et `faction.js`. Le reste des données est inchangé.
+
+- Vue d'ensemble supprimée. Huit onglets : Armée, Compétences, Sorts, Personnages, Bâtiments, Technologies, Faction, Bataille (sept pour les seigneurs sans magie). Les unités rejoignent Armée, l'assistant de bataille n'est plus proposé. Les anciennes adresses sont redirigées.
+- Le tour et le recrutement sont remplacés par trois phases : début (1–20), milieu (21–55), fin (56 et +).
+- Chaque onglet affiche quoi prendre en premier. Le détail s'ouvre au toucher. Une question « Réfléchis d'abord » termine chaque rubrique.
+- La saisie d'effectifs, les armées multiples et l'assistant ne sont plus affichés. Leurs données restent dans les sauvegardes et les exports, format JSON version 1 inchangé. Les anciennes fonctions d'affichage restent dans le code.
+- Technologies (`tech.js`) : pour chaque seigneur, cinq ou six technologies de faction, quatre technologies qui renforcent les unités de son armée conseillée, et ses technologies réservées. Prérequis, coûts en ressource, conditions et effets proviennent des fichiers du jeu 9.0.6 (extraction Shazbot/WH3-Dump, commit ca81f8b). Le lien entre une technologie et une unité vient des ensembles d'unités du jeu, pas d'une estimation. Le classement et les noms français sont éditoriaux. Le Prince Démon n'a pas d'arbre dans ces fichiers ; Nagash le remplace par la Pyramide noire.
+- Faction (`faction.js`) : mécaniques communes et propres au seigneur (boussole Wu Xing, forge des Nains, rancunes, nourriture, chevalerie…), avec les paliers chiffrés quand les tables du jeu les donnent. Règles : aide intégrée du jeu 9.0.6. Conseils : éditoriaux.
+- Le texte déjà français de ces deux onglets est entouré de `<!--fr-->` pour échapper au remplacement automatique des noms anglais.

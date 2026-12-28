@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm');
-const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const s=['data','expansion','campaigns','fun','evidence','engine','progression','saves','battle','characters','spells','strategy','deployment','coach','desk','french','tech','faction','guide','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(s+`\n
 let tests=0,warnings=0;
@@ -148,7 +148,7 @@ assert(provinceExamples(gelt,'capital',provinceTimeline(gelt,'capital')[2]).some
 assert(videoAdvice(gelt,'army').includes('www.youtube.com'),'video advice visible');
 tests+=14;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
-state.search='';campaignOrder.push('reliable');let html=drawChooser();campaignOrder.pop();assert(html.includes('89/100'),'sort by score');
+state.search='';campaignOrder.push('reliable');let html=drawChooser();campaignOrder.pop();assert(html.indexOf('data-lord="gelt"')===html.indexOf('data-lord='),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
 // Compare the actual recommendations, ignoring object key order.
 for(const turn of [18,40,90]){

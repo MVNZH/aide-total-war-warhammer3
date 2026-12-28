@@ -4,7 +4,7 @@ const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammergu
 function safeHref(raw){try{const u=new URL(String(raw));if(u.protocol!=='https:'||u.username||u.password||u.port||!LINK_HOSTS.has(u.hostname))return '#';return esc(u.href)}catch{return '#'}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||a));
 const difficulty=['','Accessible','Intermédiaire','Exigeante'];
-const TAB=[['home','Vue d’ensemble'],['army','Armée'],['strategy','Tactiques'],['tiers','Unités'],['chars','Personnages'],['skills','Compétences'],['province','Bâtiments'],['battle','Assistant']];
+const TAB=[['army','Armée'],['skills','Compétences'],['chars','Personnages'],['province','Bâtiments'],['tech','Technologies'],['faction','Faction'],['strategy','Bataille']];
 const STORAGE='forge-front-guide-v2';
 const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const own=(o,k)=>isRecord(o)&&Object.hasOwn(o,k)?o[k]:undefined;
@@ -40,14 +40,15 @@ function sanitizeSaved(raw){
  return clean;
 }
 let saved=sanitizeSaved(null);try{saved=sanitizeSaved(localStorage.getItem(STORAGE))}catch{}
-const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'home',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
+const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'army',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
 state.desk=saved.desk||cleanDesk({},lord());
 mirrorArmy(state);
 function persist(){storeArmy();try{const {desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
-function tier(){return state.tier==='auto'?autoTier(state.turn):clamp(state.tier,1,5)}
-function blocked(){return unavailable(lord(),state.desk.index)}
-function rec(){return deskPlan(lord(),{...force(),enemy:state.enemy,strategyEnemyFocus:state.strategyEnemyFocus},state.desk.index)}
+function tier(){return autoTier(state.turn)}
+function blocked(){const l=lord();return getRace(l).units.filter(u=>missingPacks.has(packFor(l,u))).map(u=>u.id)}
+function planFor(l,turn,enemy){return recommend(l,turn,autoTier(turn),enemy,blocked(),state.noDlc,stageOf(turn),'intermediate')}
+function rec(){return planFor(lord(),state.turn,state.enemy)}
 function options(list,value){return list.map(([v,label])=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(label)+'</option>').join('')}
 function badge(l){return '<span class="tag '+(['','easy','medium','hard'][l.difficulty])+'">'+difficulty[l.difficulty]+'</span><span class="fun" title="Indice de plaisir éditorial pondéré sur cinq critères">★ '+funNumber(l.fun)+'/5 plaisir</span>'}
 function field(name,label,html,extra=''){return '<div class="field '+extra+'"><label for="'+name+'">'+label+'</label>'+html+'</div>'}
@@ -59,7 +60,7 @@ function chooseLord(id){
  if(activeSave||state.lordId!==id)resetLord(id);
  else mirrorArmy(state);
  activate(null);showCampaignContext=false;
- Object.assign(state,{view:'guide',tab:'home',role:'all',onlyAvailable:false,editor:false});
+ Object.assign(state,{view:'guide',tab:'army',role:'all',onlyAvailable:false,editor:false});
  persist();render();scrollTop()
 }
 function setTab(tab){if(!TAB.some(t=>t[0]===tab))return;state.tab=tab;render()}
@@ -113,16 +114,16 @@ function campaignRankingControls(){
  const levels=[['all','Tous niveaux'],['beginner','Débutant'],['intermediate','Intermédiaire'],['advanced','Avancé']];
  if(value==='multi')levels.push(['multi','Plusieurs niveaux']);
  return field('campaignLevel','Niveau recherché',select('campaignLevel',levels,value))+
-  '<button class="filter-switch secondary" data-action="filters" aria-expanded="'+extraFilters+'">Filtres</button></div>'+
-  '<div class="filter-options order-picks" role="group" aria-label="Priorités de classement"><strong>Classer par</strong>'+
+  '<button class="filter-switch secondary" data-action="filters" aria-expanded="'+extraFilters+'">Filtres'+(campaignOrder.length?' · '+campaignOrder.length:'')+'</button></div>'+(!extraFilters?'':
+  '<div class="filter-options order-picks" role="group" aria-label="Priorités de classement"><strong>Trier par</strong>'+
   Object.entries(orderLabels).map(([key,title])=>{
    const pos=campaignOrder.indexOf(key);
    return '<button id="order-'+key+'" data-action="rank-campaigns" data-order="'+key+'" aria-pressed="'+(pos>=0)+'">'+(pos>=0?(pos+1)+' · ':'')+title+'</button>';
   }).join('')+'</div>'+
-  (campaignOrder.length?'<p class="note order-summary">'+(selected.length?selected.sort().map(i=>difficulty[i]).join(' ou '):'Tous niveaux')+' · '+campaignOrder.map(k=>orderLabels[k]).join(' puis ')+(campaignOrder.length>1?' (à égalité)':'')+'</p>':'');
+  (campaignOrder.length?'<p class="note order-summary">'+(selected.length?selected.sort().map(i=>difficulty[i]).join(' ou '):'Tous niveaux')+' · '+campaignOrder.map(k=>orderLabels[k]).join(' puis ')+(campaignOrder.length>1?' (à égalité)':'')+'</p>':''));
 }
 function drawChooser(){
- const target={beginner:1,intermediate:2,advanced:3}[state.level]||1;
+ const target=1;
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'\s–-]+/g,'').toLocaleLowerCase('fr');
  const q=norm(state.search.trim());
  let list=LORDS.filter(l=>(!q||norm(l.name+' '+l.faction+' '+getRace(l).name+' '+getRace(l).style+' '+l.desc).includes(q))&&matchesCampaign(l));
@@ -133,8 +134,8 @@ function drawChooser(){
  field('search','Rechercher un seigneur','<input id="search" data-control="search" type="search" maxlength="100" placeholder="Nom, faction ou style de jeu…" value="'+esc(state.search)+'">','seek')+
  campaignRankingControls()+campaignControls(list.length)+
  '<div class="section-title roster-title"><h2 tabindex="-1">'+(q||extraCount?'Sélection de seigneurs':'Seigneurs recommandés')+'</h2><small aria-live="polite">'+list.length+' / '+LORDS.length+'</small></div><div class="grid">'+
- (list.length?list.slice(0,state.visible).map(l=>'<button class="lord-card faction-'+l.race+'" data-lord="'+l.id+'"><span class="lord-title">'+crest(l)+'<span><small>'+esc(getRace(l).name)+'</small><strong>'+esc(l.name)+'</strong></span></span><span class="lord-copy">'+esc(l.desc)+'</span><span class="metrics">'+badge(l)+'</span><span class="card-foot"><span>'+esc(getRace(l).style)+'</span>'+evidenceBadge(l)+'</span></button>').join(''):'<div class="empty">Aucun seigneur pour ces filtres. Retire un critère ou réinitialise la recherche.</div>')+
- '</div>'+(list.length>state.visible?'<div class="more-row"><button class="secondary" data-action="more">Afficher plus ('+(list.length-state.visible)+' restants)</button></div>':'')+'<p class="note spaced">Indice documentaire : <span class="key-score high">70–100 élevé</span> · <span class="key-score medium">45–69 moyen</span> · <span class="key-score low">0–44 faible</span>. Il ne mesure pas une probabilité de victoire. <button class="plain" data-view="sources">Méthode</button></p><p class="note spaced">Plaisir : pondération de cinq critères, distincte de la difficulté. Les notes sont des appréciations éditoriales, pas un sondage.</p>';
+ (list.length?list.slice(0,state.visible).map(l=>'<button class="lord-card faction-'+l.race+'" data-lord="'+l.id+'"><span class="lord-title">'+crest(l)+'<span><small>'+esc(getRace(l).name)+'</small><strong>'+esc(l.name)+'</strong></span></span><span class="lord-copy">'+esc(l.desc)+'</span><span class="metrics">'+badge(l)+'</span></button>').join(''):'<div class="empty">Aucun seigneur pour ces filtres. Retire un critère ou réinitialise la recherche.</div>')+
+ '</div>'+(list.length>state.visible?'<div class="more-row"><button class="secondary" data-action="more">Afficher plus ('+(list.length-state.visible)+' restants)</button></div>':'');
 }
 function context(l){const t=tier(),auto=state.tier==='auto',home=state.tab==='home',combat=['army','strategy','skills','magic'].includes(state.tab);
  return '<section class="guide-head faction-'+l.race+'"><div class="guide-top">'+crest(l)+'<div><p class="sub">'+esc(getRace(l).name)+' · '+esc(l.faction)+'</p><h1>'+esc(l.name)+'</h1></div><button class="back" data-view="choose" aria-label="Changer de seigneur">Changer<span> de seigneur</span></button></div>'+
@@ -257,13 +258,13 @@ function drawProvince(l){
   (recruits.length?'<p>Recrutement de niveau '+ROMAN[t]+' · '+esc(recruits.join(' · '))+'</p>':'');
  return '<section class="box decision">'+drawProvinceProgression(l)+foldGuide('Recrutement et technologies',extra)+'</section>';
 }
-function drawGuide(){const l=lord(),renderTab={home:drawOverview,army:drawArmy,strategy:l=>drawContextStrategy(l)+videoAdvice(l,'strategy'),tiers:drawTiers,chars:drawChars,skills:drawSkills,province:drawProvince,battle:drawBattle};return '<p id="save-status" data-original class="note" role="status">'+esc(saveStatus())+'</p>'+context(l)+(state.tab==='home'?'':languageChoice())+(state.tab==='magic'?drawMagic(l):renderTab[state.tab](l))}
+function drawGuide(){return drawGuide2(lord())}
 function drawSources(){
  const coverage=videoCoverage();
  const raceCounts=Object.entries(DB).map(([id,r])=>{const ls=LORDS.filter(l=>l.race===id),es=ls.map(evidence);return '<div class="race-source"><strong>'+esc(r.name)+'</strong><span>'+ls.length+' seigneur(s) · '+Math.min(...es.map(e=>e.rows.length))+'–'+Math.max(...es.map(e=>e.rows.length))+' références / campagne</span><a href="https://wh3.ninja/races/'+esc(r.slug)+'" target="_blank" rel="noopener noreferrer">Roster</a></div>'}).join('');
- return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · v1.3.3 · référence 9.0.6 · arbres et bâtiments 9.0.4 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li><li>Les fiches de mécanique du nouveau lot valent 6 points pour une explication détaillée, 3 pour un correctif ou une récompense ciblée. Le rappel commun sur les unités bénies ne rapporte aucun point.</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. Chaque seigneur dispose de priorités de compétences et de trois compositions éditoriales. Les modèles de race restent utilisés pour les autres rubriques. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Couverture vidéo</h3><p class="muted">'+coverage.direct+' / '+LORDS.length+' seigneurs bénéficient d’extraits transcrits ciblés ; '+coverage.shared+' autres profitent de guides de race. '+coverage.videos+' vidéos analysées. '+coverage.remaining+' seigneurs restent à documenter individuellement, dont '+coverage.candidates+' avec des vidéos repérées mais non analysées. Dernier lot : '+VIDEO_RESEARCH_DATE+'.</p><p class="note">Les avis vidéo enrichissent les guides ; seuls les passages effectivement consultés et résumés sont pris en compte. Les notes ne reproduisent pas les transcriptions intégrales.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
+ return '<div class="intro"><h1>Sources et méthode</h1><p>Forge & Front · guide communautaire indépendant · v2.0 · référence 9.0.6 · arbres et bâtiments 9.0.4 · '+SCORE_DATE+'</p></div><div class="box sources"><h2>Technologies et mécaniques de faction</h2><p class="muted spaced">Effets, coûts, prérequis et paliers : fichiers du jeu 9.0.6, extraits par le projet Shazbot/WH3-Dump. Règles : aide intégrée du jeu. Le choix, l’ordre et les conseils sont ceux du guide. Les noms français sont indicatifs : le nom anglais reste affiché dessous.</p></div><div class="box sources"><h2>Indice de documentation</h2><p class="muted spaced">Score de 0 à 100 : plus il est haut, mieux la campagne est documentée. Il ne garantit pas la fiabilité de chaque conseil, une armée optimale ou une victoire. Les refs ciblées, les données de race et les références générales sont séparées.</p><div class="score-legend"><span class="key-score low">0–44 · faible</span><span class="key-score medium">45–69 · moyen</span><span class="key-score high">70–100 · élevé</span></div><h3 class="spaced">Calcul transparent</h3><ul><li>25 pts : fiche individuelle du seigneur</li><li>10 pts : avis comparatif indépendant</li><li>20 pts : roster de données de jeu de la race</li><li>8 pts : actualité du roster (9.0.6)</li><li>5 pts : confirmation officielle de disponibilité du seigneur</li><li>12 pts : référence complémentaire ciblée</li><li>10 pts : arbre de compétences précis</li><li>Les fiches de mécanique du nouveau lot valent 6 points pour une explication détaillée, 3 pour un correctif ou une récompense ciblée. Le rappel commun sur les unités bénies ne rapporte aucun point.</li></ul><p class="note spaced">Un même éditeur ne reçoit que 4 points supplémentaires au maximum par référence répétée. Les modèles de race reçoivent un coefficient de prudence de 0,82 (ou 0,68 si restrictions spécifiques). Sans tests en jeu, plafond 89. Aucun point pour les simples liens généraux.</p><h3 class="spaced">Indice de plaisir (sur 5)</h3><p class="muted">Originalité 25 %, diversité d’armées 25 %, variété des adversaires 20 %, progression 20 %, faible répétitivité 10 %. Notes arrondies au demi-point : mesure éditoriale du potentiel d’amusement, indépendante de la difficulté. Des avis communautaires et de créateurs servent de repères lorsqu’ils sont directement pertinents ; ils ne constituent pas une enquête représentative. Ouvre « Pourquoi cette note ? » pour la ventilation et les références.</p><h3 class="spaced">Couverture</h3><p class="muted">'+LORDS.length+' seigneurs · '+Object.keys(DB).length+' races. Chaque seigneur dispose de priorités de compétences et de trois compositions éditoriales. Les modèles de race restent utilisés pour les autres rubriques. Les tier lists, difficultés et plaisir restent des appréciations. Niveaux de recrutement et noms français indicatifs ; le jeu et les DLC font foi.</p><p class="note spaced">Chaque fiche contient la liste cliquable et le nombre exact des références utilisées.</p><h3 class="spaced">Couverture vidéo</h3><p class="muted">'+coverage.direct+' / '+LORDS.length+' seigneurs bénéficient d’extraits transcrits ciblés ; '+coverage.shared+' autres profitent de guides de race. '+coverage.videos+' vidéos analysées. '+coverage.remaining+' seigneurs restent à documenter individuellement, dont '+coverage.candidates+' avec des vidéos repérées mais non analysées. Dernier lot : '+VIDEO_RESEARCH_DATE+'.</p><p class="note">Les avis vidéo enrichissent les guides ; seuls les passages effectivement consultés et résumés sont pris en compte. Les notes ne reproduisent pas les transcriptions intégrales.</p><h3 class="spaced">Sources communes (hors score)</h3><ul><li><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Creative Assembly : patch 9.0.6</a></li><li><a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Total Warhammer Planner</a></li><li><a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">TWW Stats</a></li></ul><h3 class="spaced">Par race</h3><div class="race-sources">'+raceCounts+'</div></div>';
 }
-function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawGeneralStrategy():frenchView(drawGuide())}
+function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.classList.toggle('active',b.dataset.view===state.view);b.setAttribute('aria-current',b.dataset.view===state.view?'page':'false')});$('#app').innerHTML=state.view==='choose'?drawChooser():state.view==='sources'?drawSources():state.view==='saves'?drawSaves():state.view==='strategy'?drawAcademy():frenchView(drawGuide())}
 function change(el){const key=el.dataset.control;if(key){
  if(deskChange(el,key))return;
  if(key==='magicUser'&&magicChoices(lord()).some(x=>x.id===el.value)){pickMember(el.value)}
@@ -277,8 +278,7 @@ function change(el){const key=el.dataset.control;if(key){
   campaignFilters.difficulty.clear();
   if(el.value!=='all'){
    campaignFilters.difficulty.add(String(levelKeys.indexOf(el.value)));
-   state.level=el.value;
-   state.formationChoice='auto';
+      state.formationChoice='auto';
   }
  }
  else if(key==='tier'&&['auto','1','2','3','4','5'].includes(el.value))state[key]=el.value;
@@ -341,7 +341,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
   for(const panel of box.querySelectorAll('[data-ranks]'))panel.hidden=panel.dataset.ranks!==b.dataset.ranking;
   return
  }
- if(b.dataset.view){if(b.dataset.view==='guide')state.tab='home';e.preventDefault();go(b.dataset.view);return}
+ if(b.dataset.view){e.preventDefault();go(b.dataset.view);return}
  if(b.dataset.lord){chooseLord(b.dataset.lord);return}
  if(b.dataset.tab){switchGuide(b.dataset.tab);return}
  if(b.dataset.char!==undefined){pickMember(b.dataset.char);persist();setTab('skills');scrollTop();return}
@@ -398,10 +398,11 @@ function followRoute(){
   state.strategySection=id;state.view='strategy';
  }
  const l=LORDS.find(x=>x.id===id);
- if(page==='guide'&&l&&!extra&&guideSections(l).some(([k])=>k===tab)){
+ const wanted={home:'army',tiers:'army',battle:'strategy'}[tab]||tab;
+ if(page==='guide'&&l&&!extra&&guideSections(l)  .some(([k])=>k===wanted)){
   if(id!==state.lordId){activate(null);resetLord(id)}
-  state.view='guide';state.tab=tab;
-  if(tab==='magic'&&!magicChoices(l).some(x=>x.id===state.skillChar))pickMember(magicChoices(l)[0]?.id||'lord');
+  state.view='guide';state.tab=wanted;
+  if(wanted==='magic'&&!magicChoices(l).some(x=>x.id===state.skillChar))pickMember(magicChoices(l)[0]?.id||'lord');
  }
  if(location.hash!==route())history.replaceState(null,'',route());
  render();scrollTop();
@@ -427,11 +428,12 @@ function render(){
  // Réactiver le nouveau select peut rouvrir le menu natif sur écran tactile.
  if(focus?.tagName==='SELECT'&&!keyboardSelection)return;
  if(focus?.id)document.getElementById(focus.id)?.focus({preventScroll:true});
- else if(focus?.dataset)for(const k of ['unit','tab','edit','action','char']){
+ else if(focus?.dataset)for(const k of ['unit','tab','edit','phaseTurn','formationPick','action','char']){
   if(!focus.dataset[k])continue;
-  const replacement=Array.from(document.querySelectorAll('[data-'+k+']')).find(b=>b.dataset[k]===focus.dataset[k]&&b.dataset.delta===focus.dataset.delta);
+  const replacement=Array.from(document.querySelectorAll('[data-'+k.replace(/[A-Z]/g,x=>'-'+x.toLowerCase())+']')).find(b=>b.dataset[k]===focus.dataset[k]&&b.dataset.delta===focus.dataset.delta);
   replacement?.focus({preventScroll:true});break;
  }
 }
+Object.assign(state,{strategyEnemyFocus:'auto',strategyArmy:'recommended',level:'intermediate'});
 initCampaigns();
 if(typeof history!=='undefined'){window.addEventListener('hashchange',followRoute);followRoute()}else render();

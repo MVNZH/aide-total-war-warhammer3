@@ -95,6 +95,7 @@ function guideNav(l){
 }
 function switchGuide(key){
  if(!guideSections(lord()).some(x=>x[0]===key))return;
+ if(key==='skills')pickMember('lord');
  if(key==='magic'){
   state.tab='magic';
   if(!magicChoices(lord()).some(x=>x.id===state.skillChar)){pickMember(magicChoices(lord())[0]?.id||'lord')}

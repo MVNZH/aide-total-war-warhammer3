@@ -6,16 +6,29 @@ let tests=0;
 function check(v,m){if(!v)throw Error(m);tests++}
 for(const l of LORDS){
  chooseLord(l.id);
- check(state.tab==='home'&&!drawGuide().includes('id="enemy"'),'overview '+l.id);
+ check(state.tab==='army'&&!TAB.some(([k])=>k==='home'),'no overview '+l.id);
  for(const [tab] of guideSections(l)){
   switchGuide(tab);check(app.innerHTML.includes(l.name)&&!app.innerHTML.includes('undefined'),'guide '+tab+' '+l.id);
  }
- for(const screen of ['skills','province']){
-  switchGuide(screen);
-  check(app.innerHTML.split('class="decision-main"').length===2,'unique priority '+screen+l.id);
-  check(!app.innerHTML.includes('class="spell-guide')&&app.innerHTML.includes('class="decision-why"'),'focused advice '+screen+l.id);
+ switchGuide('skills');
+ check((app.innerHTML.match(/<article>/g)||[]).length===4&&app.innerHTML.includes('class="main"'),'four skill stages '+l.id);
+ switchGuide('province');
+ check(app.innerHTML.includes('Quel bâtiment pour quelle unité')&&!app.innerHTML.includes('Technologies à viser'),'buildings '+l.id);
+ const plan=LORD_TECHS[l.id];
+ check(!plan===!!NO_TECH[l.race],'technologies or explanation '+l.id);
+ if(plan){
+  const [all,army,own]=plan,ids=[...all,...army.map(x=>x[0]),...own];
+  check(all.length>=5&&army.length>=3&&new Set(ids).size===ids.length,'technology choice '+l.id);
+  check(ids.every(i=>TECH_ROWS[i]?.split('~').length===6&&TECH_ROWS[i].split('~')[5]),'technology rows '+l.id);
+  check(army.every(([,units])=>units.length&&units.every(u=>getUnit(l,u)&&l.builds.some(b=>b[u]))),'technology units belong to the army '+l.id);
  }
- for(const m of magicChoices(l)){state.skillChar=m.id;const html=drawMagic(l);check(html.includes(esc(m.name))&&!html.includes('undefined'),'magic '+m.name)}
+ const {own,race}=mechanicCards(l),titles=[...own,...race].map(c=>c[0]);
+ check(race.length>=2&&[...own,...race].every(c=>c.length===4&&c.every(Boolean))&&new Set(titles).size===titles.length,'faction mechanics '+l.id);
+ check(factionBoards(l).every(b=>titles.includes(b.on)),'board card '+l.id);
+ check(FACTION_ASK[l.race]?.length===2,'faction question '+l.id);
+ for(const [i] of charactersFor(l).entries()){state.skillChar=String(i);const html=drawSkills2(l);check(!/undefined|NaN/.test(html),'character skills '+l.id+i)}
+ state.skillChar='lord';
+ for(const m of magicChoices(l)){state.skillChar=m.id;const html=drawMagic2(l);check(html.includes(esc(m.name))&&!html.includes('undefined'),'magic '+m.name)}
  for(const turn of [1,35,90]){
   state.turn=turn;
   const r=rec();
@@ -26,7 +39,8 @@ for(const l of LORDS){
   check(ranking.length===pool.length&&pool.every(u=>ranking.some(x=>x.u.id===u.id)),'rank pool '+l.id);
   check(ranking.every((x,i)=>x.base===gradeFor(l,x.u)&&(!i||x.rank<=ranking[i-1].rank)&&x.label.endsWith('+')===!!r.units[x.u.id]),'rank order '+l.id);
   check(panel.includes('data-ranks="all" hidden')&&panel.split('class="rank-pick"').length-1===[1,2,3,4,5].reduce((n,t)=>n+Math.min(2,pool.filter(u=>u.tier===t).length),0),'rank overview '+l.id);
-  check(!drawOverview(l).includes('undefined'),'overview '+l.id);
+  for(const draw of [drawArmy2,drawChars2,drawProvince2,drawTech2,drawFaction2,drawStrategy2])check(!/undefined|NaN/.test(draw(l)),draw.name+' '+l.id+turn);
+  check((drawArmy2(l).match(/<details class="g-row">/g)||[]).length===Object.keys(r.units).length&&sum(r.units)+1===20,'army rows '+l.id+turn);
   for(const a of currentTactics(l,r.units).ranks.choices){
    const plan=deploymentPlan(l,r.units,'balanced',a.id,'forest');
    for(let i=0;i<3;i++){
