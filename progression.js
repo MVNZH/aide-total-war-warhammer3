@@ -2,31 +2,31 @@
    Numeric ranks in milestone records are actual unlock ranks, not promises of available points. */
 const P=(name,slug,mounts,steps,alerts=[])=>({name,url:'https://twdatabase.com/skill-planner/'+slug,mounts,steps,alerts});
 const PROGRESSION={
- gelt:P('Balthasar Gelt','balthasar-gelt',[[7,'Barded Warhorse','Utile pour repositionner le lanceur de sorts et fuir les mêlées.'],[16,'Quicksilver','Pégase impérial : recommandé pour lancer des sorts en mouvement ; évite les tirs concentrés.']],[
+ gelt:P('Balthasar Gelt','balthasar-gelt',[[7,'Barded Warhorse','Utile pour repositionner le lanceur de sorts et fuir les mêlées.'],[16,'Quicksilver','Pégase Impérial : recommandé pour lancer des sorts en mouvement ; évite les tirs concentrés.']],[
  [1,8,'Searing Doom ×2','Metalshifting ×1 → Plague of Rust ×2 → Glittering Robe ×1','Dégâts de zone et réduction d’armure pour tes tirs. Les quatre points de la branche intermédiaire ouvrent Evasion.'],
  [9,15,'Evasion → Final Transmutation ×2','Magical Reserves ×1 + Earthing ×1 → Arcane Conduit','Débloque une réponse aux grandes cibles et économise la magie.'],
  [16,25,'Inspiring Presence → Pistolkorps ×3','Imperial Gunnery ×3 si artillerie ; Emperor’s Finest ×3 si ligne fragile','Investis d’abord sur les unités majoritaires dans ton armée.'],
  [26,50,'Mighty Forge ×3 (si tanks)','Complète la ligne rouge et les compétences de campagne réellement utiles.','Renforce les véhicules plutôt que des unités absentes.']
  ],[[0,'Hardened Shot OU Hardened Blades','Choisis Hardened Shot pour un build d’arquebusiers ; choix exclusif, lis les effets avant validation.']]),
- thorek:P('Thorek Ironbrow','thorek-ironbrow',[[9,'Anvil of Doom','Monture recommandée pour le soutien runique ; contrôle ensuite la mobilité et l’exposition aux tirs.']],[
+ thorek:P('Thorek Tête en Fer','thorek-ironbrow',[[9,'Anvil of Doom','Monture recommandée pour le soutien runique ; contrôle ensuite la mobilité et l’exposition aux tirs.']],[
  [1,8,'Rune of Speed → Rune of Wrath & Ruin ×2','Rune of Slowness ×2 → Forgefire','Ralentis les menaces et punis les regroupements ; quatre points intermédiaires ouvrent Forgefire.'],
  [9,16,'Runemaster → Fiery Temper (rang 12)','Proven Tools dès Fiery Temper','Priorité aux arbalétriers et à la réduction des délais des runes.'],
  [17,25,'Inspiring Presence → Thunderer ×3','Tactician ×3 si nombreuses pièces d’artillerie ; Axe Lord si guerriers/longues-barbes','Améliore les troupes effectivement présentes.'],
  [26,50,'Rune of Negation ×2','Rune of Breaking et Strike the Runes si leurs prérequis sont atteints ; Ornery Overseer pour construire dans sa province','Optimise les runes et l’économie locale.']
  ],[[8,'Invoke Runes of Valaya','Utile pour récupérer les pertes entre les combats.'],[12,'Fiery Temper','Débloque notamment Proven Tools, recommandé avec les arbalétriers.']]),
- malekith:P('Malekith','malekith',[[7,'Cold One','Mobilité terrestre ; attention aux grandes cibles anti-large.'],[10,'Cold One Chariot','Situationnel contre infanterie ; exige des charges répétées.'],[18,'Seraphon','Dragon noir recommandé pour la mobilité, la terreur et la pression ; ne reste pas sous les tirs.']],[
+ malekith:P('Malékith','malekith',[[7,'Cold One','Mobilité terrestre ; attention aux grandes cibles anti-large.'],[10,'Cold One Chariot','Situationnel contre infanterie ; exige des charges répétées.'],[18,'Seraphon','Dragon noir recommandé pour la mobilité, la terreur et la pression ; ne reste pas sous les tirs.']],[
  [1,9,'Chillwind ×2 → Word of Pain ×2','Bladewind ×2 → Evasion','Magie offensive et contrôle : quatre points intermédiaires nécessaires pour Evasion.'],
  [10,17,'Warleader (rang 12) OU Tyrant','Sea Dragon Cloak → Hard to Hit ×2','Warleader si expansion militaire, Tyrant si économie. Ne prends pas les deux.'],
  [18,28,'Blade Master ×2 → Deadly Onslaught','Full Plate Armour ×2, Blade Shield ×2 si combat rapproché','Renforce la survie sur dragon et la capacité à sortir des mêlées.'],
- [29,50,'Bonus rouges de tes tireurs','Priorise les Ombres et Sombres-traits si tu les utilises ; approfondis la magie si nécessaire.','Évite les points dépensés dans les troupes absentes.']
- ],[[12,'Warleader / Tyrant','Choix exclusif : entretien des armées ou revenus et contrôle.']]),
+ [29,50,'Bonus rouges de tes tireurs','Priorise les Ombres et Sombretraits si tu les utilises ; approfondis la magie si nécessaire.','Évite les points dépensés dans les troupes absentes.']
+ ],[[12,'Warleader / Tyrant','Choix exclusif : entretien des armées ou revenus et autorité.']]),
  azhag:P('Azhag','azhag-the-slaughterer',[[14,'Skullmuncha','Vouivre recommandée pour rejoindre rapidement les combats et lancer la magie ; attention aux armes anti-grandes cibles.']],[
  [1,11,'Blade Master → Scarred Veteran ×2','Deadly Blade ×2 → Foe-Seeker','Renforce le combattant et ouvre la suite de mêlée ; Spirit Leech si tu utilises la magie.'],
  [12,18,'Imbued by Madness → Earthshaking Orders','Spirit Leech ×2 → Soulblight ×2 si la magie est accessible','Les deux compétences uniques renforcent une armée d’Orques ; adapte les points si tu joues surtout Gobelins.'],
  [19,28,'Hard to Hit ×2 → Thick-Skinned ×2','Deadly Onslaught si prérequis remplis ; Insane Visions si tu veux des chamans','Survie sur vouivre et recrutement de héros.'],
  [29,50,'Bonus rouges pour les Orques utilisés','Complète la magie et les compétences de campagne.','Choisis selon ta composition plutôt que de maximiser toutes les branches.']
  ],[[12,'Imbued by Madness','Prioritaire si ton armée contient surtout des Orques et Kostos.']]),
- ikit:P('Ikit Claw','ikit-claw',[[7,'Doom-Flayer','Option mobile pour harceler et quitter les mêlées.'],[15,'Doomwheel','Bonne mobilité et masse ; évite de gêner les couloirs de tir skavens.']],[
+ ikit:P('Ikit la Griffe','ikit-claw',[[7,'Doom-Flayer','Option mobile pour harceler et quitter les mêlées.'],[15,'Doomwheel','Bonne mobilité et masse ; évite de gêner les couloirs de tir skavens.']],[
  [1,9,'Warp Lightning ×2 → Howling Warpgale ×2','Scorch ×2 → Evasion','Sort économique et contrôle des volants ; la ligne intermédiaire ouvre les sorts suivants.'],
  [10,16,'Power Overload → Improved Warpstone Detector','Warptech Academy si tu recrutes des ingénieurs','Réduit les délais de sorts et soutient les ressources de campagne.'],
  [17,28,'Magical Reserves et Earthing','Flensing Ruin ×2 → Unlimited Power! si les quatre points intermédiaires sont investis','Réserve et sort anti-cible forte ; adapte à tes Vents.'],
@@ -41,11 +41,11 @@ const PROGRESSION={
 };
 const HERO_PROGRESSION={
  'Général de l’Empire':P('Général de l’Empire','general-of-the-empire',[[4,'Barded Warhorse','Mobilité.'],[12,'Imperial Pegasus','Mobilité aérienne.'],[16,'Imperial Griffon','Bon combattant mobile ; évite les tirs.']],[[1,11,'Inspiring Presence → Emperor’s Finest ×3','Pistolkorps ×3 si nombreux tireurs','Renforce tes premières troupes.'],[12,19,'Imperial Training → Survival Instincts → War Hero','Heroic Killing Blow si tu privilégies le combat','Spécialisation personnelle de mêlée ; incompatible avec Drill Instructor.'],[20,50,'Immortality (rang 20)','Complète ligne rouge et soutien de campagne','Préserve un seigneur expérimenté.']],[[12,'Imperial Training / Drill Instructor','Choix exclusif : combattant ou instructeur de troupes.'],[20,'Immortality','Vérifie si acquis ; protège ton investissement.']]),
- 'Prêtre-guerrier':P('Prêtre-guerrier','warrior-priest',[[4,'Barded Warhorse','Facultatif : à pied, il protège mieux une ligne fixe ; à cheval, accompagne la cavalerie.']],[[1,9,'Safeguard → Impassioned ×3','Shield of Faith au rang 5 (Hammer of Sigmar est déjà acquis)','Priorité à la survie et aux prières.'],[10,19,'Soulfire (rang 10) → Devoted to Sigmar (rang 15)','Ceremonial Vestments au rang 10 → War Oaths au rang 12','Renforce les prières et le héros.'],[20,50,'Immortality → Sigmar’s Presence','Complète la résistance et l’aura selon ton usage','Évite les actions de carte inutiles si tu l’intègres à l’armée.']],[[5,'Shield of Faith','Prière de protection ; à vérifier au déblocage.'],[10,'Soulfire','Dégâts de zone autour du prêtre.'],[15,'Devoted to Sigmar','Diminue le délai des prières.'],[20,'Immortality','Vérifie si acquis.']]),
- 'Sorcier de jade':P('Sorcier de jade','jade-wizard',[[7,'Barded Warhorse','Repositionnement.'],[16,'Imperial Pegasus','Très utile pour atteindre les alliés à soigner ; attention aux tireurs.']],[[1,9,'Awakening of the Wood → Earth Blood ×3','Life Bloom → Evasion après quatre points intermédiaires','Priorité aux soins et au passif.'],[10,19,'Regrowth ×3 → Magical Reserves','Star Student (rang 12) → Jade Scholar','Soins individuels sur unités coûteuses, réduction des coûts.'],[20,50,'Immortality → Arcane Conduit','Complète The Dwellers Below si tu as besoin de dégâts de zone ; prérequis de branche obligatoires','Soutien durable, ne concurrence pas inutilement Gelt pour les Vents.']],[[12,'Star Student','Ouvre Jade Scholar.'],[20,'Immortality','Vérifie si acquis.']]),
- 'Sorcier flamboyant':P('Sorcier flamboyant','bright-wizard',[[7,'Barded Warhorse','Garde tes distances.'],[16,'Imperial Pegasus','Meilleure mobilité ; positionne tes sorts le long des lignes ennemies.']],[[1,9,'Fireball → The Burning Head ×3','Kindleflame → Evasion après quatre points intermédiaires','Dégâts sur les formations serrées.'],[10,19,'Piercing Bolts of Burning ×3','Star Student (rang 12) → Bright Scholar','Dégâts de zone et réduction des coûts.'],[20,50,'Immortality → Magical Reserves','Arcane Conduit après ses prérequis ; Flame Storm selon usage','Optimise les Vents de magie.']],[[12,'Star Student','Ouvre Bright Scholar.'],[20,'Immortality','Vérifie si acquis.']]),
- 'Capitaine impérial':P('Capitaine impérial','empire-captain',[[4,'Barded Warhorse','À pied pour tenir un couloir, à cheval pour soutenir la cavalerie.'],[12,'Imperial Pegasus','Chasse les unités isolées ; ne laisse pas la ligne sans ancre.']],[[1,9,'Blade Master → Full Plate Armour ×3','Hold the Line! au rang 6','Héros de protection.'],[10,19,'Sparring Practice → Guardian','Admired Infantryman au rang 16 pour une armée d’infanterie, ou Admired Man-at-Arms pour cavalerie','Deux choix mutuellement exclusifs.'],[20,50,'Immortality → Killing Blow','Complète la défense selon ton usage','Conserve le héros en vie.']],[[16,'Admired Infantryman / Admired Man-at-Arms','Choisis selon les unités réellement recrutées.'],[20,'Immortality','Vérifie si acquis.']]),
- 'Ingénieur technomage':P('Ingénieur technomage','warlock-engineer',[],[[1,10,'Standardised Firing Drill → Arms Dealer ×3','Complète le soutien aux tireurs','Cadence et munitions profitent aux nombreuses équipes d’armes.'],[11,25,'Warp Lightning / Howling Warpgale si présents','Économise les Vents pour les sorts réellement nécessaires','Contrôle des menaces et soutien au tir.'],[26,50,'Complète le soutien au tir','Vérifie les options de campagne et de défense','Évite les compétences redondantes.']])
+ 'Prêtre-Guerrier':P('Prêtre-Guerrier','warrior-priest',[[4,'Barded Warhorse','Facultatif : à pied, il protège mieux une ligne fixe ; à cheval, accompagne la cavalerie.']],[[1,9,'Safeguard → Impassioned ×3','Shield of Faith au rang 5 (Hammer of Sigmar est déjà acquis)','Priorité à la survie et aux prières.'],[10,19,'Soulfire (rang 10) → Devoted to Sigmar (rang 15)','Ceremonial Vestments au rang 10 → War Oaths au rang 12','Renforce les prières et le héros.'],[20,50,'Immortality → Sigmar’s Presence','Complète la résistance et l’aura selon ton usage','Évite les actions de carte inutiles si tu l’intègres à l’armée.']],[[5,'Shield of Faith','Prière de protection ; à vérifier au déblocage.'],[10,'Soulfire','Dégâts de zone autour du prêtre.'],[15,'Devoted to Sigmar','Diminue le délai des prières.'],[20,'Immortality','Vérifie si acquis.']]),
+ 'Sorcier de Jade':P('Sorcier de Jade','jade-wizard',[[7,'Barded Warhorse','Repositionnement.'],[16,'Imperial Pegasus','Très utile pour atteindre les alliés à soigner ; attention aux tireurs.']],[[1,9,'Awakening of the Wood → Earth Blood ×3','Life Bloom → Evasion après quatre points intermédiaires','Priorité aux soins et au passif.'],[10,19,'Regrowth ×3 → Magical Reserves','Star Student (rang 12) → Jade Scholar','Soins individuels sur unités coûteuses, réduction des coûts.'],[20,50,'Immortality → Arcane Conduit','Complète The Dwellers Below si tu as besoin de dégâts de zone ; prérequis de branche obligatoires','Soutien durable, ne concurrence pas inutilement Gelt pour les Vents.']],[[12,'Star Student','Ouvre Jade Scholar.'],[20,'Immortality','Vérifie si acquis.']]),
+ 'Sorcier Flamboyant':P('Sorcier Flamboyant','bright-wizard',[[7,'Barded Warhorse','Garde tes distances.'],[16,'Imperial Pegasus','Meilleure mobilité ; positionne tes sorts le long des lignes ennemies.']],[[1,9,'Fireball → The Burning Head ×3','Kindleflame → Evasion après quatre points intermédiaires','Dégâts sur les formations serrées.'],[10,19,'Piercing Bolts of Burning ×3','Star Student (rang 12) → Bright Scholar','Dégâts de zone et réduction des coûts.'],[20,50,'Immortality → Magical Reserves','Arcane Conduit après ses prérequis ; Flame Storm selon usage','Optimise les Vents de Magie.']],[[12,'Star Student','Ouvre Bright Scholar.'],[20,'Immortality','Vérifie si acquis.']]),
+ 'Capitaine de l’Empire':P('Capitaine de l’Empire','empire-captain',[[4,'Barded Warhorse','À pied pour tenir un couloir, à cheval pour soutenir la cavalerie.'],[12,'Imperial Pegasus','Chasse les unités isolées ; ne laisse pas la ligne sans ancre.']],[[1,9,'Blade Master → Full Plate Armour ×3','Hold the Line! au rang 6','Héros de protection.'],[10,19,'Sparring Practice → Guardian','Admired Infantryman au rang 16 pour une armée d’infanterie, ou Admired Man-at-Arms pour cavalerie','Deux choix mutuellement exclusifs.'],[20,50,'Immortality → Killing Blow','Complète la défense selon ton usage','Conserve le héros en vie.']],[[16,'Admired Infantryman / Admired Man-at-Arms','Choisis selon les unités réellement recrutées.'],[20,'Immortality','Vérifie si acquis.']]),
+ 'Technomage':P('Technomage','warlock-engineer',[],[[1,10,'Standardised Firing Drill → Arms Dealer ×3','Complète le soutien aux tireurs','Cadence et munitions profitent aux nombreuses équipes d’armes.'],[11,25,'Warp Lightning / Howling Warpgale si présents','Économise les Vents pour les sorts réellement nécessaires','Contrôle des menaces et soutien au tir.'],[26,50,'Complète le soutien au tir','Vérifie les options de campagne et de défense','Évite les compétences redondantes.']])
 };
 function skillPlanFor(l,char){return char?HERO_PROGRESSION[char.name]||null:PROGRESSION[l.id]||null}
 function foldGuide(title,body){
@@ -92,15 +92,15 @@ const BUILDING_PLANS={
  ],
  darkelves:[
  B('growth','Dark Elf Manors',1,'growth','both','Favorise le développement de la capitale ; vérifie les effets affichés dans ta version.',N+'wh2_main_def_farm_1'),
- B('barracks','Conscription Halls → Halls of Mustering → Halls of Ravaging',null,'military','both','Chaîne de recrutement des Sombres-traits ; compare avec le recrutement de ton Arche noire.',N+'wh2_main_def_barracks_1'),
- B('control','Torture Posts → Fighting Pits → Arena',2,'control','both','Stabilise la province si le contrôle devient problématique ; Arena exige le niveau IV.',N+'wh2_main_def_order_1'),
- B('slave','Slave Market',4,'income','capital','Réduit la consommation d’esclaves mais pénalise le contrôle : à construire si l’économie d’esclaves en a besoin.',N+'wh2_main_def_slaves_2'),
+ B('barracks','Conscription Halls → Halls of Mustering → Halls of Ravaging',null,'military','both','Chaîne de recrutement des Sombretraits ; compare avec le recrutement de ton Arche Noire.',N+'wh2_main_def_barracks_1'),
+ B('control','Torture Posts → Fighting Pits → Arena',2,'control','both','Stabilise la province si l’autorité devient problématique ; Arena exige le niveau IV.',N+'wh2_main_def_order_1'),
+ B('slave','Slave Market',4,'income','capital','Réduit la consommation d’esclaves mais pénalise l’autorité : à construire si l’économie d’esclaves en a besoin.',N+'wh2_main_def_slaves_2'),
  B('walls','Watchtowers → Dark Palisade',2,'defense','minor','Garnison de ville secondaire : amélioration au niveau III ; à privilégier sur une frontière.',N+'wh2_main_def_defence_minor_1'),
  B('capitalwalls','Slave Gate → Blackstone Walls → Dread Bulwark',null,'defense','capital','Renforce une capitale menacée ; Blackstone Walls au niveau IV, Dread Bulwark au V.',N+'wh2_main_def_defence_major_2')
  ],
  greenskins:[
- B('orc','Musta Fieldz → Fightin’ Pit → Black Orc Barracks',null,'military','both','La dernière étape exige le niveau III et ouvre notamment le Chef orque noir. À privilégier pour Azhag, pas pour un build gobelin.',HB+'wh_main_grn_greenskins_qb4/buildings/wh_main_grn_military_3'),
- B('boss','Boss’ Tent → Boss’ Shack → Boss’ Camp',2,'control','both','À envisager si tu as besoin de contrôle et de soutien de héros ; confirme les effets selon la faction.',HB+'wh_main_grn_greenskins_qb1/buildings/wh_main_grn_boss_1')
+ B('orc','Musta Fieldz → Fightin’ Pit → Black Orc Barracks',null,'military','both','La dernière étape exige le niveau III et ouvre notamment le Grand Chef Orque Noir. À privilégier pour Azhag, pas pour un build gobelin.',HB+'wh_main_grn_greenskins_qb4/buildings/wh_main_grn_military_3'),
+ B('boss','Boss’ Tent → Boss’ Shack → Boss’ Camp',2,'control','both','À envisager si tu as besoin d’autorité et de soutien de héros ; confirme les effets selon la faction.',HB+'wh_main_grn_greenskins_qb1/buildings/wh_main_grn_boss_1')
  ]
 };
 const LANDMARKS={
@@ -122,17 +122,17 @@ const ROMAN=['','I','II','III','IV','V'];
 const PROVINCE_TITLES={capital:'Recrutement et développement',minor1:'Croissance et revenus',minor2:'Économie',minor3:'Défense ou ressource locale'};
 const PROVINCE_FOCUS={
  empire:['infanterie d’État et tireurs','arquebusiers et artillerie','artillerie avancée et cavalerie d’élite'],
- dwarfs:['guerriers et arbalétriers','tireurs spécialisés et ateliers d’artillerie','Brise-fer, artillerie et machines avancées'],
+ dwarfs:['guerriers et arbalétriers','tireurs spécialisés et ateliers d’artillerie','Brise-Fer, artillerie et machines avancées'],
  elves:['lanciers et archers','infanterie et tireurs spécialisés','Garde Phénix, tireurs d’élite et dragons selon le build'],
  cathay:['infanterie et tireurs de base','unités de Jade et soutien','troupes célestes et artillerie'],
  skaven:['troupes bon marché','équipes d’armes et artillerie','artillerie avancée et unités spécialisées selon les DLC'],
  lizards:['Skinks et Saurus','infanterie Saurus et premiers monstres','monstres et infanterie d’élite'],
- vampires:['troupes bon marché et héros','Gardes des cryptes et soutien','monstres et cavalerie d’élite selon le build'],
+ vampires:['troupes bon marché et héros','Gardes des Cryptes et soutien','monstres et cavalerie d’élite selon le build'],
  slaanesh:['maraudeurs et démonettes','unités rapides et soutien','cavalerie de choc et créatures d’élite'],
  khorne:['infanterie de mêlée','infanterie lourde et unités rapides','monstres et troupes d’élite'],
  bretonnia:['lanciers et archers paysans','écuries et chevaliers','chevaliers du Graal et cavalerie d’élite selon les vœux'],
  daemons:['troupes du dieu choisi','unités spécialisées selon la gloire','recrutement d’élite des dieux privilégiés'],
- darkelves:['Sombres-traits et infanterie de ligne','Ombres et soutien','Garde noire, monstres ou recrutement via les Arches noires'],
+ darkelves:['Sombretraits et infanterie de ligne','Ombres et soutien','Garde Noire, monstres ou recrutement via les Arches Noires'],
  greenskins:['gobelins ou orques selon le seigneur','infanterie et machines de guerre','monstres et troupes spécialisées'],
  kislev:['Kossars','Streltsi et Garde du Tsar','unités d’ours, héros et troupes d’élite'],
  norsca:['maraudeurs','chasseurs et infanterie spécialisée','monstres et troupes lourdes'],
@@ -141,8 +141,8 @@ const PROVINCE_FOCUS={
  nurgle:['recrues accessibles','unités et héros utiles selon les stocks','monstres et unités d’élite selon les cycles']
 };
 const PROVINCE_CAVEATS={
- skaven:'Nourriture : vérifie la réserve avant d’augmenter le niveau d’une colonie ; ne néglige pas le contrôle.',
- darkelves:'Arches noires : évite de doubler inutilement leurs chaînes de recrutement à terre. Adapte les revenus à ton stock d’esclaves.',
+ skaven:'Nourriture : vérifie la réserve avant d’augmenter le niveau d’une colonie ; ne néglige pas l’autorité.',
+ darkelves:'Arches Noires : évite de doubler inutilement leurs chaînes de recrutement à terre. Adapte les revenus à ton stock d’esclaves.',
  bretonnia:'Fermes ou industrie selon les synergies ; évite d’affaiblir une chaîne par une combinaison incompatible. Surveille la limite paysanne et les vœux.',
  tomb:'Les capacités de recrutement sont essentielles : duplique seulement les bâtiments qui augmentent la capacité des unités réellement utilisées.',
  khorne:'Adapte la construction au rythme de conquête et de combats ; ne compte pas uniquement sur les revenus passifs.',
@@ -167,7 +167,7 @@ function provinceFocus(l){
  if(l.id==='bhashiva')return ['guerriers tigres de base et arbalétriers de jade débloqués','guerriers tigres spécialisés et unités cathayennes autorisées','unités tigres d’élite et soutien cathayen compatible'];
  if(l.id==='franz')return ['infanterie d’État et archers','infanterie, artillerie et Reiksguard','cavalerie d’élite et artillerie'];
  if(l.id==='skarsnik'||l.id==='grom')return ['gobelins','gobelins spécialisés et machines','monstres et soutien des gobelins selon les déblocages'];
- if(l.id==='azhag')return ['orques de ligne','Kostos et soutien','Orques noirs et monstres si utiles'];
+ if(l.id==='azhag')return ['orques de ligne','Kostos et soutien','Orques Noirs et monstres si utiles'];
  return PROVINCE_FOCUS[l.race]||['troupes de base','unités de milieu de partie utiles','unités d’élite réellement employées'];
 }
 function provinceTimeline(l,role){
@@ -191,7 +191,7 @@ function provinceTimeline(l,role){
  ];
  return [
  ProvinceRow(1,1,'Revenus ou ressource locale','Commencer par le revenu ou un bâtiment de ressource ; si cette ville est exposée, donner la priorité à sa protection.',['income']),
- ProvinceRow(2,2,'Défendre les frontières','Construire une garnison si une menace peut atteindre la ville avant les renforts ; sinon développer les revenus. Contrôle si nécessaire.',['defense','control']),
+ ProvinceRow(2,2,'Défendre les frontières','Construire une garnison si une menace peut atteindre la ville avant les renforts ; sinon développer les revenus. Autorité si nécessaire.',['defense','control']),
  ProvinceRow(3,3,'Sécuriser ou rentabiliser','Améliorer la défense sur les frontières actives ; dans une province sûre, remplacer les défenses inutiles par revenu ou ressource.',['defense','income'])
  ];
 }
@@ -215,12 +215,12 @@ const SPECIAL_PROVINCES={
  changeling:{title:'Cultes et stratagèmes',intro:'Le Mystificateur ne développe pas ses provinces comme une faction classique.',steps:[['Implanter les premiers cultes','Développer les chaînes utiles à tes objectifs immédiats.'],['Étendre le réseau','Prioriser les cultes qui servent tes stratagèmes et ton économie.'],['Consolider la progression','Préparer les objectifs restants et les armées nécessaires.']]},
  nakai:{title:'Horde et territoires vassaux',intro:'Nakai développe sa horde plutôt qu’une capitale classique.',steps:[['Développer la horde','Investir dans les chaînes de recrutement de base.'],['Spécialiser la horde','Débloquer les unités employées dans tes armées.'],['Consolider les territoires','Soutenir et protéger les possessions des vassaux.']]},
  beastmen:{title:'Hordes et pierres de harde',intro:'Les Hommes-bêtes suivent une progression de horde et de capacités.',steps:[['Débloquer les troupes de base','Investir dans le recrutement de la horde.'],['Développer les pierres de harde','Sécuriser les objectifs de destruction et de rituel ; augmenter les capacités utiles.'],['Élargir les capacités','Débloquer les meilleures unités de ton build et les monstres.']]},
- chorfs:{title:'Tours, avant-postes et usines',intro:'Une province des Nains du Chaos fonctionne avec une économie de production, pas quatre colonies identiques.',steps:[['Tours et matières premières','Tour : recrutement. Avant-poste : matières premières. Préserve la main-d’œuvre et les revenus.'],['Usines et capacités','Transformer les matières premières en armements ; équilibrer production et consommation.'],['Recrutement avancé','Monter les tours stratégiques et la manufacture pour les capacités d’unités réellement utilisées.']]},
- wood:{title:'Forêts magiques et avant-postes',intro:'Les Elfes sylvains concentrent leur développement dans les forêts magiques.',steps:[['Forêt principale','Prioriser les revenus et les chaînes de recrutement des troupes utiles.'],['Développement de la forêt','Renforcer les tireurs et esprits ; gérer la santé de la forêt.'],['Optimisation','Compléter les chaînes élites dans les forêts ; utiliser les avant-postes selon leur intérêt réel.']]},
+ chorfs:{title:'Tours, postes avancés et usines',intro:'Une province des Nains du Chaos fonctionne avec une économie de production, pas quatre colonies identiques.',steps:[['Tours et matières premières','Tour : recrutement. Avant-poste : matières premières. Préserve la main-d’œuvre et les revenus.'],['Usines et capacités','Transformer les matières premières en armements ; équilibrer production et consommation.'],['Recrutement avancé','Monter les tours stratégiques et la manufacture pour les capacités d’unités réellement utilisées.']]},
+ wood:{title:'Forêts magiques et postes avancés',intro:'Les Elfes Sylvains concentrent leur développement dans les forêts magiques.',steps:[['Forêt principale','Prioriser les revenus et les chaînes de recrutement des troupes utiles.'],['Développement de la forêt','Renforcer les tireurs et esprits ; gérer la santé de la forêt.'],['Optimisation','Compléter les chaînes élites dans les forêts ; utiliser les postes avancés selon leur intérêt réel.']]},
  ogres:{title:'Camps et colonies',intro:'Le recrutement ogre dépend fortement des camps.',steps:[['Camps militaires','Développer le recrutement accessible ; sécuriser nourriture et revenus.'],['Spécialiser les camps','Monter les chaînes utiles aux unités utilisées, conserver une économie viable.'],['Colonies et camps avancés','Financer les armées coûteuses ; ne pas dupliquer inutilement les chaînes.']]},
  coast:{title:'Colonies, ports et navires',intro:'La Côte Vampire utilise le recrutement embarqué et les criques en plus de ses terres.',steps:[['Revenus et poudre','Développer les navires et les chaînes initiales de tireurs ; exploiter les ports disponibles.'],['Artillerie et criques','Monter les chaînes de recrutement embarqué ; investir dans les criques rentables.'],['Recrutement d’élite','Compléter les chaînes de machines et d’unités avancées, protéger les bases de revenus.']]},
  warriors:{title:'Forteresses sombres et vassaux',intro:'Les Guerriers du Chaos concentrent leurs investissements dans les forteresses sombres.',steps:[['Forteresse principale','Développer la base économique et les bâtiments utiles aux bandes de guerre.'],['Forteresses stratégiques','Renforcer l’économie, les capacités et les promotions des unités.'],['Réseau de forteresses','Optimiser les places fortes utiles et sécuriser les frontières avec les vassaux.']]},
- nagash:{title:'Nécropoles et colonies secondaires',intro:'Nagash organise son territoire autour de ses nécropoles et des ressources de recrutement.',steps:[['Sécuriser les ressources','Capitales : développer les premières nécropoles. Villes secondaires : choisir les criques, chambres funéraires ou mausolées selon le recrutement voulu.'],['Débloquer les lignées utiles','Développer les nécropoles militaires ; surveiller leur limite. Économiser l’énergie nécromantique pour les constructions, le recrutement et les rituels.'],['Optimiser le réseau','Concentrer les améliorations élevées dans les nécropoles importantes et financer les chaînes des lignées utilisées.']]},
+ nagash:{title:'Nécropoles et colonies secondaires',intro:'Nagash organise son territoire autour de ses nécropoles et des ressources de recrutement.',steps:[['Sécuriser les ressources','Capitales : développer les premières nécropoles. Villes secondaires : choisir les criques, chambres funéraires ou mausolées selon le recrutement voulu.'],['Débloquer les lignées utiles','Développer les nécropoles militaires ; surveiller leur limite. Économiser l’énergie nécromancienne pour les constructions, le recrutement et les rituels.'],['Optimiser le réseau','Concentrer les améliorations élevées dans les nécropoles importantes et financer les chaînes des lignées utilisées.']]},
  undead:{title:'Colonies et lignées de morts-vivants',intro:'Les chaînes et ressources peuvent varier avec le seigneur de ces légions.',steps:[['Sécuriser les ressources','Investir dans les colonies et ressources adaptées au seigneur.'],['Débloquer les lignées utiles','Développer le recrutement des unités compatibles avec la faction ; vérifier les capacités et déblocages.'],['Optimiser le réseau','Développer les bâtiments d’élite et les économies adaptés à tes armées.']]}
 };
 function specialProvince(l){return SPECIAL_PROVINCES[l.id]||SPECIAL_PROVINCES[l.race]||null}
@@ -359,7 +359,7 @@ const RANK_FACTS={"tyrion":{"slug":"tyrion","mounts":[["Malhandir",7]],"skills":
 "khalida":{"slug":"high-queen-khalida","mounts":[["Skeleton Chariot",10],["Necroserpent",14]],"skills":[["Returned in Madness",4,[]],["Ancient Tyrant",4,[]],["Embalmed in Elixir",8,[]],["Ceremonial Bandages",8,[]],["Asaph the Goddess of Magic & Vengeance",10,[]],["True Blessing of Asaph",10,[]],["Restful Internment",20,[]]]},
 "khatep":{"slug":"grand-hierophant-khatep","mounts":[["Skeletal Steed",7],["Skeleton Chariot",14],["Casket of Souls",18]],"skills":[["Arcane Knowledge",8,[]],["Ceremonial Bandages",8,[]],["Geheb the God of Earth",10,[]],["Mortuary Cult Scholar",10,[]],["Soul Binding",10,[]],["Witness to the Golden Age",12,[]],["Restful Internment",20,[]]]},
 "arkhan":{"slug":"arkhan-the-black","mounts":[["Skeletal Steed",7],["Skeleton Chariot",14],["Razarak, the Doom of Traitors",22]],"skills":[["Returned in Madness",4,[]],["Ancient Tyrant",4,[]],["Embalmed in Elixir",8,[]],["Ceremonial Bandages",8,[]],["Vengeful",10,[]],["The Curse of Undeath",10,[]],["Restful Internment",20,[]]]},
-"harkon":{"slug":"luthor-harkon","mounts":[["Death Shriek Terrorgheist",18]],"skills":[["Lucky Charm",5,[]],["Supernatural Horror",5,[]],["Forger",9,[]],["Smuggler",9,[]],["Poacher",9,[]],["Tenacity",10,[]],["Fractured Mind",12,[]]]},
+"harkon":{"slug":"luthor-harkon","mounts":[["Death Shriek Terreurgheist",18]],"skills":[["Lucky Charm",5,[]],["Supernatural Horror",5,[]],["Forger",9,[]],["Smuggler",9,[]],["Poacher",9,[]],["Tenacity",10,[]],["Fractured Mind",12,[]]]},
 "noctilus":{"slug":"count-noctilus","mounts":[["Necrofex Colossus",18]],"skills":[["Lucky Charm",5,[]],["Tenacity",10,[]],["Master of the Dreadfleet",12,[]],["Regenerative Hull",12,[]],["Vandal",12,[]],["Of the von Carstein Line",12,[]],["Sea-Curse",12,[]]]},
 "aranessa":{"slug":"aranessa-saltspite","mounts":[["Rotting Promethean",10]],"skills":[["Lucky Charm",5,[]],["Forger",9,[]],["Smuggler",9,[]],["Poacher",9,[]],["Arsonist",9,[]],["Tenacity",10,[]],["Mutant",12,[]]]},
 "cylostra":{"slug":"cylostra-direfin","mounts":[["Rotting Leviathan",18]],"skills":[["Slaughter in the Deep",3,[]],["Lucky Charm",5,[]],["Watery Graves",6,[]],["Beyond the Realm",9,["Sacrilege"]],["Tenacity",10,[]],["Sacrilege",12,["Beyond the Realm"]],["Ghosts of the Past",12,[]]]},
@@ -534,8 +534,8 @@ const CAMPAIGN_PATHS=[
  ["nagash","The Restless Dead","Undying Horde","Absolute","Inexhorable","Favorise le retour des unités détruites après une bataille coûteuse."]
 ];
 const LORD_FOCUS={
- thorgrim:['Axe Lord','Guerriers et Longues-barbes absorbent le contact. Si tu passes aux Brise-fer, réévalue cette dépense.',12,'Ancient Bloodline → High King','Attends le prérequis Ancient Bloodline même si High King indique déjà le rang 8.'],
- ungrim:["Grimnir's Heirs","Attends de disposer de plusieurs Tueurs. Jusque-là, conserve les points ou renforce les arbalétriers avec Thunderer.",12,'Slayer → Dragon Slayer → Doomseekers → Slayer King','Engage les Tueurs sur les grandes cibles après le contact de tes guerriers.'],
+ thorgrim:['Axe Lord','Guerriers et Longues Barbes absorbent le contact. Si tu passes aux Brise-Fer, réévalue cette dépense.',12,'Ancient Bloodline → High King','Attends le prérequis Ancient Bloodline même si High King indique déjà le rang 8.'],
+ ungrim:["Grimnir's Heirs","Attends de disposer de plusieurs Tueurs. Jusque-là, conserve les points ou renforce les arbalétriers avec Thunderer.",12,'Slayer → Dragon Slayer → Cherchemorts → Slayer King','Engage les Tueurs sur les grandes cibles après le contact de tes guerriers.'],
  belegar:['Thunderer','Les arbalétriers restent utiles pendant la marche vers Karak aux Huit Pics.',12,'Rally the Holds','Raccourcis le recrutement global lorsque tu es loin de tes bases.'],
  grombrindal:['Fire & Fury','Si tes Dracs de fer restent en réserve, préfère Thunderer pour les tireurs qui combattent déjà.',12,'Mountainstrider','Garde une marge de mouvement pour intercepter les ennemis qui évitent ton armée.'],
  malakai:['Tactician','Améliore les batteries que tes défenseurs arrivent à protéger. Si tu perds tes pièces au premier contact, renforce la ligne.',12,'Inventor','Prépare un ingénieur pour soutenir les batteries avant de multiplier les machines.'],
@@ -595,7 +595,7 @@ function heroRoute(name,slug,stages){
  plan.url='https://twdatabase.com/units/'+slug;
  HERO_PROGRESSION[name]=plan;
 }
-heroRoute('Maître ingénieur','master-engineer',[
+heroRoute('Maître Ingénieur','master-engineer',[
  ['Break Open the Casks! ×1 → Triangulation ×3','Requisition ×1','Améliore les projectiles de l’armée. Prends davantage de munitions seulement si tes pièces épuisent leurs réserves.'],
  ['Zhufbar 42-Pounders ×2','Flash Bomb ×1 si les flancs sont menacés','Après quatre points de soutien, vise une cible immobilisée plutôt qu’un groupe dispersé.'],
  ['Increase Mobility ×3','Immortality ×1 au rang 20','Gagne de la souplesse pour atteindre une colonie ou te replier.'],
@@ -605,12 +605,12 @@ heroRoute('Thane','thane',[
  ['Rang 12 · Fell-Handed Warrior ×1','Unfaltering ×1 → Inherited Arms ×1 → Revered Thane ×1','Renforce sa survie avant de le lancer dans des duels prolongés.'],
  ['Scarred Veteran ×3','Immortality ×1 au rang 20','Garde le Thane près des batteries si la cavalerie contourne ta ligne.'],
  ['Blade Shield ×3','Wound-Maker ×3 si sa défense suffit','Si le front tient, augmente les dégâts contre les personnages qui restent au contact.']]);
-heroRoute('Forgerune','runesmith',[
+heroRoute('Maître des Runes','runesmith',[
  ['Rune of Speed ×1 → Rune of Wrath & Ruin ×2','Rune of Slowness ×2 → Forgefire ×1','Ralentis la menace pour laisser tirer tes arbalétriers. Punis ensuite les ennemis immobilisés.'],
  ['Rune of Negation ×2 → Rune of Breaking ×2','Strike the Runes ×1 après les quatre points','Protège le secteur en difficulté et réserve la rune offensive au combat décisif.'],
  ['Rang 12 ou plus · Runic Imbuement ×1','Immortality ×1 au rang 20','Vérifie si les attaques magiques servent réellement contre la cible.'],
  ['Rune of Slowness ×3 au total','Rune of Negation ×3 au total si le front cède','Avec Thorek, répartis les interventions entre les ailes et surveille les délais communs.']]);
-heroRoute('Tueur de dragons','dragon-slayer',[
+heroRoute('Tueur de Dragons','dragon-slayer',[
  ['Blade Master ×1 → Hard to Hit ×3','Deadly Blade ×1 → Foe-Seeker ×1','Garde-le derrière les boucliers jusqu’à ce qu’une grande cible s’engage.'],
  ['Distinguished Slayer ×1 au rang 12','Big Game Slayer ×1 → Vanquish Chaos ×1 → Dragonsbane ×1','Vise les menaces qui percent ta ligne. Réévalue le détour si tu ne rencontres pas le Chaos.'],
  ['Replenish Troops ×3','Immortality ×1 au rang 20','Soutiens les unités qui subissent des pertes à chaque combat.'],
@@ -620,15 +620,15 @@ heroRoute('Matriarche','death-hag',[
  ['Replenish Troops ×3','Teste le chaudron au rang 10','Privilégie la récupération si ta ligne offensive perd beaucoup de combattants.'],
  ['Wild-Eyed ×3 au total','Immortality ×1 au rang 20','Investis dans les dégâts si la Matriarche reste assez longtemps au contact.'],
  ['Soothsaying ×3 pour couvrir une ligne étendue','Conviction ×3 si son moral flanche','Avec un front compact, les points d’aura sont moins urgents.']]);
-heroRoute('Chef orque noir','black-orc-big-boss',[
+heroRoute('Grand Chef Orque Noir','black-orc-big-boss',[
  ["Dead 'Ard ×1 → Hard to Hit ×3","Thick-Skinned ×1 → Get Back 'Ere! ×1",'Fixe la cible principale pendant que les Boyz enveloppent le groupe.'],
  ['Scarred Veteran ×3','Blade Shield ×3','Conserve ta réserve de vie pour le deuxième engagement.'],
  ['Wound-Maker ×3','Immortality ×1 au rang 20','Cherche les personnages isolés quand le front est stable.'],
  ['Training ×3 si tu gardes ton noyau','Thick-Skinned ×3 au total contre les attaques ordinaires','Conserve le héros près des unités les plus exposées.']]);
 for(const [name,slug,first,spell,passive,advanced,reason] of [
- ['Chaman orque','orc-shaman','Gaze of Mork','Brain Bursta','Power of da Waaagh!','Foot of Gork','Attends une masse bloquée sur tes Orques avant de lancer le Pied.'],
- ['Chaman gobelin de la nuit','night-goblin-shaman',"Sneaky Stabbin'","Itchy Nuisance ×2 → Vindictive Glare ×1","Sneaky Stealin'",'Curse of da Bad Moon','Affaiblis le groupe qui menace de percer ta ligne gobeline.'],
- ['Sorcier de lumière','light-wizard',"Shem's Burning Gaze",'Net of Amyntok','Exorcism','Banishment','Immobilise la menace quand tes arquebusiers disposent d’un angle de tir.'],
+ ['Chaman Orque','orc-shaman','Gaze of Mork','Brain Bursta','Power of da Waaagh!','Foot of Gork','Attends une masse bloquée sur tes Orques avant de lancer le Pied.'],
+ ['Chaman Gobelin de la Nuit','night-goblin-shaman',"Sneaky Stabbin'","Itchy Nuisance ×2 → Vindictive Glare ×1","Sneaky Stealin'",'Curse of da Bad Moon','Affaiblis le groupe qui menace de percer ta ligne gobeline.'],
+ ['Sorcier Lumineux','light-wizard',"Shem's Burning Gaze",'Net of Amyntok','Exorcism','Banishment','Immobilise la menace quand tes arquebusiers disposent d’un angle de tir.'],
  ['Sorcière','sorceress-dark','Chillwind','Word of Pain','Spiteful Conjuration','Doombolt','Variante Magie noire uniquement. Affaiblis la cible qui va recevoir ta charge.']
 ]){
  heroRoute(name,slug,[
@@ -640,20 +640,20 @@ for(const [name,slug,first,spell,passive,advanced,reason] of [
 for(const [name,slug,mounts,steps] of [
  ['Seigneur nain','lord-dwarfs',[],[
  ['Route Marcher ×1 → Inspiring Presence ×1','Thunderer ×3 avec arbalétriers ou arquebusiers','Améliore les tirs qui font l’essentiel du travail pendant que le front tient.'],
- ['Full Plate Armour ×1 → Hard to Hit ×2','Axe Lord ×3 avec Guerriers ou Longues-barbes','Bloque une percée sans envoyer tes tireurs au contact.'],
+ ['Full Plate Armour ×1 → Hard to Hit ×2','Axe Lord ×3 avec Guerriers ou Longues Barbes','Bloque une percée sans envoyer tes tireurs au contact.'],
  ['Tactician ×3 si tu conserves plusieurs batteries','Immortality ×1 au rang 20','Si tu remplaces les machines par des tireurs, termine plutôt Thunderer.'],
  ['Choisis les points restants selon le front','Fire & Fury ×3 avec des Dracs de fer','Privilégie la portée si tu ne peux pas dégager leurs couloirs de tir.']]],
- ['Seigneur des runes','runelord',[[14,'Anvil of Doom','Garde une escorte si tu restes au centre.']],[
+ ['Seigneur des Runes','runelord',[[14,'Anvil of Doom','Garde une escorte si tu restes au centre.']],[
  ['Rune of Speed ×1 → Rune of Wrath & Ruin ×2','Rune of Slowness ×2 → Forgefire ×1','Fais arriver les menaces séparément pour les concentrer sous les tirs.'],
  ['Rune of Negation ×2 → Rune of Breaking ×2','Strike the Runes ×1 après les quatre points','Alterne protection et pression là où la ligne plie.'],
  ['Inspiring Presence ×1 → Thunderer ×3','Immortality ×1 au rang 20','Avec plusieurs arbalétriers, chaque volée supplémentaire compte.'],
- ['Tactician ×3 avec une batterie durable','Sinon Axe Lord ×3 pour tes Guerriers et Longues-barbes','Retarde la dépense si tu changes de composition.']]],
- ['Dynaste','dreadlord-sword-shield',[[4,'Dark Steed','Protège les ailes.'],[7,'Cold One','Accompagne la charge.'],[14,'Dark Pegasus','Surveille les tireurs ennemis.'],[18,'Black Dragon','Évite le feu concentré.']],[
+ ['Tactician ×3 avec une batterie durable','Sinon Axe Lord ×3 pour tes Guerriers et Longues Barbes','Retarde la dépense si tu changes de composition.']]],
+ ['Despote','dreadlord-sword-shield',[[4,'Dark Steed','Protège les ailes.'],[7,'Cold One','Accompagne la charge.'],[14,'Dark Pegasus','Surveille les tireurs ennemis.'],[18,'Black Dragon','Évite le feu concentré.']],[
  ['Épée et bouclier · Route Marcher ×1','Inspiring Presence ×1 → Line Breaker ×3','Améliore la tenue des lanciers pendant le tir.'],
  ['Sea Dragon Cloak ×1 → Hard to Hit ×2','Blade Master ×2 → Foe-Seeker ×1','Fixe les menaces qui atteignent tes tireurs.'],
- ['Sheafmaster ×3 avec des Sombres-traits','Immortality ×1 au rang 20','Réserve ce choix aux armées qui utilisent réellement ces régiments.'],
+ ['Sheafmaster ×3 avec des Sombretraits','Immortality ×1 au rang 20','Réserve ce choix aux armées qui utilisent réellement ces régiments.'],
  ['Lash Master ×3 si tu recrutes des monstres','Sinon Slaughterlord ×3 avec de l’infanterie d’élite','Choisis selon les régiments que tu comptes conserver.']]],
- ['Chef de guerre orque','orc-warboss',[[6,'War Boar','Intercepte sur une aile.'],[10,'Orc Boar Chariot','Garde de la place pour sortir.'],[15,'Wyvern','Surveille les tireurs avant le décollage.']],[
+ ['Chef de Guerre orque','orc-warboss',[[6,'War Boar','Intercepte sur une aile.'],[10,'Orc Boar Chariot','Garde de la place pour sortir.'],[15,'Wyvern','Surveille les tireurs avant le décollage.']],[
  ['Route Marcher ×1 → Inspiring Presence ×1','Da Boyz ×3 si la ligne est orque','Si les Gobelins dominent, choisis Da Gobbos.'],
  ['Blade Master ×1 → Scarred Veteran ×2','Choppas ×2 → Foe-Seeker ×1','Encaisse le choc puis aide les Boyz à ouvrir une brèche.'],
  ['Hard to Hit ×2','Immortality ×1 au rang 20','Prolonge les duels sans isoler le chef.'],
@@ -665,7 +665,7 @@ for(const [name,slug,mounts,steps] of [
 // First evidenced path in TW Database 9.0.4. Number after · is chain level.
 // Faction-specific alternatives are named explicitly; omit unverified variants.
 const DRYCHA_ACCESS={
- dry:['malevolent-dryads','Malevolent Dryads · Sacrificial Grounds I (avant-poste)'],
+ dry:['malevolent-dryads','Malevolent Dryads · Sacrificial Grounds I (poste avancé)'],
  kin:['malevolent-tree-kin','Malevolent Tree Kin · Temple of Ereth Khial I (colonie III, accès local à vérifier)'],
  treeman:['malevolent-treeman','Malevolent Treeman · Sacred Pools of Isha I (site particulier, colonie III)']
 };
@@ -675,7 +675,7 @@ const LOCAL_ROUTES={
  elves:{archers:'Hamlet · 1',spears:'Hamlet · 1',mage:'Archive · 1 (Mage, domaine à vérifier)'},
  skaven:{slave:'Nest · 1',spear:'Clan Pit · 1',doom:'Warp-Turbine Plant · 3 (capitale V)'},
  lizards:{priest:'Shrine of the Old Ones · 1 (prêtre, domaine à vérifier)'},
- slaanesh:{cult:'Cult of Pleasure I (chaîne Devotee, dans un culte)',marauder:'Soul Keep I (capitale)',spears:'Scented Pavilion I',daemon:'Shrine of Decadence I',hell:'Scented Pavilion I',furies:'Shrine of Decadence I',exalted:'Temple of Decadence · 2',alluress:'Drifting Tower · 1 (Alluress, domaine à vérifier)'},
+ slaanesh:{cult:'Cult of Pleasure I (chaîne Devotee, dans un culte)',marauder:'Soul Keep I (capitale)',spears:'Scented Pavilion I',daemon:'Shrine of Decadence I',hell:'Scented Pavilion I',furies:'Shrine of Decadence I',exalted:'Temple of Decadence · 2',alluress:'Drifting Tower · 1 (Tentatrice, domaine à vérifier)'},
  khorne:{warrior:'Soul Keep · 1',blood:'Dimensional Tear · 1'},
  bretonnia:{bow:'Fields · 1'},
  chorfs:{lab:'Outpost · 1',orc:'Outpost · 1'},
@@ -689,7 +689,7 @@ const LOCAL_ROUTES={
 for(const [race,rows] of Object.entries(LOCAL_ROUTES)){
  for(const [id,label] of Object.entries(rows))RECRUIT_FACTS[race].rows[id]=[label];
 }
-// TW Database 9.0.4 · chaînes locales distinctes de l’avant-poste allié.
+// TW Database 9.0.4 · chaînes locales distinctes de l’poste avancé allié.
 RECRUIT_FACTS.chorfs.rows.lab.push('Foundations · 1');
 RECRUIT_FACTS.chorfs.rows.orc.push('Foundations · 1','Workshop · 1');
 const VESSEL_ROUTES={warriors:'Bunks · 1',longbeards:'Barracks · 3',q:'Billets · 2',thunder:'Arms Store · 1',flame:'Arms Store · 1',troll:'Arms Locker · 2',grudge:'Compact Forge · 1',cannon:'Streamlined Smelters · 2',organ:'Automated Foundry · 3',gyro:'Engineering Workbench · 1',slayer:'Hardened Hull · 2',giantSlayer:'Rune Inscribed Frame · 3'};
@@ -746,15 +746,15 @@ const spiritPaths={
   ['Rigorous Precision ×1 au total contre l’infanterie','Riders of Dissolution ×1 après Chanson of Caging si ta cavalerie démoniaque devient centrale.','À mesure que les Démonettes ordinaires disparaissent, réévalue les bonus des unités qui les remplacent.']
  ],
  dechala:[
-  ['Route Marcher ×1 → Dominating Presence ×1','Hellish Stride ×3 si tu conserves les Maraudeurs','Avance assez vite pour retenir l’infanterie adverse pendant le débordement des Hellstriders.'],
-  ['Rang 12 · The Praise of Slaanesh ×1 → The Tainted Cup ×1','Rang 14 · Otherworldly Reflexes ×1 si Dechala subit de nombreux tirs.','Le poison profite aux Maraudeurs, aux Hellstriders et aux chars. Ce choix perd de sa valeur dans une armée démoniaque.'],
+  ['Route Marcher ×1 → Dominating Presence ×1','Hellish Stride ×3 si tu conserves les Maraudeurs','Avance assez vite pour retenir l’infanterie adverse pendant le débordement des Rabatteurs de Slaanesh.'],
+  ['Rang 12 · The Praise of Slaanesh ×1 → The Tainted Cup ×1','Rang 14 · Otherworldly Reflexes ×1 si Dechala subit de nombreux tirs.','Le poison profite aux Maraudeurs, aux Rabatteurs de Slaanesh et aux chars. Ce choix perd de sa valeur dans une armée démoniaque.'],
   ['Daggerdance ×1 après The Praise of Slaanesh','Privilégie cette défense si Dechala doit tenir le temps du contournement.','Si les flancs arrivent trop tard, raccourcis leur trajet avant d’ajouter une autre unité rapide.'],
-  ['Daemonic Inspiration ×3 si les Démonettes exaltées deviennent ton noyau','Devoted Monstrosities ×1 uniquement avec des Champions de Slaanesh.','La composition proposée ne contient pas de Champions. Évite de dépenser ce point par habitude.']
+  ['Daemonic Inspiration ×3 si les Démonettes Exaltées deviennent ton noyau','Devoted Monstrosities ×1 uniquement avec des Champions de Slaanesh.','La composition proposée ne contient pas de Champions. Évite de dépenser ce point par habitude.']
  ],
  drycha:[
   ['Ever-Reaching Tendrils ×1 → Inspiring Presence ×1','Piercing Thorns ×3 puis The Skewering Branch ×1 dès le rang 5','Les Dryades profitent de l’attaque en mêlée et des dégâts perforants. Si tu as déjà des Lémures, avance Skin of the Woods au rang 8.'],
   ['Skin of the Woods ×1 si tu as des Lémures','Rang 12 · Nature’s Vengeance ×1','La protection des Lémures aide à tenir la ligne. En leur absence, privilégie la portée de ton invocation.'],
-  ['Ancient Bark ×3 pour les Lémures et Hommes-arbres','Roots of Woe ×1 après Nature’s Vengeance si Drycha charge régulièrement.','Renforce les troupes qui absorbent les coups pendant que les Dryades débordent.'],
+  ['Ancient Bark ×3 pour les Lémures et Hommes-Arbres','Roots of Woe ×1 après Nature’s Vengeance si Drycha charge régulièrement.','Renforce les troupes qui absorbent les coups pendant que les Dryades débordent.'],
   ['Scent of Blood ×1 uniquement avec des bêtes compatibles','Sans elles, complète Ancient Bark à 3 points si nécessaire.','Un bonus aux bêtes ne renforce pas automatiquement tes esprits forestiers.']
  ]
 };
@@ -807,7 +807,7 @@ const alternativeRoutes={
  warriors:{
   war:'Fighters’ Lodge I · capacité locale des Guerriers du Chaos. Consulte le stock de la région.',
   knight:'Horse Barn I · capacité locale des Chevaliers du Chaos. Vérifie le stock avant de déplacer ton armée.',
-  dragonOgre:'Giant’s Hollow III · capacité locale de Dragons-ogres. Vérifie la réserve et la faction.',
+  dragonOgre:'Giant’s Hollow III · capacité locale de Dragons-Ogres. Vérifie la réserve et la faction.',
   great:'Consulte les Maraudeurs disponibles et leurs variantes dans les bandes locales.',
   dog:'Consulte les bêtes de la réserve locale. Ne compte pas sur une promotion de fantassins.',
   halb:'Examine les variantes de Guerriers du Chaos dans les promotions avant de prévoir les hallebardes.',
@@ -816,7 +816,7 @@ const alternativeRoutes={
   chosen:'Inspecte les promotions de tes vétérans avant de prévoir des Élus.',
   chgw:'Vérifie les variantes d’Élus à armes lourdes dans les promotions. Garde tes vétérans disponibles.',
   chhal:'Vérifie les promotions vers les Élus à hallebardes. Conserve une ligne anti-large en attendant.',
-  champ:'Consulte la réserve et les promotions avant de prévoir des Aspirants champions.'
+  champ:'Consulte la réserve et les promotions avant de prévoir des Aspirants Champions.'
  }
 };
 for(const u of DB.nurgle.units){
@@ -832,16 +832,16 @@ function alternativeHint(l,id){
 // Les conditions d’accès viennent des fiches TW Database 9.0.4.
 // Les arbitrages sont éditoriaux. Chaque clé désigne une unité du catalogue local.
 const BUILD_SYNERGIES={
- grimgor:[12,'Best of Da Best → Black Orc Wrecking Ball','Améliore la charge et les dégâts perforants des Orques noirs de son armée. Attends d’en aligner plusieurs pour investir dans le second talent.',{black:'Black Orc Barracks III donne accès aux Orques noirs et à leur variante à armes lourdes. Garde des troupes moins coûteuses pour protéger leurs flancs.'}],
+ grimgor:[12,'Best of Da Best → Black Orc Wrecking Ball','Améliore la charge et les dégâts perforants des Orques Noirs de son armée. Attends d’en aligner plusieurs pour investir dans le second talent.',{black:'Black Orc Barracks III donne accès aux Orques Noirs et à leur variante à armes lourdes. Garde des troupes moins coûteuses pour protéger leurs flancs.'}],
  malakai:[12,'Inventor → Tinkerer','Inventor ouvre le recrutement des maîtres ingénieurs dans toutes les provinces. Tinkerer facilite le remplacement des pertes des machines et accélère le rechargement de l’artillerie.',{organ:'Foundry III débloque les canons-orgues. Réserve-leur des couloirs de tir face aux groupes qui approchent.',cannon:'Gunsmith’s Forge II débloque les canons. Garde-les pour les grandes cibles et les duels à distance.',grudge:'Siege Workshop I suffit pour les catapultes des rancunes. Conserve-les si le relief gêne le tir direct.'}],
- throt:[12,'Remouldered → Master of the Mutated','Le premier choix augmente la vie de Throt. Le suivant protège notamment les Rats-ogres et les Stormfiends contre les tirs et améliore leur mêlée.',{rats:'Pits of the Packmasters II débloque les Rats-ogres. Laisse les Guerriers des clans fixer la cible avant de charger sur son flanc.'}],
+ throt:[12,'Remouldered → Master of the Mutated','Le premier choix augmente la vie de Throt. Le suivant protège notamment les Rats-Ogres et les Colosses de Choc contre les tirs et améliore leur mêlée.',{rats:'Pits of the Packmasters II débloque les Rats-Ogres. Laisse les Guerriers des Clans fixer la cible avant de charger sur son flanc.'}],
  kairos:[14,'Oracle of Eternity → Thaumaturgic Rejuvenation','La seconde compétence réduit de 25 % le délai de recharge de la barrière et améliore de 25 % sa vitesse de recharge pour l’armée. Décroche avant que la barrière ne tombe.',{pink:'Flicker of Potential II ouvre les Horreurs roses. Alterne deux lignes de tir pour laisser la barrière se reformer.'}],
  teclis:[7,'Sublime Focus → Potential Energy','Sublime Focus réduit les risques de fiasco et augmente la capacité de réserve. Potential Energy augmente encore cette capacité. Si tu ne remplis jamais la réserve, diffère ce second choix.',{}],
  imrik:[12,'Caledor Incumbent → Vaul’s Armaments','Privilégie cette branche si toute la ligne subit des dégâts. Elle renforce l’armure et la résistance aux sorts de l’armée. Minaithnir arrive au rang 14 indépendamment du recrutement des dragons.',{dragon:'Dragon Tower II ou Dragon Keep II selon la chaîne disponible pour le Dragon stellaire. Sa présence dans l’armée ne dépend pas du rang de la monture d’Imrik.'}],
- astragoth:[12,'Basalt Body → Architect of Evil','Réduit le coût en armements des capacités de centaures-taureaux et l’entretien des Centaures-taureaux lacérateurs dans cette armée. À privilégier si tu les gardes.',{bull:'Monster Pens II pour les armes lourdes. Lava Fields I donne déjà la variante de base. Attends le deuxième palier si tu recherches précisément les armes lourdes.'}],
- drazhoath:[12,'Towering Heights → We Are Legion','Towering Heights réduit localement les coûts de construction de 15 % et la durée d’un tour, avec un minimum d’un tour. We Are Legion réduit ensuite le coût en armements des capacités de la Garde infernale.',{fire:'Iron Level III pour les glaives de feu. Dégage leur axe de tir avant d’ajouter un autre régiment.',guard:'Ore Level II suffit pour la Garde infernale ordinaire. Ne monte au palier suivant que si tu vises une variante qui le demande.'}],
- zhatan:[12,'Brutality of Zharr → Subjugator','Le premier bonus contre les grandes cibles concerne Zhatan. Subjugator augmente la main-d’œuvre et le butin après bataille. Prends-le si les mines manquent de bras et que tu combats souvent.',{fire:'Iron Level III débloque les glaives de feu. Protège les tireurs du débordement avec Zhatan si de grandes unités approchent.',guard:'Ore Level II débloque la Garde infernale. Son rôle est de retenir l’ennemi à distance des machines.'}],
- grombrindal:[10,'Time of the Ancestors','Réduit de dix tours l’intervalle entre les événements Living Ancestor. Prends-le tôt si tu comptes profiter de plusieurs cycles.',{}]
+ astragoth:[12,'Basalt Body → Architect of Evil','Réduit le coût en armements des capacités de centaures-taureaux et l’entretien des Centaures-Taureaux lacérateurs dans cette armée. À privilégier si tu les gardes.',{bull:'Monster Pens II pour les armes lourdes. Lava Fields I donne déjà la variante de base. Attends le deuxième palier si tu recherches précisément les armes lourdes.'}],
+ drazhoath:[12,'Towering Heights → We Are Legion','Towering Heights réduit localement les coûts de construction de 15 % et la durée d’un tour, avec un minimum d’un tour. We Are Legion réduit ensuite le coût en armements des capacités de la Garde Infernale.',{fire:'Iron Level III pour les glaives de feu. Dégage leur axe de tir avant d’ajouter un autre régiment.',guard:'Ore Level II suffit pour la Garde Infernale ordinaire. Ne monte au palier suivant que si tu vises une variante qui le demande.'}],
+ zhatan:[12,'Brutality of Zharr → Subjugator','Le premier bonus contre les grandes cibles concerne Zhatan. Subjugator augmente la main-d’œuvre et le butin après bataille. Prends-le si les mines manquent de bras et que tu combats souvent.',{fire:'Iron Level III débloque les glaives de feu. Protège les tireurs du débordement avec Zhatan si de grandes unités approchent.',guard:'Ore Level II débloque la Garde Infernale. Son rôle est de retenir l’ennemi à distance des machines.'}],
+ grombrindal:[10,'Time of the Ancestors','Réduit de dix tours l’intervalle entre les événements du Dieu vivant. Prends-le tôt si tu comptes profiter de plusieurs cycles.',{}]
 };
 function synergyAdvice(l,units,level){
  const entry=BUILD_SYNERGIES[l.id];if(!entry)return '';

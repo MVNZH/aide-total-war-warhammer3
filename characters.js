@@ -5,66 +5,66 @@ const ExtraChar=(name,role,why,skill,slug,dlc='')=>({...H(name,role,why,skill),s
 const EXTRA_CHARACTERS={
  empire:[
   ExtraChar('Ingénieur impérial','Héros — ingénieur','Soutient les formations de poudre et ajoute un personnage de tir.','Priorise les compétences de soutien aux armes de ton armée.','engineer','Thrones of Decay'),
-  {...ExtraChar('Maître ingénieur impérial','Seigneur secondaire — ingénieur','Commande une autre armée spécialisée dans les tirs.','Soutien au tir avant les bonus personnels.','master-engineer','Thrones of Decay'),source:'https://twdatabase.com/dlc/thrones-of-decay-empire'},
-  ExtraChar('Sorcier doré','Sorcier — Métal','Affaiblit les armures et bombarde les masses.','Searing Doom et Plague of Rust.','gold-wizard'),
-  ExtraChar('Sorcier céleste','Sorcier — Cieux','Combine dégâts de zone et buffs de mêlée.','Wind Blast et Harmonic Convergence.','celestial-wizard'),
-  ExtraChar('Sorcier gris','Sorcier — Ombres','Affaiblit les ennemis et punit les lignes denses.','Miasma et Penumbral Pendulum.','grey-wizard'),
-  ExtraChar('Sorcier d’ambre','Sorcier — Bêtes','Renforce la ligne et apporte des dégâts de zone.','Flock of Doom et Wyssan’s Wildform.','amber-wizard'),
-  ExtraChar('Sorcier d’améthyste','Sorcier — Mort','Permet de viser des personnages et d’affaiblir leur entourage.','Spirit Leech et Soulblight.','amethyst-wizard')
+  {...ExtraChar('Maître Ingénieur impérial','Seigneur secondaire — ingénieur','Commande une autre armée spécialisée dans les tirs.','Soutien au tir avant les bonus personnels.','master-engineer','Thrones of Decay'),source:'https://twdatabase.com/dlc/thrones-of-decay-empire'},
+  ExtraChar('Sorcier d’Or','Sorcier — Métal','Affaiblit les armures et bombarde les masses.','Searing Doom et Plague of Rust.','gold-wizard'),
+  ExtraChar('Sorcier Céleste','Sorcier — Cieux','Combine dégâts de zone et bonus de mêlée.','Wind Blast et Harmonic Convergence.','celestial-wizard'),
+  ExtraChar('Sorcier Gris','Sorcier — Ombre','Affaiblit les ennemis et punit les lignes denses.','Miasma et Penumbral Pendulum.','grey-wizard'),
+  ExtraChar('Sorcier d’Ambre','Sorcier — Bête','Renforce la ligne et apporte des dégâts de zone.','Flock of Doom et Wyssan’s Wildform.','amber-wizard'),
+  ExtraChar('Sorcier d’Améthyste','Sorcier — Mort','Permet de viser des personnages et d’affaiblir leur entourage.','Spirit Leech et Soulblight.','amethyst-wizard')
  ],
  dwarfs:[
-  ExtraChar('Seigneur des runes','Seigneur secondaire — runes','Commandement et soutien runique sans Vents de magie conventionnels.','Runes de dégâts, ralentissement et protection selon son arbre.','runelord'),
-  ExtraChar('Tueur de dragons','Héros de mêlée','Combattant spécialisé pour menacer les grandes cibles.','Survie et dégâts personnels.','dragon-slayer')
+  ExtraChar('Seigneur des Runes','Seigneur secondaire — runes','Commandement et soutien runique sans Vents de Magie conventionnels.','Runes de dégâts, ralentissement et protection selon son arbre.','runelord'),
+  ExtraChar('Tueur de Dragons','Héros de mêlée','Combattant spécialisé pour menacer les grandes cibles.','Survie et dégâts personnels.','dragon-slayer')
  ],
  skaven:[ExtraChar('Sorcier Eshin','Sorcier — Furtivité','Contrôle et repositionnement de groupes, notamment après la refonte de Skitterleap.','Black Whirlwind et Skitterleap.','eshin-sorcerer')],
- greenskins:[ExtraChar('Chaman gobelin de la nuit','Sorcier — Petite Waaagh!','Affaiblit les adversaires que les Gobelins peinent à affronter.','Itchy Nuisance et Curse of Da Bad Moon.','night-goblin-shaman')],
- kislev:[ExtraChar('Sorcière des forêts','Sorcier — Hag','Débuffs et contrôle pour protéger les formations de Kislev.','The Forbidden Fens et Curse of the Ancient Witch si domaine Hag.','hag-witch-hag')],
- elves:[ExtraChar('Grand mage de Vie','Seigneur secondaire — magie','Commande une autre armée autour des soins et du soutien.','Earth Blood et Regrowth.','archmage-life')],
- bretonnia:[ExtraChar('Prophétesse de la Vie','Seigneur secondaire — magie','Préserve les chevaliers chers en les soignant.','Earth Blood et Regrowth.','prophetess-life')],
- lizards:[ExtraChar('Slann Mage-Prêtre (Vie)','Seigneur secondaire — magie','Soutient les dinosaures coûteux et la ligne de Saurus.','Earth Blood et Regrowth.','slann-mage-priest-life')]
+ greenskins:[ExtraChar('Chaman Gobelin de la Nuit','Sorcier — Petite Waaagh!','Affaiblit les adversaires que les Gobelins peinent à affronter.','Itchy Nuisance et Curse of Da Bad Moon.','night-goblin-shaman')],
+ kislev:[ExtraChar('Staraja vedma','Sorcier — Hag','Débuffs et contrôle pour protéger les formations de Kislev.','The Forbidden Fens et Curse of the Ancient Witch si domaine Hag.','hag-witch-hag')],
+ elves:[ExtraChar('Archimage (Vie)','Seigneur secondaire — magie','Commande une autre armée autour des soins et du soutien.','Earth Blood et Regrowth.','archmage-life')],
+ bretonnia:[ExtraChar('Prophétesse (Vie)','Seigneur secondaire — magie','Préserve les chevaliers chers en les soignant.','Earth Blood et Regrowth.','prophetess-life')],
+ lizards:[ExtraChar('Prêtre-Mage Slann (Vie)','Seigneur secondaire — magie','Soutient les dinosaures coûteux et la ligne de Saurus.','Earth Blood et Regrowth.','slann-mage-priest-life')]
 };
 // Explicit judgments per race rather than assigning S to every generic hero.
 // "S" means top priority for a fitting build, never universal availability.
 const CHAR_GRADES={
- dwarfs:{'Seigneur nain':'A','Maître ingénieur':'S','Thane':'A','Forgerune':'A','Seigneur des runes':'A','Tueur de dragons':'B'},
- empire:{'Général de l’Empire':'A','Prêtre-guerrier':'A','Sorcier de jade':'S','Sorcier de lumière':'A','Sorcier flamboyant':'A','Capitaine impérial':'B','Ingénieur impérial':'S','Maître ingénieur impérial':'A','Sorcier doré':'A','Sorcier céleste':'A','Sorcier gris':'A','Sorcier d’ambre':'B','Sorcier d’améthyste':'A'},
- elves:{'Prince':'A','Noble':'A','Mage de Vie':'S','Mage de Feu':'A','Grand mage de Vie':'S'},
- cathay:{'Lord Magistrate':'A','Alchimiste':'S','Astromancien':'A','Seigneur Shugengan':'A'},
- skaven:{'Master Warlock':'S','Ingénieur technomage':'S','Prêtre de la peste':'S','Seigneur gris':'A','Sorcier Eshin':'B'},
- lizards:{'Saurus Old-Blood':'A','Vétéran Scarifié':'A','Seigneur Kroak':'S','Prêtre Skink':'A','Slann Mage-Prêtre (Vie)':'S'},
+ dwarfs:{'Seigneur nain':'A','Maître Ingénieur':'S','Thane':'A','Maître des Runes':'A','Seigneur des Runes':'A','Tueur de Dragons':'B'},
+ empire:{'Général de l’Empire':'A','Prêtre-Guerrier':'A','Sorcier de Jade':'S','Sorcier Lumineux':'A','Sorcier Flamboyant':'A','Capitaine de l’Empire':'B','Ingénieur impérial':'S','Maître Ingénieur impérial':'A','Sorcier d’Or':'A','Sorcier Céleste':'A','Sorcier Gris':'A','Sorcier d’Ambre':'B','Sorcier d’Améthyste':'A'},
+ elves:{'Prince':'A','Noble':'A','Mage (Vie)':'S','Mage (Feu)':'A','Archimage (Vie)':'S'},
+ cathay:{'Seigneur Magistrat':'A','Alchimiste':'S','Astromancien':'A','Seigneur Shugengan au Sang de Dragon':'A'},
+ skaven:{'Technomaître':'S','Technomage':'S','Prêtre de la Peste':'S','Prophète Gris':'A','Sorcier Eshin':'B'},
+ lizards:{'Sang Ancien Saurus':'A','Vétéran Scarifié Saurus':'A','Seigneur Kroak':'S','Prêtre skink':'A','Prêtre-Mage Slann (Vie)':'S'},
  vampires:{'Seigneur Vampire':'A','Nécromancien':'S','Roi Revenant':'A','Isabella (avec Vlad)':'S'},
- slaanesh:{'Héraut de Slaanesh':'A','Cultiste':'B','Alluress (Ombres)':'S','Alluress (Slaanesh)':'S'},
- khorne:{'Héraut de Khorne':'A','Bloodreaper':'S','Cultiste de Khorne':'A'},
- beastmen:{'Seigneur des bêtes':'A','Chaman Bray':'S','Gorebull':'A'},
- bretonnia:{'Seigneur bretonnien':'A','Paladin':'A','Damoiselle de la Vie':'S','Prophétesse de la Vie':'S'},
- chorfs:{'Sorcier-prophète':'S','Castellan infernal':'A','Sorcier démoniste':'S'},
+ slaanesh:{'Héraut de Slaanesh':'A','Cultiste':'B','Tentatrice (Ombres)':'S','Tentatrice (Slaanesh)':'S'},
+ khorne:{'Héraut de Khorne':'A','Faucheur de Sang':'S','Cultiste de Khorne':'A'},
+ beastmen:{'Seigneur des Bêtes':'A','Chaman Bray':'S','Chef Minotaure':'A'},
+ bretonnia:{'Seigneur bretonnien':'A','Paladin':'A','Damoiselle (Vie)':'S','Prophétesse (Vie)':'S'},
+ chorfs:{'Sorcier-Prophète':'S','Châtelain Infernal':'A','Sorcier Artisan démoniaque':'S'},
  daemons:{'Héraut de Nurgle':'S','Héraut de Tzeentch':'S','Cultiste':'A'},
- darkelves:{'Dynaste':'A','Sorcière':'S','Matriarche':'A'},
- greenskins:{'Chef de guerre orque':'A','Chaman orque':'S','Chef orque noir':'A','Chaman gobelin de la nuit':'A'},
- kislev:{'Boyard':'A','Patriarche':'S','Damoiselle de givre':'S','Sorcière des forêts':'A'},
- norsca:{'Chef maraudeur':'A','Chaman-sorcier':'S','Skin Wolf Werekin':'A'},
- nurgle:{'Héraut de Nurgle':'A','Plagueridden':'S','Cultiste':'A'},
+ darkelves:{'Despote':'A','Sorcière':'S','Matriarche':'A'},
+ greenskins:{'Chef de Guerre orque':'A','Chaman Orque':'S','Grand Chef Orque Noir':'A','Chaman Gobelin de la Nuit':'A'},
+ kislev:{'Boyard':'A','Patriarche':'S','Demoiselle de Givre':'S','Staraja vedma':'A'},
+ norsca:{'Chef de tribu Maraudeur':'A','Sorcier chaman':'S','Loup-garou écorcheur':'A'},
+ nurgle:{'Héraut de Nurgle':'A','Pouacre':'S','Cultiste':'A'},
  ogres:{'Tyran':'A','Boucher':'S','Chasseur':'A'},
- tomb:{'Roi des tombes':'A','Prêtre liche':'S','Nécrotecte':'A'},
- tzeentch:{'Héraut de Tzeentch':'S','Iridescent Horror':'S','Cultiste':'A'},
- undead:{'Seigneur vampire':'A','Nécromancien':'S','Prêtre liche':'A'},
- coast:{'Amiral vampire':'A','Artilleur revenant':'S','Capitaine vampire':'S'},
- warriors:{'Seigneur du Chaos':'A','Héros exalté':'A','Sorcier du Chaos':'S'},
- wood:{'Seigneur sylvain':'A','Chanteuse de sorts':'S','Capitaine sylvain':'A'}
+ tomb:{'Roi des Tombes':'A','Prêtre Liche':'S','Nécrotecte':'A'},
+ tzeentch:{'Héraut de Tzeentch':'S','Horreur irisée':'S','Cultiste':'A'},
+ undead:{'Seigneur Vampire':'A','Nécromancien':'S','Prêtre Liche':'A'},
+ coast:{'Amiral de la flotte vampire':'A','Artilleur revenant':'S','Capitaine de flotte vampire':'S'},
+ warriors:{'Seigneur du Chaos':'A','Héros Exalté':'A','Sorcier du Chaos':'S'},
+ wood:{'Seigneur Sylvain':'A','Enchanteur':'S','Capitaine de Clairière':'A'}
 };
 const CHAR_TIER_METHOD='https://guideannex.com/game/total-war-warhammer-3/mechanics/lords-vs-heroes/';
 function characterRating(l,c,units){
  const roles=roleCount(l,units),shoot=(roles.archer||0)+(roles.gun||0)+(roles.artillery||0),name=c.name;
  let grade=CHAR_GRADES[l.race]?.[name]||c.grade||'A',why=c.why;
- if(['Maître ingénieur','Ingénieur impérial','Maître ingénieur impérial','Master Warlock','Ingénieur technomage','Artilleur revenant','Castellan infernal'].includes(name)){
+ if(['Maître Ingénieur','Ingénieur impérial','Maître Ingénieur impérial','Technomaître','Technomage','Artilleur revenant','Châtelain Infernal'].includes(name)){
   if(shoot>=5){grade='S';why+=' Particulièrement rentable avec '+shoot+' régiments de tir dans ce plan.'}
   else {grade='A';why+=' À privilégier quand ton armée aura davantage de tireurs.'}
  }
- if(l.id==='gelt'&&name==='Sorcier doré'){grade='B';why+=' Gelt couvre déjà ce domaine ; privilégie un rôle complémentaire.'}
- if(l.id==='ikit'&&name==='Ingénieur technomage'&&shoot>=5){grade='S'}
+ if(l.id==='gelt'&&name==='Sorcier d’Or'){grade='B';why+=' Gelt couvre déjà ce domaine ; privilégie un rôle complémentaire.'}
+ if(l.id==='ikit'&&name==='Technomage'&&shoot>=5){grade='S'}
  if(l.id==='skarsnik'||l.id==='grom'){
-  if(name==='Chaman gobelin de la nuit'){grade='S';why+=' Très adapté aux Gobelins et à leur besoin de soutien.'}
-  if(name==='Chaman orque'||name==='Chef orque noir'){grade='B';why+=' Vérifie notamment les restrictions d’accès de ta campagne.'}
+  if(name==='Chaman Gobelin de la Nuit'){grade='S';why+=' Très adapté aux Gobelins et à leur besoin de soutien.'}
+  if(name==='Chaman Orque'||name==='Grand Chef Orque Noir'){grade='B';why+=' Vérifie notamment les restrictions d’accès de ta campagne.'}
  }
  if(l.id==='valkia'&&name==='Sorcier du Chaos')grade='B';
  if(c.notes?.[l.id]){grade=c.notes[l.id][0];why+=' '+c.notes[l.id][1]}

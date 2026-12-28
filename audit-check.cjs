@@ -134,7 +134,7 @@ check(!drawDeployment(nk,{...testPlan,rows:[{label:bad,cards:[maliciousUnit],lan
 check(Object.values(SPELL_LORES).every(p=>safeHref(p.url)!=='#'),'spell URL allowlist');
 check(Object.values(MIXED_SPELLS).every(p=>safeHref(p.url)!=='#'),'mixed spells URL allowlist');
 check(Object.values(EXTRA_CHARACTERS).flat().every(c=>safeHref(c.source)!=='#'),'character URL allowlist');
-const jadeIndex=charactersFor(lord()).findIndex(c=>c.name==='Sorcier de jade');
+const jadeIndex=charactersFor(lord()).findIndex(c=>c.name==='Sorcier de Jade');
 const prev=state.spellLore;change({dataset:{control:'skillChar'},value:String(jadeIndex)});
 change({dataset:{control:'spellLore'},value:'fire'});check(state.spellLore==='','foreign lore rejected');
 change({dataset:{control:'spellLore'},value:'life'});check(state.spellLore==='life','valid lore selected');

@@ -53,10 +53,10 @@ const SPELLBOOK={
 "Invocation of Nehek":["-","-","S","soin",7,"Soigne et relève les morts. Le sort qui fait tenir une armée de morts-vivants."],
 "Raise Dead":["-","-","A","invocation",5,"Des zombies n’importe où pour 5 Vents. Bloque une charge ou occupe des tireurs."],
 "Wind of Death":["S","C","-","zone",15,"Vent perforant qui traverse plusieurs unités d’un coup. Lance-le dans la longueur de la ligne ennemie."],
-"Vanhel's Danse Macabre":["-","-","A","renfort",4,"Vitesse et attaque +24 pour 4 Vents. Sur la cavalerie ou les Gardes des cryptes."],
+"Vanhel's Danse Macabre":["-","-","A","renfort",4,"Vitesse et attaque +24 pour 4 Vents. Sur la cavalerie ou les Gardes des Cryptes."],
 "Gaze of Nagash":["B","A","-","projectile",8,"Cinq rayons perforants, avec un gros bonus contre les grandes cibles."],
 "Curse of Years":["-","-","A","affaiblir",10,"Ralentit, affaiblit et empêche de lancer des sorts. Contre un seigneur sorcier et sa garde."],
-"Awaken from the Grave":["-","-","A","invocation",12,"Appelle des Gardes des cryptes. De vrais combattants, pas un simple écran."],
+"Awaken from the Grave":["-","-","A","invocation",12,"Appelle des Gardes des Cryptes. De vrais combattants, pas un simple écran."],
 "Command of the Unliving":["-","-","B","invocation",9,"Appelle des Goules, bonnes sur un flanc."],
 "Doombolt":["A","A","-","projectile",9,"Un trait à 900 de dégâts perforants, avec une explosion. Contre un monstre lent ou un paquet blindé."],
 "Chillwind":["A","C","-","zone",5,"Vent perforant à 5 Vents. À lancer souvent, dans la longueur."],
@@ -75,10 +75,10 @@ const SPELLBOOK={
 "Scorch":["A","C","-","zone",7,"Long jet de feu, excellent contre l’infanterie peu blindée."],
 "Flensing Ruin":["C","S","-","cible",15,"Dégâts directs et armure −30 sur chaque personnage ou monstre proche."],
 "Crack's Call":["A","C","-","zone",15,"Faille perforante et très rapide. Traverse plusieurs unités alignées."],
-"Death Frenzy":["-","-","A","renfort",6,"Attaque +24 et dégâts +30 %. Sur des Moines de la peste ou des Rats-ogres."],
-"The Dreaded Thirteenth Spell":["S","C","A","zone",20,"Énorme explosion qui fait surgir des Vermines de choc. Très cher."],
-"Vermintide":["-","-","A","invocation",7,"Des Guerriers des clans n’importe où. Protège tes armes ou bloque l’artillerie ennemie."],
-"Pestilent Birth":["-","-","B","invocation",14,"Appelle des Moines de la peste sur un flanc."],
+"Death Frenzy":["-","-","A","renfort",6,"Attaque +24 et dégâts +30 %. Sur des Moines de la Peste ou des Rats-Ogres."],
+"The Dreaded Thirteenth Spell":["S","C","A","zone",20,"Énorme explosion qui fait surgir des Vermines de Choc. Très cher."],
+"Vermintide":["-","-","A","invocation",7,"Des Guerriers des Clans n’importe où. Protège tes armes ou bloque l’artillerie ennemie."],
+"Pestilent Birth":["-","-","B","invocation",14,"Appelle des Moines de la Peste sur un flanc."],
 "Plague":["S","C","-","zone",12,"Nuage perforant qui grandit pendant 20 secondes. Fait pour les mêlées qui durent."],
 "Wither":["-","-","A","affaiblir",6,"Armure −30 sur tous les ennemis proches, pendant 50 secondes."],
 "Bless with Filth":["-","-","B","renfort",4,"Améliore les attaques de tes unités proches pour 4 Vents."],
@@ -118,7 +118,7 @@ const SPELLBOOK={
 "Biting Wind":["A","C","-","zone",12,"Vent qui s’élargit en avançant. Dans la longueur d’une ligne."],
 "Blizzard":["A","C","-","zone",18,"Très grande zone fixe et perforante. Chère : attends un vrai paquet."],
 "Hawks of Miska":["A","C","-","zone",13,"Grand vortex qui épargne tes troupes. Tu peux le lancer sur ta propre ligne."],
-"Swiftwing":["-","-","A","renfort",6,"Vitesse et bonus de charge pour toutes tes unités proches. Avant la charge des Lanciers ailés."],
+"Swiftwing":["-","-","A","renfort",6,"Vitesse et bonus de charge pour toutes tes unités proches. Avant la charge des Lanciers Ailés."],
 "Djaf's Incantation of Cursed Blades":["-","-","A","renfort",3,"Dégâts de mêlée +25 % pour 3 Vents."],
 "Ptra's Incantation of Righteous Smiting":["-","-","S","renfort",6,"Dégâts de tir +40 % et rechargement plus rapide. Sur tes Ushabti ou tes archers."],
 "Sakhmet's Incantation of the Skullstorm":["S","C","-","zone",10,"Tornade qui dure 27 secondes. Redoutable contre l’infanterie peu blindée."],
@@ -130,7 +130,7 @@ const SPELLBOOK={
 "The Maw":["S","C","-","zone",18,"Une gueule géante s’ouvre sous un paquet ennemi. Immédiat et très large."],
 "Bullgorger":["-","-","A","renfort",4,"Attaque +24 et dégâts perforants +25 % pour 4 Vents."],
 "Braingobbler":["-","-","B","affaiblir",4,"Commandement −16 pour 4 Vents. Pour finir une unité qui hésite."],
-"Toothcracker":["-","-","A","renfort",6,"Armure +30 et résistance aux tirs pour toutes tes unités proches. Pendant l’approche."],
+"Toothcracker":["-","-","A","renfort",6,"Armure +30 et résistance aux projectiles pour toutes tes unités proches. Pendant l’approche."],
 "Tidecall":["B","C","-","zone",5,"Souffle bon marché contre l’infanterie légère."],
 "Denizens of the Deep":["-","-","A","invocation",12,"Appelle des Prométhéens. De quoi tenir l’ennemi loin de tes tireurs."],
 "Vangheist's Revenge":["S","C","-","zone",20,"Le navire fantôme écrase tout sur sa ligne. Très cher, mais personne ne reste debout."],
@@ -151,7 +151,7 @@ const SPELLBOOK={
 "Vindictive Glare":["B","A","-","projectile",5,"Cinq rayons avec un bonus contre les grandes cibles."],
 "Night Shroud":["-","-","C","renfort",6,"Cache tes unités proches. Pour une embuscade."],
 "Storm of Shadows":["-","-","A","controle",4,"Ralentit une unité de 45 % pour 4 Vents. Brise une charge ou offre une cible à tes tireurs."],
-"Blossom Wind":["S","C","-","zone",9,"Vent perforant pour 9 Vents. Proche du Vent de mort, pour bien moins cher."],
+"Blossom Wind":["S","C","-","zone",9,"Vent perforant pour 9 Vents. Proche du Vent de Mort, pour bien moins cher."],
 "Talons of Night":["A","C","-","zone",17,"Grande zone fixe et perforante. Chère, à réserver aux masses bloquées."],
 "Ancestral Warriors":["-","-","A","invocation",16,"Appelle des guerriers pour bloquer une charge ou occuper l’artillerie."],
 "Missile Mirror":["-","-","B","affaiblir",8,"L’unité de tir ennemie se blesse avec ses propres projectiles."],
@@ -171,7 +171,7 @@ const SPELLBOOK={
 "Breath of Darkness":["-","-","S","soin",7,"Soigne puis relève les morts d’une unité, pour 7 Vents."],
 "The Abyssal Swarm":["A","C","-","zone",12,"Grand vortex de 30 secondes qui épargne tes troupes."],
 "The Dark Riders":["S","C","-","zone",16,"Cavaliers fantômes perforants, assez lents pour bien frapper chaque rang."],
-"The Harbinger":["-","-","S","invocation",23,"Appelle un Dragon zombie. Très cher : au moment qui décide de la bataille."],
+"The Harbinger":["-","-","S","invocation",23,"Appelle un Dragon Zombie. Très cher : au moment qui décide de la bataille."],
 "The Soulstealer":["S","C","-","zone",10,"Ronge toutes les unités autour de la cible, armure ignorée."],
 "The Hand of Dust":["-","-","B","renfort",3,"Dégâts perforants +50 % du lanceur. Pour Nagash au corps à corps."],
 "Deliverance of Itza I":["A","C","-","zone",7,"Explosion autour de Kroak, prête toutes les 15 secondes. Elle épargne tes troupes."],
@@ -180,7 +180,7 @@ const SPELLBOOK={
 "Black Whirlwind":["A","C","-","zone",13,"Grande zone fixe et perforante sur un groupe bloqué."],
 "Skitterleap":["-","-","A","controle",12,"Téléporte le lanceur et les unités proches. Pour surgir sur l’artillerie ou t’échapper."],
 "Brittle Bone":["-","-","A","affaiblir",10,"Défense −40 et vitesse −25 %. À lancer avant ta propre charge."],
-"Armour of Darkness":["-","-","B","renfort",6,"Armure +60 et résistance aux tirs. Pendant l’approche."],
+"Armour of Darkness":["-","-","B","renfort",6,"Armure +60 et résistance aux projectiles. Pendant l’approche."],
 "Veil of Shadows":["-","-","C","controle",6,"Repousse les ennemis sans les blesser. Pour ouvrir un passage."],
 "Warp Stars":["B","B","-","projectile",4,"Projectile perforant à 4 Vents."],
 "Mantle of Ghorok":["-","-","S","renfort",9,"Dégâts +50 % et attaque +40, mais armure −30. Sur des Minotaures."],
@@ -252,7 +252,7 @@ const SPELL_KINDS={zone:'Zone',cible:'Dégâts ciblés',projectile:'Projectile',
 {
  // Lore pages and individual trees now list everything the game gives, best spells first.
  const lore=(label,slug)=>({label,url:'https://twdatabase.com/spells/'+slug,spells:[]});
- Object.assign(SPELL_LORES,{wild:lore('Sauvage','lore-of-the-wild'),vcoast:lore('Vampires (côte)','lore-of-vampires'),greyPlague:lore('Peste (Seigneur gris)','skaven-spells-of-plague'),greyRuin:lore('Ruine (Seigneur gris)','skaven-spells-of-ruin'),mists:lore('Brumes','lore-of-mists')});
+ Object.assign(SPELL_LORES,{wild:lore('Sauvagerie','lore-of-the-wild'),vcoast:lore('Vampires (côte)','lore-of-vampires'),greyPlague:lore('Peste (Prophète Gris)','skaven-spells-of-plague'),greyRuin:lore('Ruine (Prophète Gris)','skaven-spells-of-ruin'),mists:lore('Brumes','lore-of-mists')});
  const tags=s=>[...(s[0]!=='-'?['infantry']:[]),...(s[1]!=='-'?['large']:[]),...({soin:['heal'],renfort:['support'],affaiblir:['armor'],controle:['fast'],invocation:['hold']}[s[3]]||[])].join(' ')||'support';
  const row=n=>[n,SPELLBOOK[n][5],tags(SPELLBOOK[n])];
  for(const [k,list] of Object.entries(LORE_SPELLS))SPELL_LORES[k].spells=list.map(row);
@@ -260,6 +260,6 @@ const SPELL_KINDS={zone:'Zone',cible:'Dégâts ciblés',projectile:'Projectile',
  for(const [k,list] of Object.entries(LORD_SPELLS))MIXED_SPELLS[k].spells=list.map(row);
  LORD_LORES.eltharion=['high'];
  CHAR_LORES['Chaman Bray']=['beasts','wild','shadows','death'];
- CHAR_LORES['Seigneur gris']=['greyRuin','greyPlague'];
- CHAR_LORES['Capitaine vampire']=CHAR_LORES['Amiral vampire']=['deep','vcoast','death','undeath'];
+ CHAR_LORES['Prophète Gris']=['greyRuin','greyPlague'];
+ CHAR_LORES['Capitaine de flotte vampire']=CHAR_LORES['Amiral de la flotte vampire']=['deep','vcoast','death','undeath'];
 }

@@ -50,806 +50,806 @@ const UNIT_WHY=["Découpe l’infanterie peu blindée. Engage-la après ta ligne
 "Soutien de mêlée et fixation."];
 // id|name|english|role|tier|grade|qualities|tip|packs|lords allowed|buildings
 const UNIT_ROWS={
-dwarfs:`bolt-throwers|Balistes naines|Bolt Throwers|R|2|B|armor large range|#25|king||Siege Workshop · 1
+dwarfs:`bolt-throwers|Balistes|Bolt Throwers|R|2|B|armor large range|#25|king||Siege Workshop · 1
 bugmans-rangers|Rangers de Bugman|Bugman's Rangers|A|3|S|infantry range shield|#33|king||Ranger Barracks · 1
-doomseekers|Quêteurs de mort|Doomseekers|S|4|A|infantry armor|#1|todMal||Monument of Grimnir · 2
-dwarf-warriors-great-weapons|Guerriers nains (armes lourdes)|Dwarf Warriors (Great Weapons)|S|2|B|armor infantry|#11|||Sparring Chamber · 1
-flame-cannons|Canons à flammes|Flame Cannons|R|4|A|infantry range|#14|||Foundry · 3
-goblin-hewers|Découpeurs de gobelins|Goblin Hewers|R|3|A|armor large|#25|todMal||Gunsmith's Forge · 2
+doomseekers|Cherchemorts|Doomseekers|S|4|A|infantry armor|#1|todMal||Monument of Grimnir · 2
+dwarf-warriors-great-weapons|Guerriers nains (Armes lourdes)|Dwarf Warriors (Great Weapons)|S|2|B|armor infantry|#11|||Sparring Chamber · 1
+flame-cannons|Canons à Flammes|Flame Cannons|R|4|A|infantry range|#14|||Foundry · 3
+goblin-hewers|Faucheuses de Gobelins|Goblin Hewers|R|3|A|armor large|#25|todMal||Gunsmith's Forge · 2
 gyrobombers|Gyrobombardiers|Gyrobombers|M|4|A|armor fast artillery|Bombardent les paquets d’infanterie. Survole la mêlée, pas les tireurs.|||Engineers' Guild Hall · 3
-gyrocopters-brimstone-guns|Gyrocoptères (canons à soufre)|Gyrocopters (Brimstone Guns)|M|2|A|fast artillery|#12|||Engineer's Workshop · 2
-longbeards-great-weapons|Longues-barbes (armes lourdes)|Longbeards (Great Weapons)|S|3|A|armor infantry|#11|||Mustering Hall · 3
-miners-blasting-charges|Mineurs (charges explosives)|Miners (Blasting Charges)|F|1|B|hold armor|#18|||Sparring Chamber · 1
-quarrellers-great-weapons|Arbalétriers (armes lourdes)|Quarrellers (Great Weapons)|A|2|A|infantry range|#6|||Clan Barracks · 2
+gyrocopters-brimstone-guns|Gyrocoptères (Canons à soufre)|Gyrocopters (Brimstone Guns)|M|2|A|fast artillery|#12|||Engineer's Workshop · 2
+longbeards-great-weapons|Longues Barbes (Armes lourdes)|Longbeards (Great Weapons)|S|3|A|armor infantry|#11|||Mustering Hall · 3
+miners-blasting-charges|Mineurs (Charges explosives)|Miners (Blasting Charges)|F|1|B|hold armor|#18|||Sparring Chamber · 1
+quarrellers-great-weapons|Arbalétriers (Armes lourdes)|Quarrellers (Great Weapons)|A|2|A|infantry range|#6|||Clan Barracks · 2
 rangers|Rangers|Rangers|A|2|A|infantry range shield|#33|king||Ranger Barracks · 1 / Ranger Outpost · 1
-rangers-great-weapons|Rangers (haches de jet)|Rangers (Great Weapons)|G|2|B|armor|#21|king||Ranger Barracks · 1 / Ranger Outpost · 1
-slayer-pirates|Tueurs pirates|Slayer Pirates|G|3|B|hold|#27|todMal||Slayer Shrine · 1
-thunderbarge|Cuirassé volant|Thunderbarge|X|5|S|armor infantry large|Une forteresse volante. Très chère, elle domine le champ de bataille.|todMal||Guild Masters' Council · 4
-thunderers-grudge-rakers|Arquebusiers (Racle-rancunes)|Thunderers (Grudge-Rakers)|G|2|A|armor shield|#21|todMal||Arms Foundry · 2`,
-empire:`amethyst-helstorm-rocket-battery|Tonnerre de feu améthyste|Amethyst Helstorm Rocket Battery|R|3|S|armor infantry range|#14|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
-amethyst-ironsides|Côtes-de-fer améthyste|Amethyst Ironsides|G|3|S|armor large|#24|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
-amethyst-land-ship|Vaisseau terrestre améthyste|Amethyst Land Ship|M|5|S|armor large range|#3|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
-amethyst-outriders|Escorteurs améthyste|Amethyst Outriders|M|3|A|infantry fast artillery|#3|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
+rangers-great-weapons|Rangers (Armes lourdes)|Rangers (Great Weapons)|G|2|B|armor|#21|king||Ranger Barracks · 1 / Ranger Outpost · 1
+slayer-pirates|Pirates Tueurs|Slayer Pirates|G|3|B|hold|#27|todMal||Slayer Shrine · 1
+thunderbarge|Barge-tonnerre|Thunderbarge|X|5|S|armor infantry large|Une forteresse volante. Très chère, elle domine le champ de bataille.|todMal||Guild Masters' Council · 4
+thunderers-grudge-rakers|Arquebusiers (Récolte-la-rancune)|Thunderers (Grudge-Rakers)|G|2|A|armor shield|#21|todMal||Arms Foundry · 2`,
+empire:`amethyst-helstorm-rocket-battery|Batterie Tonnerre de Feu d’Améthyste|Amethyst Helstorm Rocket Battery|R|3|S|armor infantry range|#14|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
+amethyst-ironsides|Cuirassiers d’Améthyste|Amethyst Ironsides|G|3|S|armor large|#24|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
+amethyst-land-ship|Navire Terrestre d’Améthyste|Amethyst Land Ship|M|5|S|armor large range|#3|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
+amethyst-outriders|Escorteurs d’Améthyste|Amethyst Outriders|M|3|A|infantry fast artillery|#3|todEls|elspeth|École d’artillerie de Nuln, mécanisme d’Elspeth : vois l’onglet Faction
 archers|Archers|Archers|A|1|B|infantry cheap|Dégâts efficaces et placement facile dès le début.|hunter||Bâtiment central de la ville
-celestial-hurricanum|Hurricanum céleste|Celestial Hurricanum|M|5|A|infantry|Attaque +8 pour tes unités proches, et des météores sur l’ennemi. Au centre de la ligne.|letBor||Wizard's Tower · 3
-demigryph-knights|Demi-griffons|Demigryph Knights|M|4|S|armor fast artillery infantry|#20|||Menagerie · 3
-free-company-militia|Milice des compagnies franches|Free Company Militia|G|1|C|infantry|#27|grim||Shooting Range · 1
+celestial-hurricanum|Hurricanum Céleste|Celestial Hurricanum|M|5|A|infantry|Attaque +8 pour tes unités proches, et des météores sur l’ennemi. Au centre de la ligne.|letBor||Wizard's Tower · 3
+demigryph-knights|Chevaliers Demigriffons|Demigryph Knights|M|4|S|armor fast artillery infantry|#20|||Menagerie · 3
+free-company-militia|Milice des Franches-Compagnies|Free Company Militia|G|1|C|infantry|#27|grim||Shooting Range · 1
 hochland-long-rifles|Longs fusils du Hochland|Hochland Long Rifles|G|3|A|armor large range|Snipers. Donne-leur un seigneur ou un monstre, pas une infanterie.|todEls||Gunnery School · 3
 hunting-hounds|Chiens de chasse|Hunting Hounds|M|2|C|fast artillery cheap|#5|letBor||Shrine of Ulric · 1
 knights-panther|Chevaliers Panthères|Knights Panther|M|3|A|large fast artillery|#16|letBor||Livery · 2
-knights-of-the-black-rose|Chevaliers de la Rose noire|Knights of the Black Rose|M|3|A|infantry fast artillery|#9|todEls||Livery · 2
-knights-of-the-blazing-sun|Chevaliers du Soleil flamboyant|Knights of the Blazing Sun|M|3|A|fast artillery infantry|#17|grim||Livery · 2
-knights-of-the-white-wolf|Chevaliers du Loup blanc|Knights of the White Wolf|M|3|A|armor fast artillery|#9|letBor||Chapel of Ulric · 2
-land-ship|Vaisseau terrestre|Land Ship|M|4|S|armor large range|#3|todEls||Engineer's Workshop · 3
-luminark-of-hysh|Luminarque de Hysh|Luminark of Hysh|R|5|A|armor infantry range|Un rayon perforant contre les monstres, et une protection pour tes voisins.|||Wizard's Tower · 3
-nuln-ironsides|Côtes-de-fer de Nuln|Nuln Ironsides|G|3|S|armor large|#24|todEls||Gunnery School · 3
+knights-of-the-black-rose|Chevaliers de la Rose Noire|Knights of the Black Rose|M|3|A|infantry fast artillery|#9|todEls||Livery · 2
+knights-of-the-blazing-sun|Chevaliers du Soleil Flamboyant|Knights of the Blazing Sun|M|3|A|fast artillery infantry|#17|grim||Livery · 2
+knights-of-the-white-wolf|Chevaliers du Loup Blanc|Knights of the White Wolf|M|3|A|armor fast artillery|#9|letBor||Chapel of Ulric · 2
+land-ship|Navire Terrestre|Land Ship|M|4|S|armor large range|#3|todEls||Engineer's Workshop · 3
+luminark-of-hysh|Héliobolis de Hysh|Luminark of Hysh|R|5|A|armor infantry range|Un rayon perforant contre les monstres, et une protection pour tes voisins.|||Wizard's Tower · 3
+nuln-ironsides|Cuirassiers de Nuln|Nuln Ironsides|G|3|S|armor large|#24|todEls||Gunnery School · 3
 outriders|Escorteurs|Outriders|M|2|B|armor fast artillery|#3|||Firearms Academy · 2
-outriders-grenade-launchers|Escorteurs (lance-grenades)|Outriders (Grenade Launchers)|M|3|S|infantry fast artillery|#3|||Gunnery School · 3
-spearmen|Lanciers (sans bouclier)|Spearmen|F|1|B|hold large cheap|Ligne économique anti-large, idéale devant les archers.|||Bâtiment central de la ville
-steam-tank-volley-gun|Tank à vapeur (canon à répétition)|Steam Tank (Volley Gun)|F|5|S|hold infantry armor shield|#7|todEls||Engineer's Guildhall · 4
-teutogen-guard|Garde teutogène|Teutogen Guard|S|4|A|armor infantry|#11|letBor||Grand Altar of Ulric · 3
+outriders-grenade-launchers|Escorteurs (Lance-grenades)|Outriders (Grenade Launchers)|M|3|S|infantry fast artillery|#3|||Gunnery School · 3
+spearmen|Lanciers|Spearmen|F|1|B|hold large cheap|Ligne économique anti-large, idéale devant les archers.|||Bâtiment central de la ville
+steam-tank-volley-gun|Tank à vapeur (Canon à Répétition)|Steam Tank (Volley Gun)|F|5|S|hold infantry armor shield|#7|todEls||Engineer's Guildhall · 4
+teutogen-guard|Garde des Teutogens|Teutogen Guard|S|4|A|armor infantry|#11|letBor||Grand Altar of Ulric · 3
 war-wagons|Chariots de guerre|War Wagons|M|2|A|armor|#3|hunter||Gunsmith · 1
-war-wagons-mortars|Chariots de guerre (mortiers)|War Wagons (Mortars)|R|3|A|infantry range|#14|hunter||Foundry · 2
+war-wagons-mortars|Chariots de guerre (Mortiers)|War Wagons (Mortars)|R|3|A|infantry range|#14|hunter||Foundry · 2
 warriors-of-ulric|Guerriers d’Ulric|Warriors of Ulric|S|2|B|infantry|#0|letBor||Shrine of Ulric · 1
-wolf-kin|Frères-loups|Wolf-kin|S|3|A|armor infantry|#1|letBor||Chapel of Ulric · 2`,
+wolf-kin|Frère-loup|Wolf-kin|S|3|A|armor infantry|#1|letBor||Chapel of Ulric · 2`,
 elves:`arcane-phoenix|Phénix arcanique|Arcane Phoenix|X|4|S|armor infantry fast artillery|#15|warden||Sanctuary of Asuryan · 3
-archers-light-armour|Archers (armure légère)|Archers (Light Armour)|A|1|A|infantry range|#6|||Asur Martial Field · 1 / Militia Camp · 1
-athel-tamarha-faithbearers|Porteurs de foi d’Athel Tamarha|Athel Tamarha Faithbearers|F|3|A|hold shield|#7|warden||Mistwalkers' Sanctum · 1
+archers-light-armour|Archers (Armure Légère)|Archers (Light Armour)|A|1|A|infantry range|#6|||Asur Martial Field · 1 / Militia Camp · 1
+athel-tamarha-faithbearers|Hérauts de la Foi d’Athel Tamarha|Athel Tamarha Faithbearers|F|3|A|hold shield|#7|warden||Mistwalkers' Sanctum · 1
 dryads|Dryades|Dryads|F|2|A|hold|#28|queen||Entrée des Racines du monde, site particulier
-ellyrian-reaver-archers|Patrouilleurs ellyriens (arcs)|Ellyrian Reaver Archers|M|2|B|infantry fast artillery|#3|||Ellyrian Steading · 1 / Grazing Meadows · 1
-flamespyre-phoenix|Phénix Flamboyant|Flamespyre Phoenix|X|3|A|armor infantry fast artillery|Laisse du feu sous lui. Survole les paquets, ne le pose pas.|||Shrine of Asuryan · 1
-frostheart-phoenix|Phénix Cœur de givre|Frostheart Phoenix|X|4|S|armor infantry fast artillery|Affaiblit tout ce qui l’entoure. L’un des meilleurs monstres elfes contre un seigneur.|||Temple of Asuryan · 2
-gate-guard|Gardes de la Porte|Gate Guard|A|2|A|infantry range|#6|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+ellyrian-reaver-archers|Patrouilleurs archers ellyriens|Ellyrian Reaver Archers|M|2|B|infantry fast artillery|#3|||Ellyrian Steading · 1 / Grazing Meadows · 1
+flamespyre-phoenix|Phénix spire-de-feu|Flamespyre Phoenix|X|3|A|armor infantry fast artillery|Laisse du feu sous lui. Survole les paquets, ne le pose pas.|||Shrine of Asuryan · 1
+frostheart-phoenix|Phénix cœur-de-givre|Frostheart Phoenix|X|4|S|armor infantry fast artillery|Affaiblit tout ce qui l’entoure. L’un des meilleurs monstres elfes contre un seigneur.|||Temple of Asuryan · 2
+gate-guard|Garde des portes|Gate Guard|A|2|A|infantry range|#6|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 great-eagle|Grand Aigle|Great Eagle|X|2|C|infantry fast artillery|#15|||Grove · 1 / Eagle Perch · 1
-ithilmar-chariots|Chars d’ithilmar|Ithilmar Chariots|M|2|B|infantry fast artillery|#10|||Elven Workshop · 0
+ithilmar-chariots|Chars en ithilmar|Ithilmar Chariots|M|2|B|infantry fast artillery|#10|||Elven Workshop · 0
 knights-of-tor-gaval|Chevaliers de Tor Gaval|Knights of Tor Gaval|M|4|A|armor fast artillery infantry|#12|warden||Mistwalkers' Citadel · 3
-lion-chariots-of-chrace|Chars à lions de Chrace|Lion Chariots of Chrace|M|4|A|infantry armor fast artillery|#10|warden||Ithilmar Smith · 2
-lothern-sea-guard-shields|Gardes maritimes de Lothern (boucliers)|Lothern Sea Guard (Shields)|A|2|S|infantry range shield|#33|||Barracks of the Ten Realms · 3 / War Hall · 3
-lothern-skycutters|Chars célestes de Lothern|Lothern Skycutters|M|3|B|infantry fast artillery|#3|totAis||Elven Forge · 1 / Skycutter Landing · 2
-lothern-skycutters-bolt-throwers|Chars célestes de Lothern (balistes)|Lothern Skycutters (Bolt Throwers)|M|3|A|armor large range fast artillery|#3|totAis||Ithilmar Smith · 2 / Skycutter Perch · 3
-merwyrm|Merwyrm|Merwyrm|X|5|S|large armor fast|#4|totAis||Tower of Mages · 3 / Hold of the Deeps · 3
+lion-chariots-of-chrace|Chars à Lions de Chrace|Lion Chariots of Chrace|M|4|A|infantry armor fast artillery|#10|warden||Ithilmar Smith · 2
+lothern-sea-guard-shields|Gardes maritimes de Lothern (Boucliers)|Lothern Sea Guard (Shields)|A|2|S|infantry range shield|#33|||Barracks of the Ten Realms · 3 / War Hall · 3
+lothern-skycutters|Cotres volants de Lothern|Lothern Skycutters|M|3|B|infantry fast artillery|#3|totAis||Elven Forge · 1 / Skycutter Landing · 2
+lothern-skycutters-bolt-throwers|Cotres volants de Lothern (Balistes)|Lothern Skycutters (Bolt Throwers)|M|3|A|armor large range fast artillery|#3|totAis||Ithilmar Smith · 2 / Skycutter Perch · 3
+merwyrm|Wyrm des Mers|Merwyrm|X|5|S|large armor fast|#4|totAis||Tower of Mages · 3 / Hold of the Deeps · 3
 moon-dragon|Dragon lunaire|Moon Dragon|X|4|A|armor infantry fast artillery large|#15|||Dragon's Lair · 1 / Dragon Mast · 1
 oceanids|Océanides|Oceanids|S|3|A|infantry|#0|totAis||Grand Repository · 2 / Blessed Hull · 1
 rangers|Rangers|Rangers|S|2|B|infantry|#0|warden||Asur Martial Field · 1 / Militia Camp · 1
-sea-elemental|Élémentaire marin|Sea Elemental|X|4|A|infantry armor|#2|totAis||Grand Repository · 2 / Shrine of Mathlann · 2
+sea-elemental|Élémentaire des Mers|Sea Elemental|X|4|A|infantry armor|#2|totAis||Grand Repository · 2 / Shrine of Mathlann · 2
 sentinels-of-astaril|Sentinelles d’Astaril|Sentinels of Astaril|A|3|S|armor large range shield|#31|warden||Mistwalkers' Keep · 2
-shadow-walkers|Marche-ombres|Shadow-walkers|A|3|S|infantry range|#6|||Aesanar Camp · 1
-ships-company|Compagnie navale|Ship's Company|F|1|B|hold shield cheap|#8|totAis||Asur Martial Field · 1 / Militia Camp · 1
-silver-helms|Heaumes d’argent|Silver Helms|M|3|B|fast artillery infantry|#17|||Farrier · 2 / Ithilmar Stables · 2
-silver-helms-shields|Heaumes d’argent (boucliers)|Silver Helms (Shields)|M|3|A|fast artillery infantry|#17|||Farrier · 2 / Ithilmar Stables · 2
-silverin-guard|Gardes Silverin|Silverin Guard|F|2|S|hold large shield|#13|warden||Barracks of the Ten Realms · 3 / War Hall · 3
-spire-guard-of-tor-yvresse|Gardes de la Flèche de Tor Yvresse|Spire Guard of Tor Yvresse|A|3|A|infantry range|#6|warden||Mistwalkers' Sanctum · 1
+shadow-walkers|Rôdeurs Fantômes|Shadow-walkers|A|3|S|infantry range|#6|||Aesanar Camp · 1
+ships-company|Marins|Ship's Company|F|1|B|hold shield cheap|#8|totAis||Asur Martial Field · 1 / Militia Camp · 1
+silver-helms|Heaumes d’Argent|Silver Helms|M|3|B|fast artillery infantry|#17|||Farrier · 2 / Ithilmar Stables · 2
+silver-helms-shields|Heaumes d’Argent (Boucliers)|Silver Helms (Shields)|M|3|A|fast artillery infantry|#17|||Farrier · 2 / Ithilmar Stables · 2
+silverin-guard|Garde Argentée|Silverin Guard|F|2|S|hold large shield|#13|warden||Barracks of the Ten Realms · 3 / War Hall · 3
+spire-guard-of-tor-yvresse|Garde du pinacle de Tor Yvresse|Spire Guard of Tor Yvresse|A|3|A|infantry range|#6|warden||Mistwalkers' Sanctum · 1
 sun-dragon|Dragon solaire|Sun Dragon|X|4|A|armor infantry fast artillery|#15|||Dragon's Lair · 1 / Dragon Mast · 1
-the-skyhawks|Les Faucons célestes|The Skyhawks|G|4|B|infantry|Tire droit devant : laisse un couloir libre dans ta ligne. Vise l’infanterie peu blindée ou un groupe déjà bloqué.|warden||Mistwalkers' Keep · 2
+the-skyhawks|Les Faucons Célestes|The Skyhawks|G|4|B|infantry|Tire droit devant : laisse un couloir libre dans ta ligne. Vise l’infanterie peu blindée ou un groupe déjà bloqué.|warden||Mistwalkers' Keep · 2
 tiranoc-chariots|Chars de Tiranoc|Tiranoc Chariots|M|3|B|infantry range fast artillery|#3|||Elven Forge · 1
-tree-kin|Lémures|Tree Kin|F|2|A|hold|#29|queen||Entrée des Racines du monde, site particulier
-treeman|Homme-arbre|Treeman|X|4|S|armor infantry large|#4|queen||Entrée des Racines du monde, site particulier
+tree-kin|Lémure|Tree Kin|F|2|A|hold|#29|queen||Entrée des Racines du monde, site particulier
+treeman|Homme-Arbre|Treeman|X|4|S|armor infantry large|#4|queen||Entrée des Racines du monde, site particulier
 war-lions-of-chrace|Lions de guerre de Chrace|War Lions of Chrace|M|2|B|infantry armor fast artillery|#9|warden||Grove · 1 / Primal Sanctuary · 2
 white-lions-of-chrace|Lions blancs de Chrace|White Lions of Chrace|S|2|A|armor infantry|#11|||Greater Grove · 2 / Primal Sanctuary · 2`,
-cathay:`celestial-lion|Lion céleste|Celestial Lion|X|3|A|armor infantry fast artillery|#15|socYuan||Star-Forged Eyrie · 1 / Celestial Tower · 1
-great-longma-riders|Chevaucheurs de grands longmas|Great Longma Riders|M|4|S|fast artillery infantry|Cavalerie volante et blindée. La meilleure mobilité de Cathay.|||Heavenwing Roost · 2
-great-moon-bird|Grand Oiseau lunaire|Great Moon Bird|X|4|A|infantry fast artillery|#15|socYuan||Heavenwing Roost · 2 / Celestial Observatory · 2
-iron-claw-tiger-warriors|Guerriers-tigres à griffes de fer|Iron Claw Tiger Warriors|S|4|A|large armor|#22|bhashiva||Iron Claw Barracks · 1
-jade-lion|Lion de jade|Jade Lion|X|3|B|armor infantry fast|#2|socYuan||Celestial Tower · 1
-jade-warrior-crossbows-shields|Arbalétriers de Jade (boucliers)|Jade Warrior Crossbows (Shields)|A|2|A|infantry range shield|#33|||Dragon Armoury · 2
-jet-lion|Lion de jais|Jet Lion|X|3|B|armor infantry fast|#2|socYuan||Celestial Tower · 1
+cathay:`celestial-lion|Lion Céleste|Celestial Lion|X|3|A|armor infantry fast artillery|#15|socYuan||Star-Forged Eyrie · 1 / Celestial Tower · 1
+great-longma-riders|Grands Chevaucheurs de Longma|Great Longma Riders|M|4|S|fast artillery infantry|Cavalerie volante et blindée. La meilleure mobilité de Cathay.|||Heavenwing Roost · 2
+great-moon-bird|Grand Oiseau de Lune|Great Moon Bird|X|4|A|infantry fast artillery|#15|socYuan||Heavenwing Roost · 2 / Celestial Observatory · 2
+iron-claw-tiger-warriors|Guerriers tigres de la Griffe de Fer|Iron Claw Tiger Warriors|S|4|A|large armor|#22|bhashiva||Iron Claw Barracks · 1
+jade-lion|Lion de Jade|Jade Lion|X|3|B|armor infantry fast|#2|socYuan||Celestial Tower · 1
+jade-warrior-crossbows-shields|Arbalètes des Guerriers de Jade (Boucliers)|Jade Warrior Crossbows (Shields)|A|2|A|infantry range shield|#33|||Dragon Armoury · 2
+jet-lion|Lion de Jais|Jet Lion|X|3|B|armor infantry fast|#2|socYuan||Celestial Tower · 1
 nan-gau-grenadiers|Grenadiers de Nan-Gau|Nan-Gau Grenadiers|G|2|B|hold|#42|||Nan-Gau Forge · 1
-onyx-crowmen|Hommes-corbeaux d’onyx|Onyx Crowmen|M|3|B|fast artillery|#12|socYuan||Sky Lantern Lookouts · 1
+onyx-crowmen|Hommes-corbeaux d’Onyx|Onyx Crowmen|M|3|B|fast artillery|#12|socYuan||Sky Lantern Lookouts · 1
 peasant-horsemen|Cavaliers paysans|Peasant Horsemen|M|1|C|fast artillery cheap|#5|||Jade Stables · 2 / Peasant Stables · 2
-sky-lantern|Lanterne céleste|Sky Lantern|R|3|B|armor large range|Tireur volant perforant. Hors de portée des lances, pas des archers.|||Alchemist Tower · 1
-sky-junk|Jonque céleste|Sky-junk|R|5|A|infantry range|Artillerie volante explosive. Garde-la derrière ta ligne.|||Mooring Tower · 3 / Smog-Bound Spire · 3
-tiger-warrior-stalkers|Guerriers-tigres traqueurs|Tiger Warrior Stalkers|G|3|A|hold|#32|bhashiva||Clawspeaker Shrine · 1 / Iron Claw Barracks · 1
-tiger-warriors|Guerriers-tigres|Tiger Warriors|S|2|A|infantry|#0|bhashiva||Clawspeaker Shrine · 1 / Iron Claw Barracks · 1
-wu-xing-war-compass|Boussole de guerre Wu Xing|Wu Xing War Compass|M|3|B|infantry|Appelle un éclair et une comète sans dépenser tes Vents de magie.|||Celestial Observatory · 2
-zhangu-war-drum|Tambour de guerre Zhangu|Zhangu War Drum|M|3|A|infantry|Commandement +8 autour de lui, puis attaque ou armure en plus au bon moment. Un seul, derrière la ligne.|socYuan||Powder Magazine · 2`,
-skaven:`cauldron-of-a-thousand-poxes|Chaudron aux mille véroles|Cauldron of a Thousand Poxes|X|4|A|infantry|Défense +5 autour de lui, et un nuage de peste sur l’ennemi. Un seul, au milieu de la ligne.|letTha||Plague Abbey · 3
-clanrat-spears-shields|Guerriers des clans (lances et boucliers)|Clanrat Spears (Shields)|F|1|C|hold large shield cheap|#13|||Clan Barracks · 2
-clanrats-shields|Guerriers des clans (boucliers)|Clanrats (Shields)|F|1|B|hold shield cheap|#8|||Clan Barracks · 2
-death-globe-bombardiers|Bombardiers à globes de mort|Death Globe Bombardiers|G|3|A|armor infantry|#21|||Arsenal · 2
-death-runners|Coureurs de la mort|Death Runners|S|3|A|infantry armor|#1|||Den of Secrets · 3
-doom-flayers|Écorcheurs funestes|Doom-Flayers|M|4|B|infantry armor|#10|prophet||Warp-Forge · 2
-eshin-triads|Triades Eshin|Eshin Triads|S|3|B|large armor|#22|shadow||Den of Secrets · 3
-gutter-runner-slingers|Coureurs d’égouts (frondes)|Gutter Runner Slingers|A|2|B|infantry|#6|||Assassin's Hideout · 2
-gutter-runner-slingers-poison|Coureurs d’égouts (frondes empoisonnées)|Gutter Runner Slingers (Poison)|A|2|A|infantry|#6|||Assassin's Hideout · 2
-gutter-runners-poison|Coureurs d’égouts (poison)|Gutter Runners (Poison)|G|3|A|infantry|#32|||Assassin's Hideout · 2
-hell-pit-abomination|Abomination du Puits infernal|Hell Pit Abomination|X|5|S|large armor|#4|||Laboratory · 4
-mutant-rat-ogre|Rat-ogre mutant|Mutant Rat Ogre|X|4|B|armor infantry fast|#2|twilight||Force-Feeding Chambers · 3
-night-runners-slings|Coureurs nocturnes (frondes)|Night Runners (Slings)|A|2|C|infantry|#6|||Hidden Lair · 1
-plague-monk-censer-bearers|Encenseurs à peste|Plague Monk Censer Bearers|S|4|A|armor infantry|#1|||Pestilent Nave · 2
-poisoned-wind-globadiers|Globadiers à vent empoisonné|Poisoned Wind Globadiers|G|3|A|armor|#21|||Weapon Burrow · 1
-poisoned-wind-mortars|Mortiers à vent empoisonné|Poisoned Wind Mortars|R|4|S|armor infantry range|#14|shadow||Arsenal · 2
-pusbags|Sacs à pus|Pusbags|F|1|C|hold cheap|#26|letTha||Clan Pit · 1
-skavenslave-slingers|Esclaves skavens (frondes)|Skavenslave Slingers|A|1|D|infantry cheap|#6|||Bâtiment central de la ville
-skavenslave-spears|Esclaves skavens (lances)|Skavenslave Spears|F|1|D|hold cheap|#26|||Bâtiment central de la ville
-stormfiends-doom-flayer-gauntlets|Stormfiends (gantelets écorcheurs)|Stormfiends (Doom-flayer Gauntlets)|S|4|A|infantry armor|#11|letTha||Brain-Breeding Facilities · 1
-stormfiends-grinderfists|Stormfiends (poings foreurs)|Stormfiends (Grinderfists)|S|4|B|armor infantry|#11|letTha||Brain-Breeding Facilities · 1
-stormfiends-ratling-cannons|Stormfiends (canons ratling)|Stormfiends (Ratling Cannons)|G|4|S|armor large|#24|letTha||Equipment Warpforge · 2
-stormfiends-shock-gauntlets|Stormfiends (gantelets électriques)|Stormfiends (Shock Gauntlets)|S|4|A|armor infantry|#11|letTha||Equipment Warpforge · 2
-stormfiends-warpfire-projectors|Stormfiends (lance-flammes)|Stormfiends (Warpfire Projectors)|G|4|A|infantry|#27|letTha||Equipment Warpforge · 2
-stormfiends-windlaunchers|Stormfiends (lance-globes)|Stormfiends (Windlaunchers)|G|4|A|armor infantry range|#21|letTha||Brain-Breeding Facilities · 1
-stormvermin-swords-shields|Vermines de choc (épées et boucliers)|Stormvermin (Swords & Shields)|F|2|A|hold shield|#7|||Clan Armoury · 3
-warp-doom-magma-cannon|Canon à magma funeste|Warp-Doom Magma-Cannon|R|5|S|armor infantry range|#14|letTha||Warp-Turbine Plant · 3
-warp-grinders|Foreuses à malepierre|Warp-Grinders|S|2|C|armor infantry|#1|shadow||Weapon Burrow · 1 / Weapons Dump · 1
-wolf-rats|Rats-loups|Wolf Rats|M|2|B|fast artillery|#5|twilight||Breeding Stock · 1
-wolf-rats-poison|Rats-loups (poison)|Wolf Rats (Poison)|M|2|B|fast artillery|#5|twilight||Breeding Stock · 1`,
-lizards:`ancient-salamander|Salamandre ancienne|Ancient Salamander|X|3|A|armor infantry fast|#2|prophet||Blood Shrines of Sotek · 2
-ancient-stegadon|Stégadon ancien|Ancient Stegadon|X|5|A|infantry armor|#2|||Pyramid of Itzl · 4
-ancient-stegadon-engine-of-the-gods|Stégadon ancien (Machine des dieux)|Ancient Stegadon (Engine of the Gods)|X|5|S|infantry armor|Protège tes unités proches et brûle les lignes ennemies. Au centre de l’armée.|prophet||Pyramid of Itzl · 4
+sky-lantern|Lanterne Céleste|Sky Lantern|R|3|B|armor large range|Tireur volant perforant. Hors de portée des lances, pas des archers.|||Alchemist Tower · 1
+sky-junk|Jonque volante|Sky-junk|R|5|A|infantry range|Artillerie volante explosive. Garde-la derrière ta ligne.|||Mooring Tower · 3 / Smog-Bound Spire · 3
+tiger-warrior-stalkers|Traqueurs guerriers tigres|Tiger Warrior Stalkers|G|3|A|hold|#32|bhashiva||Clawspeaker Shrine · 1 / Iron Claw Barracks · 1
+tiger-warriors|Guerriers tigres|Tiger Warriors|S|2|A|infantry|#0|bhashiva||Clawspeaker Shrine · 1 / Iron Claw Barracks · 1
+wu-xing-war-compass|Boussole de guerre de Wu Xing|Wu Xing War Compass|M|3|B|infantry|Appelle un éclair et une comète sans dépenser tes Vents de Magie.|||Celestial Observatory · 2
+zhangu-war-drum|Tambours de guerre de Zhangu|Zhangu War Drum|M|3|A|infantry|Commandement +8 autour de lui, puis attaque ou armure en plus au bon moment. Un seul, derrière la ligne.|socYuan||Powder Magazine · 2`,
+skaven:`cauldron-of-a-thousand-poxes|Chaudron des Mille Véroles|Cauldron of a Thousand Poxes|X|4|A|infantry|Défense +5 autour de lui, et un nuage de peste sur l’ennemi. Un seul, au milieu de la ligne.|letTha||Plague Abbey · 3
+clanrat-spears-shields|Guerriers des Clans lanciers (Boucliers)|Clanrat Spears (Shields)|F|1|C|hold large shield cheap|#13|||Clan Barracks · 2
+clanrats-shields|Guerriers des Clans (Boucliers)|Clanrats (Shields)|F|1|B|hold shield cheap|#8|||Clan Barracks · 2
+death-globe-bombardiers|Bombardiers à Sphères de Mort|Death Globe Bombardiers|G|3|A|armor infantry|#21|||Arsenal · 2
+death-runners|Coureurs Mortels|Death Runners|S|3|A|infantry armor|#1|||Den of Secrets · 3
+doom-flayers|Ratasphères|Doom-Flayers|M|4|B|infantry armor|#10|prophet||Warp-Forge · 2
+eshin-triads|Triades d’Eshin|Eshin Triads|S|3|B|large armor|#22|shadow||Den of Secrets · 3
+gutter-runner-slingers|Coureurs d’Égouts frondeurs|Gutter Runner Slingers|A|2|B|infantry|#6|||Assassin's Hideout · 2
+gutter-runner-slingers-poison|Coureurs d’Égouts frondeurs (Poison)|Gutter Runner Slingers (Poison)|A|2|A|infantry|#6|||Assassin's Hideout · 2
+gutter-runners-poison|Coureurs d’Égouts (Poison)|Gutter Runners (Poison)|G|3|A|infantry|#32|||Assassin's Hideout · 2
+hell-pit-abomination|Abomination de Malefosse|Hell Pit Abomination|X|5|S|large armor|#4|||Laboratory · 4
+mutant-rat-ogre|Rat-Ogre Mutant|Mutant Rat Ogre|X|4|B|armor infantry fast|#2|twilight||Force-Feeding Chambers · 3
+night-runners-slings|Coureurs Nocturnes (Frondes)|Night Runners (Slings)|A|2|C|infantry|#6|||Hidden Lair · 1
+plague-monk-censer-bearers|Moines Encenseurs de la Peste|Plague Monk Censer Bearers|S|4|A|armor infantry|#1|||Pestilent Nave · 2
+poisoned-wind-globadiers|Globadiers à Vent Empoisonné|Poisoned Wind Globadiers|G|3|A|armor|#21|||Weapon Burrow · 1
+poisoned-wind-mortars|Mortiers à Globes Toxiques|Poisoned Wind Mortars|R|4|S|armor infantry range|#14|shadow||Arsenal · 2
+pusbags|Sacs à Pus|Pusbags|F|1|C|hold cheap|#26|letTha||Clan Pit · 1
+skavenslave-slingers|Skavens esclaves frondeurs|Skavenslave Slingers|A|1|D|infantry cheap|#6|||Bâtiment central de la ville
+skavenslave-spears|Skavens esclaves à lance|Skavenslave Spears|F|1|D|hold cheap|#26|||Bâtiment central de la ville
+stormfiends-doom-flayer-gauntlets|Colosses de Choc (Gantelets Ratasphères)|Stormfiends (Doom-flayer Gauntlets)|S|4|A|infantry armor|#11|letTha||Brain-Breeding Facilities · 1
+stormfiends-grinderfists|Colosses de choc (Poings Broyeurs)|Stormfiends (Grinderfists)|S|4|B|armor infantry|#11|letTha||Brain-Breeding Facilities · 1
+stormfiends-ratling-cannons|Colosses de Choc (Canons Ratling)|Stormfiends (Ratling Cannons)|G|4|S|armor large|#24|letTha||Equipment Warpforge · 2
+stormfiends-shock-gauntlets|Colosses de choc (Gantelets de choc)|Stormfiends (Shock Gauntlets)|S|4|A|armor infantry|#11|letTha||Equipment Warpforge · 2
+stormfiends-warpfire-projectors|Colosses de Choc (Projecteurs de Maleflamme)|Stormfiends (Warpfire Projectors)|G|4|A|infantry|#27|letTha||Equipment Warpforge · 2
+stormfiends-windlaunchers|Colosses de Choc (Lance-vents)|Stormfiends (Windlaunchers)|G|4|A|armor infantry range|#21|letTha||Brain-Breeding Facilities · 1
+stormvermin-swords-shields|Vermines de Choc (Épées et boucliers)|Stormvermin (Swords & Shields)|F|2|A|hold shield|#7|||Clan Armoury · 3
+warp-doom-magma-cannon|Canon à Magma de Malefoudre|Warp-Doom Magma-Cannon|R|5|S|armor infantry range|#14|letTha||Warp-Turbine Plant · 3
+warp-grinders|Foreuses à Malepierre|Warp-Grinders|S|2|C|armor infantry|#1|shadow||Weapon Burrow · 1 / Weapons Dump · 1
+wolf-rats|Rats-Loups|Wolf Rats|M|2|B|fast artillery|#5|twilight||Breeding Stock · 1
+wolf-rats-poison|Rats-Loups (Poison)|Wolf Rats (Poison)|M|2|B|fast artillery|#5|twilight||Breeding Stock · 1`,
+lizards:`ancient-salamander|Salamandre ancestrale|Ancient Salamander|X|3|A|armor infantry fast|#2|prophet||Blood Shrines of Sotek · 2
+ancient-stegadon|Stégadon ancestral|Ancient Stegadon|X|5|A|infantry armor|#2|||Pyramid of Itzl · 4
+ancient-stegadon-engine-of-the-gods|Stégadon ancestral (Machine des Dieux)|Ancient Stegadon (Engine of the Gods)|X|5|S|infantry armor|Protège tes unités proches et brûle les lignes ennemies. Au centre de l’armée.|prophet||Pyramid of Itzl · 4
 bastiladon-ark-of-sotek|Bastiladon (Arche de Sotek)|Bastiladon (Ark of Sotek)|X|3|B|infantry armor|#2|prophet||Beast Lair · 2
-bastiladon-revivification-crystal|Bastiladon (cristal de revivification)|Bastiladon (Revivification Crystal)|X|3|A|infantry armor|Soigne et relève tes unités. Un seul, à l’abri derrière la ligne.|||Beast Lair · 2
-chameleon-stalkers|Traqueurs caméléons|Chameleon Stalkers|G|2|A|hold|Portée courte (50 m). Place-la juste derrière la ligne ou sur un côté, puis tire de près.|silence||Spawn-Pools of the Braves · 2
+bastiladon-revivification-crystal|Bastiladon (Cristal de Renaissance)|Bastiladon (Revivification Crystal)|X|3|A|infantry armor|Soigne et relève tes unités. Un seul, à l’abri derrière la ligne.|||Beast Lair · 2
+chameleon-stalkers|Rôdeurs Caméléons|Chameleon Stalkers|G|2|A|hold|Portée courte (50 m). Place-la juste derrière la ligne ou sur un côté, puis tire de près.|silence||Spawn-Pools of the Braves · 2
 coatl|Coatl|Coatl|X|4|A|armor infantry fast artillery|#15|silence||Ripperdactyl Hatchery · 1
-cold-one-riders|Cavaliers sur Sang-froid|Cold One Riders|M|3|B|armor|#9|||Cold One Caves · 1
-cold-one-spear-riders|Lanciers sur Sang-froid|Cold One Spear-Riders|M|3|A|large armor|#16|||Cold One Caves · 1
-dread-saurian|Saurien d’effroi|Dread Saurian|X|5|S|armor infantry large|#4|hunter||Crimson Pyramid of Sotek · 3
+cold-one-riders|Monteurs de Sang-froid|Cold One Riders|M|3|B|armor|#9|||Cold One Caves · 1
+cold-one-spear-riders|Monteurs de Sang-froid à lance|Cold One Spear-Riders|M|3|A|large armor|#16|||Cold One Caves · 1
+dread-saurian|Saurien de l’effroi|Dread Saurian|X|5|S|armor infantry large|#4|hunter||Crimson Pyramid of Sotek · 3
 feral-bastiladon|Bastiladon sauvage|Feral Bastiladon|X|2|C|infantry armor|#2|||Taming Pen · 1
-feral-dread-saurian|Saurien d’effroi sauvage|Feral Dread Saurian|X|5|A|armor infantry large|#4|hunter||Crimson Pyramid of Sotek · 3
+feral-dread-saurian|Saurien de l’effroi bestial|Feral Dread Saurian|X|5|A|armor infantry large|#4|hunter||Crimson Pyramid of Sotek · 3
 feral-stegadon|Stégadon sauvage|Feral Stegadon|X|3|B|infantry armor|#2|||Beast Lair · 2
 feral-troglodon|Troglodon sauvage|Feral Troglodon|X|4|A|armor infantry fast|#2|silence||Corral-Arena · 3
-horned-ones|Bêtes à cornes|Horned Ones|M|4|S|armor fast artillery infantry|#9|||Cold One Caves · 1
-razordon-hunting-pack|Meute de Razordons|Razordon Hunting Pack|G|2|A|armor fast|#21|hunter||Sacrificial Altar of Sotek · 1
+horned-ones|Cornus|Horned Ones|M|4|S|armor fast artillery infantry|#9|||Cold One Caves · 1
+razordon-hunting-pack|Meute de chasse de Razordons|Razordon Hunting Pack|G|2|A|armor fast|#21|hunter||Sacrificial Altar of Sotek · 1
 red-crested-skinks|Skinks à crête rouge|Red Crested Skinks|S|2|B|armor infantry|#1|prophet||Spawn-Pools of the Lower Castes · 1
-ripperdactyl-riders|Chevaucheurs de Ripperdactyles|Ripperdactyl Riders|M|3|A|infantry armor fast artillery|#12|prophet||Ripperdactyl Hatchery · 1
+ripperdactyl-riders|Monteurs d’Étripodactyle|Ripperdactyl Riders|M|3|A|infantry armor fast artillery|#12|prophet||Ripperdactyl Hatchery · 1
 sacred-kroxigor|Kroxigors sacrés|Sacred Kroxigor|S|3|S|armor infantry|#11|hunter||Spawn-Pools of the Chosen · 3
-salamander-hunting-pack|Meute de Salamandres|Salamander Hunting Pack|G|2|S|large infantry fast|Tire droit devant : laisse un couloir libre dans ta ligne. Vise l’infanterie peu blindée ou un groupe déjà bloqué.|prophet||Sacrificial Altar of Sotek · 1
+salamander-hunting-pack|Meute de chasse de Salamandres|Salamander Hunting Pack|G|2|S|large infantry fast|Tire droit devant : laisse un couloir libre dans ta ligne. Vise l’infanterie peu blindée ou un groupe déjà bloqué.|prophet||Sacrificial Altar of Sotek · 1
 saurus-spears|Lanciers Saurus|Saurus Spears|F|2|B|hold large|#13|||Underground Lagoon · 1
 saurus-warriors|Guerriers Saurus|Saurus Warriors|F|2|B|hold|#28|||Underground Lagoon · 1
-skink-cohort-javelins|Cohortes de Skinks (javelots)|Skink Cohort (Javelins)|G|1|C|infantry shield|Portée courte (80 m). Place-la juste derrière la ligne ou sur un côté, puis tire de près.|||Bâtiment central de la ville
-terradon-riders-fireleech-bolas|Chevaucheurs de Téradons (bolas enflammées)|Terradon Riders (Fireleech Bolas)|M|2|A|fast artillery|#3|||Ripperdactyl Hatchery · 1 / Terradon Hatchery · 1
+skink-cohort-javelins|Cohorte skink (Javelots)|Skink Cohort (Javelins)|G|1|C|infantry shield|Portée courte (80 m). Place-la juste derrière la ligne ou sur un côté, puis tire de près.|||Bâtiment central de la ville
+terradon-riders-fireleech-bolas|Monteurs de Téradon (Bolas à pyrosangsues)|Terradon Riders (Fireleech Bolas)|M|2|A|fast artillery|#3|||Ripperdactyl Hatchery · 1 / Terradon Hatchery · 1
 zoats|Zoats|Zoats|S|4|A|large armor|#22|twilight||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu`,
-vampires:`black-coach|Carrosse noir|Black Coach|M|3|A|infantry armor fast artillery|#10|||Lodestone of Darkness · 3
-black-knights-lances-barding|Chevaliers noirs (lances et caparaçons)|Black Knights (Lances & Barding)|M|3|A|fast infantry|#17|||Barrow · 2
-blood-knights-lances|Chevaliers de sang (lances)|Blood Knights (Lances)|M|4|S|large fast|#16|||Vampiric Palace · 4
-cairn-wraiths|Spectres des cairns|Cairn Wraiths|S|2|A|armor infantry|#1|||Spirit Well · 1
-corpse-cart|Charrette à cadavres|Corpse Cart|M|1|B|infantry cheap|Attaque et défense +5 pour les unités proches. Derrière la ligne.|grim||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-corpse-cart-balefire|Charrette à cadavres (feu funeste)|Corpse Cart (Balefire)|M|2|B|infantry|Attaque et défense +5, et une protection contre le feu, pour les unités proches.|grim||Binding Circle · 2
-corpse-cart-unholy-lodestone|Charrette à cadavres (pierre impie)|Corpse Cart (Unholy Lodestone)|M|2|A|infantry|Soigne peu à peu les unités proches et renforce leur mêlée. Une seule, derrière la ligne.|grim||Binding Circle · 2
-coven-throne|Trône du cercle|Coven Throne|M|4|B|infantry armor|Renforce les unités proches et affaiblit toute la ligne ennemie. Un seul.|letNag||Citadel of the Night · 3
-dire-wolves|Loups funestes|Dire Wolves|M|2|C|fast artillery|#5|||Sinister Copse · 1
+vampires:`black-coach|Carrosse Noir|Black Coach|M|3|A|infantry armor fast artillery|#10|||Lodestone of Darkness · 3
+black-knights-lances-barding|Chevaliers Noirs (Lances et bardes)|Black Knights (Lances & Barding)|M|3|A|fast infantry|#17|||Barrow · 2
+blood-knights-lances|Chevaliers de Sang (Lances)|Blood Knights (Lances)|M|4|S|large fast|#16|||Vampiric Palace · 4
+cairn-wraiths|Spectres des Cairns|Cairn Wraiths|S|2|A|armor infantry|#1|||Spirit Well · 1
+corpse-cart|Charrette macabre|Corpse Cart|M|1|B|infantry cheap|Attaque et défense +5 pour les unités proches. Derrière la ligne.|grim||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+corpse-cart-balefire|Charrette macabre (Brasero Infernal)|Corpse Cart (Balefire)|M|2|B|infantry|Attaque et défense +5, et une protection contre le feu, pour les unités proches.|grim||Binding Circle · 2
+corpse-cart-unholy-lodestone|Charrette macabre (Bourdon Maudit)|Corpse Cart (Unholy Lodestone)|M|2|A|infantry|Soigne peu à peu les unités proches et renforce leur mêlée. Une seule, derrière la ligne.|grim||Binding Circle · 2
+coven-throne|Trône de Sabbat|Coven Throne|M|4|B|infantry armor|Renforce les unités proches et affaiblit toute la ligne ennemie. Un seul.|letNag||Citadel of the Night · 3
+dire-wolves|Loups Funestes|Dire Wolves|M|2|C|fast artillery|#5|||Sinister Copse · 1
 drakenhof-templars|Templiers de Drakenhof|Drakenhof Templars|M|4|A|large fast|#16|letNag||Citadel of the Night · 3
-grave-guard-halberds|Gardes des cryptes (hallebardes)|Grave Guard (Halberds)|F|2|S|hold large armor|#19|||Graveyard · 1
-hexwraiths|Spectres maudits|Hexwraiths|M|4|A|armor fast artillery infantry|#20|||Font of Nightmares · 2
-lahmian-handmaidens-death|Servantes lahmianes (Mort)|Lahmian Handmaidens (Death)|S|3|A|infantry|#0|||Vampire's Keep · 2
-lahmian-handmaidens-shadows|Servantes lahmianes (Ombres)|Lahmian Handmaidens (Shadows)|S|3|A|infantry|#0|||Vampire's Keep · 2
-mortis-engine|Engin mortis|Mortis Engine|M|4|A|infantry armor|Blesse les ennemis et soigne les tiens autour de lui. Au milieu de la mêlée.|grim||Font of Nightmares · 2
-mournguls|Mourngouls|Mournguls|S|2|A|infantry armor|#1|letNag vcoast||Abyssal Wood · 2
+grave-guard-halberds|Garde des Cryptes (Hallebardes)|Grave Guard (Halberds)|F|2|S|hold large armor|#19|||Graveyard · 1
+hexwraiths|Émissaires d’Outre-Tombe|Hexwraiths|M|4|A|armor fast artillery infantry|#20|||Font of Nightmares · 2
+lahmian-handmaidens-death|Demoiselles d’honneur de Lahmia (Mort)|Lahmian Handmaidens (Death)|S|3|A|infantry|#0|||Vampire's Keep · 2
+lahmian-handmaidens-shadows|Demoiselles d’honneur de Lahmia (Ombre)|Lahmian Handmaidens (Shadows)|S|3|A|infantry|#0|||Vampire's Keep · 2
+mortis-engine|Machine Mortis|Mortis Engine|M|4|A|infantry armor|Blesse les ennemis et soigne les tiens autour de lui. Au milieu de la mêlée.|grim||Font of Nightmares · 2
+mournguls|Mournguls|Mournguls|S|2|A|infantry armor|#1|letNag vcoast||Abyssal Wood · 2
 necrosphinx|Nécrosphinx|Necrosphinx|X|5|S|large armor|#4|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-sepulchral-stalkers|Traqueurs sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-spirit-host|Nuée d’esprits|Spirit Host|F|1|C|hold armor|#18|letNag||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+sepulchral-stalkers|Rôdeurs Sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+spirit-host|Nuées d’Esprits|Spirit Host|F|1|C|hold armor|#18|letNag||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 sylvanian-crossbowmen|Arbalétriers sylvaniens|Sylvanian Crossbowmen|A|1|A|infantry range|#6|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 sylvanian-handgunners|Arquebusiers sylvaniens|Sylvanian Handgunners|G|2|A|armor large|#24|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-tomb-guard|Garde des tombes|Tomb Guard|F|2|A|hold shield|#8|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-tomb-guard-halberds|Garde des tombes (hallebardes)|Tomb Guard (Halberds)|F|2|A|hold large armor shield|#13|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-tomb-scorpion|Scorpion des tombes|Tomb Scorpion|X|3|A|infantry armor|#2|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+tomb-guard|Gardiens des Tombes|Tomb Guard|F|2|A|hold shield|#8|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+tomb-guard-halberds|Gardiens des Tombes (Hallebardes)|Tomb Guard (Halberds)|F|2|A|hold large armor shield|#13|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+tomb-scorpion|Scorpion des Tombes|Tomb Scorpion|X|3|A|infantry armor|#2|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 ushabti|Ushabti|Ushabti|S|2|A|infantry armor|#11|letNag tombs|neferata|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 varghulf|Varghulf|Varghulf|X|4|B|armor infantry fast artillery|#2|||Withered Forest · 4
-zombie-dragon|Dragon zombie|Zombie Dragon|X|5|S|armor infantry fast artillery large|#15|||Dragon Burial Grounds · 4`,
+zombie-dragon|Dragon Zombie|Zombie Dragon|X|5|S|armor infantry fast artillery large|#15|||Dragon Burial Grounds · 4`,
 slaanesh:`champions-of-slaanesh|Champions de Slaanesh|Champions Of Slaanesh|S|4|S|infantry armor|#1|totDec||Drifting Forge · 2
 chaos-chariots-of-slaanesh|Chars du Chaos de Slaanesh|Chaos Chariots of Slaanesh|M|3|B|infantry fast artillery|#10|champions||Arena of Excess · 1 / Challenge Stone · 1
 chaos-knights-of-slaanesh|Chevaliers du Chaos de Slaanesh|Chaos Knights of Slaanesh|M|4|A|fast artillery infantry|#9|champions||Arena of Excess · 1
-chaos-knights-of-slaanesh-lances|Chevaliers du Chaos de Slaanesh (lances)|Chaos Knights of Slaanesh (Lances)|M|4|S|fast artillery infantry|#17|champions||Arena of Excess · 1
+chaos-knights-of-slaanesh-lances|Chevaliers du Chaos de Slaanesh (Lances)|Chaos Knights of Slaanesh (Lances)|M|4|S|fast artillery infantry|#17|champions||Arena of Excess · 1
 chaos-warriors-of-slaanesh|Guerriers du Chaos de Slaanesh|Chaos Warriors of Slaanesh|F|2|A|hold shield|#7|champions||Fragrant Pavilion · 1
-chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (fouets)|Chaos Warriors of Slaanesh (Hellscourges)|F|3|A|hold shield|#7|||Chaos Warriors' Quarters · 3 / Halls of Blade & Lash · 3
-chaos-warshrine-of-slaanesh|Autel de guerre de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions||Arena of Excess · 1 / Challenge Stone · 1
+chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (Knouts)|Chaos Warriors of Slaanesh (Hellscourges)|F|3|A|hold shield|#7|||Chaos Warriors' Quarters · 3 / Halls of Blade & Lash · 3
+chaos-warshrine-of-slaanesh|Autel de Guerre du Chaos de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions||Arena of Excess · 1 / Challenge Stone · 1
 chosen-of-slaanesh|Élus de Slaanesh|Chosen of Slaanesh|F|4|S|hold shield|#7|champions||Dark Prince's Banner · 1 / Dark Prince's Rally · 1
-chosen-of-slaanesh-hellscourges|Élus de Slaanesh (fouets)|Chosen of Slaanesh (Hellscourges)|F|4|S|hold shield|#7|champions||Dark Prince's Rally · 1
-devoted-marauders-of-slaanesh-hellscourges|Maraudeurs dévoués (fouets)|Devoted Marauders of Slaanesh (Hellscourges)|F|1|B|hold shield|#8|||Fragrant Pavilion · 1 / Halls of Strife & Succour · 1
+chosen-of-slaanesh-hellscourges|Élus de Slaanesh (Knouts)|Chosen of Slaanesh (Hellscourges)|F|4|S|hold shield|#7|champions||Dark Prince's Rally · 1
+devoted-marauders-of-slaanesh-hellscourges|Maraudeurs de Slaanesh dévoués (Knouts)|Devoted Marauders of Slaanesh (Hellscourges)|F|1|B|hold shield|#8|||Fragrant Pavilion · 1 / Halls of Strife & Succour · 1
 devotees-of-slaanesh|Dévots de Slaanesh|Devotees of Slaanesh|S|3|B|infantry|#0|totDec||Dark Prince's Rally · 1 / Drifting Tower · 1
 devotees-of-slaanesh-crossbows|Dévots de Slaanesh (arbalètes)|Devotees of Slaanesh (Crossbows)|A|3|A|infantry|#6|totDec||Dark Prince's Banner · 2 / Drifting Forge · 2
-exalted-seeker-chariot|Char exalté de Slaanesh|Exalted Seeker Chariot|M|4|A|infantry armor fast artillery|#10|||Rapturous Circus · 2
+exalted-seeker-chariot|Char Traqueur Exalté|Exalted Seeker Chariot|M|4|A|infantry armor fast artillery|#10|||Rapturous Circus · 2
 forsaken-of-slaanesh|Déchus de Slaanesh|Forsaken of Slaanesh|S|2|B|infantry|#0|champions||Dark Prince's Banner · 1 / Dark Prince's Icon · 1
-hellflayers|Écorcheurs infernaux|Hellflayers|M|4|A|infantry armor fast artillery|#10|||Rapturous Circus · 2
-hellstriders-of-slaanesh-hellscourges|Hellstriders (fouets)|Hellstriders of Slaanesh (Hellscourges)|M|1|B|fast artillery infantry|#5|||Hellscourge Cages · 1 / Sibilant Stables · 1
-marauder-horsemen-of-slaanesh|Cavaliers maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions||Halls of Strife & Succour · 1 / Hellscourge Cages · 1
-pleasureseekers|Chercheurs de plaisir|Pleasureseekers|M|5|S|armor fast artillery infantry|#20|totDec||Exalted Circus · 3
+hellflayers|Chars Écorcheurs|Hellflayers|M|4|A|infantry armor fast artillery|#10|||Rapturous Circus · 2
+hellstriders-of-slaanesh-hellscourges|Rabatteurs de Slaanesh (Knouts)|Hellstriders of Slaanesh (Hellscourges)|M|1|B|fast artillery infantry|#5|||Hellscourge Cages · 1 / Sibilant Stables · 1
+marauder-horsemen-of-slaanesh|Chevaliers Maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions||Halls of Strife & Succour · 1 / Hellscourge Cages · 1
+pleasureseekers|Voleuses d’Extase|Pleasureseekers|M|5|S|armor fast artillery infantry|#20|totDec||Exalted Circus · 3
 preyton|Preyton|Preyton|X|4|A|large armor fast artillery|#43|totDec||Sensuous Caress · 1 / Tormented Whisper · 1
-seekers-of-slaanesh|Veneurs de Slaanesh|Seekers of Slaanesh|M|3|B|armor fast artillery infantry|#5|||Divine Circus · 1
+seekers-of-slaanesh|Veneuses de Slaanesh|Seekers of Slaanesh|M|3|B|armor fast artillery infantry|#5|||Divine Circus · 1
 slaangors|Slaangors|Slaangors|S|2|B|infantry|#0|totDec||Dark Prince's Banner · 1 / Dark Prince's Icon · 1
 spawn-of-slaanesh|Enfants de Slaanesh|Spawn of Slaanesh|S|3|C|infantry|#0|||Temple of Decadence · 1`,
-khorne:`blood-shrine-of-khorne|Autel de sang de Khorne|Blood Shrine of Khorne|M|3|B|infantry armor|Attaque +8 pour les unités proches. Un seul suffit.|||Foundry of Scythes · 1
-bloodbeasts-of-khorne|Bêtes de sang de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku||Abattoir · 3
+khorne:`blood-shrine-of-khorne|Autel de Sang de Khorne|Blood Shrine of Khorne|M|3|B|infantry armor|Attaque +8 pour les unités proches. Un seul suffit.|||Foundry of Scythes · 1
+bloodbeasts-of-khorne|Bêtes Sanglantes de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku||Abattoir · 3
 chaos-chariots-of-khorne|Chars du Chaos de Khorne|Chaos Chariots of Khorne|M|2|B|infantry fast artillery|#10|champions||Skull Harvester · 1
 chaos-knights-of-khorne|Chevaliers du Chaos de Khorne|Chaos Knights of Khorne|M|3|A|fast infantry|#9|champions||Juggerplant · 2
-chaos-knights-of-khorne-lances|Chevaliers du Chaos de Khorne (lances)|Chaos Knights of Khorne (Lances)|M|4|S|fast infantry|#17|champions||Juggerplex · 3
-chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (armes doubles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0|||The Arsenal · 3
-chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (hallebardes)|Chaos Warriors of Khorne (Halberds)|F|2|A|hold large armor|#19|||The Armoury · 2
-chaos-warshrine-of-khorne|Autel de guerre de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions||The Arsenal · 3
+chaos-knights-of-khorne-lances|Chevaliers du Chaos de Khorne (Lances)|Chaos Knights of Khorne (Lances)|M|4|S|fast infantry|#17|champions||Juggerplex · 3
+chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (Armes jumelles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0|||The Arsenal · 3
+chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (Hallebardes)|Chaos Warriors of Khorne (Halberds)|F|2|A|hold large armor|#19|||The Armoury · 2
+chaos-warshrine-of-khorne|Autel de Guerre du Chaos de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions||The Arsenal · 3
 chosen-of-khorne|Élus de Khorne|Chosen of Khorne|F|4|S|hold shield|#7|champions||Khornate Tribute · 1
-chosen-of-khorne-dual-weapons|Élus de Khorne (armes doubles)|Chosen of Khorne (Dual Weapons)|S|4|S|infantry|#0|champions||Khornate Totem · 2
+chosen-of-khorne-dual-weapons|Élus de Khorne (Armes jumelles)|Chosen of Khorne (Dual Weapons)|S|4|S|infantry|#0|champions||Khornate Totem · 2
 forsaken-of-khorne|Déchus de Khorne|Forsaken of Khorne|S|2|B|infantry|#0|champions||Baleful Lair · 2
-gorebeast-chariots-of-khorne|Chars à sangbête de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10|||Juggerplant · 2
+gorebeast-chariots-of-khorne|Chars Éventreurs de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10|||Juggerplant · 2
 khorngors|Khorngors|Khorngors|F|2|B|hold large armor|#13|oodSku||Baleful Lair · 2
-marauder-horsemen-of-khorne-throwing-axes|Cavaliers maraudeurs de Khorne (haches de jet)|Marauder Horsemen of Khorne (Throwing Axes)|M|2|B|fast artillery|#5|champions||Skull Harvester · 1
+marauder-horsemen-of-khorne-throwing-axes|Chevaliers Maraudeurs de Khorne (Haches de jet)|Marauder Horsemen of Khorne (Throwing Axes)|M|2|B|fast artillery|#5|champions||Skull Harvester · 1
 marauders-of-khorne|Maraudeurs de Khorne|Marauders of Khorne|F|1|C|hold shield cheap|#8|champions||The Forge · 1
-marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (armes doubles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions||The Forge · 1
+marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (Armes jumelles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions||The Forge · 1
 minotaurs-of-khorne|Minotaures de Khorne|Minotaurs of Khorne|S|4|A|infantry armor|#1|||Blood-Drenched Herdstones · 4
-skullcrushers-of-khorne|Broyeurs de crânes de Khorne|Skullcrushers of Khorne|M|5|S|large armor fast|#16|||Brass Ziggurat · 4
-skullreapers|Moissonneurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku||Khornate Tribute · 1
-slaughterbrute|Brute massacreuse|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku||Domain of Slaughter · 5
-soul-grinder-of-khorne|Broyeur d’âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4|||Hunting Fields · 1
-wrathmongers|Marchands de colère|Wrathmongers|S|4|S|armor infantry|#1|oodSku||Khornate Totem · 2`,
+skullcrushers-of-khorne|Massacreurs de Khorne|Skullcrushers of Khorne|M|5|S|large armor fast|#16|||Brass Ziggurat · 4
+skullreapers|Faucheurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku||Khornate Tribute · 1
+slaughterbrute|Carnabrute|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku||Domain of Slaughter · 5
+soul-grinder-of-khorne|Broyeur d’Âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4|||Hunting Fields · 1
+wrathmongers|Enrageurs|Wrathmongers|S|4|S|armor infantry|#1|oodSku||Khornate Totem · 2`,
 beastmen:`basilisk|Basilic|Basilisk|X|4|B|armor infantry fast artillery|Affaiblit tout ce qui l’entoure. Envoie-le au milieu de l’infanterie.|letGlo||Toxic Grounds · 3
 centigors|Centigors|Centigors|M|2|B|fast artillery infantry|#9|||Scorched Grass Plains · 1
-centigors-throwing-axes|Centigors (haches de jet)|Centigors (Throwing Axes)|M|2|B|fast artillery|#9|||Centigor's Hollow · 2
+centigors-throwing-axes|Centigors (Haches de jet)|Centigors (Throwing Axes)|M|2|B|fast artillery|#9|||Centigor's Hollow · 2
 centigors-of-tzeentch|Centigors de Tzeentch|Centigors of Tzeentch|M|2|B|armor fast artillery infantry|#9|socChg||Centigor's Hollow · 2
-chaos-warhounds-poison|Chiens du Chaos (poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Den · 1
+chaos-warhounds-poison|Chiens de Guerre du Chaos (Poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Den · 1
 chimera|Chimère|Chimera|X|4|A|infantry fast artillery|#38|totSay||Toxic Grounds · 3
-cockatrice|Cocatrix|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Shaman's Pyre · 2
+cockatrice|Coquatrice|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Shaman's Pyre · 2
 feral-manticore|Manticore sauvage|Feral Manticore|X|2|B|infantry fast artillery|#34|||Pits of Horror · 2
 giant|Géant|Giant|X|3|B|armor infantry large|#35|||Ghorgon's Lair · 1 / Giant's Lair · 1
-giant-spined-chaos-beast|Bête à épines du Chaos|Giant Spined Chaos Beast|X|3|B|armor infantry fast|#2|letGlo||Pits of Horror · 2
-gor-herd|Gors|Gor Herd|S|2|B|infantry|#0|||Pit-Hovel · 2
+giant-spined-chaos-beast|Bête du chaos géante à épines|Giant Spined Chaos Beast|X|3|B|armor infantry fast|#2|letGlo||Pits of Horror · 2
+gor-herd|Harde de Gors|Gor Herd|S|2|B|infantry|#0|||Pit-Hovel · 2
 harpies|Harpies|Harpies|M|2|C|fast artillery|Volantes fragiles : artillerie, tireurs isolés, fuyards. Rien d’autre.|||Den · 1
-incarnate-elemental-of-beasts|Élémentaire incarné des Bêtes|Incarnate Elemental of Beasts|X|5|A|infantry armor large|#4|socOst||Ghorgon's Lair · 1
+incarnate-elemental-of-beasts|Incarnations Élémentaires de la Bête|Incarnate Elemental of Beasts|X|5|A|infantry armor large|#4|socOst||Ghorgon's Lair · 1
 jabberslythe|Jabberslythe|Jabberslythe|X|4|A|infantry armor|Blesse tout ce qui l’approche. À jeter dans un paquet d’infanterie.|silence||Toxic Grounds · 3
 khorngors|Khorngors|Khorngors|F|2|B|hold large armor|#13|oodSku||Pit-Hovel · 2
 minotaurs|Minotaures|Minotaurs|S|3|A|infantry armor|#1|||Fire Pit · 1
-minotaurs-shields|Minotaures (boucliers)|Minotaurs (Shields)|S|3|A|armor infantry|#1|||Meat Larder · 2
+minotaurs-shields|Minotaures (Boucliers)|Minotaurs (Shields)|S|3|A|armor infantry|#1|||Meat Larder · 2
 pestigors|Pestigors|Pestigors|S|2|B|armor infantry|#1|todTam||Pit-Hovel · 2
 preyton|Preyton|Preyton|X|4|A|large armor fast artillery|#43|totDec||Toxic Grounds · 3
-razorgor-chariots|Chars de Razorgors|Razorgor Chariots|M|3|A|infantry armor fast|#10|||Centigor's Hollow · 2 / Scavenged Lumber Pile · 2
+razorgor-chariots|Chars à Razorgor|Razorgor Chariots|M|3|A|infantry armor fast|#10|||Centigor's Hollow · 2 / Scavenged Lumber Pile · 2
 slaangors|Slaangors|Slaangors|S|2|B|infantry|#0|totDec||Pit-Hovel · 2
-tuskgor-chariots|Chars de Tuskgors|Tuskgor Chariots|M|2|B|infantry armor fast|#10|silence||Scorched Grass Plains · 1
+tuskgor-chariots|Chars à Sangleboucs|Tuskgor Chariots|M|2|B|infantry armor fast|#10|silence||Scorched Grass Plains · 1
 tzaangors|Tzaangors|Tzaangors|F|2|B|hold shield|#8|socChg||Pit-Hovel · 2
-ungor-herd|Ungors|Ungor Herd|F|1|C|hold shield cheap|#8|||Dug-Out · 1
-ungor-spearmen-herd|Lanciers Ungors|Ungor Spearmen Herd|F|1|C|hold large cheap|#13|||Pyre Clearing · 1`,
-bretonnia:`blessed-field-trebuchets|Trébuchets bénis|Blessed Field Trebuchets|R|3|A|armor infantry range|#14|||Siege Workshop · 2
+ungor-herd|Harde d’Ungors|Ungor Herd|F|1|C|hold shield cheap|#8|||Dug-Out · 1
+ungor-spearmen-herd|Harde de lanciers Ungors|Ungor Spearmen Herd|F|1|C|hold large cheap|#13|||Pyre Clearing · 1`,
+bretonnia:`blessed-field-trebuchets|Trébuchets de terrain bénis|Blessed Field Trebuchets|R|3|A|armor infantry range|#14|||Siege Workshop · 2
 foot-squires|Écuyers à pied|Foot Squires|S|3|B|infantry armor|La seule infanterie perforante de Bretonnie. Précieuse contre les armures.|||Royal Barracks · 4
 grail-reliquae|Reliquaire du Graal|Grail Reliquae|F|2|B|hold cheap|Attaque et commandement en plus pour les unités proches. Un seul, au centre des paysans.|||Grail Chapel · 2
-men-at-arms|Hommes d’armes|Men-at-Arms|F|1|C|hold cheap|#26|||Training Field · 1
-men-at-arms-polearms|Hommes d’armes (armes d’hast)|Men-at-Arms (Polearms)|F|2|B|hold large armor|#13|||Barracks · 3
-men-at-arms-shields|Hommes d’armes (boucliers)|Men-at-Arms (Shields)|F|2|B|hold shield cheap|#8|||Rally Field · 2
-mounted-yeomen-archers|Archers montés|Mounted Yeomen Archers|M|2|C|infantry fast artillery|#3|||Stables · 1
-peasant-bowmen-fire-arrows|Archers paysans (flèches enflammées)|Peasant Bowmen (Fire Arrows)|A|1|B|infantry range|#6|||Landed Estate · 3
-peasant-bowmen-pox-arrows|Archers paysans (flèches empoisonnées)|Peasant Bowmen (Pox Arrows)|A|1|B|infantry range|Le poison ralentit et affaiblit. Deux unités suffisent.|||Landed Estate · 3
+men-at-arms|Hommes d’Armes|Men-at-Arms|F|1|C|hold cheap|#26|||Training Field · 1
+men-at-arms-polearms|Hommes d’Armes (Armes d’hast)|Men-at-Arms (Polearms)|F|2|B|hold large armor|#13|||Barracks · 3
+men-at-arms-shields|Hommes d’Armes (Boucliers)|Men-at-Arms (Shields)|F|2|B|hold shield cheap|#8|||Rally Field · 2
+mounted-yeomen-archers|Sergents Archers Montés|Mounted Yeomen Archers|M|2|C|infantry fast artillery|#3|||Stables · 1
+peasant-bowmen-fire-arrows|Archers paysans (Flèches incendiaires)|Peasant Bowmen (Fire Arrows)|A|1|B|infantry range|#6|||Landed Estate · 3
+peasant-bowmen-pox-arrows|Archers paysans (Flèches infectieuses)|Peasant Bowmen (Pox Arrows)|A|1|B|infantry range|Le poison ralentit et affaiblit. Deux unités suffisent.|||Landed Estate · 3
 peasant-mob|Foule de paysans|Peasant Mob|F|1|D|hold cheap|#26|||Fields · 1
-pegasus-knights|Chevaliers sur pégase|Pegasus Knights|M|4|A|large fast artillery|#12|||Pegasus Aerie · 4
-royal-pegasus-knights|Chevaliers royaux sur pégase|Royal Pegasus Knights|M|5|S|large fast artillery|#12|||Royal Menagerie · 5
-spearmen-at-arms|Lanciers d’armes|Spearmen-at-Arms|F|1|C|hold large cheap|#13|||Training Field · 1`,
-chorfs:`bale-taurus|Taurus funeste|Bale Taurus|X|4|A|armor infantry fast artillery large|#15|||Fire Enclave · 3
-bull-centaur-renders|Centaures-taureaux|Bull Centaur Renders|S|4|A|armor infantry|#1|||Lava Fields · 1
-bull-centaur-renders-dual-axes|Centaures-taureaux (doubles haches)|Bull Centaur Renders (Dual Axes)|S|4|A|infantry armor|#1|||Monster Pens · 2
-chaos-dwarf-warriors-great-weapons|Guerriers nains du Chaos (armes lourdes)|Chaos Dwarf Warriors (Great Weapons)|S|2|B|armor infantry|#11|||Ash Level · 1
+pegasus-knights|Chevaliers Pégases|Pegasus Knights|M|4|A|large fast artillery|#12|||Pegasus Aerie · 4
+royal-pegasus-knights|Chevaliers Pégases royaux|Royal Pegasus Knights|M|5|S|large fast artillery|#12|||Royal Menagerie · 5
+spearmen-at-arms|Hommes d’Armes lanciers|Spearmen-at-Arms|F|1|C|hold large cheap|#13|||Training Field · 1`,
+chorfs:`bale-taurus|Taurus Calamitas|Bale Taurus|X|4|A|armor infantry fast artillery large|#15|||Fire Enclave · 3
+bull-centaur-renders|Hacheurs Centaures-Taureaux|Bull Centaur Renders|S|4|A|armor infantry|#1|||Lava Fields · 1
+bull-centaur-renders-dual-axes|Hacheurs Centaures-Taureaux (Haches doubles)|Bull Centaur Renders (Dual Axes)|S|4|A|infantry armor|#1|||Monster Pens · 2
+chaos-dwarf-warriors-great-weapons|Guerriers Nains du Chaos (Armes lourdes)|Chaos Dwarf Warriors (Great Weapons)|S|2|B|armor infantry|#11|||Ash Level · 1
 chaos-siege-giant|Géant de siège du Chaos|Chaos Siege Giant|X|5|A|armor infantry large|#4|letGlo||Experimental Atelier · 4
-deathshrieker-rocket-launcher|Lance-roquettes Hurleur de mort|Deathshrieker Rocket Launcher|R|3|S|armor infantry range|#14|||Grand Manufactory · 2
+deathshrieker-rocket-launcher|Lance-Fusée Hurlemort|Deathshrieker Rocket Launcher|R|3|S|armor infantry range|#14|||Grand Manufactory · 2
 great-taurus|Grand Taurus|Great Taurus|X|3|A|armor infantry fast artillery|#15|||Lava Fields · 1
-hellcannon|Canon apocalypse|Hellcannon|R|3|A|armor infantry range|#14|||Grand Manufactory · 2
-hobgoblin-bolt-thrower|Baliste hobgobeline|Hobgoblin Bolt Thrower|R|2|B|armor large range|#25|||Hobgoblin Bivouacs · 2
-hobgoblin-sneaky-gits|Hobgobelins sournois|Hobgoblin Sneaky Gits|S|2|C|infantry|#0|||Hobgoblin Mustering Camp · 1
-hobgoblin-wolf-raiders-bows|Pillards hobgobelins sur loup (arcs)|Hobgoblin Wolf Raiders (Bows)|M|2|C|infantry fast artillery|#3|||Hobgoblin Bivouacs · 2
-hobgoblin-wolf-raiders-spears|Pillards hobgobelins sur loup (lances)|Hobgoblin Wolf Raiders (Spears)|M|2|C|fast artillery infantry|#5|||Hobgoblin Bivouacs · 2
-infernal-guard-great-weapons|Garde infernale (armes lourdes)|Infernal Guard (Great Weapons)|S|4|A|armor infantry|#11|||Ore Level · 2
-infernal-ironsworn|Jurés de fer infernaux|Infernal Ironsworn|F|4|S|hold shield|#7|||Iron Level · 3
-iron-daemon|Démon de fer|Iron Daemon|M|3|A|armor infantry|Une locomotive de guerre : elle tire et elle écrase. Fais-la traverser l’infanterie.|||Ironworks · 1
-iron-daemon-dreadquake-mortar|Démon de fer et mortier Tremble-effroi|Iron Daemon – Dreadquake Mortar|R|5|S|armor large|#25|||Manufactory Complex · 3
+hellcannon|Canon Apocalypse|Hellcannon|R|3|A|armor infantry range|#14|||Grand Manufactory · 2
+hobgoblin-bolt-thrower|Baliste Hobgobeline|Hobgoblin Bolt Thrower|R|2|B|armor large range|#25|||Hobgoblin Bivouacs · 2
+hobgoblin-sneaky-gits|Fourbasses hobgobelines|Hobgoblin Sneaky Gits|S|2|C|infantry|#0|||Hobgoblin Mustering Camp · 1
+hobgoblin-wolf-raiders-bows|Chevaucheurs de Loups hobgobelins (Arcs)|Hobgoblin Wolf Raiders (Bows)|M|2|C|infantry fast artillery|#3|||Hobgoblin Bivouacs · 2
+hobgoblin-wolf-raiders-spears|Chevaucheurs de Loups hobgobelins (Lances)|Hobgoblin Wolf Raiders (Spears)|M|2|C|fast artillery infantry|#5|||Hobgoblin Bivouacs · 2
+infernal-guard-great-weapons|Garde Infernale (Armes lourdes)|Infernal Guard (Great Weapons)|S|4|A|armor infantry|#11|||Ore Level · 2
+infernal-ironsworn|Assermenteurs Infernaux|Infernal Ironsworn|F|4|S|hold shield|#7|||Iron Level · 3
+iron-daemon|Démon d’Acier|Iron Daemon|M|3|A|armor infantry|Une locomotive de guerre : elle tire et elle écrase. Fais-la traverser l’infanterie.|||Ironworks · 1
+iron-daemon-dreadquake-mortar|Démon d’Acier (Mortier Trembleffroi)|Iron Daemon – Dreadquake Mortar|R|5|S|armor large|#25|||Manufactory Complex · 3
 kdaai-destroyer|Destructeur K’daai|K'daai Destroyer|X|5|S|armor infantry large|#4|||Great Kiln of Hashut · 3
-kdaai-fireborn|K’daai nés du feu|K'daai Fireborn|S|4|A|infantry armor|#11|||Altar of Fire · 2
+kdaai-fireborn|Rejetons du feu K’daai|K'daai Fireborn|S|4|A|infantry armor|#11|||Altar of Fire · 2
 lammasu|Lammasu|Lammasu|X|3|B|infantry fast artillery|#15|||Monster Pens · 2
-skullcracker|Broyeur de crânes mécanique|Skullcracker|M|3|A|infantry armor|#10|||Ironworks · 1
-skullcracker-dreadquake-mortar|Broyeur mécanique et mortier Tremble-effroi|Skullcracker – Dreadquake Mortar|R|5|S|armor infantry range|#14|||Manufactory Complex · 3`,
+skullcracker|Briseur de Crânes|Skullcracker|M|3|A|infantry armor|#10|||Ironworks · 1
+skullcracker-dreadquake-mortar|Briseur de Crânes (Mortier Trembleffroi)|Skullcracker – Dreadquake Mortar|R|5|S|armor infantry range|#14|||Manufactory Complex · 3`,
 daemons:`beast-of-nurgle|Bête de Nurgle|Beast of Nurgle|X|2|A|armor infantry|#2|||Monolith of Nurgle · 2
 bile-trolls|Trolls de bile|Bile Trolls|F|3|A|hold armor|#18|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-blood-shrine-of-khorne|Autel de sang de Khorne|Blood Shrine of Khorne|M|2|B|infantry armor|Attaque +8 pour les unités proches. Un seul suffit.|||Monolith of Khorne · 2
-bloodbeasts-of-khorne|Bêtes de sang de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku||Bastion of Khorne · 2
+blood-shrine-of-khorne|Autel de Sang de Khorne|Blood Shrine of Khorne|M|2|B|infantry armor|Attaque +8 pour les unités proches. Un seul suffit.|||Monolith of Khorne · 2
+bloodbeasts-of-khorne|Bêtes Sanglantes de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku||Bastion of Khorne · 2
 bloodcrushers-of-khorne|Équarrisseurs de Khorne|Bloodcrushers of Khorne|M|4|A|infantry armor fast|Charge lourde et menace de flanc.|||Temple of Khorne · 4
-burning-chariot-of-tzeentch|Char incandescent de Tzeentch|Burning Chariot of Tzeentch|M|4|A|infantry armor fast artillery|#3|||Cathedral of Change · 5
+burning-chariot-of-tzeentch|Char Incendiaire de Tzeentch|Burning Chariot of Tzeentch|M|4|A|infantry armor fast artillery|#3|||Cathedral of Change · 5
 centigors-of-tzeentch|Centigors de Tzeentch|Centigors of Tzeentch|M|2|B|armor fast artillery infantry|#9|socChg||Monument of Tzeentch · 3
 champions-of-slaanesh|Champions de Slaanesh|Champions Of Slaanesh|S|4|S|infantry armor|#1|totDec||Temple of Slaanesh · 4
-changebringers|Messagers du changement|Changebringers|M|4|A|armor fast artillery|#3|socChg||Temple of Tzeentch · 4
-chaos-furies|Furies du Chaos|Chaos Furies|M|2|C|fast artillery|#12|||Bâtiment central de la ville
-chaos-furies-khorne|Furies du Chaos (Khorne)|Chaos Furies (Khorne)|M|2|B|fast artillery|Pression aérienne contre les cibles exposées.|||Bâtiment central de la ville
-chaos-furies-nurgle|Furies de Nurgle|Chaos Furies (Nurgle)|M|2|C|fast artillery|#12|||Bâtiment central de la ville
-chaos-furies-slaanesh|Furies du Chaos (Slaanesh)|Chaos Furies (Slaanesh)|M|2|B|armor fast artillery|Désorganisent l’artillerie non protégée.|||Bâtiment central de la ville
-chaos-furies-tzeentch|Furies du Chaos (Tzeentch)|Chaos Furies (Tzeentch)|M|2|B|fast artillery|#12|||Bâtiment central de la ville
+changebringers|Pyrophores|Changebringers|M|4|A|armor fast artillery|#3|socChg||Temple of Tzeentch · 4
+chaos-furies|Gargouilles|Chaos Furies|M|2|C|fast artillery|#12|||Bâtiment central de la ville
+chaos-furies-khorne|Gargouilles du Chaos (Khorne)|Chaos Furies (Khorne)|M|2|B|fast artillery|Pression aérienne contre les cibles exposées.|||Bâtiment central de la ville
+chaos-furies-nurgle|Gargouilles du Chaos (Nurgle)|Chaos Furies (Nurgle)|M|2|C|fast artillery|#12|||Bâtiment central de la ville
+chaos-furies-slaanesh|Gargouilles du Chaos (Slaanesh)|Chaos Furies (Slaanesh)|M|2|B|armor fast artillery|Désorganisent l’artillerie non protégée.|||Bâtiment central de la ville
+chaos-furies-tzeentch|Gargouilles du Chaos (Tzeentch)|Chaos Furies (Tzeentch)|M|2|B|fast artillery|#12|||Bâtiment central de la ville
 chaos-knights-of-tzeentch|Chevaliers du Chaos de Tzeentch|Chaos Knights of Tzeentch|M|3|A|fast infantry|#9|||Flying Tower of Tzeentch · 1
-chaos-warhounds-poison|Chiens du Chaos (poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Obelisk of Nurgle · 1
+chaos-warhounds-poison|Chiens de Guerre du Chaos (Poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Obelisk of Nurgle · 1
 chaos-warhounds-of-khorne|Chiens du Chaos de Khorne|Chaos Warhounds of Khorne|M|1|B|fast artillery|Intercepte les troupes légères et détourne les tirs.|||Bâtiment central de la ville
 chaos-warriors-of-khorne|Guerriers du Chaos de Khorne|Chaos Warriors of Khorne|F|2|A|hold shield|Bloc mortel fiable pour avancer.|||Khornate Altar · 2
-chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (armes doubles)|Chaos Warriors of Khorne (Dual Weapons)|S|3|A|infantry|#0|||Khornate Shrine · 3
-chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (hallebardes)|Chaos Warriors of Khorne (Halberds)|F|3|A|hold large armor|#19|||Khornate Shrine · 3
-chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Keep of Nurgle · 1
-chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (fouets)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7|||Keep of Slaanesh · 1
-chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19|||Monument of Tzeentch · 3
-chaos-warshrine|Autel de guerre du Chaos|Chaos Warshrine|X|3|B|infantry|#23|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-warshrine-of-khorne|Autel de guerre de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions||Temple of Khorne · 4
-chaos-warshrine-of-nurgle|Autel de guerre de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions||Temple of Nurgle · 4
-chaos-warshrine-of-slaanesh|Autel de guerre de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions||Temple of Slaanesh · 4
-chaos-warshrine-of-tzeentch|Autel de guerre de Tzeentch|Chaos Warshrine of Tzeentch|X|3|B|infantry|#23|champions||Temple of Tzeentch · 4
-cockatrice|Cocatrix|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Temple of Tzeentch · 4
-devoted-marauders-of-slaanesh|Maraudeurs dévoués|Devoted Marauders of Slaanesh|F|2|B|hold shield|Base mortelle pour fixer l’ennemi avant la manœuvre.|||Bâtiment central de la ville
-devoted-marauders-of-slaanesh-hellscourges|Maraudeurs dévoués (fouets)|Devoted Marauders of Slaanesh (Hellscourges)|F|2|B|hold shield|#8|||Slaaneshi Altar · 2
-devoted-marauders-of-slaanesh-spears|Maraudeurs dévoués (lances)|Devoted Marauders of Slaanesh (Spears)|F|2|A|hold large shield|Écran anti-large, permet aux unités rapides de choisir leurs combats.|||Slaaneshi Altar · 2
-doom-knights-of-tzeentch|Chevaliers du destin de Tzeentch|Doom Knights of Tzeentch|M|4|S|large fast artillery|#12|||Flying Bastion of Tzeentch · 2
-exalted-daemonettes-of-slaanesh|Démonettes exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39|||Slaaneshi Shrine · 3
-exalted-flamer-of-tzeentch|Incendiaire exalté de Tzeentch|Exalted Flamer of Tzeentch|G|3|A|armor large range|#24|||Temple of Tzeentch · 4
-exalted-pink-horrors-of-tzeentch|Horreurs roses exaltées|Exalted Pink Horrors of Tzeentch|A|3|S|infantry|#6|||Tzeenchian Shrine · 3
-exalted-plaguebearers-of-nurgle|Portepestes exaltés|Exalted Plaguebearers of Nurgle|F|3|S|hold|#28|||Bastion of Nurgle · 2
-exalted-seeker-chariot|Char exalté de Slaanesh|Exalted Seeker Chariot|M|3|A|infantry armor fast artillery|#10|||Fortress of Slaanesh · 3
+chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (Armes jumelles)|Chaos Warriors of Khorne (Dual Weapons)|S|3|A|infantry|#0|||Khornate Shrine · 3
+chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (Hallebardes)|Chaos Warriors of Khorne (Halberds)|F|3|A|hold large armor|#19|||Khornate Shrine · 3
+chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (Armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Keep of Nurgle · 1
+chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (Knouts)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7|||Keep of Slaanesh · 1
+chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (Hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19|||Monument of Tzeentch · 3
+chaos-warshrine|Autel de Guerre du Chaos|Chaos Warshrine|X|3|B|infantry|#23|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chaos-warshrine-of-khorne|Autel de Guerre du Chaos de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions||Temple of Khorne · 4
+chaos-warshrine-of-nurgle|Autel de Guerre du Chaos de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions||Temple of Nurgle · 4
+chaos-warshrine-of-slaanesh|Autel de Guerre du Chaos de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions||Temple of Slaanesh · 4
+chaos-warshrine-of-tzeentch|Autel de Guerre du Chaos de Tzeentch|Chaos Warshrine of Tzeentch|X|3|B|infantry|#23|champions||Temple of Tzeentch · 4
+cockatrice|Coquatrice|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Temple of Tzeentch · 4
+devoted-marauders-of-slaanesh|Maraudeurs de Slaanesh dévoués|Devoted Marauders of Slaanesh|F|2|B|hold shield|Base mortelle pour fixer l’ennemi avant la manœuvre.|||Bâtiment central de la ville
+devoted-marauders-of-slaanesh-hellscourges|Maraudeurs de Slaanesh dévoués (Knouts)|Devoted Marauders of Slaanesh (Hellscourges)|F|2|B|hold shield|#8|||Slaaneshi Altar · 2
+devoted-marauders-of-slaanesh-spears|Maraudeurs de Slaanesh dévoués (Lances)|Devoted Marauders of Slaanesh (Spears)|F|2|A|hold large shield|Écran anti-large, permet aux unités rapides de choisir leurs combats.|||Slaaneshi Altar · 2
+doom-knights-of-tzeentch|Chevaliers de la Ruine de Tzeentch|Doom Knights of Tzeentch|M|4|S|large fast artillery|#12|||Flying Bastion of Tzeentch · 2
+exalted-daemonettes-of-slaanesh|Démonettes de Slaanesh Exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39|||Slaaneshi Shrine · 3
+exalted-flamer-of-tzeentch|Incendiaire de Tzeentch Exalté|Exalted Flamer of Tzeentch|G|3|A|armor large range|#24|||Temple of Tzeentch · 4
+exalted-pink-horrors-of-tzeentch|Horreurs roses Exaltées de Tzeentch|Exalted Pink Horrors of Tzeentch|A|3|S|infantry|#6|||Tzeenchian Shrine · 3
+exalted-plaguebearers-of-nurgle|Portepestes de Nurgle Exaltés|Exalted Plaguebearers of Nurgle|F|3|S|hold|#28|||Bastion of Nurgle · 2
+exalted-seeker-chariot|Char Traqueur Exalté|Exalted Seeker Chariot|M|3|A|infantry armor fast artillery|#10|||Fortress of Slaanesh · 3
 fiends-of-slaanesh|Bêtes de Slaanesh|Fiends of Slaanesh|X|3|S|armor infantry fast artillery|Menace rapide et forte contre les troupes prises de côté.|||Temple of Slaanesh · 4
 forsaken-of-khorne|Déchus de Khorne|Forsaken of Khorne|S|2|B|infantry|#0|champions||Monolith of Khorne · 2
 forsaken-of-nurgle|Déchus de Nurgle|Forsaken of Nurgle|S|2|A|infantry|#0|||Monolith of Nurgle · 2
 forsaken-of-slaanesh|Déchus de Slaanesh|Forsaken of Slaanesh|S|2|B|infantry|#0|champions||Monolith of Slaanesh · 2
-forsaken-of-tzeentch|Déchus de Tzeentch|Forsaken of Tzeentch|F|2|A|hold|#29|||Monolith of Tzeentch · 2
-gorebeast-chariots-of-khorne|Chars à sangbête de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10|||Monument of Khorne · 3
+forsaken-of-tzeentch|Déchu de Tzeentch|Forsaken of Tzeentch|F|2|A|hold|#29|||Monolith of Tzeentch · 2
+gorebeast-chariots-of-khorne|Chars Éventreurs de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10|||Monument of Khorne · 3
 great-unclean-one|Grand Immonde|Great Unclean One|X|4|S|armor infantry large|#4|||Fortress of Nurgle · 3
-heartseekers-of-slaanesh|Crève-cœurs|Heartseekers of Slaanesh|M|3|S|armor fast artillery infantry|Attaque de flanc et chasse des unités isolées.|||Temple of Slaanesh · 4
-hellflayers|Écorcheurs infernaux|Hellflayers|M|3|A|infantry armor fast artillery|#10|||Bastion of Slaanesh · 2
-hellstriders-of-slaanesh|Hellstriders|Hellstriders of Slaanesh|M|2|A|large fast artillery|Pression précoce sur les flancs et tireurs.|||Obelisk of Slaanesh · 1
-hellstriders-of-slaanesh-hellscourges|Hellstriders (fouets)|Hellstriders of Slaanesh (Hellscourges)|M|2|B|fast artillery infantry|#5|||Monolith of Slaanesh · 2
+heartseekers-of-slaanesh|Accroche-cœurs de Slaanesh|Heartseekers of Slaanesh|M|3|S|armor fast artillery infantry|Attaque de flanc et chasse des unités isolées.|||Temple of Slaanesh · 4
+hellflayers|Chars Écorcheurs|Hellflayers|M|3|A|infantry armor fast artillery|#10|||Bastion of Slaanesh · 2
+hellstriders-of-slaanesh|Rabatteurs de Slaanesh|Hellstriders of Slaanesh|M|2|A|large fast artillery|Pression précoce sur les flancs et tireurs.|||Obelisk of Slaanesh · 1
+hellstriders-of-slaanesh-hellscourges|Rabatteurs de Slaanesh (Knouts)|Hellstriders of Slaanesh (Hellscourges)|M|2|B|fast artillery infantry|#5|||Monolith of Slaanesh · 2
 keeper-of-secrets|Gardien des Secrets|Keeper of Secrets|X|4|S|armor infantry fast artillery large|Monstre de mêlée mobile et puissant ; éviter l’anti-large concentré.|||Fortress of Slaanesh · 3
 khorngors|Khorngors|Khorngors|F|2|B|hold large armor|#13|oodSku||Monolith of Khorne · 2
-lord-of-change|Duc du changement|Lord of Change|X|4|S|armor infantry fast artillery|#15|||Soaring Fortress of Tzeentch · 3
-marauder-horsemen-of-slaanesh|Cavaliers maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions||Obelisk of Slaanesh · 1
-marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (armes doubles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions||Bâtiment central de la ville
+lord-of-change|Duc du Changement|Lord of Change|X|4|S|armor infantry fast artillery|#15|||Soaring Fortress of Tzeentch · 3
+marauder-horsemen-of-slaanesh|Chevaliers Maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions||Obelisk of Slaanesh · 1
+marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (Armes jumelles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions||Bâtiment central de la ville
 marauders-of-nurgle|Maraudeurs de Nurgle|Marauders of Nurgle|F|1|C|hold shield|#8|champions||Bâtiment central de la ville
-marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions||Bâtiment central de la ville
+marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (Lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions||Bâtiment central de la ville
 minotaurs-of-khorne|Minotaures de Khorne|Minotaurs of Khorne|S|3|A|infantry armor|#1|||Bastion of Khorne · 2
-minotaurs-of-khorne-great-weapons|Minotaures de Khorne (armes lourdes)|Minotaurs of Khorne (Great Weapons)|X|3|S|large armor|Spécialistes des grandes cibles blindées.|||Fortress of Khorne · 3
-mutalith-vortex-beast|Mutalithe|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg||Cathedral of Change · 5
+minotaurs-of-khorne-great-weapons|Minotaures de Khorne (Armes lourdes)|Minotaurs of Khorne (Great Weapons)|X|3|S|large armor|Spécialistes des grandes cibles blindées.|||Fortress of Khorne · 3
+mutalith-vortex-beast|Mutalithe à Vortex|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg||Cathedral of Change · 5
 pestigors|Pestigors|Pestigors|S|2|B|armor infantry|#1|todTam||Monolith of Nurgle · 2
-plague-drones-of-nurgle|Drones de la peste|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12|||Bastion of Nurgle · 2
-plague-drones-of-nurgle-deaths-heads|Drones de la peste (têtes de mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12|||Bastion of Nurgle · 2
-plague-ogres|Ogres de la peste|Plague Ogres|S|3|A|infantry armor|#1|todTam||Monument of Nurgle · 3
-plague-ogres-great-weapons|Ogres de la peste (armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam||Monument of Nurgle · 3
-plague-toads-of-nurgle|Crapauds de la peste|Plague Toads of Nurgle|X|2|B|infantry|#2|||Obelisk of Nurgle · 1
-pleasureseekers|Chercheurs de plaisir|Pleasureseekers|M|4|S|armor fast artillery infantry|#20|totDec||Cathedral of Pain · 5
-pox-riders-of-nurgle|Cavaliers de la vérole|Pox Riders of Nurgle|M|3|B|infantry|#9|||Temple of Nurgle · 4
-rot-flies|Mouches de Nurgle|Rot Flies|M|2|B|armor fast artillery|#12|||Keep of Nurgle · 1
-rot-knights|Chevaliers de la pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam||Temple of Nurgle · 4
-screamers-of-tzeentch|Hurleurs|Screamers of Tzeentch|M|2|A|large armor fast artillery|#12|||Obelisk of Tzeentch · 1
-seeker-chariots|Chars de Slaanesh|Seeker Chariots|M|2|A|infantry armor fast artillery|Charges sur l’infanterie légère ou déjà fixée.|||Keep of Slaanesh · 1
-seekers-of-slaanesh|Veneurs de Slaanesh|Seekers of Slaanesh|M|3|B|armor fast artillery infantry|#5|||Monument of Slaanesh · 3
-skullcannon|Canon à crânes|Skullcannon|R|3|B|armor infantry range|Une option de tir pour forcer le contact.|||Monument of Khorne · 3
-skullcrushers-of-khorne|Broyeurs de crânes de Khorne|Skullcrushers of Khorne|M|4|S|large armor fast|#16|||Cathedral of Blood · 5
-skullreapers|Moissonneurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku||Monument of Khorne · 3
+plague-drones-of-nurgle|Drones de la Peste de Nurgle|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12|||Bastion of Nurgle · 2
+plague-drones-of-nurgle-deaths-heads|Drones de la Peste de Nurgle (Têtes de Mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12|||Bastion of Nurgle · 2
+plague-ogres|Ogres de la Peste|Plague Ogres|S|3|A|infantry armor|#1|todTam||Monument of Nurgle · 3
+plague-ogres-great-weapons|Ogres de la Peste (Armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam||Monument of Nurgle · 3
+plague-toads-of-nurgle|Crapauds de la Peste de Nurgle|Plague Toads of Nurgle|X|2|B|infantry|#2|||Obelisk of Nurgle · 1
+pleasureseekers|Voleuses d’Extase|Pleasureseekers|M|4|S|armor fast artillery infantry|#20|totDec||Cathedral of Pain · 5
+pox-riders-of-nurgle|Chevaucheurs de Vérole de Nurgle|Pox Riders of Nurgle|M|3|B|infantry|#9|||Temple of Nurgle · 4
+rot-flies|Mouches à Peste|Rot Flies|M|2|B|armor fast artillery|#12|||Keep of Nurgle · 1
+rot-knights|Chevaliers de la Pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam||Temple of Nurgle · 4
+screamers-of-tzeentch|Hurleurs de Tzeentch|Screamers of Tzeentch|M|2|A|large armor fast artillery|#12|||Obelisk of Tzeentch · 1
+seeker-chariots|Chars Traqueurs|Seeker Chariots|M|2|A|infantry armor fast artillery|Charges sur l’infanterie légère ou déjà fixée.|||Keep of Slaanesh · 1
+seekers-of-slaanesh|Veneuses de Slaanesh|Seekers of Slaanesh|M|3|B|armor fast artillery infantry|#5|||Monument of Slaanesh · 3
+skullcannon|Canon à Crânes|Skullcannon|R|3|B|armor infantry range|Une option de tir pour forcer le contact.|||Monument of Khorne · 3
+skullcrushers-of-khorne|Massacreurs de Khorne|Skullcrushers of Khorne|M|4|S|large armor fast|#16|||Cathedral of Blood · 5
+skullreapers|Faucheurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku||Monument of Khorne · 3
 slaangors|Slaangors|Slaangors|S|2|B|infantry|#0|totDec||Monolith of Slaanesh · 2
-slaughterbrute|Brute massacreuse|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku||Fortress of Khorne · 3
-soul-grinder-of-khorne|Broyeur d’âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4|||Cathedral of Blood · 5
-soul-grinder-of-nurgle|Broyeur d’âmes de Nurgle|Soul Grinder of Nurgle|R|4|S|armor infantry range fast|#14|||Cathedral of Decay · 5
-soul-grinder-of-slaanesh|Broyeur d’âmes de Slaanesh|Soul Grinder of Slaanesh|X|4|A|large armor fast|Pression monstrueuse avec meilleure résistance.|||Cathedral of Pain · 5
-soul-grinder-of-tzeentch|Broyeur d’âmes de Tzeentch|Soul Grinder of Tzeentch|X|4|A|armor infantry fast|#2|||Cathedral of Change · 5
+slaughterbrute|Carnabrute|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku||Fortress of Khorne · 3
+soul-grinder-of-khorne|Broyeur d’Âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4|||Cathedral of Blood · 5
+soul-grinder-of-nurgle|Broyeur d’Âmes de Nurgle|Soul Grinder of Nurgle|R|4|S|armor infantry range fast|#14|||Cathedral of Decay · 5
+soul-grinder-of-slaanesh|Broyeur d’Âmes de Slaanesh|Soul Grinder of Slaanesh|X|4|A|large armor fast|Pression monstrueuse avec meilleure résistance.|||Cathedral of Pain · 5
+soul-grinder-of-tzeentch|Broyeur d’Âmes de Tzeentch|Soul Grinder of Tzeentch|X|4|A|armor infantry fast|#2|||Cathedral of Change · 5
 spawn-of-khorne|Enfants de Khorne|Spawn of Khorne|X|3|A|infantry|#44|||Keep of Khorne · 1
 spawn-of-nurgle|Enfants de Nurgle|Spawn of Nurgle|X|3|A|infantry|#2|||Monument of Nurgle · 3
 spawn-of-slaanesh|Enfants de Slaanesh|Spawn of Slaanesh|S|3|C|infantry|#0|||Monument of Slaanesh · 3
 spawn-of-tzeentch|Enfants de Tzeentch|Spawn of Tzeentch|X|3|A|infantry|#2|||Monument of Tzeentch · 3
-toad-dragon|Dragon-crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam||Cathedral of Decay · 5
+toad-dragon|Dragon crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam||Cathedral of Decay · 5
 tzaangors|Tzaangors|Tzaangors|F|2|B|hold shield|#8|socChg||Monolith of Tzeentch · 2
-wrathmongers|Marchands de colère|Wrathmongers|S|4|S|armor infantry|#1|oodSku||Temple of Khorne · 4`,
-darkelves:`black-ark-corsairs-handbows|Corsaires (arbalètes de poing)|Black Ark Corsairs (Handbows)|G|3|B|infantry|#32|||Halls of Ravaging · 3 / Corsair Cabins · 1
-bloodwrack-medusa|Méduse sanglante|Bloodwrack Medusa|X|3|A|large armor|#4|shadow||Sorceress' Abode · 1 / Sorceress Cabin · 1
-bloodwrack-shrine|Autel de la Méduse|Bloodwrack Shrine|M|4|A|armor infantry|#3|shadow||Tower of Dark Sorcery · 2 / Spire of Sorcery · 2
+wrathmongers|Enrageurs|Wrathmongers|S|4|S|armor infantry|#1|oodSku||Temple of Khorne · 4`,
+darkelves:`black-ark-corsairs-handbows|Corsaires des Arches Noires (Petites arbalètes)|Black Ark Corsairs (Handbows)|G|3|B|infantry|#32|||Halls of Ravaging · 3 / Corsair Cabins · 1
+bloodwrack-medusa|Méduse incarnate|Bloodwrack Medusa|X|3|A|large armor|#4|shadow||Sorceress' Abode · 1 / Sorceress Cabin · 1
+bloodwrack-shrine|Autel incarnat|Bloodwrack Shrine|M|4|A|armor infantry|#3|shadow||Tower of Dark Sorcery · 2 / Spire of Sorcery · 2
 cold-one-chariots|Chars à Sang-froid|Cold One Chariots|M|3|B|armor infantry|#3|||Dread Manse · 1 / Palace of Dread Knights · 2
-cold-one-dread-knights|Chevaliers de l’effroi sur Sang-froid|Cold One Dread Knights|M|4|S|armor infantry|#9|||Palace of Dread Knights · 2
+cold-one-dread-knights|Chevaliers d’Effroi sur Sang-froid|Cold One Dread Knights|M|4|S|armor infantry|#9|||Palace of Dread Knights · 2
 cold-one-knights|Chevaliers sur Sang-froid|Cold One Knights|M|3|A|large armor|#16|||Dread Manse · 1 / Palace of Dread Knights · 2
-daemonettes-of-slaanesh|Démonettes|Daemonettes of Slaanesh|S|2|A|armor infantry|Très bons dégâts perforants, fragiles si seules face au tir.||morathi|Den of Indulgence · 2
-dark-riders-repeater-crossbows|Cavaliers noirs (arbalètes)|Dark Riders (Repeater Crossbows)|M|2|B|armor fast artillery|#3|||Plateau of Dark Steeds · 1 / Reaver Stables · 1
-dark-riders-shields|Cavaliers noirs (boucliers)|Dark Riders (Shields)|M|2|C|fast artillery infantry|#5|||Messengers' Lodgehouse · 2
-darkshards|Sombres-traits|Darkshards|A|2|A|armor|#30|||Conscription Halls · 1 / Raider Lodges · 2
+daemonettes-of-slaanesh|Démonettes de Slaanesh|Daemonettes of Slaanesh|S|2|A|armor infantry|Très bons dégâts perforants, fragiles si seules face au tir.||morathi|Den of Indulgence · 2
+dark-riders-repeater-crossbows|Cavaliers Noirs (Arbalètes à répétition)|Dark Riders (Repeater Crossbows)|M|2|B|armor fast artillery|#3|||Plateau of Dark Steeds · 1 / Reaver Stables · 1
+dark-riders-shields|Cavaliers Noirs (Boucliers)|Dark Riders (Shields)|M|2|C|fast artillery infantry|#5|||Messengers' Lodgehouse · 2
+darkshards|Sombretraits|Darkshards|A|2|A|armor|#30|||Conscription Halls · 1 / Raider Lodges · 2
 devotees-of-slaanesh|Dévots de Slaanesh|Devotees of Slaanesh|S|3|B|infantry|#0|totDec|morathi|Halls of Hedonism · 4
 devotees-of-slaanesh-crossbows|Dévots de Slaanesh (arbalètes)|Devotees of Slaanesh (Crossbows)|A|3|A|infantry|#6|totDec|morathi|Halls of Hedonism · 4
-doomfire-warlocks|Sorciers du feu funeste|Doomfire Warlocks|M|3|B|fast artillery infantry|#5|queen||Messengers' Lodgehouse · 2
-exalted-daemonettes-of-slaanesh|Démonettes exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39||morathi|Halls of Hedonism · 4
+doomfire-warlocks|Mages du Feu Maudit|Doomfire Warlocks|M|3|B|fast artillery infantry|#5|queen||Messengers' Lodgehouse · 2
+exalted-daemonettes-of-slaanesh|Démonettes de Slaanesh Exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39||morathi|Halls of Hedonism · 4
 feral-manticore|Manticore sauvage|Feral Manticore|X|3|B|infantry fast artillery|#34|||Beastmaster's Stables · 2 / Monster Holds · 2
 harpies|Harpies|Harpies|M|2|C|fast artillery|Volantes fragiles : artillerie, tireurs isolés, fuyards. Rien d’autre.|||Harpy Roost · 1 / Harpy Cages · 1
-kharibdyss|Kharibdyss|Kharibdyss|X|4|A|large armor|#4|queen||Beastmaster's Stables · 2 / Monster Holds · 2
-scourgerunner-chariots|Chars Fouetteurs|Scourgerunner Chariots|M|2|A|armor large range fast artillery|#3|shadow||Harpy Roost · 1 / Harpy Cages · 1
-shades-dual-weapons|Ombres (armes doubles)|Shades (Dual Weapons)|A|3|A|armor|#30|||House of Exiles · 2
-shades-greatswords|Ombres (épées à deux mains)|Shades (Greatswords)|A|3|S|armor|#30|||House of Exiles · 2
-sisters-of-slaughter|Sœurs du massacre|Sisters of Slaughter|S|3|A|infantry|#0|queen||Halls of Ravaging · 3 / Warrior Hall · 3`,
-greenskins:`arachnarok-spider-flinger|Arachnarok (catapulte)|Arachnarok Spider (Flinger)|X|5|S|large armor|#4|oodGor||Deep Spider Lairz · 3
-black-orcs|Orques noirs|Black Orcs|F|3|S|hold shield|#7|oodGor||Black Orc Barracks · 3
+kharibdyss|Khariabdyss|Kharibdyss|X|4|A|large armor|#4|queen||Beastmaster's Stables · 2 / Monster Holds · 2
+scourgerunner-chariots|Chars à courre|Scourgerunner Chariots|M|2|A|armor large range fast artillery|#3|shadow||Harpy Roost · 1 / Harpy Cages · 1
+shades-dual-weapons|Ombres (Armes jumelles)|Shades (Dual Weapons)|A|3|A|armor|#30|||House of Exiles · 2
+shades-greatswords|Ombres (Épée à deux mains)|Shades (Greatswords)|A|3|S|armor|#30|||House of Exiles · 2
+sisters-of-slaughter|Sœurs du Massacre|Sisters of Slaughter|S|3|A|infantry|#0|queen||Halls of Ravaging · 3 / Warrior Hall · 3`,
+greenskins:`arachnarok-spider-flinger|Araignée Arachnarok (Lanceur)|Arachnarok Spider (Flinger)|X|5|S|large armor|#4|oodGor||Deep Spider Lairz · 3
+black-orcs|Orques Noirs|Black Orcs|F|3|S|hold shield|#7|oodGor||Black Orc Barracks · 3
 colossal-squig|Squig colossal|Colossal Squig|X|4|A|infantry armor fast artillery|#2|oodGor||Squig Chasm · 2
-forest-goblin-spider-rider-archers|Chevaucheurs d’araignées (arcs)|Forest Goblin Spider Rider Archers|M|2|C|infantry fast artillery|#3|||Gloomy Hollowz · 1
-forest-goblin-spider-riders|Chevaucheurs d’araignées|Forest Goblin Spider Riders|M|2|B|fast artillery|#9|||Gloomy Hollowz · 1
+forest-goblin-spider-rider-archers|Archers gobelins des Forêts sur Araignées|Forest Goblin Spider Rider Archers|M|2|C|infantry fast artillery|#3|||Gloomy Hollowz · 1
+forest-goblin-spider-riders|Gobelins des Forêts sur Araignées|Forest Goblin Spider Riders|M|2|B|fast artillery|#9|||Gloomy Hollowz · 1
 giant|Géant|Giant|X|3|B|armor infantry large|#35|||Stompin' Groundz · 2
-goblin-bolt-throwa|Lance-harpons gobelin|Goblin Bolt Throwa|R|2|B|armor large range|#25|oodGor||Goblin Toolbox · 1
-goblin-wolf-chariots|Chars à loups gobelins|Goblin Wolf Chariots|M|2|C|infantry fast artillery|#3|||Boar Sty · 2
-goblin-wolf-rider-archers|Chevaucheurs de loups (arcs)|Goblin Wolf Rider Archers|M|1|C|infantry fast artillery cheap|#3|||Wolf Den · 1
-goblins-spears|Gobelins (lances)|Goblins (Spears)|F|1|C|hold large shield cheap|#13|||Goblin Camp · 1
+goblin-bolt-throwa|Baliste gobeline|Goblin Bolt Throwa|R|2|B|armor large range|#25|oodGor||Goblin Toolbox · 1
+goblin-wolf-chariots|Chars à Loups Gobelins|Goblin Wolf Chariots|M|2|C|infantry fast artillery|#3|||Boar Sty · 2
+goblin-wolf-rider-archers|Archers gobelins chevaucheurs de loup|Goblin Wolf Rider Archers|M|1|C|infantry fast artillery cheap|#3|||Wolf Den · 1
+goblins-spears|Gobelins (Lances)|Goblins (Spears)|F|1|C|hold large shield cheap|#13|||Goblin Camp · 1
 mangler-squigs|Squigs broyeurs|Mangler Squigs|M|2|B|infantry armor fast artillery|#20|oodGor||Squig Cages · 1
-nasty-skulkers|Rôdeurs vicieux|Nasty Skulkers|S|2|B|armor infantry|#1|king oodGor||Night Goblin Hovels · 2
-night-goblin-archers|Archers gobelins de la nuit|Night Goblin Archers|A|2|C|infantry|#6|||Night Goblin Hovels · 2
-night-goblin-archers-fanatics|Archers gobelins de la nuit (fanatiques)|Night Goblin Archers (Fanatics)|A|3|B|infantry|#6|||Mushroom Distillery · 3
-night-goblin-squig-hoppers|Gobelins sur squigs bondissants|Night Goblin Squig Hoppers|M|2|B|infantry armor fast artillery|#9|king||Squig Cages · 1
-night-goblins|Gobelins de la nuit|Night Goblins|F|2|C|hold shield cheap|#8|||Night Goblin Hovels · 2
+nasty-skulkers|Zigouillards|Nasty Skulkers|S|2|B|armor infantry|#1|king oodGor||Night Goblin Hovels · 2
+night-goblin-archers|Archers Gobelins de la Nuit|Night Goblin Archers|A|2|C|infantry|#6|||Night Goblin Hovels · 2
+night-goblin-archers-fanatics|Archers Gobelins de la Nuit (Fanatiques)|Night Goblin Archers (Fanatics)|A|3|B|infantry|#6|||Mushroom Distillery · 3
+night-goblin-squig-hoppers|Gobelins de la Nuit sur Squig|Night Goblin Squig Hoppers|M|2|B|infantry armor fast artillery|#9|king||Squig Cages · 1
+night-goblins|Gobelins de la Nuit|Night Goblins|F|2|C|hold shield cheap|#8|||Night Goblin Hovels · 2
 orc-arrer-boyz|Archers orques|Orc Arrer Boyz|A|2|C|infantry|#6|||Fightin' Pit · 2
-orc-boar-boy-big-uns|Kostos sur sanglier|Orc Boar Boy Big 'Uns|M|3|A|large armor fast|#16|||Boar Penz · 3
-orc-boar-boyz|Orques sur sanglier|Orc Boar Boyz|M|2|B|armor fast infantry|#20|||Boar Sty · 2
-orc-boar-chariots|Chars à sangliers|Orc Boar Chariots|M|3|B|infantry armor fast|#10|||Boar Penz · 3
-orc-boyz-spears|Orques (lances)|Orc Boyz (Spears)|F|1|B|hold large shield|#13|||Musta Fieldz · 1
-river-trolls|Trolls des rivières|River Trolls|S|3|B|armor infantry|#1|oodGor warden||Stompin' Groundz · 2
-rogue-idol|Idole folle|Rogue Idol|X|5|S|infantry armor large|#4|oodGor warden||Rock Mounds · 3
-savage-orc-arrer-boyz|Archers orques sauvages|Savage Orc Arrer Boyz|A|2|C|infantry|#6||wurrzag|Chaîne sauvage de Wurrzag
-savage-orc-boar-boy-big-uns|Kostos sauvages sur sanglier|Savage Orc Boar Boy Big 'Uns|M|3|A|armor fast infantry|#20||wurrzag|Chaîne sauvage de Wurrzag
-savage-orc-boar-boyz|Orques sauvages sur sanglier|Savage Orc Boar Boyz|M|2|B|armor fast infantry|#20||wurrzag|Chaîne sauvage de Wurrzag
-snotling-pump-wagons|Pompe-chariots snotlings|Snotling Pump Wagons|M|2|C|infantry armor|#10|oodGor warden||Bâtiment central de la ville
-snotling-pump-wagons-flappas|Pompe-chariots snotlings (ailes)|Snotling Pump Wagons (Flappas)|M|2|B|infantry armor fast|#10|warden||Goblin Toolbox · 1
-snotling-pump-wagons-spiky-rollers|Pompe-chariots snotlings (rouleaux à pointes)|Snotling Pump Wagons (Spiky Rollers)|M|3|B|infantry armor|#10|warden||Goblin Tinkerer Bench · 2
-spider-hatchlings|Jeunes araignées|Spider Hatchlings|M|1|C|fast artillery cheap|#9|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+orc-boar-boy-big-uns|Kosto Orques sur sanglier|Orc Boar Boy Big 'Uns|M|3|A|large armor fast|#16|||Boar Penz · 3
+orc-boar-boyz|Orques sur Sangliers|Orc Boar Boyz|M|2|B|armor fast infantry|#20|||Boar Sty · 2
+orc-boar-chariots|Chars à Sangliers Orques|Orc Boar Chariots|M|3|B|infantry armor fast|#10|||Boar Penz · 3
+orc-boyz-spears|Guerriers orques (Lances)|Orc Boyz (Spears)|F|1|B|hold large shield|#13|||Musta Fieldz · 1
+river-trolls|Trolls d’Eau|River Trolls|S|3|B|armor infantry|#1|oodGor warden||Stompin' Groundz · 2
+rogue-idol|Idole sauvage|Rogue Idol|X|5|S|infantry armor large|#4|oodGor warden||Rock Mounds · 3
+savage-orc-arrer-boyz|Orques sauvages archers|Savage Orc Arrer Boyz|A|2|C|infantry|#6||wurrzag|Chaîne sauvage de Wurrzag
+savage-orc-boar-boy-big-uns|Kosto Orques sauvages sur sanglier|Savage Orc Boar Boy Big 'Uns|M|3|A|armor fast infantry|#20||wurrzag|Chaîne sauvage de Wurrzag
+savage-orc-boar-boyz|Orques sauvages sur Sangliers|Savage Orc Boar Boyz|M|2|B|armor fast infantry|#20||wurrzag|Chaîne sauvage de Wurrzag
+snotling-pump-wagons|Chariots à Pompe Snotlings|Snotling Pump Wagons|M|2|C|infantry armor|#10|oodGor warden||Bâtiment central de la ville
+snotling-pump-wagons-flappas|Chariots à Pompe Snotlings (Flap-flaps)|Snotling Pump Wagons (Flappas)|M|2|B|infantry armor fast|#10|warden||Goblin Toolbox · 1
+snotling-pump-wagons-spiky-rollers|Chariots à Pompe Snotlings (Rouleaux à Pointes)|Snotling Pump Wagons (Spiky Rollers)|M|3|B|infantry armor|#10|warden||Goblin Tinkerer Bench · 2
+spider-hatchlings|Progéniture d’araignée|Spider Hatchlings|M|1|C|fast artillery cheap|#9|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 stone-trolls|Trolls de pierre|Stone Trolls|F|3|A|hold armor|#18|warden||Stompin' Groundz · 2`,
-kislev:`akshina-ambushers|Embusqués akshina|Akshina Ambushers|A|2|A|infantry range|#6|socOst||Eerie Woods · 1
-armoured-kossars-great-weapons|Kossars cuirassés (armes lourdes)|Armoured Kossars (Great Weapons)|G|2|A|infantry|#27|||Chataz · 2
+kislev:`akshina-ambushers|Akshinas embusqués|Akshina Ambushers|A|2|A|infantry range|#6|socOst||Eerie Woods · 1
+armoured-kossars-great-weapons|Kossars en armure (Armes lourdes)|Armoured Kossars (Great Weapons)|G|2|A|infantry|#27|||Chataz · 2
 cave-bats|Chauves-souris des cavernes|Cave Bats|M|1|C|fast artillery cheap|#12|realm socOst twilight||Earthen Hollow · 1
 feral-bears|Ours sauvages|Feral Bears|S|3|B|large fast|#37|||Animal Den · 3
-feral-ice-bears|Ours des glaces sauvages|Feral Ice Bears|S|3|A|large fast|#37|||Animal Den · 3
-frost-wyrm|Wyrm de givre|Frost Wyrm|X|3|A|large armor fast|#4|socOst||Ur-Szalas · 2
+feral-ice-bears|Ours polaires sauvages|Feral Ice Bears|S|3|A|large fast|#37|||Animal Den · 3
+frost-wyrm|Guivre de Givre|Frost Wyrm|X|3|A|large armor fast|#4|socOst||Ur-Szalas · 2
 giant-spiders|Araignées géantes|Giant Spiders|M|2|B|armor fast artillery|#9|||Cavern of Silk · 2
 gryphon-legion|Légion du Griffon|Gryphon Legion|M|4|A|fast artillery infantry|#17|||Royal Chapterhouse · 2
 heavy-war-sleds|Traîneaux de guerre lourds|Heavy War Sleds|M|4|A|armor infantry|#3|||Smithery · 2
-horse-archers|Archers montés kislévites|Horse Archers|M|2|B|infantry fast artillery|#3|||Oblast Moot · 2
-ice-guard-swords|Garde de glace (épées)|Ice Guard (Swords)|A|3|S|infantry range|#6|||Convent of Ice · 2
-incarnate-elemental-of-beasts|Élémentaire incarné des Bêtes|Incarnate Elemental of Beasts|X|5|A|infantry armor large|#4|socOst||Haunted Forest · 3
-kislevite-warriors|Guerriers kislévites|Kislevite Warriors|F|1|C|hold large armor|#13|socOst||Erengrad, site particulier
+horse-archers|Archers montés|Horse Archers|M|2|B|infantry fast artillery|#3|||Oblast Moot · 2
+ice-guard-swords|Garde de Givre (Épées)|Ice Guard (Swords)|A|3|S|infantry range|#6|||Convent of Ice · 2
+incarnate-elemental-of-beasts|Incarnations Élémentaires de la Bête|Incarnate Elemental of Beasts|X|5|A|infantry armor large|#4|socOst||Haunted Forest · 3
+kislevite-warriors|Guerriers kislevites|Kislevite Warriors|F|1|C|hold large armor|#13|socOst||Erengrad, site particulier
 light-war-sleds|Traîneaux de guerre légers|Light War Sleds|M|3|B|armor fast artillery|#3|||Toolmaker · 1
-snow-leopard|Léopard des neiges|Snow Leopard|X|2|B|large armor fast artillery|#4|||Cavern of Silk · 1
-spider-hatchlings|Jeunes araignées|Spider Hatchlings|M|1|C|fast artillery cheap|#9|realm socOst twilight||Earthen Hollow · 1
-the-things-in-the-woods|Les choses des bois|The Things in the Woods|S|3|B|infantry armor fast|#1|socOst||Silent Grove · 2
-tzar-guard-great-weapons|Garde du Tsar (armes lourdes)|Tzar Guard (Great Weapons)|S|3|A|infantry armor|#11|||Royal Barracks · 1`,
+snow-leopard|Léopard des Neiges|Snow Leopard|X|2|B|large armor fast artillery|#4|||Cavern of Silk · 1
+spider-hatchlings|Progéniture d’araignée|Spider Hatchlings|M|1|C|fast artillery cheap|#9|realm socOst twilight||Earthen Hollow · 1
+the-things-in-the-woods|Les Choses dans les Bois|The Things in the Woods|S|3|B|infantry armor fast|#1|socOst||Silent Grove · 2
+tzar-guard-great-weapons|Garde du Tsar (Armes lourdes)|Tzar Guard (Great Weapons)|S|3|A|infantry armor|#11|||Royal Barracks · 1`,
 norsca:`bile-trolls|Trolls de bile|Bile Trolls|F|3|A|hold armor|#18|||Bâtiments à trolls réservés à Throgg
-chaos-frost-dragon|Dragon de givre du Chaos|Chaos Frost Dragon|X|4|A|armor infantry fast artillery|#15|||Henge of Totems · 1
-chaos-spawn|Enfants du Chaos|Chaos Spawn|X|3|A|infantry|Retiens une aile pendant le contournement des Gors.|totSay||Autel du Chaos dédié au Chaos universel
+chaos-frost-dragon|Dragon de Givre du Chaos|Chaos Frost Dragon|X|4|A|armor infantry fast artillery|#15|||Henge of Totems · 1
+chaos-spawn|Rejeton du Chaos|Chaos Spawn|X|3|A|infantry|Retiens une aile pendant le contournement des Gors.|totSay||Autel du Chaos dédié au Chaos universel
 chaos-trolls|Trolls du Chaos|Chaos Trolls|X|2|B|armor infantry|#2|||Bâtiments à trolls réservés à Throgg
-chaos-trolls-armoured|Trolls du Chaos (armure)|Chaos Trolls (Armoured)|F|2|A|hold armor|#18|||Bâtiments à trolls réservés à Throgg
+chaos-trolls-armoured|Trolls du Chaos (En armure)|Chaos Trolls (Armoured)|F|2|A|hold armor|#18|||Bâtiments à trolls réservés à Throgg
 chaos-warriors|Guerriers du Chaos|Chaos Warriors|F|2|A|hold shield|#7|totSay||Autel du Chaos dédié au Chaos universel
-chaos-warriors-great-weapons|Guerriers du Chaos (armes lourdes)|Chaos Warriors (Great Weapons)|S|2|A|armor infantry|#11|totSay||Autel du Chaos dédié au Chaos universel
-chaos-warriors-halberds|Guerriers du Chaos (hallebardes)|Chaos Warriors (Halberds)|F|2|A|hold large armor|#19|totSay||Autel du Chaos dédié au Chaos universel
-chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (armes doubles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0|||Autel du Chaos dédié à Khorne
-chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Autel du Chaos dédié à Nurgle
-chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (fouets)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7|||Autel du Chaos dédié à Slaanesh
-chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19|||Autel du Chaos dédié à Tzeentch
+chaos-warriors-great-weapons|Guerriers du Chaos (Armes lourdes)|Chaos Warriors (Great Weapons)|S|2|A|armor infantry|#11|totSay||Autel du Chaos dédié au Chaos universel
+chaos-warriors-halberds|Guerriers du Chaos (Hallebardes)|Chaos Warriors (Halberds)|F|2|A|hold large armor|#19|totSay||Autel du Chaos dédié au Chaos universel
+chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (Armes jumelles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0|||Autel du Chaos dédié à Khorne
+chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (Armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Autel du Chaos dédié à Nurgle
+chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (Knouts)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7|||Autel du Chaos dédié à Slaanesh
+chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (Hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19|||Autel du Chaos dédié à Tzeentch
 chimera|Chimère|Chimera|X|4|A|infantry fast artillery|#38|||Henge of Totems · 1
-cursd-ettin|Ettin maudit|Curs'd Ettin|X|4|A|infantry large|#2|totSay||Colossal Offerings · 1 / Curs'd Cavern · 1
-cursd-ettin-runecaller|Ettin maudit (lanceur de runes)|Curs'd Ettin (Runecaller)|X|4|A|infantry|#2|totSay||Colossal Offerings · 1 / Curs'd Cavern · 1
-dread-maw|Gueule d’effroi|Dread Maw|X|3|A|armor infantry|Surgit de sous terre au milieu de l’ennemi. Idéale contre l’artillerie et les tireurs.|totSay||Henge of Totems · 1 / Wyrmchasm · 1
+cursd-ettin|Ettin Maudit|Curs'd Ettin|X|4|A|infantry large|#2|totSay||Colossal Offerings · 1 / Curs'd Cavern · 1
+cursd-ettin-runecaller|Ettin Maudit (Mande-runes)|Curs'd Ettin (Runecaller)|X|4|A|infantry|#2|totSay||Colossal Offerings · 1 / Curs'd Cavern · 1
+dread-maw|Gueule de l’Effroi|Dread Maw|X|3|A|armor infantry|Surgit de sous terre au milieu de l’ennemi. Idéale contre l’artillerie et les tireurs.|totSay||Henge of Totems · 1 / Wyrmchasm · 1
 feral-mammoth|Mammouth sauvage|Feral Mammoth|X|4|A|infantry armor large|#4|||Shamanic Tribute · 1
 feral-manticore|Manticore sauvage|Feral Manticore|X|3|B|infantry fast artillery|#34|||Henge of Totems · 1 / Wyrmchasm · 1
-fimir-warriors|Fimirs|Fimir Warriors|F|4|A|hold infantry armor|#18|||Cave of the Rocky Throne · 1 / Henge of Totems · 1
-flayerkin|Écorcheurs|Flayerkin|S|3|B|infantry|#0|letGlo||Raiders' Bazaar · 1
-kurgan-horsemen-dual-weapons|Cavaliers kurgans (armes doubles)|Kurgan Horsemen (Dual Weapons)|M|3|B|infantry fast artillery|#5|totSay||Ruinous Stables · 3
-kurgan-horsemen-great-weapons|Cavaliers kurgans (armes lourdes)|Kurgan Horsemen (Great Weapons)|M|3|B|armor fast artillery infantry|#5|totSay||Ruinous Stables · 3
-marauder-bearmen|Hommes-ours maraudeurs|Marauder Bearmen|F|2|B|hold shield|#8|totSay||Raiders' Bazaar · 1 / Raiders' Camp · 2
-marauder-bearmen-great-weapons|Hommes-ours maraudeurs (armes lourdes)|Marauder Bearmen (Great Weapons)|S|3|B|armor infantry|#1|totSay||Raiders' Bazaar · 1 / Chieftain's Hall · 3
-marauder-champions-great-weapons|Champions maraudeurs (armes lourdes)|Marauder Champions (Great Weapons)|S|3|A|armor infantry|#11|||Raiders' Bazaar · 1
-marauder-horsemasters|Maîtres cavaliers maraudeurs|Marauder Horsemasters|M|3|A|fast artillery|#3|||Ruinous Stables · 3
-marauder-horsemen|Cavaliers maraudeurs|Marauder Horsemen|M|2|B|fast artillery|#3|||Shieling · 1 / Ruinous Stables · 3
-marauder-horsemen-throwing-axes|Cavaliers maraudeurs (haches de jet)|Marauder Horsemen (Throwing Axes)|M|2|B|fast artillery|#5|||Ruinous Stables · 3
-marauder-hunters|Chasseurs maraudeurs|Marauder Hunters|G|2|B|armor|#21|||Bâtiment central de la ville
-marauder-ice-wolf-chariots|Chars à loups des glaces|Marauder Ice Wolf Chariots|M|3|A|infantry fast artillery|#10|||Cave of Dark Offerings · 3
-marauders-great-weapons|Maraudeurs (armes lourdes)|Marauders (Great Weapons)|S|2|B|armor infantry|#1|||Proving Pits · 1 / Raiders' Bazaar · 1
+fimir-warriors|Guerriers Fimir|Fimir Warriors|F|4|A|hold infantry armor|#18|||Cave of the Rocky Throne · 1 / Henge of Totems · 1
+flayerkin|Écorcheur|Flayerkin|S|3|B|infantry|#0|letGlo||Raiders' Bazaar · 1
+kurgan-horsemen-dual-weapons|Cavaliers Kurgans (armes jumelles)|Kurgan Horsemen (Dual Weapons)|M|3|B|infantry fast artillery|#5|totSay||Ruinous Stables · 3
+kurgan-horsemen-great-weapons|Cavaliers Kurgans (armes lourdes)|Kurgan Horsemen (Great Weapons)|M|3|B|armor fast artillery infantry|#5|totSay||Ruinous Stables · 3
+marauder-bearmen|Hommes-Ours Maraudeurs|Marauder Bearmen|F|2|B|hold shield|#8|totSay||Raiders' Bazaar · 1 / Raiders' Camp · 2
+marauder-bearmen-great-weapons|Hommes-Ours Maraudeurs (Armes lourdes)|Marauder Bearmen (Great Weapons)|S|3|B|armor infantry|#1|totSay||Raiders' Bazaar · 1 / Chieftain's Hall · 3
+marauder-champions-great-weapons|Champions Maraudeurs (Armes lourdes)|Marauder Champions (Great Weapons)|S|3|A|armor infantry|#11|||Raiders' Bazaar · 1
+marauder-horsemasters|Maîtres équestres Maraudeurs|Marauder Horsemasters|M|3|A|fast artillery|#3|||Ruinous Stables · 3
+marauder-horsemen|Chevaliers Maraudeurs|Marauder Horsemen|M|2|B|fast artillery|#3|||Shieling · 1 / Ruinous Stables · 3
+marauder-horsemen-throwing-axes|Chevaliers Maraudeurs (Haches de jet)|Marauder Horsemen (Throwing Axes)|M|2|B|fast artillery|#5|||Ruinous Stables · 3
+marauder-hunters|Chasseurs Maraudeurs|Marauder Hunters|G|2|B|armor|#21|||Bâtiment central de la ville
+marauder-ice-wolf-chariots|Chars à Loups des Glaces Maraudeurs|Marauder Ice Wolf Chariots|M|3|A|infantry fast artillery|#10|||Cave of Dark Offerings · 3
+marauders-great-weapons|Maraudeurs (Armes lourdes)|Marauders (Great Weapons)|S|2|B|armor infantry|#1|||Proving Pits · 1 / Raiders' Bazaar · 1
 norscan-giant|Géant norse|Norscan Giant|X|4|B|armor infantry large|#4|||Colossal Offerings · 1 / Curs'd Cavern · 1
-norscan-ice-trolls|Trolls des glaces norses|Norscan Ice Trolls|S|2|A|armor infantry|#1|||Colossal Offerings · 1 / Curs'd Cavern · 1
-norscan-ice-wolves|Loups des glaces norses|Norscan Ice Wolves|M|2|B|fast artillery|#5|||Warwolf Dens · 2 / Ruinous Stables · 3
-norscan-warhounds-poison|Chiens de guerre norses (poison)|Norscan Warhounds (Poison)|M|1|C|fast artillery|#5|||Warhound Kennels · 1
+norscan-ice-trolls|Trolls de glace norses|Norscan Ice Trolls|S|2|A|armor infantry|#1|||Colossal Offerings · 1 / Curs'd Cavern · 1
+norscan-ice-wolves|Loups des Glaces norses|Norscan Ice Wolves|M|2|B|fast artillery|#5|||Warwolf Dens · 2 / Ruinous Stables · 3
+norscan-warhounds-poison|Chiens de Guerre norses (Poison)|Norscan Warhounds (Poison)|M|1|C|fast artillery|#5|||Warhound Kennels · 1
 preyton|Preyton|Preyton|X|4|A|large armor fast artillery|#43|totDec||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-river-trolls|Trolls des rivières|River Trolls|S|2|B|armor infantry|#1|||Bâtiments à trolls réservés à Throgg
-skin-wolves-armoured|Loups-garous (armure)|Skin Wolves (Armoured)|S|4|A|large|#37|||Cave of Dark Offerings · 3
+river-trolls|Trolls d’Eau|River Trolls|S|2|B|armor infantry|#1|||Bâtiments à trolls réservés à Throgg
+skin-wolves-armoured|Loups écorcheurs (En armure)|Skin Wolves (Armoured)|S|4|A|large|#37|||Cave of Dark Offerings · 3
 spawn-of-khorne|Enfants de Khorne|Spawn of Khorne|X|3|A|infantry|#44|||Autel du Chaos dédié à Khorne
 spawn-of-nurgle|Enfants de Nurgle|Spawn of Nurgle|X|3|A|infantry|#2|||Autel du Chaos dédié à Nurgle
 spawn-of-slaanesh|Enfants de Slaanesh|Spawn of Slaanesh|S|3|C|infantry|#0|totDec||Autel du Chaos dédié à Slaanesh
 spawn-of-tzeentch|Enfants de Tzeentch|Spawn of Tzeentch|X|3|A|infantry|#2|||Autel du Chaos dédié à Tzeentch
 stone-trolls|Trolls de pierre|Stone Trolls|F|3|A|hold armor|#18|||Bâtiments à trolls réservés à Throgg
-war-mammoth-warshrine|Mammouth de guerre (autel)|War Mammoth (Warshrine)|X|5|S|infantry armor large|Un mammouth qui protège aussi ses voisins : résistance physique +10 %, commandement +10.|||Shamanic Tribute · 1`,
+war-mammoth-warshrine|Mammouth de guerre (Autel de guerre)|War Mammoth (Warshrine)|X|5|S|infantry armor large|Un mammouth qui protège aussi ses voisins : résistance physique +10 %, commandement +10.|||Shamanic Tribute · 1`,
 nurgle:`bile-trolls|Trolls de bile|Bile Trolls|F|3|A|hold armor|#18|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 chaos-chariots-of-nurgle|Chars du Chaos de Nurgle|Chaos Chariots of Nurgle|M|2|B|infantry fast artillery|#10|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-frost-dragon|Dragon de givre du Chaos|Chaos Frost Dragon|X|4|A|armor infantry fast artillery|#15|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-furies-nurgle|Furies de Nurgle|Chaos Furies (Nurgle)|M|2|C|fast artillery|#12|||Bâtiment central de la ville
+chaos-frost-dragon|Dragon de Givre du Chaos|Chaos Frost Dragon|X|4|A|armor infantry fast artillery|#15|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chaos-furies-nurgle|Gargouilles du Chaos (Nurgle)|Chaos Furies (Nurgle)|M|2|C|fast artillery|#12|||Bâtiment central de la ville
 chaos-knights-of-nurgle|Chevaliers du Chaos de Nurgle|Chaos Knights of Nurgle|M|3|A|fast infantry|#9|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-knights-of-nurgle-lances|Chevaliers du Chaos de Nurgle (lances)|Chaos Knights of Nurgle (Lances)|M|4|S|fast infantry|#17|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chaos-knights-of-nurgle-lances|Chevaliers du Chaos de Nurgle (Lances)|Chaos Knights of Nurgle (Lances)|M|4|S|fast infantry|#17|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 chaos-warriors-of-nurgle|Guerriers du Chaos de Nurgle|Chaos Warriors of Nurgle|F|2|A|hold shield|#7|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chaos-warshrine-of-nurgle|Autel de guerre de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (Armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chaos-warshrine-of-nurgle|Autel de Guerre du Chaos de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 chosen-of-nurgle|Élus de Nurgle|Chosen of Nurgle|F|4|S|hold shield|#7|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-chosen-of-nurgle-great-weapons|Élus de Nurgle (armes lourdes)|Chosen of Nurgle (Great Weapons)|S|4|S|armor infantry|#11|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-fimir-warriors|Fimirs|Fimir Warriors|F|3|A|hold infantry armor|#18|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-fimir-warriors-great-weapons|Fimir (armes lourdes)|Fimir Warriors (Great Weapons)|S|3|A|large armor|#22|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+chosen-of-nurgle-great-weapons|Élus de Nurgle (Armes lourdes)|Chosen of Nurgle (Great Weapons)|S|4|S|armor infantry|#11|champions letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+fimir-warriors|Guerriers Fimir|Fimir Warriors|F|3|A|hold infantry armor|#18|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+fimir-warriors-great-weapons|Guerriers Fimir (Armes lourdes)|Fimir Warriors (Great Weapons)|S|3|A|large armor|#22|todTam|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 ghorgon|Ghorgon|Ghorgon|X|5|S|large armor|#4|silence|tamurkhan|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-marauder-horsemen-of-nurgle-throwing-axes|Cavaliers maraudeurs de Nurgle (haches de jet)|Marauder Horsemen of Nurgle (Throwing Axes)|M|2|B|fast artillery|#5|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+marauder-horsemen-of-nurgle-throwing-axes|Chevaliers Maraudeurs de Nurgle (Haches de jet)|Marauder Horsemen of Nurgle (Throwing Axes)|M|2|B|fast artillery|#5|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 marauders-of-nurgle|Maraudeurs de Nurgle|Marauders of Nurgle|F|1|C|hold shield|#8|champions||Bâtiment central de la ville
-marauders-of-nurgle-great-weapons|Maraudeurs de Nurgle (armes lourdes)|Marauders of Nurgle (Great Weapons)|S|2|C|armor infantry|#1|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+marauders-of-nurgle-great-weapons|Maraudeurs de Nurgle (Armes lourdes)|Marauders of Nurgle (Great Weapons)|S|2|C|armor infantry|#1|champions||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 pestigors|Pestigors|Pestigors|S|2|B|armor infantry|#1|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-plague-drones-of-nurgle|Drones de la peste|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-plague-drones-of-nurgle-deaths-heads|Drones de la peste (têtes de mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-plague-ogres|Ogres de la peste|Plague Ogres|S|3|A|infantry armor|#1|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-plague-ogres-great-weapons|Ogres de la peste (armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-pox-riders-of-nurgle|Cavaliers de la vérole|Pox Riders of Nurgle|M|3|B|infantry|#9|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-putrid-blightkings|Rois putrides|Putrid Blightkings|F|4|S|hold armor shield|#7|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-putrid-blightkings-dual-axes|Rois putrides (doubles haches)|Putrid Blightkings (Dual Axes)|S|4|S|infantry armor|#11|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-putrid-blightkings-great-weapons|Rois putrides (armes lourdes)|Putrid Blightkings (Great Weapons)|S|4|S|large armor|#22|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-rot-knights|Chevaliers de la pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-toad-dragon|Dragon-crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu`,
-ogres:`blood-vultures|Vautours sanglants|Blood Vultures|M|2|B|fast artillery|#12|oodGol||Pack Cave · 1 / Gorger Cave · 2
-crushers-great-weapons|Écraseurs (armes lourdes)|Crushers (Great Weapons)|M|4|S|large armor fast artillery|#16|||Big Crusher Rock · 3
-crushers-ironfists|Écraseurs (poings de fer)|Crushers (Ironfists)|M|4|S|armor fast artillery infantry|#20|||Big Crusher Rock · 3
+plague-drones-of-nurgle|Drones de la Peste de Nurgle|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+plague-drones-of-nurgle-deaths-heads|Drones de la Peste de Nurgle (Têtes de Mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+plague-ogres|Ogres de la Peste|Plague Ogres|S|3|A|infantry armor|#1|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+plague-ogres-great-weapons|Ogres de la Peste (Armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+pox-riders-of-nurgle|Chevaucheurs de Vérole de Nurgle|Pox Riders of Nurgle|M|3|B|infantry|#9|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+putrid-blightkings|Pesticrates Putrides|Putrid Blightkings|F|4|S|hold armor shield|#7|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+putrid-blightkings-dual-axes|Pesticrates Putrides (Haches doubles)|Putrid Blightkings (Dual Axes)|S|4|S|infantry armor|#11|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+putrid-blightkings-great-weapons|Pesticrates Putrides (Armes lourdes)|Putrid Blightkings (Great Weapons)|S|4|S|large armor|#22|letGlo||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+rot-knights|Chevaliers de la Pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+toad-dragon|Dragon crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu`,
+ogres:`blood-vultures|Vautours de Sang|Blood Vultures|M|2|B|fast artillery|#12|oodGol||Pack Cave · 1 / Gorger Cave · 2
+crushers-great-weapons|Broyeurs (Armes lourdes)|Crushers (Great Weapons)|M|4|S|large armor fast artillery|#16|||Big Crusher Rock · 3
+crushers-ironfists|Broyeurs (Poings d’acier)|Crushers (Ironfists)|M|4|S|armor fast artillery infantry|#20|||Big Crusher Rock · 3
 giant|Géant|Giant|X|3|B|armor infantry large|#35|||Gorger Cave · 2 / Giant Pens · 3
-gnoblar-flingers|Lanceurs gnoblars|Gnoblar Flingers|A|2|C|infantry cheap|#6|||Pig-Jousting Fields · 1 / Trapper Huts · 2
-golgfags-maneaters|Mangeurs d’hommes de Golgfag|Golgfag's Maneaters|S|4|S|infantry armor|#11|oodGol||Bounty Tent · 2
-maneaters|Mangeurs d’hommes|Maneaters|S|3|A|armor infantry|#1|||Bounty Pot · 1
-maneaters-great-weapons|Mangeurs d’hommes (armes lourdes)|Maneaters (Great Weapons)|S|3|A|large armor|#22|||Bounty Tent · 2
-maneaters-ironfists|Mangeurs d’hommes (poings de fer)|Maneaters (Ironfists)|F|3|A|hold armor shield|#8|||Bounty Tent · 2
-maneaters-ogre-pistols|Mangeurs d’hommes (pistolets)|Maneaters (Ogre Pistols)|G|4|S|armor large|Tirent puis chargent. Efficaces contre presque tout.|||Stash Hut · 3
-mournfang-cavalry|Cavalerie férox|Mournfang Cavalry|M|3|A|armor fast artillery infantry|#20|||Mournfang Cage · 1
-mournfang-cavalry-ironfists|Cavalerie férox (poings de fer)|Mournfang Cavalry (Ironfists)|M|3|A|armor fast artillery infantry|#20|||Favoured Mournfang Cage · 2
-ogre-bulls|Buffles ogres|Ogre Bulls|S|2|B|infantry|#0|||Ogre Shelter · 1
-pigback-riders|Gnoblars sur cochon|Pigback Riders|F|1|C|hold large shield cheap|#13|oodGol||Trapper Huts · 2 / Cast-Off Workyards · 3
-stonehorn-harpoon-launcher|Mastauroc (lance-harpon)|Stonehorn (Harpoon Launcher)|X|5|S|infantry armor|#2|||Boulder Fields · 4
-thundertusk|Cornetonnerre|Thundertusk|X|5|S|infantry armor|Tire, écrase et ralentit de 30 % les ennemis proches.|oodGol||Boulder Fields · 4
+gnoblar-flingers|Lanceurs Gnoblars|Gnoblar Flingers|A|2|C|infantry cheap|#6|||Pig-Jousting Fields · 1 / Trapper Huts · 2
+golgfags-maneaters|Mangeurs d’Hommes de Golgfag|Golgfag's Maneaters|S|4|S|infantry armor|#11|oodGol||Bounty Tent · 2
+maneaters|Mangeurs d’Hommes|Maneaters|S|3|A|armor infantry|#1|||Bounty Pot · 1
+maneaters-great-weapons|Mangeurs d’Hommes (Armes lourdes)|Maneaters (Great Weapons)|S|3|A|large armor|#22|||Bounty Tent · 2
+maneaters-ironfists|Mangeurs d’Hommes (Poings d’acier)|Maneaters (Ironfists)|F|3|A|hold armor shield|#8|||Bounty Tent · 2
+maneaters-ogre-pistols|Mangeurs d’Hommes (Pistolets Ogres)|Maneaters (Ogre Pistols)|G|4|S|armor large|Tirent puis chargent. Efficaces contre presque tout.|||Stash Hut · 3
+mournfang-cavalry|Cavalerie Férox|Mournfang Cavalry|M|3|A|armor fast artillery infantry|#20|||Mournfang Cage · 1
+mournfang-cavalry-ironfists|Cavalerie Férox (Poings d’acier)|Mournfang Cavalry (Ironfists)|M|3|A|armor fast artillery infantry|#20|||Favoured Mournfang Cage · 2
+ogre-bulls|Buffles Ogres|Ogre Bulls|S|2|B|infantry|#0|||Ogre Shelter · 1
+pigback-riders|Chevaucheurs à califourchon|Pigback Riders|F|1|C|hold large shield cheap|#13|oodGol||Trapper Huts · 2 / Cast-Off Workyards · 3
+stonehorn-harpoon-launcher|Mastauroc (Lance-harpon)|Stonehorn (Harpoon Launcher)|X|5|S|infantry armor|#2|||Boulder Fields · 4
+thundertusk|Mégastodonte|Thundertusk|X|5|S|infantry armor|Tire, écrase et ralentit de 30 % les ennemis proches.|oodGol||Boulder Fields · 4
 yhetees|Yétis|Yhetees|S|3|A|armor infantry|#1|oodGol||Gorger Cave · 2 / Giant Pens · 3`,
 tomb:`bone-giant|Géant d’os|Bone Giant|R|4|A|armor large infantry range|#14|||Ruined Nehekharan Citadel · 1
-cairn-wraiths|Spectres des cairns|Cairn Wraiths|S|2|A|armor infantry|#1||arkhan|Burial Mound · 2
-carrion|Charognards|Carrion|M|1|C|fast artillery cheap|#12|||Obelisk · 1
-crypt-ghouls|Goules des cryptes|Crypt Ghouls|S|2|B|infantry|Dégâts contre l’infanterie légère.||arkhan|Burial Mound · 2
-crypt-horrors|Horreurs des cryptes|Crypt Horrors|X|3|A|armor infantry|Force de frappe et synergie avec les soins.||arkhan|Ancient Burial Mound · 3
-dire-wolves|Loups funestes|Dire Wolves|M|2|C|fast artillery infantry|#5||arkhan|Grave Hill · 1
-fell-bats|Chauves-souris géantes|Fell Bats|M|1|B|fast artillery cheap|#40||arkhan|Grave Hill · 1
-hexwraiths|Spectres maudits|Hexwraiths|M|3|A|armor fast artillery infantry|#20||arkhan|Ancient Burial Mound · 3
+cairn-wraiths|Spectres des Cairns|Cairn Wraiths|S|2|A|armor infantry|#1||arkhan|Burial Mound · 2
+carrion|Charognard|Carrion|M|1|C|fast artillery cheap|#12|||Obelisk · 1
+crypt-ghouls|Goules des Cryptes|Crypt Ghouls|S|2|B|infantry|Dégâts contre l’infanterie légère.||arkhan|Burial Mound · 2
+crypt-horrors|Horreurs des Cryptes|Crypt Horrors|X|3|A|armor infantry|Force de frappe et synergie avec les soins.||arkhan|Ancient Burial Mound · 3
+dire-wolves|Loups Funestes|Dire Wolves|M|2|C|fast artillery infantry|#5||arkhan|Grave Hill · 1
+fell-bats|Chauves-souris Géantes|Fell Bats|M|1|B|fast artillery cheap|#40||arkhan|Grave Hill · 1
+hexwraiths|Émissaires d’Outre-Tombe|Hexwraiths|M|3|A|armor fast artillery infantry|#20||arkhan|Ancient Burial Mound · 3
 hierotitan|Hiérotitan|Hierotitan|X|5|A|armor infantry large|Il renforce la magie de ton armée tout en écrasant l’infanterie.|||Damaged Hierotitan Statue · 1
-khemrian-warsphinx|Sphinx de guerre khemrien|Khemrian Warsphinx|X|4|A|infantry armor|#2|||Damaged Warsphinx Statue · 1
-khemric-titan|Titan de Khemri|Khemric Titan|X|5|A|armor infantry large|#4|letNag||Ancient Scarab Dunes · 2
-morghast-archai|Morghasts Archai|Morghast Archai|S|4|S|large armor fast artillery|#22|letNag|arkhan|Burial Monument · 4
-morghast-harbingers|Morghasts Harbingers|Morghast Harbingers|X|4|S|infantry armor fast artillery|#15|letNag|arkhan|Burial Monument · 4
-necropolis-knights|Chevaliers de la nécropole|Necropolis Knights|M|3|A|armor infantry|#20|||Necroserpent Nest · 3
-necropolis-knights-halberds|Chevaliers de la nécropole (hallebardes)|Necropolis Knights (Halberds)|M|4|S|large armor|#16|||Royal Menagerie · 4
-nehekharan-horsemen|Cavaliers néhékhariens|Nehekharan Horsemen|M|2|B|fast artillery|#9|||Ancient Battle Site · 2
-nehekharan-warriors|Guerriers néhékhariens|Nehekharan Warriors|S|2|B|infantry|#0|||Open Graves · 1
-screaming-skull-catapults|Catapultes à crânes hurlants|Screaming Skull Catapults|R|3|A|armor infantry range|#14|||Skull Repository · 3
-sepulchral-stalkers|Traqueurs sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|||Necroserpent Nest · 3
-skeleton-archer-chariots|Chars d’archers squelettes|Skeleton Archer Chariots|M|3|A|infantry fast|#3|||Brass Works · 2
-skeleton-horse-archers|Archers montés squelettes|Skeleton Horse Archers|M|1|C|infantry fast artillery|#3|||Quicksand Swamp · 1
-skeleton-horsemen|Cavaliers squelettes|Skeleton Horsemen|M|1|C|fast artillery cheap|#9|||Quicksand Swamp · 1
-spirit-host|Nuée d’esprits|Spirit Host|F|1|C|hold armor|#18|letNag|arkhan|Grave Hill · 1`,
-tzeentch:`burning-chariot-of-tzeentch|Char incandescent de Tzeentch|Burning Chariot of Tzeentch|M|5|A|infantry armor fast artillery|#3|||Iridescent Conflagration · 3
+khemrian-warsphinx|Sphinx de guerre de Khemri|Khemrian Warsphinx|X|4|A|infantry armor|#2|||Damaged Warsphinx Statue · 1
+khemric-titan|Titan Khemrique|Khemric Titan|X|5|A|armor infantry large|#4|letNag||Ancient Scarab Dunes · 2
+morghast-archai|Archai de Morghast|Morghast Archai|S|4|S|large armor fast artillery|#22|letNag|arkhan|Burial Monument · 4
+morghast-harbingers|Émissaires de Morghast|Morghast Harbingers|X|4|S|infantry armor fast artillery|#15|letNag|arkhan|Burial Monument · 4
+necropolis-knights|Chevaliers des Nécropoles|Necropolis Knights|M|3|A|armor infantry|#20|||Necroserpent Nest · 3
+necropolis-knights-halberds|Chevaliers des Nécropoles (Hallebardes)|Necropolis Knights (Halberds)|M|4|S|large armor|#16|||Royal Menagerie · 4
+nehekharan-horsemen|Cavaliers de Nehekhara|Nehekharan Horsemen|M|2|B|fast artillery|#9|||Ancient Battle Site · 2
+nehekharan-warriors|Guerriers de Nehekhara|Nehekharan Warriors|S|2|B|infantry|#0|||Open Graves · 1
+screaming-skull-catapults|Catapultes à Crânes Hurlants|Screaming Skull Catapults|R|3|A|armor infantry range|#14|||Skull Repository · 3
+sepulchral-stalkers|Rôdeurs Sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|||Necroserpent Nest · 3
+skeleton-archer-chariots|Chars à Archers Squelettes|Skeleton Archer Chariots|M|3|A|infantry fast|#3|||Brass Works · 2
+skeleton-horse-archers|Éclaireurs squelettes|Skeleton Horse Archers|M|1|C|infantry fast artillery|#3|||Quicksand Swamp · 1
+skeleton-horsemen|Cavaliers Squelettes|Skeleton Horsemen|M|1|C|fast artillery cheap|#9|||Quicksand Swamp · 1
+spirit-host|Nuées d’Esprits|Spirit Host|F|1|C|hold armor|#18|letNag|arkhan|Grave Hill · 1`,
+tzeentch:`burning-chariot-of-tzeentch|Char Incendiaire de Tzeentch|Burning Chariot of Tzeentch|M|5|A|infantry armor fast artillery|#3|||Iridescent Conflagration · 3
 centigors-of-tzeentch|Centigors de Tzeentch|Centigors of Tzeentch|M|3|B|armor fast artillery infantry|#9|socChg||Puzzle-Maker's Hovel · 2
-changebringers|Messagers du changement|Changebringers|M|4|A|armor fast artillery|#3|socChg||Pink Blaze · 2
+changebringers|Pyrophores|Changebringers|M|4|A|armor fast artillery|#3|socChg||Pink Blaze · 2
 chaos-chariots-of-tzeentch|Chars du Chaos de Tzeentch|Chaos Chariots of Tzeentch|M|3|B|infantry fast artillery|#10|champions||Transmogrification Locus · 1
 chaos-knights-of-tzeentch|Chevaliers du Chaos de Tzeentch|Chaos Knights of Tzeentch|M|4|A|fast infantry|#9|||Inchoate Armoury · 2
-chaos-knights-of-tzeentch-lances|Chevaliers du Chaos de Tzeentch (lances)|Chaos Knights of Tzeentch (Lances)|M|4|S|fast infantry|#17|champions||Inchoate Armoury · 2
+chaos-knights-of-tzeentch-lances|Chevaliers du Chaos de Tzeentch (Lances)|Chaos Knights of Tzeentch (Lances)|M|4|S|fast infantry|#17|champions||Inchoate Armoury · 2
 chaos-warriors-of-tzeentch|Guerriers du Chaos de Tzeentch|Chaos Warriors of Tzeentch|F|3|A|hold shield|#7|champions||Puzzle-Maker's Hovel · 2
-chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|3|A|hold large armor|#19|||Puzzle-Maker's Hovel · 2
-chaos-warshrine-of-tzeentch|Autel de guerre de Tzeentch|Chaos Warshrine of Tzeentch|X|4|B|infantry|#23|champions||Inchoate Armoury · 2
+chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (Hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|3|A|hold large armor|#19|||Puzzle-Maker's Hovel · 2
+chaos-warshrine-of-tzeentch|Autel de Guerre du Chaos de Tzeentch|Chaos Warshrine of Tzeentch|X|4|B|infantry|#23|champions||Inchoate Armoury · 2
 chosen-of-tzeentch|Élus de Tzeentch|Chosen of Tzeentch|F|4|S|hold shield|#7|champions||Chapterhouse of Knowledge · 3
-chosen-of-tzeentch-halberds|Élus de Tzeentch (hallebardes)|Chosen of Tzeentch (Halberds)|F|4|S|hold large armor|#19|champions||Chapterhouse of Knowledge · 3
-cockatrice|Cocatrix|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Transmogrification Locus · 1
-doom-knights-of-tzeentch|Chevaliers du destin de Tzeentch|Doom Knights of Tzeentch|M|5|S|large fast artillery|#12|||Doom's Hold · 4
-exalted-flamer-of-tzeentch|Incendiaire exalté de Tzeentch|Exalted Flamer of Tzeentch|G|4|A|armor large range|#24|||Pink Blaze · 2
-marauder-horsemen-of-tzeentch|Cavaliers maraudeurs de Tzeentch|Marauder Horsemen of Tzeentch|M|2|B|fast artillery|#3|champions||Many-Eyed Tribute · 1
+chosen-of-tzeentch-halberds|Élus de Tzeentch (Hallebardes)|Chosen of Tzeentch (Halberds)|F|4|S|hold large armor|#19|champions||Chapterhouse of Knowledge · 3
+cockatrice|Coquatrice|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg||Transmogrification Locus · 1
+doom-knights-of-tzeentch|Chevaliers de la Ruine de Tzeentch|Doom Knights of Tzeentch|M|5|S|large fast artillery|#12|||Doom's Hold · 4
+exalted-flamer-of-tzeentch|Incendiaire de Tzeentch Exalté|Exalted Flamer of Tzeentch|G|4|A|armor large range|#24|||Pink Blaze · 2
+marauder-horsemen-of-tzeentch|Chevaliers Maraudeurs de Tzeentch|Marauder Horsemen of Tzeentch|M|2|B|fast artillery|#3|champions||Many-Eyed Tribute · 1
 marauders-of-tzeentch|Maraudeurs de Tzeentch|Marauders of Tzeentch|F|2|C|hold shield|#8|champions||Many-Eyed Tribute · 1
-marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions||Many-Eyed Tribute · 1
-mutalith-vortex-beast|Mutalithe|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg||Iridescent Conflagration · 3
+marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (Lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions||Many-Eyed Tribute · 1
+mutalith-vortex-beast|Mutalithe à Vortex|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg||Iridescent Conflagration · 3
 tzaangors|Tzaangors|Tzaangors|F|2|B|hold shield|#8|socChg||Many-Eyed Tribute · 1`,
-undead:`animated-hulks|Colosses animés|Animated Hulks|S|2|B|armor infantry|#1|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-black-coach|Carrosse noir|Black Coach|M|3|A|infantry armor fast artillery|#10|||Statuary Passage · 3
-black-knights|Chevaliers noirs|Black Knights|M|3|A|infantry fast artillery|Percée ou pression sur les tireurs.|||Statuary Passage · 3
-black-knights-lances-barding|Chevaliers noirs (lances et caparaçons)|Black Knights (Lances & Barding)|M|3|A|fast infantry|#17|||Statuary Passage · 3
-bloated-corpse|Cadavre boursouflé|Bloated Corpse|X|1|B|armor infantry cheap|Une bombe : il court dans le paquet et explose. À usage unique.|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-blood-knights-lances|Chevaliers de sang (lances)|Blood Knights (Lances)|M|4|S|large fast|#16|||Halls of Glories Past · 5
+undead:`animated-hulks|Épaves animées|Animated Hulks|S|2|B|armor infantry|#1|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+black-coach|Carrosse Noir|Black Coach|M|3|A|infantry armor fast artillery|#10|||Statuary Passage · 3
+black-knights|Chevaliers Noirs|Black Knights|M|3|A|infantry fast artillery|Percée ou pression sur les tireurs.|||Statuary Passage · 3
+black-knights-lances-barding|Chevaliers Noirs (Lances et bardes)|Black Knights (Lances & Barding)|M|3|A|fast infantry|#17|||Statuary Passage · 3
+bloated-corpse|Cadavre bouffi|Bloated Corpse|X|1|B|armor infantry cheap|Une bombe : il court dans le paquet et explose. À usage unique.|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+blood-knights-lances|Chevaliers de Sang (Lances)|Blood Knights (Lances)|M|4|S|large fast|#16|||Halls of Glories Past · 5
 bone-giant|Géant d’os|Bone Giant|R|4|A|armor large infantry range|#14|||Titanic Weapon-Yard · 3
-cairn-wraiths|Spectres des cairns|Cairn Wraiths|S|2|A|armor infantry|#1|||Altar of Dispossession · 1
-carrion|Charognards|Carrion|M|1|C|fast artillery cheap|#12|||Petrified Grove · 1 / Statuary of Nagash · 1
+cairn-wraiths|Spectres des Cairns|Cairn Wraiths|S|2|A|armor infantry|#1|||Altar of Dispossession · 1
+carrion|Charognard|Carrion|M|1|C|fast artillery cheap|#12|||Petrified Grove · 1 / Statuary of Nagash · 1
 carronades|Caronades|Carronades|R|2|A|armor large range|#25|||Black Powder Drifts · 1
-casket-of-souls|Arche des âmes damnées|Casket of Souls|R|3|S|armor infantry range|#14|||Reliquary Expanse · 2
-corpse-cart|Charrette à cadavres|Corpse Cart|M|1|B|infantry cheap|Attaque et défense +5 pour les unités proches. Derrière la ligne.|grim||Charnel Labyrinth · 1 / The Place of Endings · 1
-corpse-cart-balefire|Charrette à cadavres (feu funeste)|Corpse Cart (Balefire)|M|2|B|infantry|Attaque et défense +5, et une protection contre le feu, pour les unités proches.|grim||Leeching Obelisks · 2
-corpse-cart-unholy-lodestone|Charrette à cadavres (pierre impie)|Corpse Cart (Unholy Lodestone)|M|3|A|infantry|Soigne peu à peu les unités proches et renforce leur mêlée. Une seule, derrière la ligne.|grim||Walls of Eternity · 3
-coven-throne|Trône du cercle|Coven Throne|M|4|B|infantry armor|Renforce les unités proches et affaiblit toute la ligne ennemie. Un seul.|||Ornamental Passage · 4
-crypt-ghouls|Goules des cryptes|Crypt Ghouls|S|2|B|infantry|Dégâts contre l’infanterie légère.|||Groves of Endless Hunger · 1 / Warrior Forges · 1
-crypt-horrors|Horreurs des cryptes|Crypt Horrors|X|2|A|armor infantry|Force de frappe et synergie avec les soins.|||Groves of Endless Hunger · 1
-deck-droppers|Largueurs|Deck Droppers|M|1|C|fast artillery|#3|||Rusty Pistol-Trove · 1 / Whistling Ranges · 1
-deck-droppers-bombers|Largueurs (bombes)|Deck Droppers (Bombers)|M|2|B|fast artillery|Bombardent l’infanterie depuis les airs.|||Shrieking Ranges · 2 / Crow's Nest · 3
-deck-droppers-handgunners|Largueurs (arquebuses)|Deck Droppers (Handgunners)|M|3|A|armor fast artillery|#3|||Booming Ranges · 3 / Crow's Nest · 3
-deck-gunners|Canonniers de pont|Deck Gunners|G|3|A|armor large range|#24|||Booming Ranges · 3
-depth-guard|Gardes des profondeurs|Depth Guard|F|3|A|hold|#29|||Mausoleum of First Mates · 4 / Weather Deck · 3
-depth-guard-polearms|Gardes des profondeurs (armes d’hast)|Depth Guard (Polearms)|F|4|A|hold large armor|#19|||Mausoleum of First Mates · 4 / Main Deck · 4
-dire-wolves|Loups funestes|Dire Wolves|M|2|C|fast artillery|#5|||Petrified Grove · 1
+casket-of-souls|Arche des Âmes Damnées|Casket of Souls|R|3|S|armor infantry range|#14|||Reliquary Expanse · 2
+corpse-cart|Charrette macabre|Corpse Cart|M|1|B|infantry cheap|Attaque et défense +5 pour les unités proches. Derrière la ligne.|grim||Charnel Labyrinth · 1 / The Place of Endings · 1
+corpse-cart-balefire|Charrette macabre (Brasero Infernal)|Corpse Cart (Balefire)|M|2|B|infantry|Attaque et défense +5, et une protection contre le feu, pour les unités proches.|grim||Leeching Obelisks · 2
+corpse-cart-unholy-lodestone|Charrette macabre (Bourdon Maudit)|Corpse Cart (Unholy Lodestone)|M|3|A|infantry|Soigne peu à peu les unités proches et renforce leur mêlée. Une seule, derrière la ligne.|grim||Walls of Eternity · 3
+coven-throne|Trône de Sabbat|Coven Throne|M|4|B|infantry armor|Renforce les unités proches et affaiblit toute la ligne ennemie. Un seul.|||Ornamental Passage · 4
+crypt-ghouls|Goules des Cryptes|Crypt Ghouls|S|2|B|infantry|Dégâts contre l’infanterie légère.|||Groves of Endless Hunger · 1 / Warrior Forges · 1
+crypt-horrors|Horreurs des Cryptes|Crypt Horrors|X|2|A|armor infantry|Force de frappe et synergie avec les soins.|||Groves of Endless Hunger · 1
+deck-droppers|Abordeurs|Deck Droppers|M|1|C|fast artillery|#3|||Rusty Pistol-Trove · 1 / Whistling Ranges · 1
+deck-droppers-bombers|Abordeurs (Bombardiers)|Deck Droppers (Bombers)|M|2|B|fast artillery|Bombardent l’infanterie depuis les airs.|||Shrieking Ranges · 2 / Crow's Nest · 3
+deck-droppers-handgunners|Abordeurs (Arquebusiers)|Deck Droppers (Handgunners)|M|3|A|armor fast artillery|#3|||Booming Ranges · 3 / Crow's Nest · 3
+deck-gunners|Canonniers|Deck Gunners|G|3|A|armor large range|#24|||Booming Ranges · 3
+depth-guard|Garde des profondeurs|Depth Guard|F|3|A|hold|#29|||Mausoleum of First Mates · 4 / Weather Deck · 3
+depth-guard-polearms|Garde des profondeurs (Arme d’hast)|Depth Guard (Polearms)|F|4|A|hold large armor|#19|||Mausoleum of First Mates · 4 / Main Deck · 4
+dire-wolves|Loups Funestes|Dire Wolves|M|2|C|fast artillery|#5|||Petrified Grove · 1
 drakenhof-templars|Templiers de Drakenhof|Drakenhof Templars|M|4|A|large fast|#16|||Ornamental Passage · 4
-fell-bats|Chauves-souris géantes|Fell Bats|M|1|B|fast artillery cheap|#40|||Merciless Shoals · 1 / Petrified Grove · 1
-grave-guard-great-weapons|Gardes des cryptes (armes lourdes)|Grave Guard (Great Weapons)|S|3|S|infantry armor|Dégâts perforants contre l’infanterie lourde.|||Galleries of Observance · 3
-grave-guard-halberds|Gardes des cryptes (hallebardes)|Grave Guard (Halberds)|F|3|S|hold large armor|#19|||Galleries of Observance · 3
-hexwraiths|Spectres maudits|Hexwraiths|M|4|A|armor fast artillery infantry|#20|||Obsidian Promenades · 3
+fell-bats|Chauves-souris Géantes|Fell Bats|M|1|B|fast artillery cheap|#40|||Merciless Shoals · 1 / Petrified Grove · 1
+grave-guard-great-weapons|Garde des Cryptes (Armes lourdes)|Grave Guard (Great Weapons)|S|3|S|infantry armor|Dégâts perforants contre l’infanterie lourde.|||Galleries of Observance · 3
+grave-guard-halberds|Garde des Cryptes (Hallebardes)|Grave Guard (Halberds)|F|3|S|hold large armor|#19|||Galleries of Observance · 3
+hexwraiths|Émissaires d’Outre-Tombe|Hexwraiths|M|4|A|armor fast artillery infantry|#20|||Obsidian Promenades · 3
 hierotitan|Hiérotitan|Hierotitan|X|5|A|armor infantry large|Il renforce la magie de ton armée tout en écrasant l’infanterie.|||Chamber of the Servant Gods · 4
-khemrian-warsphinx|Sphinx de guerre khemrien|Khemrian Warsphinx|X|4|A|infantry armor|#2|||Cavern of Hollow Predators · 3
-lahmian-handmaidens-death|Servantes lahmianes (Mort)|Lahmian Handmaidens (Death)|S|4|A|infantry|#0|||Lahmian Halls · 5
-lahmian-handmaidens-shadows|Servantes lahmianes (Ombres)|Lahmian Handmaidens (Shadows)|S|4|A|infantry|#0|||Lahmian Halls · 5
-morghast-archai|Morghasts Archai|Morghast Archai|S|4|S|large armor fast artillery|#22|||Gorge of Fallen Grace · 4
+khemrian-warsphinx|Sphinx de guerre de Khemri|Khemrian Warsphinx|X|4|A|infantry armor|#2|||Cavern of Hollow Predators · 3
+lahmian-handmaidens-death|Demoiselles d’honneur de Lahmia (Mort)|Lahmian Handmaidens (Death)|S|4|A|infantry|#0|||Lahmian Halls · 5
+lahmian-handmaidens-shadows|Demoiselles d’honneur de Lahmia (Ombre)|Lahmian Handmaidens (Shadows)|S|4|A|infantry|#0|||Lahmian Halls · 5
+morghast-archai|Archai de Morghast|Morghast Archai|S|4|S|large armor fast artillery|#22|||Gorge of Fallen Grace · 4
 mortars|Mortiers|Mortars|R|2|B|infantry range|Économiques contre l’infanterie serrée ; éviter les tirs amis.|||Black Powder Drifts · 1 / Cannonry Hoard · 1
-mortis-engine|Engin mortis|Mortis Engine|M|4|A|infantry armor|Blesse les ennemis et soigne les tiens autour de lui. Au milieu de la mêlée.|grim||Obsidian Promenades · 3
-mournguls|Mourngouls|Mournguls|S|2|A|infantry armor|#1|||Merciless Shoals · 1
-necrofex-colossus|Colosse nécrofex|Necrofex Colossus|R|5|S|armor large range|#25|||Unholy Nexus · 4
-necropolis-knights|Chevaliers de la nécropole|Necropolis Knights|M|4|A|armor infantry|#20|||Cavern of Hollow Predators · 3
-necropolis-knights-halberds|Chevaliers de la nécropole (hallebardes)|Necropolis Knights (Halberds)|M|4|S|large armor|#16|||Cavern of Hollow Predators · 3
+mortis-engine|Machine Mortis|Mortis Engine|M|4|A|infantry armor|Blesse les ennemis et soigne les tiens autour de lui. Au milieu de la mêlée.|grim||Obsidian Promenades · 3
+mournguls|Mournguls|Mournguls|S|2|A|infantry armor|#1|||Merciless Shoals · 1
+necrofex-colossus|Colosse Nécrofex|Necrofex Colossus|R|5|S|armor large range|#25|||Unholy Nexus · 4
+necropolis-knights|Chevaliers des Nécropoles|Necropolis Knights|M|4|A|armor infantry|#20|||Cavern of Hollow Predators · 3
+necropolis-knights-halberds|Chevaliers des Nécropoles (Hallebardes)|Necropolis Knights (Halberds)|M|4|S|large armor|#16|||Cavern of Hollow Predators · 3
 necrosphinx|Nécrosphinx|Necrosphinx|X|5|S|large armor|#4|||Chamber of the Servant Gods · 4
-nehekharan-horsemen|Cavaliers néhékhariens|Nehekharan Horsemen|M|2|B|fast artillery|#9|||Crypt Stables · 2
-nehekharan-warriors|Guerriers néhékhariens|Nehekharan Warriors|S|2|B|infantry|#0|||Open Graves · 1 / Warrior Forges · 1
+nehekharan-horsemen|Cavaliers de Nehekhara|Nehekharan Horsemen|M|2|B|fast artillery|#9|||Crypt Stables · 2
+nehekharan-warriors|Guerriers de Nehekhara|Nehekharan Warriors|S|2|B|infantry|#0|||Open Graves · 1 / Warrior Forges · 1
 rotting-leviathan|Léviathan pourrissant|Rotting Leviathan|X|5|A|infantry armor large|#4|||Caverns of Nature's Surrender · 5
 rotting-prometheans|Prométhéens pourrissants|Rotting Prometheans|X|3|A|armor infantry|#2|||Abyssal Pits · 2
-rotting-prometheans-gunnery-mob|Prométhéens pourrissants (tireurs)|Rotting Prometheans (Gunnery Mob)|F|4|A|hold armor|#18|||Sunken Ranges · 4
-screaming-skull-catapults|Catapultes à crânes hurlants|Screaming Skull Catapults|R|3|A|armor infantry range|#14|||Reliquary Expanse · 2
-scurvy-dogs|Chiens de mer|Scurvy Dogs|M|2|B|fast artillery|#5|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-sepulchral-stalkers|Traqueurs sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|||Vault of Reckoning · 2
-skeleton-archer-chariots|Chars d’archers squelettes|Skeleton Archer Chariots|M|3|A|infantry fast|#3|||Crypt Stables · 2
-skeleton-chariots|Chars squelettes|Skeleton Chariots|M|2|A|infantry fast|#10|||Fields of Reunification · 1
-skeleton-horse-archers|Archers montés squelettes|Skeleton Horse Archers|M|1|C|infantry fast artillery|#3|||Bone Repository · 1 / Fields of Reunification · 1
-skeleton-horsemen|Cavaliers squelettes|Skeleton Horsemen|M|1|C|fast artillery cheap|#9|||Bone Repository · 1 / Fields of Reunification · 1
-spirit-host|Nuée d’esprits|Spirit Host|F|1|C|hold armor|#18|||Altar of Dispossession · 1 / Spirit Rent · 1
+rotting-prometheans-gunnery-mob|Prométhéens pourrissants (Artilleurs)|Rotting Prometheans (Gunnery Mob)|F|4|A|hold armor|#18|||Sunken Ranges · 4
+screaming-skull-catapults|Catapultes à Crânes Hurlants|Screaming Skull Catapults|R|3|A|armor infantry range|#14|||Reliquary Expanse · 2
+scurvy-dogs|Chiens galeux|Scurvy Dogs|M|2|B|fast artillery|#5|||Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
+sepulchral-stalkers|Rôdeurs Sépulcraux|Sepulchral Stalkers|G|3|A|armor|#21|||Vault of Reckoning · 2
+skeleton-archer-chariots|Chars à Archers Squelettes|Skeleton Archer Chariots|M|3|A|infantry fast|#3|||Crypt Stables · 2
+skeleton-chariots|Chars Squelettes|Skeleton Chariots|M|2|A|infantry fast|#10|||Fields of Reunification · 1
+skeleton-horse-archers|Éclaireurs squelettes|Skeleton Horse Archers|M|1|C|infantry fast artillery|#3|||Bone Repository · 1 / Fields of Reunification · 1
+skeleton-horsemen|Cavaliers Squelettes|Skeleton Horsemen|M|1|C|fast artillery cheap|#9|||Bone Repository · 1 / Fields of Reunification · 1
+spirit-host|Nuées d’Esprits|Spirit Host|F|1|C|hold armor|#18|||Altar of Dispossession · 1 / Spirit Rent · 1
 syreens|Sirènes|Syreens|S|3|A|armor infantry|Attaque les flancs et évite les dégâts magiques.|||Tarn of Terror · 2
-terrorgheist|Terrorgheist|Terrorgheist|X|5|S|large armor fast artillery|Menace mobile contre les grosses cibles.|||Caverns of Nature's Surrender · 5 / Crow's Castle · 4
-tomb-guard|Garde des tombes|Tomb Guard|F|2|A|hold shield|#8|||Open Graves · 1
-tomb-guard-halberds|Garde des tombes (hallebardes)|Tomb Guard (Halberds)|F|3|A|hold large armor shield|#13|||Galleries of Observance · 3
-tomb-scorpion|Scorpion des tombes|Tomb Scorpion|X|3|A|infantry armor|#2|||Unliving Statuary · 1
-ushabti-great-bows|Ushabti (grands arcs)|Ushabti (Great Bows)|A|4|S|armor large range|#31|||Vault of Reckoning · 2
+terrorgheist|Terreurgheist|Terrorgheist|X|5|S|large armor fast artillery|Menace mobile contre les grosses cibles.|||Caverns of Nature's Surrender · 5 / Crow's Castle · 4
+tomb-guard|Gardiens des Tombes|Tomb Guard|F|2|A|hold shield|#8|||Open Graves · 1
+tomb-guard-halberds|Gardiens des Tombes (Hallebardes)|Tomb Guard (Halberds)|F|3|A|hold large armor shield|#13|||Galleries of Observance · 3
+tomb-scorpion|Scorpion des Tombes|Tomb Scorpion|X|3|A|infantry armor|#2|||Unliving Statuary · 1
+ushabti-great-bows|Ushabti (Grands Arcs)|Ushabti (Great Bows)|A|4|S|armor large range|#31|||Vault of Reckoning · 2
 vargheists|Vargheists|Vargheists|M|3|A|armor fast artillery|Attaque rapide des points faibles.|||Heights of Disunion · 3
 varghulf|Varghulf|Varghulf|X|3|B|armor infantry fast artillery|#2|||Heights of Disunion · 3
-zombie-dragon|Dragon zombie|Zombie Dragon|X|5|S|armor infantry fast artillery large|#15|||Caverns of Nature's Surrender · 5
-zombie-pirate-deckhand-mob|Pirates zombies (sabres)|Zombie Pirate Deckhand Mob|F|1|B|hold cheap|#26|||Spar Deck · 1
-zombie-pirate-deckhand-mob-polearms|Pirates zombies (armes d’hast)|Zombie Pirate Deckhand Mob (Polearms)|F|1|B|hold large armor cheap|#13|||Warrior Forges · 1 / Upper Deck · 2
-zombie-pirate-gunnery-mob|Pirates zombies (pistolets)|Zombie Pirate Gunnery Mob|G|1|B|infantry cheap|#27|||Whistling Ranges · 1
-zombie-pirate-gunnery-mob-bombers|Pirates zombies (bombes)|Zombie Pirate Gunnery Mob (Bombers)|G|1|B|hold|#42|||Whistling Ranges · 1
-zombie-pirate-gunnery-mob-hand-cannons|Pirates zombies (canons à main)|Zombie Pirate Gunnery Mob (Hand Cannons)|G|2|A|armor|#21|||Shrieking Ranges · 2
-zombie-pirate-gunnery-mob-handgunners|Pirates zombies (arquebuses)|Zombie Pirate Gunnery Mob (Handgunners)|G|2|S|armor large|#24|||Rusty Pistol-Trove · 1`,
-coast:`animated-hulks|Colosses animés|Animated Hulks|S|2|B|armor infantry|#1|||Desolate Shoal · 1 / Ship's Hold · 1
-bloated-corpse|Cadavre boursouflé|Bloated Corpse|X|1|B|armor infantry cheap|Une bombe : il court dans le paquet et explose. À usage unique.|||Desolate Shoal · 1 / Ship's Hold · 1
-death-shriek-terrorgheist|Terrorgheist au cri de mort|Death Shriek Terrorgheist|X|5|S|large armor fast artillery|#15|||Giant Feeding Cavern · 4 / Crow's Castle · 4
-deck-droppers|Largueurs|Deck Droppers|M|2|C|fast artillery|#3|||Roosting Trees · 2 / Lookout Cradle · 2
-deck-droppers-bombers|Largueurs (bombes)|Deck Droppers (Bombers)|M|3|B|fast artillery|Bombardent l’infanterie depuis les airs.|||Cave of Flying Horrors · 3 / Crow's Nest · 3
-deck-droppers-handgunners|Largueurs (arquebuses)|Deck Droppers (Handgunners)|M|3|A|armor fast artillery|#3|||Cave of Flying Horrors · 3 / Crow's Nest · 3
-deck-gunners|Canonniers de pont|Deck Gunners|G|3|A|armor large range|#24|||Black Powder Depot · 3 / Cannons · 3
-depth-guard-polearms|Gardes des profondeurs (armes d’hast)|Depth Guard (Polearms)|F|4|A|hold large armor|#19|||Admirals' Mausoleum · 4 / Main Deck · 4
-fell-bats|Chauves-souris géantes|Fell Bats|M|1|B|fast artillery cheap|#40|||Fell Hollows · 1 / Lookout Seat · 1
-maneaters|Mangeurs d’hommes|Maneaters|S|3|A|armor infantry|#1|ogrek oodGol|aranessa|Port de Sartosa, avec Aranessa
-maneaters-ogre-pistols|Mangeurs d’hommes (pistolets)|Maneaters (Ogre Pistols)|G|4|S|armor large|Tirent puis chargent. Efficaces contre presque tout.|ogrek oodGol|aranessa|Port de Sartosa, avec Aranessa
-mournguls|Mourngouls|Mournguls|S|2|A|infantry armor|#1|||Mangrove of Monsters · 2 / Cargo Hold · 2
-rotting-prometheans-gunnery-mob|Prométhéens pourrissants (tireurs)|Rotting Prometheans (Gunnery Mob)|F|4|A|hold armor|#18|||Dead Pirates' Workshop · 4 / Shuttered Gunports · 4
+zombie-dragon|Dragon Zombie|Zombie Dragon|X|5|S|armor infantry fast artillery large|#15|||Caverns of Nature's Surrender · 5
+zombie-pirate-deckhand-mob|Boucaniers Pirates Zombies|Zombie Pirate Deckhand Mob|F|1|B|hold cheap|#26|||Spar Deck · 1
+zombie-pirate-deckhand-mob-polearms|Boucaniers Pirates Zombies (Armes d’hast)|Zombie Pirate Deckhand Mob (Polearms)|F|1|B|hold large armor cheap|#13|||Warrior Forges · 1 / Upper Deck · 2
+zombie-pirate-gunnery-mob|Artilleurs Pirates Zombies|Zombie Pirate Gunnery Mob|G|1|B|infantry cheap|#27|||Whistling Ranges · 1
+zombie-pirate-gunnery-mob-bombers|Artilleurs Pirates Zombies (Bombardiers)|Zombie Pirate Gunnery Mob (Bombers)|G|1|B|hold|#42|||Whistling Ranges · 1
+zombie-pirate-gunnery-mob-hand-cannons|Artilleurs Pirates Zombies (Escopettes)|Zombie Pirate Gunnery Mob (Hand Cannons)|G|2|A|armor|#21|||Shrieking Ranges · 2
+zombie-pirate-gunnery-mob-handgunners|Artilleurs Pirates Zombies (Arquebusiers)|Zombie Pirate Gunnery Mob (Handgunners)|G|2|S|armor large|#24|||Rusty Pistol-Trove · 1`,
+coast:`animated-hulks|Épaves animées|Animated Hulks|S|2|B|armor infantry|#1|||Desolate Shoal · 1 / Ship's Hold · 1
+bloated-corpse|Cadavre bouffi|Bloated Corpse|X|1|B|armor infantry cheap|Une bombe : il court dans le paquet et explose. À usage unique.|||Desolate Shoal · 1 / Ship's Hold · 1
+death-shriek-terrorgheist|Terreurgheist du Cri Mortel|Death Shriek Terrorgheist|X|5|S|large armor fast artillery|#15|||Giant Feeding Cavern · 4 / Crow's Castle · 4
+deck-droppers|Abordeurs|Deck Droppers|M|2|C|fast artillery|#3|||Roosting Trees · 2 / Lookout Cradle · 2
+deck-droppers-bombers|Abordeurs (Bombardiers)|Deck Droppers (Bombers)|M|3|B|fast artillery|Bombardent l’infanterie depuis les airs.|||Cave of Flying Horrors · 3 / Crow's Nest · 3
+deck-droppers-handgunners|Abordeurs (Arquebusiers)|Deck Droppers (Handgunners)|M|3|A|armor fast artillery|#3|||Cave of Flying Horrors · 3 / Crow's Nest · 3
+deck-gunners|Canonniers|Deck Gunners|G|3|A|armor large range|#24|||Black Powder Depot · 3 / Cannons · 3
+depth-guard-polearms|Garde des profondeurs (Arme d’hast)|Depth Guard (Polearms)|F|4|A|hold large armor|#19|||Admirals' Mausoleum · 4 / Main Deck · 4
+fell-bats|Chauves-souris Géantes|Fell Bats|M|1|B|fast artillery cheap|#40|||Fell Hollows · 1 / Lookout Seat · 1
+maneaters|Mangeurs d’Hommes|Maneaters|S|3|A|armor infantry|#1|ogrek oodGol|aranessa|Port de Sartosa, avec Aranessa
+maneaters-ogre-pistols|Mangeurs d’Hommes (Pistolets Ogres)|Maneaters (Ogre Pistols)|G|4|S|armor large|Tirent puis chargent. Efficaces contre presque tout.|ogrek oodGol|aranessa|Port de Sartosa, avec Aranessa
+mournguls|Mournguls|Mournguls|S|2|A|infantry armor|#1|||Mangrove of Monsters · 2 / Cargo Hold · 2
+rotting-prometheans-gunnery-mob|Prométhéens pourrissants (Artilleurs)|Rotting Prometheans (Gunnery Mob)|F|4|A|hold armor|#18|||Dead Pirates' Workshop · 4 / Shuttered Gunports · 4
 sartosa-militia|Milice de Sartosa|Sartosa Militia|G|1|B|infantry|#27||aranessa|Port de Sartosa, avec Aranessa
-zombie-pirate-gunnery-mob-bombers|Pirates zombies (bombes)|Zombie Pirate Gunnery Mob (Bombers)|G|2|B|hold|#42|||Hoard of Filched Firearms · 2 / Portholes · 2
-zombie-pirate-gunnery-mob-hand-cannons|Pirates zombies (canons à main)|Zombie Pirate Gunnery Mob (Hand Cannons)|G|3|A|armor|#21|||Armoury of the Soulless · 3 / Gunports · 3`,
+zombie-pirate-gunnery-mob-bombers|Artilleurs Pirates Zombies (Bombardiers)|Zombie Pirate Gunnery Mob (Bombers)|G|2|B|hold|#42|||Hoard of Filched Firearms · 2 / Portholes · 2
+zombie-pirate-gunnery-mob-hand-cannons|Artilleurs Pirates Zombies (Escopettes)|Zombie Pirate Gunnery Mob (Hand Cannons)|G|3|A|armor|#21|||Armoury of the Soulless · 3 / Gunports · 3`,
 warriors:`basilisk|Basilic|Basilisk|X|4|B|armor infantry fast artillery|Affaiblit tout ce qui l’entoure. Envoie-le au milieu de l’infanterie.|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 beast-of-nurgle|Bête de Nurgle|Beast of Nurgle|X|2|A|armor infantry|#2||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 bile-trolls|Trolls de bile|Bile Trolls|F|3|A|hold armor|#18|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-bloodbeasts-of-khorne|Bêtes de sang de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-bloodletters-of-khorne|Sanguinaires|Bloodletters of Khorne|S|2|A|infantry armor|Dégâts perforants, évite les tirs prolongés.||archaon belakor valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-bloodthirster|Buveur de sang|Bloodthirster|X|5|S|large armor fast artillery|Monstre volant destructeur mais coûteux.||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+bloodbeasts-of-khorne|Bêtes Sanglantes de Khorne|Bloodbeasts of Khorne|S|3|B|infantry|#0|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+bloodletters-of-khorne|Sanguinaires de Khorne|Bloodletters of Khorne|S|2|A|infantry armor|Dégâts perforants, évite les tirs prolongés.||archaon belakor valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+bloodthirster|Buveur de Sang|Bloodthirster|X|5|S|large armor fast artillery|Monstre volant destructeur mais coûteux.||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 centigors-of-tzeentch|Centigors de Tzeentch|Centigors of Tzeentch|M|2|B|armor fast artillery infantry|#9|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 champions-of-slaanesh|Champions de Slaanesh|Champions Of Slaanesh|S|4|S|infantry armor|#1|totDec|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-changebringers|Messagers du changement|Changebringers|M|4|A|armor fast artillery|#3|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+changebringers|Pyrophores|Changebringers|M|4|A|armor fast artillery|#3|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-chariots|Chars du Chaos|Chaos Chariots|M|3|B|infantry fast artillery|#10|||Unholy Furnace · 1
 chaos-chariots-of-khorne|Chars du Chaos de Khorne|Chaos Chariots of Khorne|M|2|B|infantry fast artillery|#10|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-chariots-of-nurgle|Chars du Chaos de Nurgle|Chaos Chariots of Nurgle|M|2|B|infantry fast artillery|#10|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-chariots-of-slaanesh|Chars du Chaos de Slaanesh|Chaos Chariots of Slaanesh|M|2|B|infantry fast artillery|#10|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-chariots-of-tzeentch|Chars du Chaos de Tzeentch|Chaos Chariots of Tzeentch|M|2|B|infantry fast artillery|#10|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-feral-manticore|Manticore sauvage du Chaos|Chaos Feral Manticore|X|3|B|infantry fast artillery|#34|||Chaos Rift · 2
-chaos-furies|Furies du Chaos|Chaos Furies|M|2|C|fast artillery|#12||azazel festus glottkin sigvald valkia vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-furies|Gargouilles|Chaos Furies|M|2|C|fast artillery|#12||azazel festus glottkin sigvald valkia vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-giant|Géant du Chaos|Chaos Giant|X|4|B|armor infantry large|#35|||Giants' Camp · 1
-chaos-knights-lances|Chevaliers du Chaos (lances)|Chaos Knights (Lances)|M|3|S|fast infantry|#17|||Pillar of Skulls · 2
+chaos-knights-lances|Chevaliers du Chaos (Lances)|Chaos Knights (Lances)|M|3|S|fast infantry|#17|||Pillar of Skulls · 2
 chaos-knights-of-khorne|Chevaliers du Chaos de Khorne|Chaos Knights of Khorne|M|3|A|fast infantry|#9|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-knights-of-khorne-lances|Chevaliers du Chaos de Khorne (lances)|Chaos Knights of Khorne (Lances)|M|4|S|fast infantry|#17|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-knights-of-khorne-lances|Chevaliers du Chaos de Khorne (Lances)|Chaos Knights of Khorne (Lances)|M|4|S|fast infantry|#17|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-knights-of-nurgle|Chevaliers du Chaos de Nurgle|Chaos Knights of Nurgle|M|3|A|fast infantry|#9|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-knights-of-nurgle-lances|Chevaliers du Chaos de Nurgle (lances)|Chaos Knights of Nurgle (Lances)|M|4|S|fast infantry|#17|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-knights-of-nurgle-lances|Chevaliers du Chaos de Nurgle (Lances)|Chaos Knights of Nurgle (Lances)|M|4|S|fast infantry|#17|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-knights-of-slaanesh|Chevaliers du Chaos de Slaanesh|Chaos Knights of Slaanesh|M|3|A|fast artillery infantry|#9|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-knights-of-slaanesh-lances|Chevaliers du Chaos de Slaanesh (lances)|Chaos Knights of Slaanesh (Lances)|M|4|S|fast artillery infantry|#17|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-knights-of-slaanesh-lances|Chevaliers du Chaos de Slaanesh (Lances)|Chaos Knights of Slaanesh (Lances)|M|4|S|fast artillery infantry|#17|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-knights-of-tzeentch|Chevaliers du Chaos de Tzeentch|Chaos Knights of Tzeentch|M|3|A|fast infantry|#9||archaon kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-knights-of-tzeentch-lances|Chevaliers du Chaos de Tzeentch (lances)|Chaos Knights of Tzeentch (Lances)|M|4|S|fast infantry|#17|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-knights-of-tzeentch-lances|Chevaliers du Chaos de Tzeentch (Lances)|Chaos Knights of Tzeentch (Lances)|M|4|S|fast infantry|#17|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-siege-giant|Géant de siège du Chaos|Chaos Siege Giant|X|5|A|armor infantry large|#4|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-spawn|Enfants du Chaos|Chaos Spawn|X|4|A|infantry|Retiens une aile pendant le contournement des Gors.|||Chaos Rift · 2
-chaos-trolls-armoured|Trolls du Chaos (armure)|Chaos Trolls (Armoured)|F|3|A|hold armor|#18|||Bountiful Chaos Troll Lair · 2
-chaos-warhounds-poison|Chiens du Chaos (poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Trial Pit · 2
+chaos-spawn|Rejeton du Chaos|Chaos Spawn|X|4|A|infantry|Retiens une aile pendant le contournement des Gors.|||Chaos Rift · 2
+chaos-trolls-armoured|Trolls du Chaos (En armure)|Chaos Trolls (Armoured)|F|3|A|hold armor|#18|||Bountiful Chaos Troll Lair · 2
+chaos-warhounds-poison|Chiens de Guerre du Chaos (Poison)|Chaos Warhounds (Poison)|M|1|A|fast artillery|#5|||Trial Pit · 2
 chaos-warriors-of-khorne|Guerriers du Chaos de Khorne|Chaos Warriors of Khorne|F|2|A|hold shield|Bloc mortel fiable pour avancer.||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (armes doubles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (hallebardes)|Chaos Warriors of Khorne (Halberds)|F|2|A|hold large armor|#19||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warriors-of-khorne-dual-weapons|Guerriers du Chaos de Khorne (Armes jumelles)|Chaos Warriors of Khorne (Dual Weapons)|S|2|A|infantry|#0||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warriors-of-khorne-halberds|Guerriers du Chaos de Khorne (Hallebardes)|Chaos Warriors of Khorne (Halberds)|F|2|A|hold large armor|#19||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-warriors-of-nurgle|Guerriers du Chaos de Nurgle|Chaos Warriors of Nurgle|F|2|A|hold shield|#7|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11||archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warriors-of-nurgle-great-weapons|Guerriers du Chaos de Nurgle (Armes lourdes)|Chaos Warriors of Nurgle (Great Weapons)|S|2|A|armor infantry|#11||archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-warriors-of-slaanesh|Guerriers du Chaos de Slaanesh|Chaos Warriors of Slaanesh|F|2|A|hold shield|#7|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (fouets)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warriors-of-slaanesh-hellscourges|Guerriers du Chaos de Slaanesh (Knouts)|Chaos Warriors of Slaanesh (Hellscourges)|F|2|A|hold shield|#7||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chaos-warriors-of-tzeentch|Guerriers du Chaos de Tzeentch|Chaos Warriors of Tzeentch|F|2|A|hold shield|#7|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warshrine|Autel de guerre du Chaos|Chaos Warshrine|X|3|B|infantry|#23|champions|archaon belakor kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warshrine-of-khorne|Autel de guerre de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warshrine-of-nurgle|Autel de guerre de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warshrine-of-slaanesh|Autel de guerre de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chaos-warshrine-of-tzeentch|Autel de guerre de Tzeentch|Chaos Warshrine of Tzeentch|X|3|B|infantry|#23|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warriors-of-tzeentch-halberds|Guerriers du Chaos de Tzeentch (Hallebardes)|Chaos Warriors of Tzeentch (Halberds)|F|2|A|hold large armor|#19||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warshrine|Autel de Guerre du Chaos|Chaos Warshrine|X|3|B|infantry|#23|champions|archaon belakor kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warshrine-of-khorne|Autel de Guerre du Chaos de Khorne|Chaos Warshrine of Khorne|X|3|B|infantry|#23|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warshrine-of-nurgle|Autel de Guerre du Chaos de Nurgle|Chaos Warshrine of Nurgle|X|3|B|infantry|#23|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warshrine-of-slaanesh|Autel de Guerre du Chaos de Slaanesh|Chaos Warshrine of Slaanesh|X|3|B|infantry|#23|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chaos-warshrine-of-tzeentch|Autel de Guerre du Chaos de Tzeentch|Chaos Warshrine of Tzeentch|X|3|B|infantry|#23|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chimera|Chimère|Chimera|X|4|A|infantry fast artillery|#38|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chosen-of-khorne|Élus de Khorne|Chosen of Khorne|F|4|S|hold shield|#7|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chosen-of-khorne-dual-weapons|Élus de Khorne (armes doubles)|Chosen of Khorne (Dual Weapons)|S|4|S|infantry|#0|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chosen-of-khorne-dual-weapons|Élus de Khorne (Armes jumelles)|Chosen of Khorne (Dual Weapons)|S|4|S|infantry|#0|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chosen-of-nurgle|Élus de Nurgle|Chosen of Nurgle|F|4|S|hold shield|#7|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chosen-of-nurgle-great-weapons|Élus de Nurgle (armes lourdes)|Chosen of Nurgle (Great Weapons)|S|4|S|armor infantry|#11|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chosen-of-nurgle-great-weapons|Élus de Nurgle (Armes lourdes)|Chosen of Nurgle (Great Weapons)|S|4|S|armor infantry|#11|champions letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chosen-of-slaanesh|Élus de Slaanesh|Chosen of Slaanesh|F|4|S|hold shield|#7|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chosen-of-slaanesh-hellscourges|Élus de Slaanesh (fouets)|Chosen of Slaanesh (Hellscourges)|F|4|S|hold shield|#7|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chosen-of-slaanesh-hellscourges|Élus de Slaanesh (Knouts)|Chosen of Slaanesh (Hellscourges)|F|4|S|hold shield|#7|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 chosen-of-tzeentch|Élus de Tzeentch|Chosen of Tzeentch|F|4|S|hold shield|#7|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-chosen-of-tzeentch-halberds|Élus de Tzeentch (hallebardes)|Chosen of Tzeentch (Halberds)|F|4|S|hold large armor|#19|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-cockatrice|Cocatrix|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-daemonettes-of-slaanesh|Démonettes|Daemonettes of Slaanesh|S|2|A|armor infantry|Très bons dégâts perforants, fragiles si seules face au tir.||archaon azazel belakor sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-doom-knights-of-tzeentch|Chevaliers du destin de Tzeentch|Doom Knights of Tzeentch|M|4|S|large fast artillery|#12||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-dragon-ogre-shaggoth|Shaggoth|Dragon Ogre Shaggoth|X|5|S|large armor fast|#4||archaon belakor kholek|Lightning Grounds · 2
-dread-maw|Gueule d’effroi|Dread Maw|X|3|A|armor infantry|Surgit de sous terre au milieu de l’ennemi. Idéale contre l’artillerie et les tireurs.|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-exalted-bloodletters-of-khorne|Sanguinaires exaltés|Exalted Bloodletters of Khorne|S|3|S|infantry armor|Très performants au corps à corps contre l’infanterie.||archaon belakor valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-exalted-daemonettes-of-slaanesh|Démonettes exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39||archaon azazel belakor sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-exalted-pink-horrors-of-tzeentch|Horreurs roses exaltées|Exalted Pink Horrors of Tzeentch|A|3|S|infantry|#6||archaon belakor vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-exalted-plaguebearers-of-nurgle|Portepestes exaltés|Exalted Plaguebearers of Nurgle|F|3|S|hold|#28||archaon belakor festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+chosen-of-tzeentch-halberds|Élus de Tzeentch (Hallebardes)|Chosen of Tzeentch (Halberds)|F|4|S|hold large armor|#19|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+cockatrice|Coquatrice|Cockatrice|X|3|A|armor infantry fast artillery|#36|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+daemonettes-of-slaanesh|Démonettes de Slaanesh|Daemonettes of Slaanesh|S|2|A|armor infantry|Très bons dégâts perforants, fragiles si seules face au tir.||archaon azazel belakor sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+doom-knights-of-tzeentch|Chevaliers de la Ruine de Tzeentch|Doom Knights of Tzeentch|M|4|S|large fast artillery|#12||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+dragon-ogre-shaggoth|Dragon-Ogre Shaggoth|Dragon Ogre Shaggoth|X|5|S|large armor fast|#4||archaon belakor kholek|Lightning Grounds · 2
+dread-maw|Gueule de l’Effroi|Dread Maw|X|3|A|armor infantry|Surgit de sous terre au milieu de l’ennemi. Idéale contre l’artillerie et les tireurs.|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+exalted-bloodletters-of-khorne|Sanguinaires de Khorne Exaltés|Exalted Bloodletters of Khorne|S|3|S|infantry armor|Très performants au corps à corps contre l’infanterie.||archaon belakor valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+exalted-daemonettes-of-slaanesh|Démonettes de Slaanesh Exaltées|Exalted Daemonettes of Slaanesh|S|3|S|armor infantry|#39||archaon azazel belakor sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+exalted-pink-horrors-of-tzeentch|Horreurs roses Exaltées de Tzeentch|Exalted Pink Horrors of Tzeentch|A|3|S|infantry|#6||archaon belakor vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+exalted-plaguebearers-of-nurgle|Portepestes de Nurgle Exaltés|Exalted Plaguebearers of Nurgle|F|3|S|hold|#28||archaon belakor festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 fiends-of-slaanesh|Bêtes de Slaanesh|Fiends of Slaanesh|X|3|S|armor infantry fast artillery|Menace rapide et forte contre les troupes prises de côté.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 flamers-of-tzeentch|Incendiaires de Tzeentch|Flamers of Tzeentch|G|2|A|armor|#21||vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-flayerkin|Écorcheurs|Flayerkin|S|2|B|infantry|#0|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+flayerkin|Écorcheur|Flayerkin|S|2|B|infantry|#0|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 flesh-hounds-of-khorne|Chiens de Khorne|Flesh Hounds of Khorne|M|2|A|fast artillery infantry|Attrapent les tireurs et l’artillerie.||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 forsaken|Déchus|Forsaken|S|3|B|infantry|#0|||Arcane Vortex · 1
 forsaken-of-khorne|Déchus de Khorne|Forsaken of Khorne|S|2|B|infantry|#0|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 forsaken-of-nurgle|Déchus de Nurgle|Forsaken of Nurgle|S|2|A|infantry|#0||archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 forsaken-of-slaanesh|Déchus de Slaanesh|Forsaken of Slaanesh|S|2|B|infantry|#0|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-forsaken-of-tzeentch|Déchus de Tzeentch|Forsaken of Tzeentch|F|2|A|hold|#29||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-giant-spined-chaos-beast|Bête à épines du Chaos|Giant Spined Chaos Beast|X|3|B|armor infantry fast|#2|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-gorebeast-chariots|Chars à sangbête|Gorebeast Chariots|M|4|A|infantry armor|#10|||Daemonic Forge · 2
-gorebeast-chariots-of-khorne|Chars à sangbête de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+forsaken-of-tzeentch|Déchu de Tzeentch|Forsaken of Tzeentch|F|2|A|hold|#29||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+giant-spined-chaos-beast|Bête du chaos géante à épines|Giant Spined Chaos Beast|X|3|B|armor infantry fast|#2|letGlo||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+gorebeast-chariots|Chars Éventreurs|Gorebeast Chariots|M|4|A|infantry armor|#10|||Daemonic Forge · 2
+gorebeast-chariots-of-khorne|Chars Éventreurs de Khorne|Gorebeast Chariots of Khorne|M|3|A|infantry armor|#10||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 great-unclean-one|Grand Immonde|Great Unclean One|X|4|S|armor infantry large|#4||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-hellcannon|Canon apocalypse|Hellcannon|R|4|A|armor infantry range|#14||archaon belakor kholek|Daemonic Forge · 2
-hellstriders-of-slaanesh|Hellstriders|Hellstriders of Slaanesh|M|2|A|large fast artillery|Pression précoce sur les flancs et tireurs.||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-hellstriders-of-slaanesh-hellscourges|Hellstriders (fouets)|Hellstriders of Slaanesh (Hellscourges)|M|2|B|fast artillery infantry|#5||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+hellcannon|Canon Apocalypse|Hellcannon|R|4|A|armor infantry range|#14||archaon belakor kholek|Daemonic Forge · 2
+hellstriders-of-slaanesh|Rabatteurs de Slaanesh|Hellstriders of Slaanesh|M|2|A|large fast artillery|Pression précoce sur les flancs et tireurs.||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+hellstriders-of-slaanesh-hellscourges|Rabatteurs de Slaanesh (Knouts)|Hellstriders of Slaanesh (Hellscourges)|M|2|B|fast artillery infantry|#5||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 keeper-of-secrets|Gardien des Secrets|Keeper of Secrets|X|4|S|armor infantry fast artillery large|Monstre de mêlée mobile et puissant ; éviter l’anti-large concentré.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 khorngors|Khorngors|Khorngors|F|2|B|hold large armor|#13|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-lord-of-change|Duc du changement|Lord of Change|X|4|S|armor infantry fast artillery|#15||vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-bearmen|Hommes-ours maraudeurs|Marauder Bearmen|F|2|B|hold shield|#8|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-bearmen-great-weapons|Hommes-ours maraudeurs (armes lourdes)|Marauder Bearmen (Great Weapons)|S|2|B|armor infantry|#1|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-horsemasters|Maîtres cavaliers maraudeurs|Marauder Horsemasters|M|3|A|fast artillery|#3|||Proving Grounds · 3
-marauder-horsemen|Cavaliers maraudeurs|Marauder Horsemen|M|2|B|fast artillery|#3|||Tribal Relic · 1
-marauder-horsemen-throwing-axes|Cavaliers maraudeurs (haches de jet)|Marauder Horsemen (Throwing Axes)|M|2|B|fast artillery|#5|||Trial Pit · 2
-marauder-horsemen-of-khorne-throwing-axes|Cavaliers maraudeurs de Khorne (haches de jet)|Marauder Horsemen of Khorne (Throwing Axes)|M|2|B|fast artillery|#5|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-horsemen-of-nurgle-throwing-axes|Cavaliers maraudeurs de Nurgle (haches de jet)|Marauder Horsemen of Nurgle (Throwing Axes)|M|2|B|fast artillery|#5|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-horsemen-of-slaanesh|Cavaliers maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauder-horsemen-of-tzeentch|Cavaliers maraudeurs de Tzeentch|Marauder Horsemen of Tzeentch|M|2|B|fast artillery|#3|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+lord-of-change|Duc du Changement|Lord of Change|X|4|S|armor infantry fast artillery|#15||vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-bearmen|Hommes-Ours Maraudeurs|Marauder Bearmen|F|2|B|hold shield|#8|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-bearmen-great-weapons|Hommes-Ours Maraudeurs (Armes lourdes)|Marauder Bearmen (Great Weapons)|S|2|B|armor infantry|#1|totSay||Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-horsemasters|Maîtres équestres Maraudeurs|Marauder Horsemasters|M|3|A|fast artillery|#3|||Proving Grounds · 3
+marauder-horsemen|Chevaliers Maraudeurs|Marauder Horsemen|M|2|B|fast artillery|#3|||Tribal Relic · 1
+marauder-horsemen-throwing-axes|Chevaliers Maraudeurs (Haches de jet)|Marauder Horsemen (Throwing Axes)|M|2|B|fast artillery|#5|||Trial Pit · 2
+marauder-horsemen-of-khorne-throwing-axes|Chevaliers Maraudeurs de Khorne (Haches de jet)|Marauder Horsemen of Khorne (Throwing Axes)|M|2|B|fast artillery|#5|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-horsemen-of-nurgle-throwing-axes|Chevaliers Maraudeurs de Nurgle (Haches de jet)|Marauder Horsemen of Nurgle (Throwing Axes)|M|2|B|fast artillery|#5|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-horsemen-of-slaanesh|Chevaliers Maraudeurs de Slaanesh|Marauder Horsemen of Slaanesh|M|2|B|fast artillery|#3|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauder-horsemen-of-tzeentch|Chevaliers Maraudeurs de Tzeentch|Marauder Horsemen of Tzeentch|M|2|B|fast artillery|#3|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 marauders-of-khorne|Maraudeurs de Khorne|Marauders of Khorne|F|1|C|hold shield cheap|#8|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (armes doubles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauders-of-khorne-dual-weapons|Maraudeurs de Khorne (Armes jumelles)|Marauders of Khorne (Dual Weapons)|S|2|C|infantry|#0|champions|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 marauders-of-nurgle|Maraudeurs de Nurgle|Marauders of Nurgle|F|1|C|hold shield|#8|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauders-of-nurgle-great-weapons|Maraudeurs de Nurgle (armes lourdes)|Marauders of Nurgle (Great Weapons)|S|2|C|armor infantry|#1|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauders-of-nurgle-great-weapons|Maraudeurs de Nurgle (Armes lourdes)|Marauders of Nurgle (Great Weapons)|S|2|C|armor infantry|#1|champions|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 marauders-of-slaanesh|Maraudeurs de Slaanesh|Marauders of Slaanesh|F|1|C|hold shield|#8|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauders-of-slaanesh-hellscourges|Maraudeurs de Slaanesh (fouets)|Marauders of Slaanesh (Hellscourges)|F|2|B|hold shield|#8|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauders-of-slaanesh-hellscourges|Maraudeurs de Slaanesh (Knouts)|Marauders of Slaanesh (Hellscourges)|F|2|B|hold shield|#8|champions|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 marauders-of-tzeentch|Maraudeurs de Tzeentch|Marauders of Tzeentch|F|1|C|hold shield|#8|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-mutalith-vortex-beast|Mutalithe|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+marauders-of-tzeentch-spears|Maraudeurs de Tzeentch (Lances)|Marauders of Tzeentch (Spears)|F|2|C|hold large|#13|champions|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+mutalith-vortex-beast|Mutalithe à Vortex|Mutalith Vortex Beast|X|5|A|infantry armor|#41|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 nurglings|Nurglings|Nurglings|F|1|B|hold cheap|#26||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 pestigors|Pestigors|Pestigors|S|2|B|armor infantry|#1|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-pink-horrors-of-tzeentch|Horreurs roses|Pink Horrors of Tzeentch|A|2|A|infantry|#6||archaon belakor vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plague-drones-of-nurgle|Drones de la peste|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plague-drones-of-nurgle-deaths-heads|Drones de la peste (têtes de mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plague-ogres|Ogres de la peste|Plague Ogres|S|3|A|infantry armor|#1|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plague-ogres-great-weapons|Ogres de la peste (armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plague-toads-of-nurgle|Crapauds de la peste|Plague Toads of Nurgle|X|2|B|infantry|#2||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-plaguebearers-of-nurgle|Portepestes|Plaguebearers of Nurgle|F|2|A|hold|#28||archaon belakor festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-pleasureseekers|Chercheurs de plaisir|Pleasureseekers|M|4|S|armor fast artillery infantry|#20|totDec|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-pox-riders-of-nurgle|Cavaliers de la vérole|Pox Riders of Nurgle|M|3|B|infantry|#9||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-putrid-blightkings|Rois putrides|Putrid Blightkings|F|4|S|hold armor shield|#7|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-putrid-blightkings-dual-axes|Rois putrides (doubles haches)|Putrid Blightkings (Dual Axes)|S|4|S|infantry armor|#11|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-putrid-blightkings-great-weapons|Rois putrides (armes lourdes)|Putrid Blightkings (Great Weapons)|S|4|S|large armor|#22|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-rot-flies|Mouches de Nurgle|Rot Flies|M|2|B|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-rot-knights|Chevaliers de la pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-seeker-chariots|Chars de Slaanesh|Seeker Chariots|M|2|A|infantry armor fast artillery|Charges sur l’infanterie légère ou déjà fixée.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-skullcannon|Canon à crânes|Skullcannon|R|3|B|armor infantry range|Une option de tir pour forcer le contact.||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-skullcrushers-of-khorne|Broyeurs de crânes de Khorne|Skullcrushers of Khorne|M|4|S|large armor fast|#16||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-skullreapers|Moissonneurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+pink-horrors-of-tzeentch|Horreurs roses de Tzeentch|Pink Horrors of Tzeentch|A|2|A|infantry|#6||archaon belakor vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plague-drones-of-nurgle|Drones de la Peste de Nurgle|Plague Drones of Nurgle|M|3|A|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plague-drones-of-nurgle-deaths-heads|Drones de la Peste de Nurgle (Têtes de Mort)|Plague Drones of Nurgle (Death's Heads)|M|4|S|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plague-ogres|Ogres de la Peste|Plague Ogres|S|3|A|infantry armor|#1|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plague-ogres-great-weapons|Ogres de la Peste (Armes lourdes)|Plague Ogres (Great Weapons)|S|3|A|large armor|#22|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plague-toads-of-nurgle|Crapauds de la Peste de Nurgle|Plague Toads of Nurgle|X|2|B|infantry|#2||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+plaguebearers-of-nurgle|Portepestes de Nurgle|Plaguebearers of Nurgle|F|2|A|hold|#28||archaon belakor festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+pleasureseekers|Voleuses d’Extase|Pleasureseekers|M|4|S|armor fast artillery infantry|#20|totDec|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+pox-riders-of-nurgle|Chevaucheurs de Vérole de Nurgle|Pox Riders of Nurgle|M|3|B|infantry|#9||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+putrid-blightkings|Pesticrates Putrides|Putrid Blightkings|F|4|S|hold armor shield|#7|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+putrid-blightkings-dual-axes|Pesticrates Putrides (Haches doubles)|Putrid Blightkings (Dual Axes)|S|4|S|infantry armor|#11|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+putrid-blightkings-great-weapons|Pesticrates Putrides (Armes lourdes)|Putrid Blightkings (Great Weapons)|S|4|S|large armor|#22|letGlo|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+rot-flies|Mouches à Peste|Rot Flies|M|2|B|armor fast artillery|#12||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+rot-knights|Chevaliers de la Pourriture|Rot Knights|M|4|S|large armor fast artillery|#16|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+seeker-chariots|Chars Traqueurs|Seeker Chariots|M|2|A|infantry armor fast artillery|Charges sur l’infanterie légère ou déjà fixée.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+skullcannon|Canon à Crânes|Skullcannon|R|3|B|armor infantry range|Une option de tir pour forcer le contact.||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+skullcrushers-of-khorne|Massacreurs de Khorne|Skullcrushers of Khorne|M|4|S|large armor fast|#16||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+skullreapers|Faucheurs de crânes|Skullreapers|S|3|A|infantry|#0|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 slaangors|Slaangors|Slaangors|S|2|B|infantry|#0|totDec|archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-slaughterbrute|Brute massacreuse|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-soul-grinder-of-khorne|Broyeur d’âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-soul-grinder-of-nurgle|Broyeur d’âmes de Nurgle|Soul Grinder of Nurgle|R|4|S|armor infantry range fast|#14||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-soul-grinder-of-slaanesh|Broyeur d’âmes de Slaanesh|Soul Grinder of Slaanesh|X|4|A|large armor fast|Pression monstrueuse avec meilleure résistance.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-soul-grinder-of-tzeentch|Broyeur d’âmes de Tzeentch|Soul Grinder of Tzeentch|X|4|A|armor infantry fast|#2||vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+slaughterbrute|Carnabrute|Slaughterbrute|X|5|A|armor infantry large|#4|oodSku|archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+soul-grinder-of-khorne|Broyeur d’Âmes de Khorne|Soul Grinder of Khorne|X|4|A|armor infantry fast large|#4||valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+soul-grinder-of-nurgle|Broyeur d’Âmes de Nurgle|Soul Grinder of Nurgle|R|4|S|armor infantry range fast|#14||festus glottkin|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+soul-grinder-of-slaanesh|Broyeur d’Âmes de Slaanesh|Soul Grinder of Slaanesh|X|4|A|large armor fast|Pression monstrueuse avec meilleure résistance.||azazel sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+soul-grinder-of-tzeentch|Broyeur d’Âmes de Tzeentch|Soul Grinder of Tzeentch|X|4|A|armor infantry fast|#2||vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 spawn-of-khorne|Enfants de Khorne|Spawn of Khorne|X|3|A|infantry|#44||archaon belakor kholek valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 spawn-of-nurgle|Enfants de Nurgle|Spawn of Nurgle|X|3|A|infantry|#2||archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 spawn-of-slaanesh|Enfants de Slaanesh|Spawn of Slaanesh|S|3|C|infantry|#0||archaon azazel belakor kholek sigvald|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 spawn-of-tzeentch|Enfants de Tzeentch|Spawn of Tzeentch|X|3|A|infantry|#2||archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-toad-dragon|Dragon-crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
+toad-dragon|Dragon crapaud|Toad Dragon|X|5|S|infantry armor large|#4|todTam|archaon belakor festus glottkin kholek|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
 tzaangors|Tzaangors|Tzaangors|F|2|B|hold shield|#8|socChg|archaon belakor kholek vilitch|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée
-wrathmongers|Marchands de colère|Wrathmongers|S|4|S|armor infantry|#1|oodSku|archaon valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée`,
+wrathmongers|Enrageurs|Wrathmongers|S|4|S|armor infantry|#1|oodSku|archaon valkia|Bandes de guerre : recrutement par paliers, ou amélioration d’une unité expérimentée`,
 wood:`bladesingers|Chantelames|Bladesingers|S|3|S|infantry armor|#1|twilight|durthu orion sisters|Forest Lookout · 3
-deepwood-scouts|Éclaireurs sylvains|Deepwood Scouts|A|2|A|infantry range|#6|||Deepwood Camp · 2
-deepwood-scouts-swiftshiver-shards|Éclaireurs sylvains (flèches rapides)|Deepwood Scouts (Swiftshiver Shards)|A|2|A|infantry range|#6|||Deepwood Camp · 2
-eternal-guard-shields|Garde éternelle (boucliers)|Eternal Guard (Shields)|F|2|A|hold large armor shield|#13|||Selathoi Gallery · 1
+deepwood-scouts|Éclaireurs des profondeurs de la forêt|Deepwood Scouts|A|2|A|infantry range|#6|||Deepwood Camp · 2
+deepwood-scouts-swiftshiver-shards|Éclaireurs des Bois Profonds (Pointes frisson vif)|Deepwood Scouts (Swiftshiver Shards)|A|2|A|infantry range|#6|||Deepwood Camp · 2
+eternal-guard-shields|Garde éternelle (Boucliers)|Eternal Guard (Shields)|F|2|A|hold large armor shield|#13|||Selathoi Gallery · 1
 feral-bears|Ours sauvages|Feral Bears|S|2|B|large fast|#37||drycha|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
 giant-spiders|Araignées géantes|Giant Spiders|M|2|B|armor fast artillery|#9||drycha|Accès particulier : aucun bâtiment ordinaire dans les données du jeu, à vérifier en jeu
-giant-wolves|Loups géants|Giant Wolves|M|3|C|fast artillery|#5||drycha|Temple of Kurnous · 1
-glade-guard-hagbane-tips|Gardes sylvains (flèches empoisonnées)|Glade Guard (Hagbane Tips)|A|2|A|infantry range|Le poison ralentit et affaiblit. Une ou deux unités suffisent.|||Glade Guard Hide · 1
-glade-riders-hagbane-tips|Cavaliers sylvains (flèches empoisonnées)|Glade Riders (Hagbane Tips)|M|2|A|infantry range fast artillery|#3|||Muster Stone · 1
-glade-riders-spears|Cavaliers sylvains (lances)|Glade Riders (Spears)|M|2|B|fast artillery infantry|#5|||Muster Stone · 1
+giant-wolves|Loups Géants|Giant Wolves|M|3|C|fast artillery|#5||drycha|Temple of Kurnous · 1
+glade-guard-hagbane-tips|Gardes Sylvains (Pointes empoisonnées)|Glade Guard (Hagbane Tips)|A|2|A|infantry range|Le poison ralentit et affaiblit. Une ou deux unités suffisent.|||Glade Guard Hide · 1
+glade-riders-hagbane-tips|Chevaliers Sylvains (Pointes empoisonnées)|Glade Riders (Hagbane Tips)|M|2|A|infantry range fast artillery|#3|||Muster Stone · 1
+glade-riders-spears|Chevaliers Sylvains (Lances)|Glade Riders (Spears)|M|2|B|fast artillery infantry|#5|||Muster Stone · 1
 great-eagle|Grand Aigle|Great Eagle|X|2|C|infantry fast artillery|#15|||Eyrie · 1
 great-hawks|Grands Faucons|Great Hawks|M|3|B|armor fast artillery infantry|#12||drycha|Temple of Kurnous · 1
-great-stag-knights|Chevaliers sur grand cerf|Great Stag Knights|M|4|S|armor fast artillery infantry|#20|twilight|durthu orion sisters|Temple of Kurnous · 1
+great-stag-knights|Chevaliers du Grand Cerf|Great Stag Knights|M|4|S|armor fast artillery infantry|#20|twilight|durthu orion sisters|Temple of Kurnous · 1
 sisters-of-the-thorn|Sœurs de l’Épine|Sisters of the Thorn|M|4|A|fast artillery|#3||durthu orion sisters|Pastures of Skymark · 3
-wardancers-asrai-spears|Danseurs de guerre (lances asrai)|Wardancers (Asrai Spears)|S|2|A|large armor|#22|||Tricksters Gallery · 2
-wild-riders-shields|Cavaliers sauvages (boucliers)|Wild Riders (Shields)|M|3|S|fast artillery infantry|#17||durthu orion sisters|Temple of Kurnous · 1
-wildwood-rangers|Rangers de Wildwood|Wildwood Rangers|S|3|A|infantry armor|#1|||Temple of Ereth Khial · 1
+wardancers-asrai-spears|Danseurs de Guerre (Lances Asrai)|Wardancers (Asrai Spears)|S|2|A|large armor|#22|||Tricksters Gallery · 2
+wild-riders-shields|Cavaliers Sauvages (Boucliers)|Wild Riders (Shields)|M|3|S|fast artillery infantry|#17||durthu orion sisters|Temple of Kurnous · 1
+wildwood-rangers|Rangers des Bois Sauvages|Wildwood Rangers|S|3|A|infantry armor|#1|||Temple of Ereth Khial · 1
 zoats|Zoats|Zoats|S|4|A|large armor|#22|twilight||Moonstone Clearing · 3 / Nimbus-Shrouded Copse · 3`,
 };
 // Qualities, tips and packs of the units already in the guide, realigned on the same data.

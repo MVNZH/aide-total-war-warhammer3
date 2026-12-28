@@ -201,13 +201,13 @@ const runeCards=()=>'<div class="g-list">'+RUNES.map(([name,letter,why,kind])=>'
 function drawMagic2(l){
  const choices=magicChoices(l),sel=choices.find(x=>x.id===state.skillChar)||choices[0];
  if(!sel)return '<p class="box">Pas de magie pour cette faction.</p>';
- const c=sel.c,mixed=!c?MIXED_SPELLS[l.id]:null,runes=(!c&&l.id==='thorek')||['Forgerune','Seigneur des runes'].includes(c?.name),lores=spellOptions(l,c);
+ const c=sel.c,mixed=!c?MIXED_SPELLS[l.id]:null,runes=(!c&&l.id==='thorek')||['Maître des Runes','Seigneur des Runes'].includes(c?.name),lores=spellOptions(l,c);
  const chosen=lores.includes(state.spellLore)?state.spellLore:lores[0],lore=SPELL_LORES[chosen],enemy=OPPONENTS[state.enemy];
  const names=runes?null:(mixed||lore)?.spells.map(s=>s[0]),url=runes?SPELL_RUNE_URL:mixed?mixed.url:lore?.url;
  const picker='<div class="g-controls">'+field('magicUser','Lanceur',select('magicUser',choices.map(x=>[x.id,x.name]),sel.id))+(!mixed&&!runes&&lores.length>1?field('spellLore','Domaine',select('spellLore',lores.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+(runes||!names?'':gEnemy())+'</div>';
  if(!runes&&!names)return picker+drawSpellGuide(l,c);
  const best=!runes&&enemy.mix?spellBest(names,enemy):[],heals=names?.some(n=>SPELLBOOK[n][3]==='soin');
- const when=runes?'Lance-la quand l’ennemi est regroupé et déjà retenu par ta ligne. Les runes ne consomment pas les Vents de magie, mais elles ont un délai.':
+ const when=runes?'Lance-la quand l’ennemi est regroupé et déjà retenu par ta ligne. Les runes ne consomment pas les Vents de Magie, mais elles ont un délai.':
  'Attends que la cible ne bouge plus : un sort de zone rate une troupe qui marche. Vise le milieu du paquet, pas le bord, et regarde où sont tes alliés.'+(heals?' Pour un soin, attends que l’unité soit bien entamée : sur une unité presque intacte, une partie est perdue.':'');
  return picker+'<section class="box">'+gTitle(runes?'Runes à prendre':'Sorts à prendre',runes?'':mixed?'Arbre personnel':'Domaine · '+lore.label)+
  '<p class="g-legend">'+(runes?'Les meilleures en premier.':'<b>S</b> à prendre en premier · <b>A</b> très bon · <b>B</b> correct · <b>C</b> situationnel. Plusieurs sorts peuvent être S : un contre l’infanterie, un contre les grandes cibles, un soin.')+'</p>'+
@@ -230,7 +230,7 @@ function drawChars2(l){
  const rows=characterTierRows(l,charactersFor(l),rec().units),lords=rows.filter(x=>chief(x.c)),heroes=rows.filter(x=>!chief(x.c));
  return '<p class="g-legend"><b>S</b> à prendre en priorité · <b>A</b> très bon · <b>B</b> situationnel. Touche un personnage pour voir ses compétences.</p>'+
  charGroup(l,'Héros pour ton armée','',heroes)+charGroup(l,'Seigneurs pour une 2ᵉ armée','',lords)+
- gThink('Que manque-t-il à ton armée : un combattant, un soutien ou un lanceur ?','Prends un héros qui comble un manque plutôt qu’un deuxième du même rôle. '+ROLE_LESSONS.caster.replace('Quel effet manque à tes autres lanceurs, qui partagent les mêmes Vents ?','Deux lanceurs partagent les mêmes Vents de magie : en ajouter un ne double pas tes sorts.'));
+ gThink('Que manque-t-il à ton armée : un combattant, un soutien ou un lanceur ?','Prends un héros qui comble un manque plutôt qu’un deuxième du même rôle. '+ROLE_LESSONS.caster.replace('Quel effet manque à tes autres lanceurs, qui partagent les mêmes Vents ?','Deux lanceurs partagent les mêmes Vents de Magie : en ajouter un ne double pas tes sorts.'));
 }
 
 /* Bâtiments */
@@ -277,7 +277,7 @@ function techCard(id,units=[]){
 const techList=items=>inFrench('<ol class="g-techs">'+items.join('')+'</ol>');
 const NO_TECH={
  daemons:['Pas d’arbre de technologies','Le Prince Démon progresse avec la gloire démoniaque. Chaque palier joue le rôle d’une technologie : il débloque des unités, des pouvoirs et des morceaux d’armure.'],
- undead:['La Pyramide noire remplace les technologies','Tu y actives des sceaux au lieu de lancer une recherche. Bâtis des nécropoles pour obtenir des sceaux renforcés, et commence par ceux qui touchent tes unités les plus nombreuses.']
+ undead:['La Pyramide Noire remplace les technologies','Tu y actives des sceaux au lieu de lancer une recherche. Bâtis des nécropoles pour obtenir des sceaux renforcés, et commence par ceux qui touchent tes unités les plus nombreuses.']
 };
 function drawTech2(l){
  const plan=LORD_TECHS[l.id],none=NO_TECH[l.race];

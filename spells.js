@@ -28,7 +28,7 @@ const SPELL_LORES={
   ['Harmonic Convergence','Renforce attaque et défense de mêlée d’une unité essentielle.','hold'],
   ['Comet of Casandora','Gros impact retardé sur des ennemis immobilisés.','infantry armor'],
   ['Curse of the Midnight Wind','Affaiblit armure et attaque pour aider les troupes et les tirs.','armor']]),
- shadows:Lore('Ombres','lore-of-shadows',[
+ shadows:Lore('Ombre','lore-of-shadows',[
   ["Melkoth's Mystifying Miasma",'Ralentit et blesse une unité ; excellent contre les menaces mobiles.','fast'],
   ['The Penumbral Pendulum','Frappe une ligne ennemie alignée.','infantry armor'],
   ['Pit of Shades','Vortex fixe sur une masse que la mêlée maintient en place.','infantry armor'],
@@ -38,7 +38,7 @@ const SPELL_LORES={
   ['Soulblight','Réduit armure et dégâts ; combine avec tes propres troupes.','armor hold'],
   ['The Purple Sun of Xereus','Vortex coûteux réservé aux concentrations ennemies.','infantry'],
   ['Doom & Darkness','Réduit le commandement pour provoquer une rupture ; moins utile contre une armée qui ne fuit pas.','leadership']]),
- beasts:Lore('Bêtes','lore-of-beasts',[
+ beasts:Lore('Bête','lore-of-beasts',[
   ['Flock of Doom','Dégâts directs économiques sur plusieurs régiments serrés.','infantry'],
   ["Wyssan's Wildform",'Renforce une troupe de mêlée qui tient le contact.','hold'],
   ['The Curse of Anraheir','Ralentit et affaiblit les ennemis lors d’une charge ou d’un engagement.','fast large'],
@@ -48,12 +48,12 @@ const SPELL_LORES={
   ['Raise Dead','Invoque des zombies pour retenir la menace ou bloquer une charge.','hold'],
   ['Wind of Death','Frappe le long d’une ligne dense ; aligne le sort et vérifie le coût.','infantry armor'],
   ["Vanhel's Danse Macabre",'Accélère et améliore la mêlée de l’unité que tu veux faire gagner.','support']]),
- dark:Lore('Magie noire','lore-of-dark-magic',[
+ dark:Lore('Magie Noire','lore-of-dark-magic',[
   ['Chillwind','Attaque rapide le long de la ligne ennemie.','infantry'],
   ['Word of Pain','Diminue les capacités de combat de la cible pour protéger la ligne.','hold'],
   ['Bladewind','Vortex à employer sur les regroupements ennemis.','infantry'],
   ['Soul Stealer','Dégâts de zone sur des ennemis proches et soin du lanceur ; intéressant pour un seigneur combattant.','large heal']]),
- high:Lore('Haute magie','lore-of-high-magic',[
+ high:Lore('Haute Magie','lore-of-high-magic',[
   ['Apotheosis','Soigne le personnage ou la grosse unité qui risque de tomber.','heal'],
   ['Hand of Glory','Améliore la mêlée et le rechargement ; utile aux tireurs.','support'],
   ['Fiery Convocation','Balaye une ligne profonde ; anticipe le délai du sort.','infantry'],
@@ -103,7 +103,7 @@ const SPELL_LORES={
   ["Ptra's Incantation of Righteous Smiting",'Boost de tir très utile aux archers et unités à projectiles.','support'],
   ["Sakhmet's Incantation of the Skullstorm",'Vortex de dégâts lorsque les ennemis sont regroupés.','infantry'],
   ["Neru's Incantation of Protection",'Protection physique pour l’unité qui reçoit la charge.','hold']]),
- maw:Lore('Grande Gueule','lore-of-the-great-maw',[
+ maw:Lore('La Gueule','lore-of-the-great-maw',[
   ['Bonecrusher','Dégâts sur les formations serrées.','infantry'],
   ['Trollguts','Soins précieux sur les Ogres et les monstres de grande valeur.','heal'],
   ['The Maw','Gros dégâts de zone sur des cibles fixées.','infantry armor'],
@@ -113,12 +113,12 @@ const SPELL_LORES={
   ['Denizens of the Deep','Invoque des Prométhéens pour retenir les ennemis loin des tireurs.','hold'],
   ["Vangheist's Revenge",'Frappe dévastatrice le long d’une ligne ; anticipe l’orientation.','infantry armor'],
   ["Kraken's Pull",'Zone de dégâts sur les concentrations adverses.','infantry']]),
- bigwaaagh:Lore('Grande Waaagh!','big-waaagh',[
+ bigwaaagh:Lore('Grande Waaagh !','big-waaagh',[
   ["'Eadbutt",'Frappe une ligne d’infanterie avec un sort peu coûteux.','infantry'],
   ["'Ere We Go",'Améliore l’attaque de mêlée des Orques au bon moment.','support'],
   ['Foot of Gork','Impact massif sur une concentration ennemie immobilisée.','infantry armor'],
   ['Fists of Gork','Renforce la mêlée d’un combattant ou d’une unité importante.','hold']]),
- littlewaaagh:Lore('Petite Waaagh!','little-waaagh',[
+ littlewaaagh:Lore('P’tite Waaagh','little-waaagh',[
   ['Itchy Nuisance','Affaiblit l’attaque et les dégâts ennemis : parfait pour une ligne fragile.','hold'],
   ["Gork'll Fix It",'Ralentit les charges ennemies.','fast large'],
   ['Curse of Da Bad Moon','Vortex à réserver aux groupes d’ennemis bien placés.','infantry'],
@@ -133,12 +133,12 @@ const SPELL_LORES={
   ['Jade Shield','Protège une unité importante en difficulté.','hold'],
   ['Wall of Wind & Fire','Attaque de zone le long d’une ligne.','infantry armor'],
   ['Might of Heaven & Earth','Renforce les dégâts de mêlée au moment décisif.','support']]),
- hag:Lore('Sorcière des forêts','lore-of-the-hag',[
+ hag:Lore('Sorcière','lore-of-the-hag',[
   ['The Forbidden Fens','Ralentit les menaces et les charges.','fast'],
   ['Curse of the Ancient Witch','Réduit armure et protection contre les projectiles.','armor shield'],
   ['Cursed Cauldron','Bombardement coûteux à réserver aux groupes denses.','infantry'],
   ['Malediction of Madness','Affaiblit attaque et dégâts pour protéger une troupe menacée.','hold']]),
- undeath:Lore('Non-mort','lore-of-undeath',[
+ undeath:Lore('Non-Mort','lore-of-undeath',[
   ['Breath of Darkness','Soigne et restaure les unités mortes-vivantes coûteuses.','heal'],
   ['The Abyssal Swarm','Vortex de dégâts sur une masse déjà fixée.','infantry'],
   ['The Dark Riders','Balaye une ligne ennemie.','infantry armor'],
@@ -156,19 +156,19 @@ const SPELL_LORES={
 // Character variants are restricted to game-data-confirmed schools. Legendary mixed
 // trees use explicit, verified spells only when we have their individual tree.
 const CHAR_LORES={
- 'Sorcier de jade':['life'],'Sorcier flamboyant':['fire'],'Sorcier de lumière':['light'],
- 'Sorcier d’ambre':['beasts'],'Sorcier céleste':['heavens'],'Sorcier doré':['metal'],'Sorcier gris':['shadows'],'Sorcier d’améthyste':['death'],
- 'Mage de Vie':['life'],'Grand mage de Vie':['life'],'Prophétesse de la Vie':['life'],'Slann Mage-Prêtre (Vie)':['life'],'Mage de Feu':['fire'],'Alchimiste':['metal'],'Astromancien':['heavens'],'Seigneur Shugengan':['yin','yang'],
- 'Master Warlock':['ruin'],'Ingénieur technomage':['ruin'],'Prêtre de la peste':['plague'],'Seigneur gris':['plague','ruin'],'Sorcier Eshin':['stealth'],
- 'Prêtre Skink':['heavens'],'Seigneur Kroak':['itza'],'Seigneur Vampire':['vampires'],'Seigneur vampire':['vampires'],'Nécromancien':['vampires','undeath'],'Isabella (avec Vlad)':['vampires'],
- 'Alluress (Ombres)':['shadows'],'Alluress (Slaanesh)':['slaanesh'],'Héraut de Slaanesh':['slaanesh','shadows'],'Chaman Bray':['beasts','shadows','death'],
- 'Damoiselle de la Vie':['life'],'Sorcier-prophète':['hashut','fire','metal','death'],'Sorcier démoniste':['hashut','fire','metal','death'],
+ 'Sorcier de Jade':['life'],'Sorcier Flamboyant':['fire'],'Sorcier Lumineux':['light'],
+ 'Sorcier d’Ambre':['beasts'],'Sorcier Céleste':['heavens'],'Sorcier d’Or':['metal'],'Sorcier Gris':['shadows'],'Sorcier d’Améthyste':['death'],
+ 'Mage (Vie)':['life'],'Archimage (Vie)':['life'],'Prophétesse (Vie)':['life'],'Prêtre-Mage Slann (Vie)':['life'],'Mage (Feu)':['fire'],'Alchimiste':['metal'],'Astromancien':['heavens'],'Seigneur Shugengan au Sang de Dragon':['yin','yang'],
+ 'Technomaître':['ruin'],'Technomage':['ruin'],'Prêtre de la Peste':['plague'],'Prophète Gris':['plague','ruin'],'Sorcier Eshin':['stealth'],
+ 'Prêtre skink':['heavens'],'Seigneur Kroak':['itza'],'Seigneur Vampire':['vampires'],'Seigneur Vampire':['vampires'],'Nécromancien':['vampires','undeath'],'Isabella (avec Vlad)':['vampires'],
+ 'Tentatrice (Ombres)':['shadows'],'Tentatrice (Slaanesh)':['slaanesh'],'Héraut de Slaanesh':['slaanesh','shadows'],'Chaman Bray':['beasts','shadows','death'],
+ 'Damoiselle (Vie)':['life'],'Sorcier-Prophète':['hashut','fire','metal','death'],'Sorcier Artisan démoniaque':['hashut','fire','metal','death'],
  'Héraut de Nurgle':['nurgle','death'],'Héraut de Tzeentch':['tzeentch','metal'],'Sorcière':['dark','fire','shadows','beasts','death'],
- 'Chaman orque':['bigwaaagh'],'Chaman gobelin de la nuit':['littlewaaagh'],'Damoiselle de givre':['ice','tempest'],'Sorcière des forêts':['hag','beasts','shadows','death'],
- 'Chaman-sorcier':['fire','metal','death'],'Plagueridden':['nurgle','death'],'Boucher':['maw','beasts','heavens','death'],
- 'Prêtre liche':['nehekhara','light','death','shadows','undeath'],'Iridescent Horror':['tzeentch','metal'],
- 'Capitaine vampire':['deep','vampires','death','undeath'],'Amiral vampire':['deep','vampires','death','undeath'],
- 'Sorcier du Chaos':['fire','metal','death','shadows'],'Chanteuse de sorts':['life','shadows']
+ 'Chaman Orque':['bigwaaagh'],'Chaman Gobelin de la Nuit':['littlewaaagh'],'Demoiselle de Givre':['ice','tempest'],'Staraja vedma':['hag','beasts','shadows','death'],
+ 'Sorcier chaman':['fire','metal','death'],'Pouacre':['nurgle','death'],'Boucher':['maw','beasts','heavens','death'],
+ 'Prêtre Liche':['nehekhara','light','death','shadows','undeath'],'Horreur irisée':['tzeentch','metal'],
+ 'Capitaine de flotte vampire':['deep','vampires','death','undeath'],'Amiral de la flotte vampire':['deep','vampires','death','undeath'],
+ 'Sorcier du Chaos':['fire','metal','death','shadows'],'Enchanteur':['life','shadows']
 };
 const LORD_LORES={
  gelt:['metal'],elspeth:['death'],azhag:['death'],malekith:['dark'],ikit:['ruin'],skrolk:['plague'],vlad:['vampires'],isabella:['vampires'],kemmler:['vampires'],
@@ -205,8 +205,8 @@ function spellOptions(l,c){
  return c?(Object.hasOwn(CHAR_LORES,c.name)?CHAR_LORES[c.name]:[]):(Object.hasOwn(LORD_LORES,l.id)?LORD_LORES[l.id]:[]);
 }
 function drawSpellGuide(l,c){
- if((!c&&l.id==='thorek')||['Forgerune','Seigneur des runes'].includes(c?.name)){
-  return '<div class="spell-guide spaced"><h3>Runes à privilégier</h3><div class="skill-row"><span class="level">Priorité</span><div><h3>Rune of Wrath &amp; Ruin</h3><p>Dégâts contre les groupes ennemis.</p></div></div><div class="skill-row"><span class="level">Ensuite</span><div><h3>Rune of Slowness</h3><p>Donne du temps aux tireurs en ralentissant une menace.</p></div></div><div class="skill-row"><span class="level">Protection</span><div><h3>Rune of Negation</h3><p>Protège une unité importante sous pression, si la rune figure dans son arbre.</p></div></div><p class="note">Les runes ne consomment pas les Vents de magie. Vérifie les runes disponibles sur ce personnage. <a class="highlight" href="'+safeHref(c?.name==='Forgerune'?'https://twdatabase.com/units/runesmith':c?.name==='Seigneur des runes'?'https://twdatabase.com/skill-planner/runelord':SPELL_RUNE_URL)+'" target="_blank" rel="noopener noreferrer">Fiche runique</a>.</p></div>';
+ if((!c&&l.id==='thorek')||['Maître des Runes','Seigneur des Runes'].includes(c?.name)){
+  return '<div class="spell-guide spaced"><h3>Runes à privilégier</h3><div class="skill-row"><span class="level">Priorité</span><div><h3>Rune of Wrath &amp; Ruin</h3><p>Dégâts contre les groupes ennemis.</p></div></div><div class="skill-row"><span class="level">Ensuite</span><div><h3>Rune of Slowness</h3><p>Donne du temps aux tireurs en ralentissant une menace.</p></div></div><div class="skill-row"><span class="level">Protection</span><div><h3>Rune of Negation</h3><p>Protège une unité importante sous pression, si la rune figure dans son arbre.</p></div></div><p class="note">Les runes ne consomment pas les Vents de Magie. Vérifie les runes disponibles sur ce personnage. <a class="highlight" href="'+safeHref(c?.name==='Maître des Runes'?'https://twdatabase.com/units/runesmith':c?.name==='Seigneur des Runes'?'https://twdatabase.com/skill-planner/runelord':SPELL_RUNE_URL)+'" target="_blank" rel="noopener noreferrer">Fiche runique</a>.</p></div>';
  }
  if(c?.name==='Aucun sorcier')return '<p class="note spaced">Khorne : pas de sorcier conventionnel à recruter.</p>';
  const mixed=!c?MIXED_SPELLS[l.id]:null;
@@ -224,5 +224,5 @@ function drawSpellGuide(l,c){
  '<p class="note">Ordre conseillé dès que les sorts sont débloqués ; ce n’est pas un rang de déblocage. Les seigneurs aux arbres particuliers peuvent n’avoir qu’une partie de ce domaine.</p>'+
  (current?'<div class="lesson spaced"><strong>Contre cet adversaire : '+esc(current[0])+'</strong><p>'+esc(current[1])+'</p></div>':'')+
  spellLesson(p.spells)+p.spells.map(([name,why],i)=>'<div class="skill-row"><span class="level">'+(['Priorité 1','Priorité 2','Ensuite'][i]||'Situationnel')+'</span><div><h3>'+esc(name)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+
- '<p class="note">Améliore d’abord les sorts que tu utilises pour leur coût ou leur efficacité. Les sorciers partagent les mêmes Vents de magie ; ne surincante que si le bénéfice vaut le coût. Noms anglais vérifiés au niveau du domaine, ordre éditorial ; les prérequis et le jeu font foi. '+source+'.</p></div>';
+ '<p class="note">Améliore d’abord les sorts que tu utilises pour leur coût ou leur efficacité. Les sorciers partagent les mêmes Vents de Magie ; ne surincante que si le bénéfice vaut le coût. Noms anglais vérifiés au niveau du domaine, ordre éditorial ; les prérequis et le jeu font foi. '+source+'.</p></div>';
 }

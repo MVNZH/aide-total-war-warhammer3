@@ -48,7 +48,7 @@ Object.assign(state,hostile);check(!drawDesk(lord()).includes('<img onerror'),'�
 resetLord('gelt');state.tier='5';state.turn=90;
 missingPacks.add('hunter');check(blocked().includes('huntsmen')&&!rec().units.huntsmen,'chasseurs');
 check(altBox(lord(),getUnit(lord(),'huntsmen')).includes('Alternative'),'alternative');
-check(frenchView('Awakening of the Wood → Earth Blood ×3')==='Éveil du bois → Sang de la Terre ×3','traduction');
+check(frenchView('Awakening of the Wood → Earth Blood ×3')==='Éveil du Bois → Sang de la Terre ×3','traduction');
 check(frenchView('<option value="Earth Blood">Earth Blood</option>')==='<option value="Earth Blood">Sang de la Terre</option>','valeurs stables');
 console.log({tests,lords:LORDS.length,trees:Object.keys(TECH_PATHS).length});
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

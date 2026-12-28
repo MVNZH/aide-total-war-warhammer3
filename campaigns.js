@@ -3,123 +3,123 @@
 const verifiedSlugs=["tzarina-katarin","miao-ying","zhao-ming","skarbrand","kugath-plaguefather","kairos-fateweaver","nkari","daemon-prince","kostaltyn","boris-ursus","mother-ostankya","yuan-bo","bhashiva","skulltaker","arbaal-the-undefeated","tamurkhan","epidemius","glottkin","the-changeling","dechala","the-masque","belakor","greasus-goldtooth","skrag-the-slaughterer","golgfag-maneater","astragoth-ironhand","drazhoath-the-ashen","zhatan-the-black","archaon-the-everchosen","kholek-suneater","sigvald-the-magnificent","azazel","festus-the-leechlord","valkia-the-bloody","vilitch-the-curseling","karl-franz","balthasar-gelt","volkmar-the-grim","markus-wulfhart","elspeth-von-draken","boris-todbringer","thorgrim-grudgebearer","ungrim-ironfist","belegar-ironhammer","grombrindal","thorek-ironbrow","malakai-makaisson","mannfred-von-carstein","heinrich-kemmler","vlad-von-carstein","isabella-von-carstein","helman-ghorst","neferata","grimgor-ironhide","azhag-the-slaughterer","wurrzag","skarsnik","grom-the-paunch","gorbad-ironclaw","louen-leoncoeur","alberic-de-bordeleaux","fay-enchantress","repanse-de-lyonesse","khazrak-the-one-eye","malagor-the-dark-omen","morghur-the-shadowgave","taurox","orion","durthu","drycha","sisters-of-twilight","wulfrik-the-wanderer","throgg","sayl-the-faithless","tyrion","teclis","alarielle-the-radiant","alith-anar","eltharion","imrik","aislinn","malekith","morathi","crone-hellebron","malus-darkblade","lokhir-fellheart","rakarth","lord-mazdamundi","kroq-gar","tehenhauin","nakai-the-wanderer","gor-rok","tiktaqto","oxyotl","queek-headtaker","lord-skrolk","ikit-claw","deathmaster-snikch","throt-the-unclean","tretch-craventail","thanquol","settra-the-imperishable","high-queen-khalida","grand-hierophant-khatep","arkhan-the-black","luthor-harkon","count-noctilus","aranessa-saltspite","cylostra-direfin","nagash"];
 const priorIds=new Set(LORDS.map(l=>l.id));
 const campaignRows=`
-katarin|Tzarina Katarin|kislev|Cour de Glace|2|5|Magie de glace et troupes hybrides : ralentis pour prolonger les tirs.
+katarin|Tsarine Katarina|kislev|La Cour de Givre|2|5|Magie de glace et troupes hybrides : ralentis pour prolonger les tirs.
 miao|Miao Ying|cathay|Provinces du Nord|1|4|Grand Bastion et défense par le tir.
 zhao|Zhao Ming|cathay|Provinces de l’Ouest|1|4|Commerce et alchimie ; combine sa mêlée de dragon avec le soutien des tireurs.
 skarbrand|Skarbrand|khorne|Exilés de Khorne|3|5|Enchaîne les batailles.
-kugath|Ku’gath Plaguefather|nurgle|Poxmakers of Nurgle|3|4|Pestes et attrition ; regroupe les troupes pour exploiter son soutien.
-kairos|Kairos Fateweaver|tzeentch|Oracles de Tzeentch|3|5|Contrôle magique et manipulation ; garde tes barrières en vie entre les engagements.
+kugath|Ku’gath Père des Épidémies|nurgle|Véroleurs de Nurgle|3|4|Pestes et attrition ; regroupe les troupes pour exploiter son soutien.
+kairos|Kairos le Tisseur de Destins|tzeentch|Oracles de Tzeentch|3|5|Contrôle magique et manipulation ; garde tes barrières en vie entre les engagements.
 nkari|N’Kari|slaanesh|Séducteurs de Slaanesh|3|5|Charges latérales et mobilité.
 daemon-prince|Prince Démon|daemons|Légion du Chaos|3|4|Personnalise le seigneur et choisis les bénédictions en fonction de ton rôle d’armée.
-kostaltyn|Kostaltyn|kislev|Grande Orthodoxie|2|4|Le soutien religieux favorise une ligne qui dure ; privilégie les Patriarches.
-boris|Boris Ursus|kislev|Ursun Revivalists|3|4|Le seigneur de mêlée accompagne les ours ; prépare une réponse aux grandes cibles.
+kostaltyn|Kostaltyn|kislev|La Grande Orthodoxie|2|4|Le soutien religieux favorise une ligne qui dure ; privilégie les Patriarches.
+boris|Boris Ursus|kislev|Revivalistes d’Ursun|3|4|Le seigneur de mêlée accompagne les ours ; prépare une réponse aux grandes cibles.
 ostankya|Mère Ostankya|kislev|Filles de la Forêt|3|5|Sorcellerie et malédictions ; le recrutement n’est pas celui d’une cour de glace classique.
-yuan|Yuan Bo|cathay|Cour de Jade|2|5|Affaires d’État et dragon polyvalent ; exploite les bonus qui servent la composition choisie.
-bhashiva|Bhashiva|cathay|Claws of the White Tiger|3|4|Serments mercenaires et guerriers tigres ; privilégie la mobilité, vérifie les déblocages.
-skulltaker|Skulltaker|khorne|Blooded Wanderers|2|5|Chasse les seigneurs ennemis pour renforcer la cape de crânes ; concentre la mêlée sur les cibles de grande valeur.
-arbaal|Arbaal l’Invaincu|khorne|Challengers of Khorne|2|5|Défis lointains : choisis les batailles que ton armée peut enchaîner.
-tamurkhan|Tamurkhan|nurgle|Maggot Host|2|5|Rallie les chefs et leurs troupes ; appuie la ligne avec les grosses cibles.
-epidemius|Epidemius|nurgle|Tallymen of Pestilence|3|4|Propage les pestes et concentre tes combats sur les ennemis affaiblis.
-glottkin|Les Glottkin|warriors|Host of the Triplets|3|5|Garde une ligne mortelle solide et utilise les démons disponibles dans tes jardins.
-changeling|Le Changelin|tzeentch|Deceivers|2|5|Cultes et stratagèmes remplacent une expansion ordinaire ; choisis tes batailles.
-dechala|Dechala|slaanesh|Tormentors|3|5|Développe la conquête et les palais ; les charges rapides bénéficient d’une bonne fixation.
-masque|Le Masque de Slaanesh|slaanesh|Accursed Troupe|3|4|Exploite la Danse éternelle et garde les unités mobiles actives.
-belakor|Be’lakor|warriors|Shadow Legion|2|5|Failles et forces démoniaques : déplace les armées pour exploiter les ouvertures.
-greasus|Greasus Goldtooth|ogres|Goldtooth|2|4|Richesse et pression sur les rivaux ; concentre les charges sur un secteur.
-skrag|Skrag le Massacreur|ogres|Disciples of the Maw|2|4|Magie et offrandes ; associe le soutien du seigneur à la charge des Ogres.
-golgfag|Golgfag Maneater|ogres|The Maneaters|2|5|Contrats mercenaires : recrute une armée polyvalente pour des ennemis changeants.
-astragoth|Astragoth Ironhand|chorfs|Disciples de Hashut|3|5|Sorcellerie de Hashut en première ligne ; protège les tromblons et industrialise.
-drazhoath|Drazhoath le Cendreux|chorfs|Légion d’Azgorh|3|5|Magie et monstres ; laisse l’artillerie affaiblir les grandes formations.
-zhatan|Zhatan le Noir|chorfs|Warhost of Zharr|2|4|Seigneur de mêlée : fixe la ligne pour la poudre et développe les capacités.
-archaon|Archaon l’Élu des Dieux|warriors|Warhost of the Apocalypse|2|5|Unifie les champions et fais progresser tes guerriers vétérans.
-kholek|Kholek Suneater|warriors|Heralds of the Tempest|2|5|Les vassaux renforcent son potentiel ; appuie sa mêlée avec une ligne durable.
-sigvald|Sigvald le Magnifique|warriors|Decadent Host|2|4|Duelliste : laisse-le fixer les personnages pendant les charges latérales.
-azazel|Azazel|warriors|Ecstatic Legions|2|5|Séduction et mobilité aérienne ; associe les mortels à du soutien rapide.
-festus|Festus|warriors|Fecundites|2|5|Pestes et soins prolongent les engagements ; une ligne résistante est rentable.
-valkia|Valkia|warriors|Legion of the Gorequeen|2|5|Enchaîne les victoires et évite les périodes sans recrutement ; pas de sorcier conventionnel.
-vilitch|Vilitch|warriors|Puppets of Misrule|2|4|Téléportation et magie de Tzeentch ; attaque une menace isolée.
+yuan|Yuan Bo|cathay|La Cour de Jade|2|5|Affaires d’État et dragon polyvalent ; exploite les bonus qui servent la composition choisie.
+bhashiva|Bhashiva|cathay|Griffes du Tigre Blanc|3|4|Serments mercenaires et guerriers tigres ; privilégie la mobilité, vérifie les déblocages.
+skulltaker|Preneur de Crânes|khorne|Vagabonds rouges|2|5|Chasse les seigneurs ennemis pour renforcer la cape de crânes ; concentre la mêlée sur les cibles de grande valeur.
+arbaal|Arbaal l’Invincible|khorne|Prétendants de Khorne|2|5|Défis lointains : choisis les batailles que ton armée peut enchaîner.
+tamurkhan|Tamurkhan|nurgle|L’Ost des Vers|2|5|Rallie les chefs et leurs troupes ; appuie la ligne avec les grosses cibles.
+epidemius|Epidemius|nurgle|Intendants de la Pestilence|3|4|Propage les pestes et concentre tes combats sur les ennemis affaiblis.
+glottkin|Les Glottkin|warriors|Ost des Triplés|3|5|Garde une ligne mortelle solide et utilise les démons disponibles dans tes jardins.
+changeling|Le Changelin|tzeentch|Les Trompeurs|2|5|Cultes et complots remplacent une expansion ordinaire ; choisis tes batailles.
+dechala|Dechala la Répudiée|slaanesh|Les Tourmenteurs|3|5|Développe la conquête et les palais ; les charges rapides bénéficient d’une bonne fixation.
+masque|Le Masque de Slaanesh|slaanesh|La Troupe Maudite|3|4|Exploite la Danse éternelle et garde les unités mobiles actives.
+belakor|Be’lakor|warriors|Légion des Ombres|2|5|Failles et forces démoniaques : déplace les armées pour exploiter les ouvertures.
+greasus|Graissus Dent d’Or|ogres|Dent d’Or|2|4|Richesse et pression sur les rivaux ; concentre les charges sur un secteur.
+skrag|Skrag le Désosseur|ogres|Disciples de La Gueule|2|4|Magie et offrandes ; associe le soutien du seigneur à la charge des Ogres.
+golgfag|Golgfag Mangeur d’Hommes|ogres|Les Mangeurs d’Hommes|2|5|Contrats mercenaires : recrute une armée polyvalente pour des ennemis changeants.
+astragoth|Astragoth Main-de-Fer|chorfs|Disciples d’Hashut|3|5|Sorcellerie de Hashut en première ligne ; protège les tromblons et industrialise.
+drazhoath|Drazhoath le Cendreux|chorfs|La Légion d’Azgorh|3|5|Magie et monstres ; laisse l’artillerie affaiblir les grandes formations.
+zhatan|Zhatan le Noir|chorfs|L’Ost de guerre de Zharr|2|4|Seigneur de mêlée : fixe la ligne pour la poudre et développe les capacités.
+archaon|Archaon|warriors|Ost de guerre de l’Apocalypse|2|5|Unifie les champions et fais progresser tes guerriers vétérans.
+kholek|Kholek Dévore-le-Soleil|warriors|Hérauts des Tempêtes|2|5|Les vassaux renforcent son potentiel ; appuie sa mêlée avec une ligne durable.
+sigvald|Sigvald le Magnifique|warriors|L’Ost Décadent|2|4|Duelliste : laisse-le fixer les personnages pendant les charges latérales.
+azazel|Azazel|warriors|Les Légions Extatiques|2|5|Séduction et mobilité aérienne ; associe les mortels à du soutien rapide.
+festus|Festus la Sangsue|warriors|Les Fécondés|2|5|Pestes et soins prolongent les engagements ; une ligne résistante est rentable.
+valkia|Valkia la Sanglante|warriors|Légion de la Reine du Carnage|2|5|Enchaîne les victoires et évite les périodes sans recrutement ; pas de sorcier conventionnel.
+vilitch|Vilitch le Maudit|warriors|Marionnettes de l’Anarchie|2|4|Téléportation et magie de Tzeentch ; attaque une menace isolée.
 franz|Karl Franz|empire|Reikland|3|5|Politique impériale et armes combinées.
-gelt|Balthasar Gelt|empire|Ordre doré|2|5|Collèges de magie et magie du Métal.
+gelt|Balthasar Gelt|empire|L’Ordre Doré|2|5|Collèges de magie et magie du Métal.
 volkmar|Volkmar le Sévère|empire|Culte de Sigmar|2|4|Prêtre combattant et Livres de Nagash : fais soutenir la ligne par ses pouvoirs.
-wulfhart|Markus Wulfhart|empire|Expédition du maître-chasseur|3|4|Chasseur de monstres ; adapte l’armée au soutien impérial et à l’hostilité locale.
+wulfhart|Markus Wulfhart|empire|L’Expédition du jagdsmarshall|3|4|Chasseur de monstres ; adapte l’armée au soutien impérial et à l’hostilité locale.
 elspeth|Elspeth von Draken|empire|Wissenland et Nuln|2|5|École impériale d’artillerie : priorise les tirs et les améliorations améthyste accessibles.
 todbringer|Boris Todbringer|empire|Middenland|3|4|Temple d’Ulric et guerriers du Nord : soutiens sa ligne de mêlée.
-thorgrim|Thorgrim Grudgebearer|dwarfs|Karaz-a-Karak|2|4|Rancunes et forteresses ; privilégie la tenue de ligne et les tirs protégés.
-ungrim|Ungrim Ironfist|dwarfs|Karak Kadrin|2|5|Tueur de monstres : privilégie les Tueurs accessibles en complément des tirs.
-belegar|Belegar Ironhammer|dwarfs|Clan Angrund|3|4|Reprendre Karak aux Huit Pics ; fais attention aux coûts avant de recruter l’élite.
-grombrindal|Grombrindal|dwarfs|Ancestral Throng|2|4|Les dieux ancestraux offrent des bonus variables ; choisis ceux qui servent ta guerre.
-thorek|Thorek Ironbrow|dwarfs|Expédition d’Ironbrow|2|5|Runes et artefacts.
-malakai|Malakai Makaisson|dwarfs|Masters of Innovation|2|5|Aventures et machines de guerre : protège les unités à distance et le Spirit of Grungni.
-mannfred|Mannfred von Carstein|vampires|Drakenhof Conclave|3|4|Magie et Livres de Nagash ; ne dépense pas toute la magie sur une cible médiocre.
-kemmler|Heinrich Kemmler|vampires|Barrow Legion|2|4|Nécromancie et Krell : fixe les menaces avec la masse pendant que les personnages frappent.
+thorgrim|Thorgrim le Rancunier|dwarfs|Karaz-a-Karak|2|4|Rancunes et forteresses ; privilégie la tenue de ligne et les tirs protégés.
+ungrim|Ungrim Poing de Fer|dwarfs|Karak Kadrin|2|5|Tueur de monstres : privilégie les Tueurs accessibles en complément des tirs.
+belegar|Belegar Marteau-de-fer|dwarfs|Clan Angrund|3|4|Reprendre Karak aux Huit Pics ; fais attention aux coûts avant de recruter l’élite.
+grombrindal|Grombrindal|dwarfs|Le Throng ancestral|2|4|Les dieux ancestraux offrent des bonus variables ; choisis ceux qui servent ta guerre.
+thorek|Thorek Tête en Fer|dwarfs|Expédition de Tête-en-fer|2|5|Runes et artefacts.
+malakai|Malakai Makaisson|dwarfs|Maîtres de l’Innovation|2|5|Aventures et machines de guerre : protège les unités à distance et l’Esprit de Grungni.
+mannfred|Mannfred von Carstein|vampires|Le Conclave de Drakenhof|3|4|Magie et Livres de Nagash ; ne dépense pas toute la magie sur une cible médiocre.
+kemmler|Heinrich Kemmler|vampires|La Légion du Tertre|2|4|Nécromancie et Krell : fixe les menaces avec la masse pendant que les personnages frappent.
 vlad|Vlad von Carstein|vampires|Sylvanie|2|5|Seigneur et personnages puissants.
 isabella|Isabella von Carstein|vampires|Sylvanie|2|5|Soutien des vampires ; Vlad est son partenaire héros, pas Isabella elle-même.
 ghorst|Helman Ghorst|vampires|Caravane des Roses bleues|2|4|Zombies et soins : favorise leur endurance avant d’investir dans l’élite.
-neferata|Neferata|vampires|Lahmian Sisterhood|3|5|Covens et réseau de pouvoir : exploite les actions de héros et la magie.
-grimgor|Grimgor Boît’En Fer|greenskins|Ardboyz|2|5|Puissant au contact ; fais fixer les troupes par les Orques pendant ses duels.
-azhag|Azhag le Massacreur|greenskins|Bonerattlaz|2|4|Mêlée et magie de la Mort ; concentre les dégâts sur les ennemis prioritaires.
-wurrzag|Wurrzag|greenskins|Bloody Handz|2|5|Favorise les Orques sauvages disponibles et la magie du Grand Waaagh!
-skarsnik|Skarsnik|greenskins|Crooked Moon|3|5|Gobelins d’abord ; les Orques se débloquent après Karak aux Huit Pics.
-grom|Grom la Panse|greenskins|Broken Axe|2|5|La cuisine renforce les Gobelins ; construis autour des ingrédients et bonus actifs.
-gorbad|Gorbad Ironclaw|greenskins|Ironclaw Orcs|2|5|Da Plan récompense les combos d’unités : ajuste la composition à la tactique choisie.
+neferata|Neferata|vampires|Les sœurs de Lahmia|3|5|Covens et réseau de pouvoir : exploite les actions de héros et la magie.
+grimgor|Grimgor Boît’en Fer|greenskins|Les Durs à Kuir’ de Grimgor|2|5|Puissant au contact ; fais fixer les troupes par les Orques pendant ses duels.
+azhag|Azhag le Massacreur|greenskins|Zagiteurs d’Os|2|4|Mêlée et magie de la Mort ; concentre les dégâts sur les ennemis prioritaires.
+wurrzag|Wurrzag|greenskins|Les Mains sanglantes|2|5|Favorise les Orques sauvages disponibles et la magie du Grand Waaagh!
+skarsnik|Skarsnik|greenskins|La Lune Crochue|3|5|Gobelins d’abord ; les Orques se débloquent après Karak aux Huit Pics.
+grom|Grom la Panse|greenskins|Haches brisées|2|5|La cuisine renforce les Gobelins ; construis autour des ingrédients et bonus actifs.
+gorbad|Gorbad Griff’ Eud’ Fer|greenskins|Orques de Griff’ Eud’ Fer|2|5|L’Plan récompense les combos d’unités : ajuste la composition à la tactique choisie.
 louen|Louen Cœur de Lion|bretonnia|Couronne|2|5|Mène les charges chevaleresques ; utilise les paysans pour fixer.
-alberic|Alberic de Bordeleaux|bretonnia|Bordeleaux Errant|3|4|Expédition en Lustrie : prépare tes chevaliers à combattre les monstres.
-fay|Fée Enchanteresse|bretonnia|Carcassonne|2|5|Magie de la Vie : préserve tes chevaliers et relance les charges.
-repanse|Repanse de Lyonesse|bretonnia|Chevaliers de Lyonesse|2|4|Croisade désertique : sécurise l’eau et combat les morts-vivants par concentration.
-khazrak|Khazrak le Borgne|beastmen|Warherd of the One-Eye|2|4|Embuscades : isole l’armée ennemie et détruis ses tireurs.
-malagor|Malagor|beastmen|Harbinger of Disaster|2|5|Sorcier volant : déclenche les sorts sur les groupes fixés.
-morghur|Morghur|beastmen|Warherd of the Shadowgave|2|4|Corruption et mutation : les Enfants du Chaos peuvent soutenir la ligne.
-taurox|Taurox|beastmen|Slaughterhorn Tribe|2|5|Enchaîne les victoires par le saccage ; utilise les Minotaures contre les grosses cibles.
+alberic|Albéric de Bordeleaux|bretonnia|Errants de Bordeleaux|3|4|Expédition en Lustrie : prépare tes chevaliers à combattre les monstres.
+fay|Fée Enchanteresse|bretonnia|Gasconnie|2|5|Magie de la Vie : préserve tes chevaliers et relance les charges.
+repanse|Jeanne de Lyonesse|bretonnia|Chevaliers de Lyonesse|2|4|Croisade désertique : sécurise l’eau et combat les morts-vivants par concentration.
+khazrak|Khazrak le Borgne|beastmen|Harde de Khazrak le Borgne|2|4|Embuscades : isole l’armée ennemie et détruis ses tireurs.
+malagor|Malagor Mauvais-Présage|beastmen|Émissaire du Désastre|2|5|Sorcier volant : déclenche les sorts sur les groupes fixés.
+morghur|Morghur l’Enfant de l’Ombre|beastmen|Harde guerrière de l’Enfant de l’Ombre|2|4|Corruption et mutation : les Rejetons du Chaos peuvent soutenir la ligne.
+taurox|Taurox|beastmen|Tribu de Cornegouge|2|5|Enchaîne les victoires par le saccage ; utilise les Minotaures contre les grosses cibles.
 orion|Orion|wood|Talsyn|2|5|Chasse sauvage et tir mobile ; évite d’exposer les archers.
 durthu|Durthu|wood|Argwylon|2|4|Les esprits forestiers fixent les menaces pour les tirs ; privilégie leur endurance.
-drycha|Drycha|wood|Wargrove of Woe|3|4|Esprits forestiers et recrutement elfique limité : ne suis pas un build elfique ordinaire.
-sisters|Sœurs du Crépuscule|wood|Heralds of Ariel|2|5|Tirs aériens et Forge de Daith ; harcèle en maintenant une distance sûre.
-wulfrik|Wulfrik le Vagabond|norsca|World Walkers|3|4|Champion et invasions : combats rapprochés avec une menace de flanc.
-throgg|Throgg|norsca|Wintertooth|2|4|Trolls et monstres : protège-les des tirs et de l’anti-large.
-sayl|Sayl le Sans-Foi|norsca|Dolgan|3|5|Manipulations et rituel noir ; exploite magie et monstres ensemble.
+drycha|Drycha|wood|Bosquet de guerre du Malheur|3|4|Esprits forestiers et recrutement elfique limité : ne suis pas un build elfique ordinaire.
+sisters|Sœurs du Crépuscule|wood|Hérauts d’Ariel|2|5|Tirs aériens et Forge de Daith ; harcèle en maintenant une distance sûre.
+wulfrik|Wulfrik le Vagabond|norsca|Marche-mondes|3|4|Champion et invasions : combats rapprochés avec une menace de flanc.
+throgg|Throgg|norsca|Croc de l’Hiver|2|4|Trolls et monstres : protège-les des tirs et de l’anti-large.
+sayl|Sayl le Perfide|norsca|Dolgans|3|5|Manipulations et rituel noir ; exploite magie et monstres ensemble.
 tyrion|Tyrion|elves|Eataine|1|4|Apprentissage des archers et de la ligne.
 teclis|Teclis|elves|Ordre des maîtres du savoir|3|5|Sorcellerie : fixe les cibles puis exploite les sorts sans gaspiller les Vents.
 alarielle|Alarielle la Radieuse|elves|Avelorn|2|5|Soutien naturel et esprits ; soigne les unités précieuses et défends Ulthuan.
 alith|Alith Anar|elves|Nagarythe|2|5|Embuscades et tir de harcèlement : utilise les Guerriers de l’ombre si disponibles.
-eltharion|Eltharion|elves|Yvresse|3|5|Captures et Athel Tamarha ; ses Mistwalkers méritent une vérification spécifique.
+eltharion|Eltharion le Sinistre|elves|Yvresse|3|5|Captures et Athel Tamarha ; ses Mistwalkers méritent une vérification spécifique.
 imrik|Imrik|elves|Chevaliers de Caledor|3|5|Les dragons sont très forts en concentration ; n’en oublie pas la ligne et l’économie.
-aislinn|Aislinn|elves|High Elf Sea Patrol|2|5|Navires-dragon et conquêtes côtières ; exploite la mobilité navale.
-malekith|Malekith|darkelves|Naggarond|2|5|Combattant et sorcier : ses forces de tir profitent d’un front stable.
+aislinn|Aislinn|elves|Patrouille Maritime des Hauts Elfes|2|5|Navires-dragon et conquêtes côtières ; exploite la mobilité navale.
+malekith|Malékith|darkelves|Naggarond|2|5|Combattant et sorcier : ses forces de tir profitent d’un front stable.
 morathi|Morathi|darkelves|Culte du Plaisir|3|5|Magie et corruption de Slaanesh ; privilégie les sorts qui ouvrent la ligne.
 hellebron|Hellebron|darkelves|Har Ganeth|3|4|Nuits de Mort : appuie les troupes offensives par des tirs perforants.
 malus|Malus Darkblade|darkelves|Hag Graef|3|5|Possession de Tz’arkan : choisis son engagement en fonction de sa transformation.
-lokhir|Lokhir Fellheart|darkelves|Blessed Dread|2|5|Arches noires et corsaires : profite du recrutement embarqué.
-rakarth|Rakarth|darkelves|Thousand Maws|2|5|Collection de monstres : combine-les avec des tireurs protégés.
+lokhir|Lokhir Cœur de Pierre|darkelves|L’Effroi Béni|2|5|Arches Noires et corsaires : profite du recrutement embarqué.
+rakarth|Rakarth|darkelves|Les Mille Gueules|2|5|Collection de monstres : combine-les avec des tireurs protégés.
 mazda|Mazdamundi|lizards|Hexoatl|2|5|Magie Slann : accompagne une ligne de Saurus résistants.
-kroq|Kroq-Gar|lizards|Last Defenders|2|5|Saurus et chasse aux grosses cibles ; exploite la puissance du seigneur.
+kroq|Kroq-Gar|lizards|Ultimes Défenseurs|2|5|Saurus et chasse aux grosses cibles ; exploite la puissance du seigneur.
 tehenhauin|Tehenhauin|lizards|Culte de Sotek|3|4|Skinks et sacrifices : profite des avantages des troupes légères.
-nakai|Nakai le Vagabond|lizards|Spirit of the Jungle|3|4|Horde et vassal : renforce les Kroxigors selon les bonus et capacités.
+nakai|Nakai le Vagabond|lizards|Esprit de la jungle|3|4|Horde et vassal : renforce les Kroxigors selon les bonus et capacités.
 gorrok|Gor-Rok|lizards|Itza|1|5|Saurus et Kroak.
 tiktaqto|Tiktaq’to|lizards|Tlaqua|3|4|Forces aériennes : contrôle l’espace et attaque les tireurs par plusieurs axes.
-oxyotl|Oxyotl|lizards|Ghosts of Pahuax|2|5|Chasse au Chaos par missions ; favorise la mobilité et le harcèlement des Skinks.
-queek|Queek Headtaker|skaven|Clan Mors|2|4|Mêlée et guerriers des clans ; protège les armes spéciales si tu en utilises.
-skrolk|Lord Skrolk|skaven|Clan Pestilens|3|4|Pestes et prêtres ; fixe l’ennemi pour les sorts et invocations.
-ikit|Ikit Claw|skaven|Clan Skryre|2|5|Atelier et équipes d’armes.
+oxyotl|Oxyotl|lizards|Fantômes de Pahuax|2|5|Chasse au Chaos par missions ; favorise la mobilité et le harcèlement des Skinks.
+queek|Queek Coupe-Têtes|skaven|Clan Mors|2|4|Mêlée et guerriers des clans ; protège les armes spéciales si tu en utilises.
+skrolk|Seigneur Skrolk|skaven|Clan Pestilens|3|4|Pestes et prêtres ; fixe l’ennemi pour les sorts et invocations.
+ikit|Ikit la Griffe|skaven|Clan Skryre|2|5|Atelier et équipes d’armes.
 snikch|Snikch|skaven|Clan Eshin|3|5|Assassinats et unités furtives ; privilégie le flanc et les unités Eshin disponibles.
 throt|Throt le Galeux|skaven|Clan Moulder|2|5|Mutations et monstres ; choisis leurs améliorations selon la cible.
-tretch|Tretch Craventail|skaven|Clan Rictus|2|4|Troupes et embuscades ; choisis tes combats plutôt que le duel frontal.
-thanquol|Thanquol|skaven|Clan Scruten|3|5|Magie et Boneripper : utilise les troupes pour immobiliser les cibles.
+tretch|Tretch la-Queue-qui-Frétille|skaven|Clan Rictus|2|4|Troupes et embuscades ; choisis tes combats plutôt que le duel frontal.
+thanquol|Thanquol|skaven|Clan Skruten|3|5|Magie et Boneripper : utilise les troupes pour immobiliser les cibles.
 settra|Settra l’Impérissable|tomb|Khemri|2|5|Constructions et dynasties : les capacités importent plus que l’entretien.
-khalida|Reine Khalida|tomb|Cour de Lybaras|3|4|Archers et poison : écarte les menaces mobiles avant le tir.
-khatep|Grand Hiérophante Khatep|tomb|Exilés de Nehek|3|4|Sorcellerie et position isolée : sécurise les bâtiments qui augmentent tes capacités.
-arkhan|Arkhan le Noir|tomb|Disciples de Nagash|2|5|Troupes mortes-vivantes spécifiques : équilibre la ligne, les soins et les constructions.
-harkon|Luthor Harkon|coast|Awakened|2|4|Poudre et pirate : joue avec les couloirs de tir et les possibilités de son navire.
-noctilus|Comte Noctilus|coast|Dreadfleet|2|5|Colosses nécrofex et guerre maritime : sécurise la ligne de vue.
-aranessa|Aranessa Saltspite|coast|Pirates de Sartosa|3|4|Recrues sartosan et mercenaires : vérifie les troupes spécifiques avant d’investir.
-cylostra|Cylostra Direfin|coast|The Drowned|2|4|Magie des Profondeurs et forces spectrales : concentre les tirs pendant la fixation.
-nagash|Nagash|undead|Host of Nagash|3|5|Rassemble les morts-vivants ; déverrouille d’abord les troupes compatibles avec sa progression.
+khalida|Haute Reine Khalida|tomb|Cour de Lybaras|3|4|Archers et poison : écarte les menaces mobiles avant le tir.
+khatep|Khatep le Haut Hiérophante|tomb|Exilés de Nehek|3|4|Sorcellerie et position isolée : sécurise les bâtiments qui augmentent tes capacités.
+arkhan|Arkhan le Noir|tomb|Fidèles de Nagash|2|5|Troupes mortes-vivantes spécifiques : équilibre la ligne, les soins et les constructions.
+harkon|Luthor Harkon|coast|L’Éveillé|2|4|Poudre et pirate : joue avec les couloirs de tir et les possibilités de son navire.
+noctilus|Comte Noctilus|coast|La Flotte de Terreur|2|5|Colosses nécrofex et guerre maritime : sécurise la ligne de vue.
+aranessa|Aranessa Saumâtre|coast|Pirates de Sartosa|3|4|Recrues de Sartosa et mercenaires : vérifie les troupes spécifiques avant d’investir.
+cylostra|Cylostra Mauvaileron|coast|Les Noyés|2|4|Magie des Profondeurs et forces spectrales : concentre les tirs pendant la fixation.
+nagash|Nagash|undead|Ost de Nagash|3|5|Rassemble les morts-vivants ; déverrouille d’abord les troupes compatibles avec sa progression.
 `.trim().split('\n').map(s=>s.split('|'));
 const baseIds={dwarfs:'thorek',empire:'franz',elves:'tyrion',cathay:'miao',skaven:'ikit',lizards:'gorrok',vampires:'vlad',slaanesh:'nkari',khorne:'skarbrand'};
 const officialMissing=new Set(['bhashiva','arbaal','epidemius','glottkin','masque','todbringer','neferata','thanquol','nagash']);
 const specialLimits={
  ostankya:'L’accès aux unités kislevites classiques est particulier ; vérifie les troupes sylvestres et malédictions.',
  skarsnik:'Avant Karak aux Huit Pics, les Orques sont verrouillés. Ce modèle favorise seulement les Gobelins.', 
- changeling:'Cultes et stratagèmes : le plan province classique ne s’applique pas.',
+ changeling:'Cultes et complots : le plan province classique ne s’applique pas.',
  nakai:'Horde : construis dans la horde, pas dans les provinces du vassal.',
  valkia:'Khorne : pas de sorcier conventionnel. Les marques et promotions de guerre sont spécifiques.',
  elspeth:'Les unités améthyste s’obtiennent avec le mécanisme de sa faction, pas dans un bâtiment ordinaire : vois l’onglet Faction.',
@@ -133,7 +133,7 @@ const specialLimits={
  ghorst:'Les bonus aux zombies sont particulièrement importants : ne remplace pas automatiquement ta masse par des élites.',
  isabella:'Vlad est son héros partenaire ; le modèle commun ne l’inclut pas.',
  glottkin:'Les Jardins de Corruption ne sont pas modélisés.',
- gorbad:'Le moteur ne vérifie pas les combinaisons de Da Plan.',
+ gorbad:'Le moteur ne vérifie pas les combinaisons de L’Plan.',
  harken:'Les pouvoirs spéciaux ne sont pas modélisés.'
 };
 for(let i=0;i<campaignRows.length;i++){
@@ -196,11 +196,11 @@ applyArmyShifts(signatureShifts);
 // still depends on the active campaign and building variant.
 DB.dwarfs.units.push(
  U('slayer','Tueurs','Slayers','shock',3,'A','large fast','Intercepte les monstres sur une aile. Garde les Tueurs hors du feu pendant l’approche.'),
- U('giantSlayer','Tueurs de géants','Giant Slayers','shock',4,'A','large armor','Contre les grandes cibles blindées, attaque après que ta ligne les a immobilisées.'));
+ U('giantSlayer','Tueurs de Géants','Giant Slayers','shock',4,'A','large armor','Contre les grandes cibles blindées, attaque après que ta ligne les a immobilisées.'));
 DB.darkelves.units.push(U('witch','Furies','Witch Elves','shock',2,'A','infantry fast','Attaque le côté déjà engagé. Les exposer en premier laisse aux tireurs le temps de les viser.'));
 DB.greenskins.units.push(
  U('savage','Orques sauvages','Savage Orcs','shock',1,'A','infantry','Si Musta Fieldz propose la variante sauvage, garde les charges pour les unités déjà occupées.'),
- U('savageBig','Kostos orques sauvages',"Savage Orc Big 'Uns",'shock',3,'A','large infantry','Avec la chaîne sauvage accessible, charge en deuxième vague sur les grandes cibles.'));
+ U('savageBig','Orques sauvages Kosto',"Savage Orc Big 'Uns",'shock',3,'A','large infantry','Avec la chaîne sauvage accessible, charge en deuxième vague sur les grandes cibles.'));
 const focusedArmies={
  dechala:['marauder:8 spears:4 hell:4 daemon:3','marauder:5 spears:4 hell:4 chariot:2 exalted:3 alluress:1','spears:4 hell:4 chariot:2 exalted:5 keeper:2 fiends:1 alluress:1'],
  masque:['marauder:4 spears:4 daemon:7 hell:2 furies:2','spears:5 daemon:4 exalted:5 heart:2 fiends:2 alluress:1','spears:4 exalted:8 heart:3 fiends:2 keeper:1 alluress:1'],
@@ -221,17 +221,17 @@ for(const [id,plans] of Object.entries(focusedArmies))LORDS.find(l=>l.id===id).b
 
  // Priorités éditoriales et repères TW Database 9.0.4. Les identifiants de sauvegarde restent stables.
 const REINFORCEMENTS=[
- ["elves","shadow","Guerriers fantômes","Shadow Warriors","archer","3","fast range","Attire une aile puis tire depuis un angle dégagé.","War Hall III","shadow-warriors"],
- ["skaven","rats","Rats-ogres","Rat Ogres","monster","3","fast infantry","Charge au travers des Guerriers des clans pour protéger tes grandes figurines.","Pits of the Packmasters II","rat-ogres"],
- ["skaven","monks","Moines de la peste","Plague Monks","shock","3","infantry","Engage le flanc des fantassins occupés et évite les tirs directs.","Pox Cauldron I","plague-monks"],
- ["skaven","runners","Coureurs d’égouts","Gutter Runners","archer","3","range fast","Attire les poursuivants vers une seconde ligne de tir.","Assassin’s Hideout II","gutter-runners"],
- ["lizards","terra","Chevaucheurs de Téradons","Terradon Riders","mobile","2","fast artillery","Passe derrière les unités engagées et évite les archers libres.","Terradon Hatchery I ou Terrarium I selon la faction","buildings/lizardmen"],
- ["wood","hawk","Chevaucheurs de faucons","Hawk Riders","mobile","3","fast artillery","Mobilise les tireurs adverses avant d’attaquer une batterie.","Warhawk Crags II ou Sacred Grounds of Anath Raema I","hawk-riders"],
- ["beastmen","chaosSpawn","Enfants du Chaos","Chaos Spawn","monster","2","hold infantry","Retiens une aile pendant le contournement des Gors.","Pits of Horror II (horde)","chaos-spawn"],
+ ["elves","shadow","Guerriers des Ombres","Shadow Warriors","archer","3","fast range","Attire une aile puis tire depuis un angle dégagé.","War Hall III","shadow-warriors"],
+ ["skaven","rats","Rats-Ogres","Rat Ogres","monster","3","fast infantry","Charge au travers des Guerriers des Clans pour protéger tes grandes figurines.","Pits of the Packmasters II","rat-ogres"],
+ ["skaven","monks","Moines de la Peste","Plague Monks","shock","3","infantry","Engage le flanc des fantassins occupés et évite les tirs directs.","Pox Cauldron I","plague-monks"],
+ ["skaven","runners","Coureurs d’Égouts","Gutter Runners","archer","3","range fast","Attire les poursuivants vers une seconde ligne de tir.","Assassin’s Hideout II","gutter-runners"],
+ ["lizards","terra","Monteurs de Téradon","Terradon Riders","mobile","2","fast artillery","Passe derrière les unités engagées et évite les archers libres.","Terradon Hatchery I ou Terrarium I selon la faction","buildings/lizardmen"],
+ ["wood","hawk","Guerriers Faucons","Hawk Riders","mobile","3","fast artillery","Mobilise les tireurs adverses avant d’attaquer une batterie.","Warhawk Crags II ou Sacred Grounds of Anath Raema I","hawk-riders"],
+ ["beastmen","chaosSpawn","Rejetons du Chaos","Chaos Spawn","monster","2","hold infantry","Retiens une aile pendant le contournement des Gors.","Pits of Horror II (horde)","chaos-spawn"],
  ["ogres","gorger","Cannibales","Gorgers","shock","2","fast infantry","Attaque les tireurs isolés après avoir occupé leurs gardes.","Exotic Pet Store II (ressource locale à vérifier)","gorgers"],
- ["coast","free","Compagnie franche de Sartosa","Sartosa Free Company","shock","1","infantry","Appuie les pirates zombies au contact sans masquer les arquebuses.","Smugglers’ Landing I (port de Sartosa, Aranessa)","sartosa-free-company"],
+ ["coast","free","Franche-Compagnie de Sartosa","Sartosa Free Company","shock","1","infantry","Appuie les pirates zombies au contact sans masquer les arquebuses.","Smugglers’ Landing I (port de Sartosa, Aranessa)","sartosa-free-company"],
  ["coast","syreen","Sirènes","Syreens","shock","3","infantry","Attaque les flancs et évite les dégâts magiques.","Cargo Hold II (navire) ou Mangrove of Monsters II","syreens"],
- ["warriors","dragonOgre","Dragons-ogres","Dragon Ogres","monster","3","large armor","Intercepte les grandes menaces loin des hallebardes.","Giant’s Hollow III augmente la capacité locale. Stock à vérifier.","buildings/warriors-of-chaos"],
+ ["warriors","dragonOgre","Dragons-Ogres","Dragon Ogres","monster","3","large armor","Intercepte les grandes menaces loin des hallebardes.","Giant’s Hollow III augmente la capacité locale. Stock à vérifier.","buildings/warriors-of-chaos"],
 ];
 for(const [race,id,name,en,role,tier,tags,why] of REINFORCEMENTS){
  DB[race].units.push(U(id,name,en,role,Number(tier),'A',tags,why,['shadow','runners'].includes(id)));
@@ -241,7 +241,7 @@ const INDIVIDUAL_PLANS={
  tyrion:["Majesty of Ulthuan",12,"Le commandement de proximité aide tes lanciers à tenir. Ce choix exclut Bloodline of Aenarion.","Garde Tyrion près du point de rupture et laisse les archers tirer sur le flanc découvert.",["spears:9 archers:8 riders:2","spears:2 seaguard:7 archers:5 bolt:2 riders:1 noble:1 mage:1","phoenix:7 sisters:4 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1"],["Inspiring Presence","Combined Elites",["spears","archers","riders","seaguard"]]],
  teclis:["Sublime Focus",7,"Augmente la réserve pour les longues batailles et limite le risque de fiasco.","Ralentis la progression ennemie devant les archers. Évite de doubler les dépenses de magie avec un second lanceur.",["spears:7 archers:10 riders:2","spears:5 seaguard:4 archers:2 bolt:2 riders:1 noble:1 mage:1 sisters:3","phoenix:3 sisters:8 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1"],["Inspiring Presence","Militia Master",["spears","archers","seaguard"]]],
  alarielle:["Touch of the Everqueen",12,"Le bonus de mêlée contre les morts-vivants reste situationnel. Diffère ce point si tu combats surtout des vivants.","Concentre les tirs des Sœurs sur une cible à la fois et garde les lanciers à portée de soutien.",["spears:10 archers:7 riders:2","spears:5 seaguard:4 archers:1 bolt:2 riders:1 noble:1 mage:1 sisters:4","phoenix:5 sisters:8 bolt:2 princes:1 dragon:1 noble:1 mage:1"],["Inspiring Presence","Bow Master",["sisters","archers"]]],
- alith:["Infiltration",8,"La dissimulation permet à Alith de changer de position sans révéler immédiatement son angle de tir.","Décale les Guerriers fantômes sur un seul flanc. Replie-les dès que des cavaliers se détachent.",["spears:6 archers:9 riders:4","spears:5 seaguard:4 bolt:2 riders:1 noble:1 mage:1 shadow:5","phoenix:5 sisters:2 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1 shadow:4"],["Inspiring Presence","Bow Master",["shadow","archers"]]],
+ alith:["Infiltration",8,"La dissimulation permet à Alith de changer de position sans révéler immédiatement son angle de tir.","Décale les Guerriers des Ombres sur un seul flanc. Replie-les dès que des cavaliers se détachent.",["spears:6 archers:9 riders:4","spears:5 seaguard:4 bolt:2 riders:1 noble:1 mage:1 shadow:5","phoenix:5 sisters:2 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1 shadow:4"],["Inspiring Presence","Bow Master",["shadow","archers"]]],
  eltharion:["Storm of Blades",12,"La vitesse et les dégâts perforants aident Eltharion à intercepter une cible blindée.","La Garde maritime peut arrêter une charge. Garde une seconde ligne libre pour tirer.",["spears:8 archers:6 riders:2 seaguard:3","spears:1 seaguard:8 archers:5 bolt:2 riders:1 noble:1 mage:1","phoenix:5 sisters:3 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1 seaguard:3"],["Inspiring Presence","Bow Master",["seaguard"]]],
  imrik:["Dragonpact",16,"Le sort lié donne une option contre un groupe immobilisé. Il ne rend pas les dragons moins chers.","Engage les Princes avant les dragons pour éviter de poser tous tes monstres sur des lances.",["spears:8 archers:7 riders:4","spears:5 seaguard:4 archers:3 bolt:2 riders:3 noble:1 mage:1","phoenix:5 sisters:2 swordmaster:2 bolt:2 princes:3 dragon:3 noble:1 mage:1"],["Dragonhorn","Militia Master",["spears","archers","seaguard"]]],
  aislinn:["Naval Discipline",10,"La mêlée de l’armée profite du bonus en attaque. Ne le compte pas dans une bataille défensive.","Avance par demi-lignes avec la Garde maritime pour couvrir les unités qui se déplacent.",["spears:5 archers:9 riders:2 seaguard:3","spears:5 seaguard:8 archers:1 bolt:2 riders:1 noble:1 mage:1","phoenix:2 sisters:6 swordmaster:2 bolt:2 princes:1 dragon:1 noble:1 mage:1 seaguard:3"],["Inspiring Presence","Bow Master",["seaguard"]]],
@@ -254,17 +254,17 @@ const INDIVIDUAL_PLANS={
  kroq:["Honoured Elder",20,"La baisse d’entretien récompense une armée qui conserve ses Saurus sur plusieurs provinces.","Les Saurus retiennent la ligne pendant que les Carnosaures isolent les grandes cibles.",["skink:2 saurus:10 spears:3 skirm:2 cold:1 scar:1","saurus:7 spears:6 cham:1 krox:2 basti:1 scar:2","guard:5 saurus:4 steg:3 carno:4 basti:1 scar:2"],["Inspiring Presence","Proud Warrior",["saurus"]]],
  tehenhauin:["Fanatic",12,"Fanatic renforce le seigneur au contact mais ferme Promises of Reconstruction. Privilégie cette autre option si tu reconstruis.","Tire avec les Skinks puis recule derrière les unités solides avant le contact.",["skink:8 saurus:1 spears:3 skirm:5 cold:1 scar:1","saurus:2 spears:2 cham:3 krox:2 basti:1 scar:2 skink:5 skirm:2","guard:2 steg:3 carno:2 krox:2 basti:1 scar:2 skink:2 cham:5"],["Inspiring Presence","Sacred Guardian",["guard","krox"]]],
  nakai:["First Spawning",10,"Après Legendary Warrior, First Spawning apporte la frénésie aux Kroxigors. Protège leur moral pour la conserver.","Fais frapper les Kroxigors à travers ton écran d’infanterie au lieu de les exposer seuls.",["skink:3 saurus:5 spears:4 skirm:3 cold:1 scar:1 krox:2","saurus:3 spears:4 cham:1 krox:8 basti:1 scar:2","guard:3 saurus:1 steg:3 carno:2 krox:7 basti:1 scar:2"],["Inspiring Presence","Sacred Guardian",["guard","krox"]]],
- tiktaqto:["Precision Strike",12,"Avec Drop Sphere of Tepok, Precision Strike favorise les batailles que tu engages.","Envoie les Terradons sur les tireurs occupés. Renonce au survol si plusieurs régiments peuvent les viser.",["skink:3 saurus:7 spears:3 skirm:2 cold:1 scar:1 terra:2","saurus:3 spears:4 cham:3 krox:2 basti:1 scar:2 terra:4","guard:5 steg:3 carno:2 krox:2 basti:1 scar:2 terra:4"],["Inspiring Presence","Swift Rider",["terra"]]],
+ tiktaqto:["Precision Strike",12,"Avec Drop Sphere of Tepok, Precision Strike favorise les batailles que tu engages.","Envoie les Téradons sur les tireurs occupés. Renonce au survol si plusieurs régiments peuvent les viser.",["skink:3 saurus:7 spears:3 skirm:2 cold:1 scar:1 terra:2","saurus:3 spears:4 cham:3 krox:2 basti:1 scar:2 terra:4","guard:5 steg:3 carno:2 krox:2 basti:1 scar:2 terra:4"],["Inspiring Presence","Swift Rider",["terra"]]],
  oxyotl:["Ancient Knowledge",12,"Les gemmes de sanctuaire et l’expérience gagnées chaque tour rendent cette priorité intéressante tôt.","Sépare les Caméléons en deux groupes dont un seul attire la poursuite.",["skink:5 saurus:1 spears:3 skirm:2 cold:1 scar:1 cham:6","saurus:3 spears:2 cham:9 krox:2 basti:1 scar:2","guard:3 steg:2 carno:2 krox:2 basti:1 scar:2 cham:7"],["Inspiring Presence","Sacred Guardian",["guard","krox"]]],
- queek:["Warpstone Weapon",13,"Les attaques magiques et perforantes renforcent Queek contre une cible résistante. Ce bonus est personnel.","Engage tes Vermines de choc sur un front court et garde une ouverture pour les armes à feu.",["clan:12 spear:3 sling:2 warp:2","clan:5 jezzail:2 plague:2 cannon:1 storm:7 engi:1 priest:1","storm:9 ratling:3 jezzail:2 plague:1 cannon:1 doom:1 engi:1 priest:1"],["Inspiring Presence","Respected & Feared",["storm"]]],
+ queek:["Warpstone Weapon",13,"Les attaques magiques et perforantes renforcent Queek contre une cible résistante. Ce bonus est personnel.","Engage tes Vermines de Choc sur un front court et garde une ouverture pour les armes à feu.",["clan:12 spear:3 sling:2 warp:2","clan:5 jezzail:2 plague:2 cannon:1 storm:7 engi:1 priest:1","storm:9 ratling:3 jezzail:2 plague:1 cannon:1 doom:1 engi:1 priest:1"],["Inspiring Presence","Respected & Feared",["storm"]]],
  skrolk:["Plaguelord",6,"Le premier point ouvre de la capacité pour les Prêtres de la peste. Vérifie si tu peux déjà en recruter.","Laisse les Moines passer par les côtés une fois les tirs adverses absorbés.",["clan:10 spear:3 sling:2 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:1 engi:1 priest:1 monks:4","storm:4 ratling:1 jezzail:3 plague:3 cannon:1 doom:1 engi:1 priest:1 monks:4"],["Inspiring Presence","Respected & Feared",["monks"]]],
  snikch:["From the Shadows",16,"From the Shadows ajoute une capacité à surveiller lorsque tu engages Snikch loin de sa ligne.","Les Coureurs attirent les gardes du corps. Snikch ne doit s’engager qu’une fois sa cible isolée.",["clan:5 spear:3 sling:7 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:1 engi:1 priest:1 runners:4","storm:4 ratling:5 jezzail:3 cannon:1 doom:1 engi:1 priest:1 runners:3"],["Inspiring Presence","Infiltrator",["sling","runners"]]],
- throt:["Remouldered",12,"Le gain de points de vie profite à Throt lui-même. Ne le compte pas sur les Rats-ogres.","Fais charger les Rats-ogres derrière les Guerriers des clans et retire les blessés.",["clan:11 spear:3 sling:1 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:1 engi:1 priest:1 rats:4","storm:4 ratling:5 jezzail:3 cannon:1 doom:1 engi:1 priest:1 rats:3"],["Inspiring Presence","Moulder Knowledge",["rats"]]],
- tretch:["Tretch's Raiders",10,"Le bonus de charge des Vermines de choc récompense une contre-charge préparée.","Garde les Vermines en retrait puis attaque une aile déjà engagée.",["clan:8 spear:5 sling:2 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:5 engi:1 priest:1","storm:6 ratling:5 jezzail:1 plague:3 cannon:1 doom:1 engi:1 priest:1"],["Inspiring Presence","Respected & Feared",["storm"]]],
+ throt:["Remouldered",12,"Le gain de points de vie profite à Throt lui-même. Ne le compte pas sur les Rats-Ogres.","Fais charger les Rats-Ogres derrière les Guerriers des Clans et retire les blessés.",["clan:11 spear:3 sling:1 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:1 engi:1 priest:1 rats:4","storm:4 ratling:5 jezzail:3 cannon:1 doom:1 engi:1 priest:1 rats:3"],["Inspiring Presence","Moulder Knowledge",["rats"]]],
+ tretch:["Tretch's Raiders",10,"Le bonus de charge des Vermines de Choc récompense une contre-charge préparée.","Garde les Vermines en retrait puis attaque une aile déjà engagée.",["clan:8 spear:5 sling:2 warp:2 slave:2","clan:5 ratling:1 jezzail:3 plague:2 cannon:1 storm:5 engi:1 priest:1","storm:6 ratling:5 jezzail:1 plague:3 cannon:1 doom:1 engi:1 priest:1"],["Inspiring Presence","Respected & Feared",["storm"]]],
  thanquol:["Blessings of the Horned Rat",12,"Les utilisations supplémentaires de Warpstone Addiction sont à répartir sur les engagements longs.","Place les lance-feu en biais. Coupe leur tir quand tes propres troupes ferment l’angle.",["clan:6 spear:3 sling:6 warp:2 slave:2","clan:5 ratling:3 jezzail:3 plague:2 cannon:1 storm:1 engi:1 priest:1 warp:2","storm:4 ratling:3 jezzail:3 plague:3 cannon:1 doom:1 engi:1 priest:1 warp:2"],["Inspiring Presence","Pack Leader",["clan"]]],
  vlad:["Loremaster, Lore of Vampires",9,"Le coût réduit de Curse of Years sert si tu affaiblis les ennemis au contact de Vlad.","Maintiens une ligne serrée autour du couple puis lance les chevaliers sur l’arrière.",["zombie:8 skel:3 spear:4 bats:2 necro:1 isabella:1","grave:7 gravegw:2 horror:3 spear:2 black:2 necro:1 wight:1 isabella:1","grave:4 gravegw:3 horror:3 blood:4 terror:1 vargh:1 necro:1 wight:1 isabella:1"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
  mannfred:["Loremaster, Lore of Vampires",9,"La réduction de coût du domaine des Vampires laisse davantage de magie pour soutenir la ligne.","Attends que les hallebardes soient engagées avant de faire plonger les monstres volants.",["zombie:6 skel:3 spear:4 bats:4 necro:2","grave:5 gravegw:2 horror:5 spear:2 black:2 necro:2 wight:1","grave:4 gravegw:3 horror:3 blood:2 terror:3 vargh:1 necro:2 wight:1"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
- kemmler:["Barrow Kings",10,"Barrow Kings aide les actions des Rois Revenants sur la carte. Diffère le point si tous restent intégrés.","Les Gardes des cryptes donnent le temps de lancer les sorts. Protège Kemmler avec une réserve.",["zombie:2 skel:9 spear:4 bats:2 necro:2","grave:8 gravegw:4 spear:2 black:2 necro:2 wight:1","grave:6 gravegw:5 horror:3 terror:1 vargh:1 necro:2 wight:1"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
+ kemmler:["Barrow Kings",10,"Barrow Kings aide les actions des Rois Revenants sur la carte. Diffère le point si tous restent intégrés.","Les Gardes des Cryptes donnent le temps de lancer les sorts. Protège Kemmler avec une réserve.",["zombie:2 skel:9 spear:4 bats:2 necro:2","grave:8 gravegw:4 spear:2 black:2 necro:2 wight:1","grave:6 gravegw:5 horror:3 terror:1 vargh:1 necro:2 wight:1"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
  isabella:["Midnight's Children",12,"Le commandement supplémentaire limite les risques pour les Chauves-souris et les Vargheists engagés loin du centre.","Groupe les volants pour éliminer une batterie avant de passer à la suivante.",["zombie:3 skel:5 spear:4 bats:5 necro:2","grave:5 gravegw:1 horror:3 spear:2 black:2 necro:2 wight:1 vargh:3","grave:4 gravegw:1 horror:3 blood:2 terror:1 vargh:5 necro:2 wight:1"],["Aura of Supremacy","Creatures of the Night",["horror","vargh","terror"]]],
  ghorst:["Morbid Reunion",4,"Les cadavres supplémentaires après bataille facilitent la reconstitution de tes écrans locaux.","Échelonne les Zombies pour éviter qu’un sort de zone touche toutes les réserves.",["zombie:14 skel:1 bats:2 necro:2","zombie:14 grave:1 horror:2 necro:2","zombie:12 gravegw:2 horror:3 necro:2"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
  neferata:["Court of the Veiled Queen",12,"Le rang initial des Vampires lahmianes est plus intéressant avant une vague de recrutement.","Les chevaliers coupent la retraite. Laisse une escorte près des personnages fragiles.",["zombie:4 skel:5 spear:6 bats:2 necro:2","grave:5 gravegw:2 horror:3 spear:2 black:4 necro:2 wight:1","grave:4 gravegw:2 horror:3 blood:5 terror:1 vargh:1 necro:2 wight:1"],["Aura of Supremacy","The Unliving Host",["zombie","grave"]]],
@@ -282,27 +282,27 @@ const INDIVIDUAL_PLANS={
  changeling:["Adherents of the Trickster",12,"Guardian prend de la valeur quand plusieurs personnages restent proches. À différer sans héros intégrés.","Les unités mobiles occupent les tireurs pendant que le groupe de personnages approche.",["blue:9 pink:4 fury:6","for:6 pink:4 flam:3 scream:4 spawn:2","for:5 ex:6 flam:2 scream:4 soul:1 lord:1"],["Inspiring Presence","Accursed Horrors",["blue","pink","ex"]]],
  belakor:["The Dark Master",5,"The Dark Master donne une option active tôt. Vérifie la cible autorisée avant d’exposer le seigneur.","Les chevaliers rejoignent la cible de Be’lakor seulement après l’engagement des lances.",["mar:7 great:6 dog:6","war:6 halb:4 gw:2 knight:5 troll:2","chosen:5 chhal:4 chgw:2 knight:6 champ:2"],[]],
  archaon:["The Grand Marshal of Chaos",12,"L’expérience accrue profite aux vétérans que tu gardes en vue des promotions.","Préserve les bandes expérimentées en les retirant avant la déroute.",["mar:11 great:6 dog:2","war:8 halb:4 gw:4 knight:3","chosen:7 chhal:4 chgw:4 knight:2 champ:2"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
- kholek:["A Moving Mountain",12,"La masse augmente et les dégâts d’arme progressent en siège. Distingue les deux effets en bataille ouverte.","Fais entrer les Dragons-ogres par une brèche dégagée et retiens les hallebardiers ailleurs.",["mar:7 great:8 dog:4","war:6 halb:4 gw:2 knight:3 troll:2 dragonOgre:2","chosen:2 chhal:4 chgw:4 knight:4 champ:2 dragonOgre:3"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
+ kholek:["A Moving Mountain",12,"La masse augmente et les dégâts d’arme progressent en siège. Distingue les deux effets en bataille ouverte.","Fais entrer les Dragons-Ogres par une brèche dégagée et retiens les hallebardiers ailleurs.",["mar:7 great:8 dog:4","war:6 halb:4 gw:2 knight:3 troll:2 dragonOgre:2","chosen:2 chhal:4 chgw:4 knight:4 champ:2 dragonOgre:3"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
  sigvald:["Egomaniacal",12,"Le commandement bénéficie à la ligne et les tributs aux campagnes avec vassaux.","Laisse Sigvald absorber le contact puis enveloppe sa cible avec les Élus.",["mar:12 great:3 dog:4","war:9 halb:4 gw:1 knight:3 troll:2","chosen:8 chhal:4 chgw:1 knight:4 champ:2"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
  azazel:["Unmatched Beauty",12,"La réduction du coût de Phantasmagoria prend de la valeur si tu utilises déjà ce sort.","Synchronise l’arrivée d’Azazel avec la cavalerie. Voler seul au-dessus des tireurs le met en danger.",["mar:9 great:4 dog:6","war:6 halb:2 gw:4 knight:5 troll:2","chosen:3 chhal:4 chgw:4 knight:6 champ:2"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
- festus:["Sage of Contagion",12,"Le rabais sur les infections est local. Prépare la peste dans la province du seigneur.","Garde les Ogres de la peste près des soutiens et retire-les avant la chute du moral.",["mar:12 great:6 dog:1","war:6 halb:4 gw:4 knight:1 troll:4","chosen:5 chhal:4 chgw:4 knight:2 champ:4"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
+ festus:["Sage of Contagion",12,"Le rabais sur les infections est local. Prépare la peste dans la province du seigneur.","Garde les Ogres de la Peste près des soutiens et retire-les avant la chute du moral.",["mar:12 great:6 dog:1","war:6 halb:4 gw:4 knight:1 troll:4","chosen:5 chhal:4 chgw:4 knight:2 champ:4"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
  valkia:["Bringer of Glory",12,"Le bonus de rang des Maraudeurs aide à renouveler les bandes sans attendre des unités d’élite.","Fixe les boucliers ennemis avant de lancer les armes lourdes sur leur côté.",["mar:6 great:9 dog:4","war:6 halb:1 gw:7 knight:3 troll:2","chosen:5 chhal:1 chgw:7 knight:4 champ:2"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
  vilitch:["Sword & Sorcery",12,"La barrière supplémentaire protège Vilitch. Laisse-la remonter entre deux engagements.","Garde les hallebardiers en réserve pour empêcher la cavalerie d’atteindre le sorcier.",["mar:11 great:4 dog:4","war:6 halb:6 gw:4 knight:1 troll:2","chosen:5 chhal:6 chgw:4 knight:2 champ:2"],["Dominating Presence","Chaos Vanguard",["war","chosen"]]],
  greasus:["Impressive Wealth",10,"Le recrutement moins cher et le rang initial supérieur sont rentables juste avant une levée importante.","Laisse les Gnoblars fixer les lances avant de faire charger les Ventres-durs.",["gnob:7 bull:7 dual:2 trap:2 cat:1","bull:3 iron:8 lead:4 mourn:2 scrap:2","bull:1 iron:8 lead:4 mourn:3 stone:2 blast:1"],["Inspiring Presence","Best Eaterz",["iron"]]],
  skrag:["Renowned Feastmaster",10,"La régénération du seigneur et la récupération de l’armée aident à enchaîner les batailles.","Envoie les Cannibales sur les tireurs isolés. Conserve des Ogres entre Skrag et les grandes cibles.",["gnob:5 bull:5 dual:4 trap:2 cat:1 gorger:2","bull:3 iron:5 lead:4 mourn:2 scrap:2 gorger:3","bull:1 iron:5 lead:4 mourn:3 stone:2 blast:1 gorger:3"],["Inspiring Presence","Beasts of the Mountains",["cat","stone","gorger"]]],
  golgfag:["Keep Walkin'",10,"Le mouvement et la fatigue réduite aident à rejoindre un contrat puis à combattre après la marche.","Décale les tireurs sur un côté pour qu’ils gardent un angle derrière les Ogres.",["gnob:5 bull:5 dual:4 trap:4 cat:1","bull:4 iron:5 lead:6 mourn:2 scrap:2","bull:4 iron:3 lead:4 mourn:3 stone:2 blast:3"],["Inspiring Presence","Tools of Destruction",["scrap","lead"]]],
- astragoth:["Basalt Body",12,"Le gain de réserve magique par tour prépare les combats successifs. Surveille les Vents avant de repartir.","Le centre résiste pendant que les Centaures-taureaux menacent les ailes.",["lab:2 orc:6 hob:4 hb:5 blun:2","war:8 hob:1 blun:5 magma:3 hb:2","guard:6 fire:3 blun:3 bull:4 dread:2 magma:1"],["Inspiring Presence","Firing Drills",["hb","blun","fire"]]],
+ astragoth:["Basalt Body",12,"Le gain de réserve magique par tour prépare les combats successifs. Surveille les Vents avant de repartir.","Le centre résiste pendant que les Centaures-Taureaux menacent les ailes.",["lab:2 orc:6 hob:4 hb:5 blun:2","war:8 hob:1 blun:5 magma:3 hb:2","guard:6 fire:3 blun:3 bull:4 dread:2 magma:1"],["Inspiring Presence","Firing Drills",["hb","blun","fire"]]],
  drazhoath:["Towering Heights",12,"La réduction locale du temps de construction sert avant de lancer plusieurs chantiers longs.","Laisse aux glaives de feu une ligne de tir sur les unités qui évitent les projectiles de magma.",["lab:2 orc:4 hob:4 hb:5 blun:4","war:6 hob:1 blun:5 magma:5 hb:2","guard:4 fire:7 blun:3 bull:2 dread:2 magma:1"],["Inspiring Presence","Firing Drills",["hb","blun","fire"]]],
  zhatan:["Brutality of Zharr",12,"Le bonus personnel contre les grandes cibles justifie de garder Zhatan près des machines menacées.","Réserve les tromblons aux cibles proches. Décale les machines si le relief coupe leur tir.",["lab:4 orc:2 hob:4 hb:7 blun:2","war:4 hob:3 blun:7 magma:3 hb:2","guard:6 fire:3 blun:3 bull:2 dread:4 magma:1"],["Inspiring Presence","Firing Drills",["hb","blun","fire"]]],
  louen:["The Army of the King",10,"La récupération des chevaliers réduit le temps entre deux offensives. Vérifie leurs vœux avant d’augmenter leur nombre.","Charge en deux vagues pour qu’une unité fraîche couvre le retrait de l’autre.",["spears:8 bow:4 yeo:2 err:5","pil:2 bow:4 realm:8 quest:3 treb:2","guard:5 grail:8 quest:1 hippo:3 treb:2"],["Inspiring Presence","Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],
  alberic:["Lead from the Front",10,"L’aura de commandement aide les paysans si Alberic reste au contact du centre.","Garde une aile montée pour intercepter les renforts et laisse les archers couvrir le centre.",["spears:6 bow:6 yeo:4 err:3","pil:5 bow:2 realm:5 quest:5 treb:2","guard:3 grail:6 quest:3 hippo:5 treb:2"],["Inspiring Presence","Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],
- fay:["Loremaster, Lore of Life",10,"Le rabais sur la version améliorée de Dwellers Below devient utile une fois le sort disponible.","Retiens les ennemis devant la ligne et soigne les chevaliers de valeur avant de perdre des figurines.",["spears:8 bow:8 yeo:2 err:1","pil:5 bow:6 realm:5 quest:1 treb:2","guard:7 grail:6 quest:1 hippo:3 treb:2"],["Inspiring Presence","Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],
+ fay:["Loremaster, Lore of Life",10,"Le rabais sur la version améliorée du sort « Dwellers Below » devient utile une fois le sort disponible.","Retiens les ennemis devant la ligne et soigne les chevaliers de valeur avant de perdre des figurines.",["spears:8 bow:8 yeo:2 err:1","pil:5 bow:6 realm:5 quest:1 treb:2","guard:7 grail:6 quest:1 hippo:3 treb:2"],["Inspiring Presence","Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],
  repanse:["The People's Hero",9,"Les dégâts perforants supplémentaires profitent aux fantassins. Investis tôt si les paysans combattent encore en nombre.","Envoie les pèlerins au soutien de Repanse et garde la cavalerie pour l’enveloppement.",["spears:10 bow:6 yeo:2 err:1","pil:7 bow:4 realm:5 quest:1 treb:2","guard:5 grail:3 quest:3 hippo:3 treb:2 pil:3"],["Inspiring Presence","Glorfinial's Progeny",["yeo","err","realm","quest","grail","guard"]]],
  khazrak:["Bestial Cunning",12,"Les bonus de mêlée dépendent de l’embuscade. Ne les compte pas dans un assaut normal.","Bloque les deux extrémités de la colonne puis concentre les Centigors sur les tireurs.",["ungor:7 raiders:7 hounds:5","gor:6 best:4 cent:5 razor:2 mino:2","gor:5 best:4 mino:3 cent:4 cygor:2 ghorgon:1"],["Presence of Morrslieb","Leader of the Raucous Host",["cent"]]],
  malagor:["Something Wicked This Way Comes",12,"Le premier point réduit le commandement ennemi dans la région. Combine cet effet avec une attaque arrière.","Les chiens poursuivent les unités en fuite pour éviter leur retour.",["ungor:7 raiders:5 hounds:7","gor:8 best:2 cent:5 razor:2 mino:2","gor:3 best:4 mino:5 cent:2 cygor:4 ghorgon:1"],["Presence of Morrslieb","Beastlord’s Spite",["raiders","cygor"]]],
- morghur:["Ardour of Fury",12,"Ardour of Fury apporte Primal Fury à l’armée. Surveille son activation sur les fiches pendant la mêlée.","Les Enfants du Chaos retiennent les ennemis pendant que les Gors débordent.",["ungor:11 raiders:5 hounds:3","gor:5 best:4 cent:3 razor:2 mino:2 chaosSpawn:3","gor:5 best:4 mino:2 cent:2 cygor:2 ghorgon:1 chaosSpawn:3"],["Presence of Morrslieb","Freakish Mutations",["chaosSpawn"]]],
+ morghur:["Ardour of Fury",12,"Ardour of Fury apporte Primal Fury à l’armée. Surveille son activation sur les fiches pendant la mêlée.","Les Rejetons du Chaos retiennent les ennemis pendant que les Gors débordent.",["ungor:11 raiders:5 hounds:3","gor:5 best:4 cent:3 razor:2 mino:2 chaosSpawn:3","gor:5 best:4 mino:2 cent:2 cygor:2 ghorgon:1 chaosSpawn:3"],["Presence of Morrslieb","Freakish Mutations",["chaosSpawn"]]],
  taurox:["Bullish Mettle",5,"Bullish Mettle protège Taurox au contact et exclut Orgy of Slaughter. Prends la défense pour apprendre les charges.","Fractionne les Minotaures en deux groupes pour éviter un seul amas de cibles.",["ungor:11 raiders:3 hounds:5","gor:4 best:4 cent:3 razor:2 mino:6","gor:2 best:4 mino:8 cent:2 cygor:2 ghorgon:1"],["Presence of Morrslieb","Hoofed Heavyweights",["mino"]]],
- orion:["Speed of the Hunter",10,"La vitesse profite aux unités elfiques. Ne compte pas sur elle pour accélérer les esprits forestiers.","Menace les tireurs avec les Cavaliers sauvages puis reviens protéger tes archers.",["et:6 dry:1 glade:8 rider:4","kin:2 et:4 star:6 ward:2 wild:5","kin:2 way:7 wild:6 treeman:2 dragon:2"],["Inspiring Presence","Striking Branches",["rider","wild"]]],
+ orion:["Speed of the Hunter",10,"La vitesse profite aux unités elfiques. Ne compte pas sur elle pour accélérer les esprits forestiers.","Menace les tireurs avec les Cavaliers Sauvages puis reviens protéger tes archers.",["et:6 dry:1 glade:8 rider:4","kin:2 et:4 star:6 ward:2 wild:5","kin:2 way:7 wild:6 treeman:2 dragon:2"],["Inspiring Presence","Striking Branches",["rider","wild"]]],
  durthu:["Skin of the Woods",8,"La sauvegarde supplémentaire concerne les Lémures. Attends d’en avoir avant de prendre le point.","Les Lémures retiennent l’adversaire pendant que Durthu s’occupe de la plus grosse menace.",["et:6 dry:6 glade:5 rider:2","kin:7 et:4 star:3 ward:2 wild:3","kin:5 way:4 wild:3 treeman:5 dragon:2"],["Inspiring Presence","Ancient Bark",["kin","treeman"]]],
  sisters:["Inseverable",12,"La protection et la récupération après blessure réduisent le risque des interventions aériennes.","Les Faucons changent d’aile rapidement. Ne les laisse pas stationner dans une zone de tir.",["et:6 dry:2 glade:8 rider:3","kin:4 et:4 star:3 ward:2 wild:3 hawk:3","kin:5 way:7 treeman:2 dragon:2 hawk:3"],["Inspiring Presence","Bolts of the Forest",["glade","way"]]],
  wulfrik:["Hunter of Champions",12,"Le mouvement récupéré après victoire aide à rejoindre un abri. Vérifie ton itinéraire avant de combattre.","Les Mammouths traversent une ligne déjà engagée. Évite les unités anti-larges fraîches.",["mar:8 spear:3 dog:3 hunt:3 bers:2","mar:3 spear:3 bers:6 troll:3 hunt:2 skin:2","champ:4 fimir:4 skin:4 mam:5 hunt:2"],["Dominating Presence","Fearsome Warriors",["mar","spear","bers","champ"]]],

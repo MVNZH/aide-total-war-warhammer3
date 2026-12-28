@@ -133,7 +133,7 @@ for(const level of Object.keys(PLAYER_LEVELS)){
 assert(drawPreciseSkills(gelt,null,15).includes('Prochaine monture · rang 16 : Quicksilver'),'Gelt future mount');
 assert(drawPreciseSkills(gelt,null,16).includes('rang 16 : Quicksilver'),'Gelt current mount');
 assert(drawPreciseSkills(thorek,null,9).includes('rang 9 : Anvil of Doom'),'Thorek mount');
-assert(drawPreciseSkills(malekith,null,18).includes('rang 18 : Seraphon'),'Malekith mount');
+assert(drawPreciseSkills(malekith,null,18).includes('rang 18 : Seraphon'),'Malékith mount');
 assert(drawPreciseSkills(LORDS.find(l=>l.id==='tyrion'),null,10).includes('Majesty of Ulthuan'),'verified rank landmark');
 assert(drawPreciseSkills(LORDS.find(l=>l.id==='glottkin'),null,10).includes('Fleshy Abundance'),'Glottkin unit source');
 assert(drawPreciseSkills(gelt,{name:'Inconnu'},10).includes('Arbre détaillé à documenter'),'unverified fallback');
@@ -141,7 +141,7 @@ assert(provinceTimeline(gelt,'minor1')[0].roles.includes('growth'),'minor 1 grow
 assert(provinceTimeline(gelt,'minor2')[0].roles[0]==='income','minor 2 economy priority');
 assert(provinceTimeline(malekith,'minor3')[1].roles.includes('defense'),'minor 3 defense priority');
 assert(provinceTimeline(gelt,'capital').length===5,'capital levels I–V');
-assert(specialProvince(LORDS.find(l=>l.id==='astragoth')).title==='Tours, avant-postes et usines','special settlement plan');
+assert(specialProvince(LORDS.find(l=>l.id==='astragoth')).title==='Tours, postes avancés et usines','special settlement plan');
 assert(provinceRank('capital','auto',10)===2&&provinceRank('capital','auto',40)===3&&provinceRank('capital','auto',90)===5,'auto rank capital');
 assert(provinceRank('minor3','auto',10)===1&&provinceRank('minor3','auto',40)===2&&provinceRank('minor3','auto',90)===3,'auto rank minor');
 assert(provinceExamples(gelt,'capital',provinceTimeline(gelt,'capital')[2]).some(b=>b.id==='barracks'),'named building preserved');

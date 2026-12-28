@@ -1,4 +1,4 @@
-# Forge & Front · v2.4
+# Forge & Front · v2.5
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -165,7 +165,7 @@ Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six d�
 
 Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
 
-Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
+Depuis la v2.5, les noms français sont ceux de la version française du jeu. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
 
 ## v2.3 · fiabilité des sources
 
@@ -208,3 +208,10 @@ L'interface du guide est dans `guide.js` et `guide.css`. Deux jeux de données s
 - Corrections : Drycha a ses propres seigneurs et sa propre lanceuse, le Prince Démon n’a pas de Cultiste, les Comtes Vampires recrutent des Seigneurs de lignée, Kroak est affiché chez tous les Hommes-lézards. Le domaine des Brumes est ajouté aux sorts.
 - Compétences, rangs, effets, sorts et accès viennent des tables du jeu 9.0.6. Les notes, les conseils et la plupart des noms français sont éditoriaux ; le nom anglais est affiché dessous. Les Maîtres de caravane et de convoi, qui ne mènent pas d’armée ordinaire, ne sont pas listés.
 - `learning-check.cjs` vérifie les listes, les accès, les sorts, les noms et les DLC des 110 seigneurs.
+
+## v2.5 · noms français du jeu
+- Compétences, sorts, domaines de magie, unités, montures, personnages, seigneurs, factions, technologies, bâtiments, objets, suivants et mécaniques de faction : les noms viennent du fichier de langue française du jeu, relevé le 28/12/2026. Ils remplacent les traductions du guide, fausses pour environ deux noms sur trois. Exemple : The Jade Standard devient « Les principes de Jade ».
+- Vocabulaire aligné sur le jeu : autorité (Control), résistance ultime (Ward save), ordre (Commandment), Sermandor (Oathgold), poste avancé (Outpost).
+- Quelques libellés restent propres au guide, quand le jeu n’affiche qu’un mot trop court pour s’y retrouver : « Seigneur nain », « Seigneur bretonnien », « Ingénieur impérial », et les précisions entre parenthèses.
+- La recherche de seigneur accepte encore les anciens noms (Ironbrow, Skulltaker, Repanse…). Les titres des DLC et des pages citées ne sont pas traduits.
+- Le fichier du jeu n’est pas dans le dépôt : seuls les noms affichés par le guide y figurent. Les sauvegardes existantes restent valables, les identifiants n’ont pas changé.

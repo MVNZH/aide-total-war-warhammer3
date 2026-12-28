@@ -6,7 +6,7 @@ function question(title,answer,more=''){
 }
 function magicChoices(l){
  const rows=[{id:'lord',c:null,name:l.name},...charactersFor(l).map((c,i)=>({id:String(i),name:c.name,c}))];
- return rows.filter(x=>spellOptions(l,x.c).length||(!x.c&&(MIXED_SPELLS[l.id]||['kairos','thorek'].includes(l.id)))||['Forgerune','Seigneur des runes'].includes(x.name));
+ return rows.filter(x=>spellOptions(l,x.c).length||(!x.c&&(MIXED_SPELLS[l.id]||['kairos','thorek'].includes(l.id)))||['Maître des Runes','Seigneur des Runes'].includes(x.name));
 }
 function drawOverview(l){
  const r=rec(),all=available(l,tier(),blocked(),state.noDlc),phase=stageOf(state.turn);
@@ -36,7 +36,7 @@ function spellLesson(spells){
  tags.includes('infantry')?'Si les régiments se dispersent avant l’impact, la zone touche moins de cibles. Compare un groupe en mouvement à un groupe déjà fixé au contact et vérifie le risque pour tes alliés.':
  tags.includes('fast')?'Ralentir une cible est surtout utile si tes tireurs peuvent profiter du délai. Vérifie leur portée et leur ligne de vue.':
  'Compare le bénéfice immédiat à celui du sort suivant. Si la cible quitte le combat avant la fin de l’effet, tu perds une partie de sa valeur.';
- return question('Quand garder mes Vents de magie ?',how+' Plusieurs lanceurs partagent la même réserve. '+spells[0][0]+' et '+spells[1][0]+' répondent-ils au même besoin ?');
+ return question('Quand garder mes Vents de Magie ?',how+' Plusieurs lanceurs partagent la même réserve. '+spells[0][0]+' et '+spells[1][0]+' répondent-ils au même besoin ?');
 }
 function armyInsight(p){
  if(!p.total)return ['Aucun régiment à comparer','Ajoute quelques unités ou consulte la composition conseillée.'];

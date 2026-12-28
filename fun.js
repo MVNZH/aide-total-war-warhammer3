@@ -97,7 +97,7 @@ malekith|34433|Roster et sorcellerie polyvalents, conquête assez traditionnelle
 morathi|34443|Corruption et magie variée ; stratégie de conquête classique.
 hellebron|33332|Nuits de Mort donnent un rythme distinct mais contraintes récurrentes.
 malus|44433|Possession et transformation ; le cycle de contrôle peut devenir contraignant.
-lokhir|44443|Arches noires et expéditions maritimes, routes de guerre variées.
+lokhir|44443|Arches Noires et expéditions maritimes, routes de guerre variées.
 rakarth|45443|Collection de monstres et combinaisons de recrutement originales.
 mazda|24433|Magie Slann et dinosaures, plutôt classique en objectifs de campagne.
 kroq|34433|Saurus et monstres puissants, progression relativement linéaire.
@@ -106,7 +106,7 @@ nakai|43432|Horde et vassal, combats variés mais boucle territoriale plus limit
 gorrok|24443|Excellent pour apprendre ; Kroak spectaculaire, mécanique de campagne simple.|ginx
 tiktaqto|43333|Armées aériennes atypiques, spécialisation qui réduit la variété.
 oxyotl|54554|Téléportations et missions, choix d'adversaires et escarmouches très variés.|favorites,play,chill,favorite
-queek|23332|Guerriers des clans et rivalités classiques, moins de mécanique de spécialisation.
+queek|23332|Guerriers des Clans et rivalités classiques, moins de mécanique de spécialisation.
 skrolk|33332|Pestes et magie, mais progression assez uniforme.
 ikit|55555|Atelier, armes spéciales et embuscades : expérimentation et évolution continues.|favorites,favorite
 snikch|54443|Contrats et assassinats, style furtif très singulier ; démarrage plus contraint.|favorite,subjective

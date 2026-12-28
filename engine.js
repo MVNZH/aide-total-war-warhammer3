@@ -5,7 +5,7 @@ const autoTier=t=>t<=20?2:t<=55?3:t<=85?4:5;
 const GR={S:5,A:4,B:3,C:2,D:1};
 const getRace=l=>DB[l.race];
 // Drycha fields the malevolent versions of the forest spirits. Their save ids stay the same.
-const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads',1],kin:['Lémures malveillants','Malevolent Tree Kin',3],treeman:['Homme-arbre malveillant','Malevolent Treeman',5]};
+const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads',1],kin:['Lémures malveillants','Malevolent Tree Kin',3],treeman:['Homme-Arbre malveillant','Malevolent Treeman',5]};
 function lordUnit(l,u){
  const spirit=l.id==='drycha'&&u?DRYCHA_SPIRITS[u.id]:null;
  return spirit?{...u,name:spirit[0],en:spirit[1],tier:spirit[2]}:u;
