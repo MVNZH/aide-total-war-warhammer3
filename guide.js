@@ -131,50 +131,66 @@ function showUnitInfo(b){
  line.insertAdjacentHTML('afterend',frenchView('<div id="unit-info" class="g-note" aria-live="polite"><strong>'+gTier(gradeFor(l,u))+' '+esc(u.name)+'</strong><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+'<p class="note">'+esc(ROLE_SHORT[u.role])+' · recrutement '+ROMAN[u.tier]+packLabel(l,u)+' · '+recruitmentHint(l,u.id)+'</p>'+(u.en?'<p class="note" data-original>'+esc(u.en)+'</p>':'')+'</div>'));
 }
 
-/* Compétences. Paths are stored as text: « Rang 12 · Name ×1 → Other ×1 à 3 si … » */
-let skillNames;
-function skillToken(raw){
- if(/^Mentor · 1 point/.test(raw.trim()))return {name:'Mentor',points:'3',rank:'30, 40, 50',cond:'si utile'};
- let s=raw.trim(),rank='',cond='';
- s=s.replace(/^Après (?:les|tes) quatre points[^·]*· /,'').replace(/^(?:Dès le rang|Rang) (\d+)(?: ou plus)? · /,(_,n)=>{rank=n;return ''});
- const m=s.match(/^(.*?)(?: ×(\d)(?: à (\d))?)?(?:,? (si|avec|quand|selon|contre|dès|uniquement|pour|en|après|au|face|sous|OU|ou) .*)?$/);
- skillNames??=new Set(Object.keys(FR_NAMES).concat(Object.values(RANK_FACTS).flatMap(f=>[...f.skills,...f.mounts].map(x=>x[0]))).map(x=>x.replace(/[’]/g,"'")));
- let name=m[1].replace(/ \(rang (\d+)\)/,(_,n)=>{rank=n;return ''}).trim();
- const known=skillNames.has(name.replace(/[’]/g,"'"));
- if(!known&&!m[2])return {text:raw.trim()};
- const rest=s.slice(s.indexOf(name)+name.length).replace(/^ ×\d(?: à \d)?/,'').replace(/ ?\(rang \d+\)/,'').trim();
- cond=rest.replace(/^si ton noyau reste composé de /,'si tu gardes : ').replace(/^si tu gardes : (.*)$/,(_,x)=>{const a=x.split(' ou ');return 'si tu gardes : '+a.slice(0,3).join(', ')+(a.length>3?'…':'')}).replace(/^(?:au total|après prérequis)$/,'');
- return {name,points:m[3]?m[2]+' à '+m[3]:m[2]||'1',rank,cond};
-}
-const SKILL_FILLER=/^(Reviens sur .* si nécessaire|1 point par compétence indiquée.*|Déduis les points déjà investis\.?|Priorité aux bonus de combat encore incomplets.*)$/;
-function skillPath(text,main){
- if(SKILL_FILLER.test(text))return '';
- text=text.replace(/ ×(\d) et (?=[A-ZÉÈÀ])/g,' ×$1 → ').replace(/ ; (?=[A-Z][^;→]*? ×\d)/g,' → ');
- return text.split(' → ').map(skillToken).map(t=>t.text?'<li class="g-tip">'+esc(t.text)+'</li>':
- '<li class="'+(main?'main':'')+'"><span class="g-skill"><strong>'+esc(t.name)+'</strong>'+(FR_NAMES[t.name]?'<small data-original>'+esc(t.name)+'</small>':'')+'</span><span class="g-pts">'+(t.rank?'<em>rang '+t.rank+'</em>':'')+'<b>×'+esc(t.points)+'</b></span>'+(t.cond?'<small class="g-cond">'+esc(t.cond)+'</small>':'')+'</li>').join('');
-}
-const cleanWhy=t=>String(t||'').replace(/Le point initial ne compte pas dans les quatre\. ?/g,'').replace(/Mentor aide à former les héros intégrés et les autres seigneurs actifs\. ?/g,'').trim();
+/* Compétences */
 const mountLine=m=>m?.length?'<div class="g-mounts"><strong>Montures</strong>'+m.map(x=>'<span>'+(x[0]>1?'<em>rang '+x[0]+'</em> ':'')+esc(x[1])+'</span>').join('')+'</div>':'';
 function memberPicker(l,id,rows){return '<div class="g-controls">'+field(id,'Personnage',select(id,rows,state.skillChar))+'</div>'}
+/* One numbered route through the real tree: each step stays in one line, so the player knows where to click. */
+const LINES={
+ c:['Ligne de campagne','Campagne','Aller plus loin, recruter et payer moins.'],
+ a:['Ligne de tes troupes','Troupes','Toute ton armée en profite.'],
+ s:['Ligne de combat','Combat','Pour tenir et frapper au contact.'],
+ m:['Ligne de magie','Magie','Ses sorts, et de quoi les lancer plus souvent.'],
+ r:['Ligne de tir','Tir','Ses tirs : plus de portée, de munitions ou de dégâts.'],
+ u:['Ligne personnelle','Personnel','Des bonus que les autres personnages n’ont pas.'],
+ t:['Montures et bonus à part','Bonus','À prendre dès que son rang le permet.'],
+ h:['Actions de héros','Actions','Utile surtout s’il agit sur la carte.']};
+const rankSpan=(a,z)=>a===z?String(a):a+'–'+z;
+function lineCells(pattern,had,now){
+ let col=0;
+ const total=pattern.split('.').reduce((n,x)=>n+Number(x),0),taken=[...now.keys()].map(x=>x+1).sort((a,b)=>a-b);
+ const cell=(c,first)=>{const gap=first&&c?' gap':'';return now.has(c)?'<i class="on'+gap+'">'+now.get(c)+'</i>':'<i class="'+(had.has(c)?'had':'')+gap+'"></i>'};
+ return '<div class="g-cells" role="img" aria-label="Case'+(taken.length>1?'s ':' ')+taken.join(', ')+' sur '+total+'">'+pattern.split('.').map(n=>Array.from({length:Number(n)},(_,i)=>cell(col++,!i)).join('')).join('')+'</div>';
+}
+function routeItem([id,points,col=0,good=0,after=0,rank=0,excludes=''],number,kind){
+ const [en,fr,effect]=ROUTE_SKILLS[id],tags=[];
+ if(rank)tags.push('Dès le rang '+rank);
+ if(after)tags.push('Après '+after+' point'+(after>1?'s':'')+' dans cette ligne');
+ else if(good===2)tags.push('Point libre, en attendant le rang suivant');
+ else if(!good&&kind!=='t'&&kind!=='h')tags.push(col?'Pour ouvrir la suite':'Ouvre la ligne');
+ return '<li class="'+(good===1?'main':'')+'"><i>'+number+'</i><div><p class="g-rname"><span><strong>'+esc(fr||en)+'</strong>'+(fr?' <small data-original>'+esc(en)+'</small>':'')+'</span>'+(points>1?'<b>'+points+' points</b>':'')+'</p>'+(effect?'<p>'+nb(effect)+'</p>':'')+
+ (tags.length?'<p class="g-rtags">'+tags.map(t=>'<span>'+t+'</span>').join('')+'</p>':'')+(excludes?'<p class="g-lock">Un seul choix : exclut '+esc(excludes)+'.</p>':'')+'</div></li>';
+}
+function routeView([rows,steps],l,dwarf){
+ let number=0;const had=rows.map(()=>new Set()),seen=new Set(),told=new Set();
+ const cards=steps.map(([row,from,to,items])=>{
+  const [kind,first,,pattern]=rows[row],now=new Map(),start=number+1,back=seen.has(row);seen.add(row);
+  const why=items.some(x=>ROUTE_SKILLS[x[0]][0]==='Lightning Strike'&&x[1]>2)?'Objectif : ouvrir la bataille éclair.':told.has(kind)?'':kind==='m'&&dwarf?'Ses runes, et de quoi les lancer plus souvent.':LINES[kind][2];told.add(kind);
+  const list=items.map(x=>{number++;now.set(x[2]||0,number);return routeItem(x,number,kind)}).join('');
+  const label=kind==='m'&&dwarf?'Ligne des runes':LINES[kind][0];
+  const html='<article class="g-line l-'+kind+'"><header><span>Rang'+(from===to?' ':'s ')+'<b>'+rankSpan(from,to)+'</b></span><h3>'+label+'</h3><p>'+(kind==='t'?'Cherche l’icône par son nom.':(back?'La même ligne, ':'')+'celle qui commence par <b>'+esc(first)+'</b>.')+'</p>'+lineCells(pattern,had[row],now)+'</header><div>'+(why?'<p class="g-legend">'+why+'</p>':'')+'<ol class="g-route" start="'+start+'">'+list+'</ol></div></article>';
+  for(const c of now.keys())had[row].add(c);
+  return [from,html];
+ });
+ const near=cards.filter(c=>c[0]<=20).map(c=>c[1]),far=cards.filter(c=>c[0]>20).map(c=>c[1]);
+ return inFrench('<ol class="g-routesum">'+steps.filter(s=>s[1]<=20).map(s=>'<li class="l-'+rows[s[0]][0]+'"><b>'+rankSpan(s[1],s[2])+'</b> '+(rows[s[0]][0]==='m'&&dwarf?'Runes':LINES[rows[s[0]][0]][1])+'</li>').join('')+'</ol><div class="g-lines">'+near.join('')+'</div>'+
+ (far.length?'<details class="g-fold" data-fold="Rangs suivants"><summary>Rangs 21 à '+steps[steps.length-1][2]+'</summary><div class="g-lines">'+far.join('')+'</div></details>':''));
+}
 function drawSkills2(l){
  const chars=charactersFor(l),c=chars[Number(state.skillChar)]||null,plan=skillPlanFor(l,c);
  const picker=memberPicker(l,'skillChar',[['lord',l.name],...chars.flatMap((h,i)=>h.name==='Aucun sorcier'?[]:[[String(i),h.name]])]);
- const magic=magicChoices(l).some(m=>m.id===state.skillChar);
- const toMagic=magic?'<button type="button" class="secondary" data-tab="magic">Voir ses '+(l.race==='dwarfs'?'runes':'sorts')+' →</button>':'';
+ const magic=magicChoices(l).some(m=>m.id===state.skillChar),dwarf=l.race==='dwarfs';
+ const toMagic=magic?'<button type="button" class="secondary" data-tab="magic">Voir ses '+(dwarf?'runes':'sorts')+' →</button>':'';
  const p=tacticProfile(l,rec().units);
  const think=c?gThink('Ce personnage se bat-il dans ton armée, ou agit-il sur la carte ?','Une compétence de bataille sert peu si tu l’utilises surtout sur la carte de campagne. Choisis selon son vrai rôle.'):
- gThink('Quelle branche rouge prendre en premier ?','Celle qui touche le plus de régiments. Ton armée conseillée compte '+p.front+' unités de ligne et '+p.ranged+' de tir ou d’artillerie. Un bonus qui n’en touche que deux passe après une compétence personnelle ou de déplacement.');
- if(!plan&&c.keys?.length)return picker+mountLine(c.mounts)+'<section class="box">'+gTitle(c.name,'À prendre en premier')+'<p class="g-lead">'+nb(characterRating(l,c,rec().units).why)+'</p><ol class="g-path g-keys">'+c.keys.map(([rank,name,effect])=>'<li class="main"><span class="g-skill"><strong>'+esc(name)+'</strong>'+(FR_NAMES[name]&&FR_NAMES[name]!==name?'<small data-original>'+esc(name)+'</small>':'')+'</span>'+(rank>1?'<span class="g-pts"><em>rang '+rank+'</em></span>':'')+'<p>'+nb(effect)+'</p></li>').join('')+'</ol>'+toMagic+'</section>'+think+
- '<details class="g-fold"><summary>Source de ces compétences</summary><p>Noms, rangs, effets et montures : tables du jeu 9.0.6. Le choix et l’ordre sont ceux du guide. Certaines demandent des points dans la même ligne avant.</p><a class="highlight" href="'+safeHref(CHAR_DATA)+'" target="_blank" rel="noopener noreferrer">Données du jeu ↗</a></details>';
- if(!plan){
-  const parts=c.skill.split(/, puis | puis |, | ; /).map(x=>x.replace(/\.$/,'').trim()).filter(Boolean);
-  return picker+'<section class="box">'+gTitle(c.name,'Priorités')+'<p class="g-lead">'+esc(firstSentence(c.why))+'</p><ol class="g-path">'+parts.map((x,i)=>'<li class="'+(i?'':'main')+'"><span class="g-skill"><strong>'+esc(x[0].toUpperCase()+x.slice(1))+'</strong></span></li>').join('')+'</ol><p class="note">Le guide n’a pas encore l’arbre nommé de ce personnage. Suis cet ordre de thèmes en jeu.</p>'+toMagic+'</section>'+think;
- }
- const alerts=plan.alerts.filter(a=>!/^Immortality/.test(a[1]));
- return picker+mountLine(plan.mounts)+
- '<section class="box">'+gTitle('Ordre des compétences','De haut en bas')+'<div class="g-steps">'+plan.steps.map(([a,b,main,next,why])=>'<article><header>Niveaux<strong>'+a+'–'+b+'</strong></header><div><ol class="g-path">'+skillPath(main,true)+skillPath(next,false)+'</ol><p>'+esc(cleanWhy(why))+'</p></div></article>').join('')+'</div>'+
- (alerts.length?'<div class="g-note"><strong>Choix importants</strong>'+alerts.map(a=>'<p><b>'+esc(a[1])+'</b>'+(a[0]?' · rang '+a[0]:'')+' — '+esc(a[2])+'</p>').join('')+'</div>':'')+toMagic+'</section>'+think+
- '<details class="g-fold"><summary>Source de cet arbre</summary><p>Noms et rangs : TW Database 9.0.4. L’ordre est un conseil : vérifie les prérequis en jeu.</p><a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir l’arbre complet ↗</a></details>'+(c?'':videoAdvice(l,'skills'));
+ gThink('Et si ton armée change ?','Dans la ligne de tes troupes, prends la compétence qui touche le plus de régiments. Ton armée conseillée compte '+p.front+' unités de ligne et '+p.ranged+' de tir ou d’artillerie. Un bonus qui n’en touche que deux passe après une compétence personnelle ou de déplacement.');
+ const routes=c?CHAR_ROUTES[l.race+'|'+c.name]:[['',...LORD_ROUTES[l.id]]];
+ const lead=c?'<p class="g-lead">'+nb(characterRating(l,c,rec().units).why)+'</p>':'',mounts=mountLine(c?.mounts?.length?c.mounts:plan?.mounts);
+ if(!routes)return picker+mounts+'<section class="box">'+gTitle(c.name,'Rien à choisir')+lead+'<p>Les données du jeu ne lui donnent aucun arbre de compétences : tu n’as pas de points à placer.</p>'+toMagic+'</section>'+think;
+ const lores=c&&routes[0][1].some(r=>r[0]==='m')&&spellOptions(l,c).length>1;
+ const help='<p class="g-legend">1 point par rang. Suis les numéros : ils indiquent la compétence et sa case dans la ligne. <b>Encadré doré</b> : l’objectif. Le reste sert à y arriver.</p>'+(lores?'<p class="g-legend">Il existe dans plusieurs domaines de magie : les cases ne bougent pas, seuls les sorts changent.</p>':'');
+ const body=routes.length>1?routes.map(([name,...r],i)=>'<details class="g-fold g-variant" data-fold="'+esc(name)+'"'+(i?'':' open')+'><summary>'+esc(name)+'</summary>'+routeView(r,l,dwarf)+'</details>').join(''):routeView(routes[0].slice(1),l,dwarf);
+ return picker+mounts+'<section class="box">'+gTitle('Où mettre tes points',c?c.name:'')+lead+help+body+toMagic+'</section>'+think+
+ '<details class="g-fold"><summary>Source de ce parcours</summary><p>Lignes, cases, rangs, prérequis et effets : arbres du jeu 9.0.6. L’ordre est un conseil du guide, calculé pour l’armée conseillée. S’il te reste des points déjà placés ailleurs, continue à partir de la prochaine case libre.</p>'+(plan?.url?'<a class="highlight" href="'+safeHref(plan.url)+'" target="_blank" rel="noopener noreferrer">Voir l’arbre complet sur TW Database ↗</a>':'<a class="highlight" href="'+safeHref(CHAR_DATA)+'" target="_blank" rel="noopener noreferrer">Données du jeu ↗</a>')+'</details>'+(c?'':videoAdvice(l,'skills'));
 }
 
 /* Sorts */
@@ -268,13 +284,14 @@ function drawProvince2(l){
  (caveat?'<details class="g-fold"><summary>Particularité de la race</summary><p>'+esc(caveat)+'</p></details>':'')+videoAdvice(l,'province');
 }
 
-/* Technologies */
-function techCard(id,units=[]){
- const [en,fr,before,cost,lock,effects]=TECH_ROWS[id].split('~'),n=Number(before);
- return '<li class="g-tech"><div class="g-main"><div class="g-techhead"><strong>'+esc(fr)+'</strong><em>'+(n?n+' avant':'Accès direct')+'</em></div><small data-original>'+esc(en)+'</small><p>'+nb(effects)+'</p>'+
- (units.length?'<p class="g-for">Pour '+units.map(esc).join(', ')+'</p>':'')+(cost?'<em class="pay">'+esc(cost)+'</em>':'')+(lock?'<p class="g-lock">'+esc(lock)+'</p>':'')+'</div></li>';
+/* Technologies: a single numbered queue, economy and army marked, with the steps in between. */
+const TECH_KIND={e:'Économie',a:'Armée'};
+function techCard(id,kind,number,units,own){
+ const [en,fr,,cost,lock,effects]=TECH_ROWS[id].split('~'),building=TECH_BUILDINGS[id];
+ return '<li class="g-tech k-'+kind+'"><i>'+number+'</i><div class="g-main"><div class="g-techhead"><strong>'+esc(fr)+'</strong><em>'+TECH_KIND[kind]+'</em></div><small data-original>'+esc(en)+'</small><p>'+nb(effects)+'</p>'+
+ (units.length?'<p class="g-for">Pour '+units.map(esc).join(', ')+'</p>':'')+(own?'<p class="g-for">Réservée '+own+'</p>':'')+(cost?'<em class="pay">'+esc(cost)+'</em>':'')+(building?'<p class="g-lock">Demande le bâtiment « '+esc(building)+' »</p>':lock?'<p class="g-lock">'+esc(lock)+'</p>':'')+'</div></li>';
 }
-const techList=items=>inFrench('<ol class="g-techs">'+items.join('')+'</ol>');
+const techPass=(row,number)=>'<li class="g-pass"><i>'+number+'</i><p><strong>'+esc(row[1]||row[0])+'</strong>'+(row[1]?' <small data-original>'+esc(row[0])+'</small>':'')+(row[2]?'<span>'+nb(row[2])+'</span>':'')+'</p></li>';
 const NO_TECH={
  daemons:['Pas d’arbre de technologies','Le Prince Démon progresse avec la gloire démoniaque. Chaque palier joue le rôle d’une technologie : il débloque des unités, des pouvoirs et des morceaux d’armure.'],
  undead:['La Pyramide Noire remplace les technologies','Tu y actives des sceaux au lieu de lancer une recherche. Bâtis des nécropoles pour obtenir des sceaux renforcés, et commence par ceux qui touchent tes unités les plus nombreuses.']
@@ -282,13 +299,18 @@ const NO_TECH={
 function drawTech2(l){
  const plan=LORD_TECHS[l.id],none=NO_TECH[l.race];
  if(!plan)return '<section class="box">'+gTitle(none[0])+'<p class="g-lead">'+nb(none[1])+'</p><button type="button" class="secondary" data-tab="faction">Voir les mécaniques de faction →</button></section>'+gThink('Que débloquer en premier ?','Ce qui sert à chaque tour, avant ce qui sert à une seule bataille. Un petit bonus de revenu pris tôt rapporte pendant toute la campagne.');
- const [all,army,own]=plan,unitNames=ids=>ids.map(id=>getUnit(l,id)?.name).filter(Boolean);
- const paid=[...all,...army.map(x=>x[0]),...own].some(id=>TECH_ROWS[id].split('~')[3]);
- return '<section class="box">'+gTitle('Pour toute ta faction','De la plus proche à la plus lointaine')+techList(all.map(id=>techCard(id)))+'</section>'+
- '<section class="box">'+gTitle('Pour ton armée','Selon l’armée conseillée')+techList(army.map(([id,units])=>techCard(id,unitNames(units))))+'</section>'+
- (own.length?'<section class="box">'+gTitle('Réservées '+toLeader(l))+techList(own.map(id=>techCard(id)))+'</section>':'')+
- gThink('Croissance ou combat : par quoi commencer ?','Au début, la croissance et le revenu : pris tôt, ils rapportent pendant toute la campagne. Dès que deux armées se battent, regarde ce qui te freine. Trop de pertes ? Le renouvellement. Trop de dépenses ? L’entretien. Une bataille perdue de peu ? La technologie de ton unité la plus nombreuse.')+
- '<details class="g-fold"><summary>Lire ces cartes</summary><p><b>3 avant</b> : il faut trois technologies pour l’atteindre. '+(paid?'<b>Encadré doré</b> : elle coûte aussi cette ressource de ta faction. ':'')+'Suis la branche qui y mène, sans t’éparpiller.</p><p>Effets, coûts et prérequis : fichiers du jeu 9.0.6. Le choix et les noms français sont des conseils du guide : fie-toi au nom anglais et à l’infobulle.</p></details>';
+ const [first,why,...rest]=TECH_PLANS[l.id],steps=rest.slice(0,3),far=rest[3],army=new Map(plan[1]),own=new Set(plan[2]),unitNames=ids=>(ids||[]).map(id=>getUnit(l,id)?.name).filter(Boolean);
+ const eco=first==='e',titles=eco?['L’économie d’abord','Puis ton armée','Plus tard']:['Ton armée d’abord','Puis l’économie','Plus tard'];
+ let number=0;
+ const lists=steps.map(step=>{const start=number+1;return inFrench('<ol class="g-techs" start="'+start+'">'+step.map(x=>{number++;const id=Number(x.slice(1));return x[0]==='p'?techPass(TECH_PASS[id],number):techCard(id,x[0],number,unitNames(army.get(id)),own.has(id)?toLeader(l):'')}).join('')+'</ol>')});
+ const paid=steps.flat().some(x=>x[0]!=='p'&&TECH_ROWS[x.slice(1)].split('~')[3]);
+ return '<section class="box g-verdict">'+gTitle(eco?'Commence par l’économie':'Commence par ton armée')+'<p class="g-lead">'+nb(TECH_WHY[why])+'</p><ol class="g-routesum">'+titles.map((t,i)=>'<li class="k-'+(i>1?'x':(i===0)===eco?'e':'a')+'"><b>'+(i+1)+'</b> '+(i>1?'Le reste':(i===0)===eco?'Économie':'Armée')+' · '+steps[i].length+'</li>').join('')+'</ol>'+
+ '<p class="g-note"><strong>'+(eco?'Un voisin plus fort t’attaque ?':'Tu manques d’or pour recruter ?')+'</strong> Passe tout de suite à l’étape 2, puis reviens finir l’étape 1.</p></section>'+
+ '<section class="box">'+gTitle('1. '+titles[0],'Dans l’ordre des numéros')+'<p class="g-legend"><b>Carte</b> : une technologie conseillée. <b>Ligne fine</b> : un passage obligé pour l’atteindre.</p>'+lists[0]+'</section>'+
+ '<section class="box">'+gTitle('2. '+titles[1])+lists[1]+'</section>'+
+ '<details class="g-fold" data-fold="Technologies tardives"><summary>3. Plus tard · '+steps[2].length+' recherches</summary>'+lists[2]+(far.length?'<p class="note">Encore plus loin : '+far.map(x=>{const [id,n]=x.slice(1).split('.');return esc(TECH_ROWS[id].split('~')[1])+' ('+n+' recherches)'}).join(', ')+'.</p>':'')+'</details>'+
+ gThink('Quand passer de l’économie à l’armée ?','Regarde ce qui te freine. Tu gagnes tes batailles mais tu ne peux pas payer une deuxième armée : reste sur l’économie. Tu as l’or mais tu perds des batailles de peu : prends la technologie de ton unité la plus nombreuse.')+
+ '<details class="g-fold"><summary>Lire ces cartes</summary><p>Si tu as déjà recherché une technologie de la liste, passe au numéro suivant. '+(paid?'<b>Encadré doré</b> : elle coûte aussi cette ressource de ta faction. ':'')+'Certaines technologies de fin de liste demandent un bâtiment ou une condition : la carte le dit.</p><p>Effets, coûts et prérequis : fichiers du jeu 9.0.6. L’ordre est un conseil du guide : il suit le chemin le plus court vers chaque technologie.</p></details>';
 }
 
 /* Faction */

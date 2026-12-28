@@ -11,7 +11,7 @@ for(const l of LORDS){
   switchGuide(tab);check(app.innerHTML.includes(l.name)&&!app.innerHTML.includes('undefined'),'guide '+tab+' '+l.id);
  }
  switchGuide('skills');
- check((app.innerHTML.match(/<article>/g)||[]).length===4&&app.innerHTML.includes('class="main"'),'four skill stages '+l.id);
+ check((app.innerHTML.match(/<article class="g-line/g)||[]).length===LORD_ROUTES[l.id][1].length&&app.innerHTML.includes('class="main"'),'skill route '+l.id);
  switchGuide('province');
  check(app.innerHTML.includes('Quel bâtiment pour quelle unité')&&!app.innerHTML.includes('Technologies à viser'),'buildings '+l.id);
  const plan=LORD_TECHS[l.id];
@@ -19,6 +19,9 @@ for(const l of LORDS){
  if(plan){
   const [all,army,own]=plan,ids=[...all,...army.map(x=>x[0]),...own];
   check(all.length>=5&&army.length>=3&&new Set(ids).size===ids.length,'technology choice '+l.id);
+  // One queue: every recommended technology appears once, in one of the three steps or in the far list.
+  const queue=TECH_PLANS[l.id],steps=queue.slice(2,5).flat(),wanted=steps.concat(queue[5]).filter(x=>x[0]!=='p').map(x=>Number(x.slice(1).split('.')[0]));
+  check(/^[ea]$/.test(queue[0])&&TECH_WHY[queue[1]]&&queue[2].length&&new Set(steps).size===steps.length&&[...new Set(ids)].every(i=>wanted.includes(i))&&steps.every(x=>x[0]==='p'?TECH_PASS[x.slice(1)]?.[0]:TECH_ROWS[x.slice(1)]),'technology queue '+l.id);
   check(ids.every(i=>TECH_ROWS[i]?.split('~').length===6&&TECH_ROWS[i].split('~')[5]),'technology rows '+l.id);
   check(army.every(([,units])=>units.length&&units.every(u=>getUnit(l,u)&&l.builds.some(b=>b[u]))),'technology units belong to the army '+l.id);
  }
@@ -28,6 +31,16 @@ for(const l of LORDS){
  check(race.length>=2&&[...own,...race].every(c=>c.length===4&&c.every(Boolean))&&new Set(titles).size===titles.length,'faction mechanics '+l.id);
  check(factionBoards(l).every(b=>titles.includes(b.on)),'board card '+l.id);
  check(FACTION_ASK[l.race]?.length===2,'faction question '+l.id);
+ // Skill routes: one point per rank, cells inside the line, and the gate only after enough points.
+ for(const [name,rows,steps] of [['',...LORD_ROUTES[l.id]],...charactersFor(l).flatMap(c=>CHAR_ROUTES[l.race+'|'+c.name]||[])]){
+  let rank=0;const spent=rows.map(()=>0);
+  for(const [row,from,to,items] of steps){
+   const cells=rows[row][3].split('.').reduce((n,x)=>n+Number(x),0),points=items.reduce((n,x)=>n+x[1],0);
+   check(from===rank+1&&to===rank+points,'one point per rank '+l.id+name);rank=to;
+   for(const [id,n,col=0,,after=0,min=0] of items){check(ROUTE_SKILLS[id]?.[2]&&col<cells&&spent[row]>=after&&min<=to,'route item '+l.id+name+id);spent[row]+=n}
+  }
+  check(rank>=20,'route length '+l.id+name+rank);
+ }
  for(const [i] of charactersFor(l).entries()){state.skillChar=String(i);const html=drawSkills2(l);check(!/undefined|NaN/.test(html),'character skills '+l.id+i)}
  state.skillChar='lord';
  for(const m of magicChoices(l)){state.skillChar=m.id;const html=drawMagic2(l);check(html.includes(esc(m.name))&&!html.includes('undefined'),'magic '+m.name)}

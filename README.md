@@ -1,4 +1,4 @@
-# Forge & Front · v2.5
+# Forge & Front · v2.6
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -215,3 +215,9 @@ L'interface du guide est dans `guide.js` et `guide.css`. Deux jeux de données s
 - Quelques libellés restent propres au guide, quand le jeu n’affiche qu’un mot trop court pour s’y retrouver : « Seigneur nain », « Seigneur bretonnien », « Ingénieur impérial », et les précisions entre parenthèses.
 - La recherche de seigneur accepte encore les anciens noms (Ironbrow, Skulltaker, Repanse…). Les titres des DLC et des pages citées ne sont pas traduits.
 - Le fichier du jeu n’est pas dans le dépôt : seuls les noms affichés par le guide y figurent. Les sauvegardes existantes restent valables, les identifiants n’ont pas changé.
+
+## v2.6 · parcours de compétences et ordre des technologies
+- Compétences : chaque personnage a un parcours numéroté, un point par rang, ligne par ligne. La page nomme la ligne par sa première compétence, montre les cases à prendre et marque les passages obligés. 110 seigneurs et 289 fiches de personnages ; trois personnages n’ont aucun arbre dans les données du jeu.
+- Technologies : une seule file numérotée au lieu de deux listes. La page dit d’abord s’il faut commencer par l’économie ou par l’armée, puis donne chaque recherche dans l’ordre, passages compris.
+- `routes.js` et `techplan.js` sont calculés sur les arbres du jeu 9.0.6 (Shazbot/WH3-Dump, commit ca81f8b). Les noms et les effets viennent de la version française. Chaque parcours a été rejoué contre les prérequis, les rangs et les choix exclusifs : aucune erreur.
+- L’ordre conseillé reste celui du guide. Il n’a pas été testé en partie.
