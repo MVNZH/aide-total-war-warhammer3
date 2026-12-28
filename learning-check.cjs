@@ -72,5 +72,17 @@ for(const [name,s] of Object.entries(SPELLBOOK))check(s.slice(0,3).every(g=>'SAB
 check(Object.entries(SPELL_LORES).filter(([k])=>k!=='itza').every(([,l])=>l.spells.length===6),'six spells per lore');
 check(Object.values(SPELL_LORES).filter(l=>l.spells.filter(x=>spellTop(SPELLBOOK[x[0]])==='S').length>1).length>=12,'several S spells per lore');
 check(Object.values(FORMATION_LIBRARY).every(t=>PROOF[t.proof[0]]&&t.proof[1]&&t.sources.length&&t.sources.every(k=>safeHref(STRATEGY_SOURCES[k].url)!=='#')),'formation evidence');
+// v2.3: source reliability on every lord card.
+state.view='choose';state.search='';state.visible=110;
+{
+ const cards=drawChooser();
+ for(const l of LORDS){
+  const e=evidence(l),card=cards.split('data-lord="'+l.id+'"')[1]?.split('</button>')[0];
+  check(card?.includes('Sources '+e.score+'/100'),'score on the card '+l.id);
+  check(e.parts.reduce((n,p)=>n+p[2],0)===100&&e.parts.reduce((n,p)=>n+p[1],0)===e.score,'score adds up '+l.id);
+  check(e.parts.every(([label,got,max,why])=>label&&why&&got>=0&&got<=max)&&e.parts.at(-1)[1]===0,'score parts '+l.id);
+  check(e.rows.every(r=>sourceTrust(r)[1])&&evidenceDetail(l).includes('g-trust'),'score explained '+l.id);
+ }
+}
 console.log({tests})
 `,{console,URL,document,app,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}})

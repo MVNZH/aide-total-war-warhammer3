@@ -1,4 +1,4 @@
-# Forge & Front · v2.2
+# Forge & Front · v2.3
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -166,6 +166,13 @@ Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six d�
 Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
 
 Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
+
+## v2.3 · fiabilité des sources
+
+- Chaque carte de l'écran « Choisis ton seigneur » affiche « Sources n/100 », à côté de la difficulté et du plaisir. Le filtre (≥ 70) et le tri existants utilisent cette note.
+- Le barème de `evidence.js` est refait. L'ancien comptait les références, sans tenir compte des fichiers du jeu ajoutés depuis la v2.0. Le nouveau pèse la sûreté de chaque source : unités et recrutement 20, faction, bonus, sorts et technologies 25, compétences et bâtiments 15, textes officiels 12, vidéos relues 10, guides écrits 8, test en partie 10.
+- Les 10 points « test en partie » restent à zéro pour tout le monde : aucun conseil n'a été joué. Le maximum réel est donc 86.
+- La note ne juge ni la force du seigneur ni les chances de victoire. Le détail et les références, classées de la plus sûre à la moins sûre, sont en bas de chaque guide.
 
 ## v2.2 · sorts, unités, adversaires et sources des formations
 

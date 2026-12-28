@@ -19,8 +19,8 @@ function openTab(sessionStorage=storage(),hash=''){
  chooseFilter(null,null,'filters');
  chooseFilter('race','empire');chooseFilter('race','dwarfs');
  chooseFilter('difficulty','1');chooseFilter('difficulty','2');chooseFilter('rating','fun');chooseFilter('rating','docs');`);
- assert.equal(filters("LORDS.filter(matchesCampaign).map(l=>l.id).sort().join(',')"),'gelt,thorek');
- assert.ok(filters("drawChooser().includes('Voir 2 résultats')"));
+ assert.equal(filters("LORDS.filter(matchesCampaign).map(l=>l.id).sort().join(',')"),filters("LORDS.filter(l=>['empire','dwarfs'].includes(l.race)&&l.difficulty<3&&l.fun>=4&&evidence(l).score>=70).map(l=>l.id).sort().join(',')"));
+ assert.ok(filters("LORDS.filter(matchesCampaign).length===1&&drawChooser().includes('Voir 1 résultat<')"));
  assert.ok(filters("state.search='gelt';drawChooser().includes('1 / 110')"));
  assert.ok(filters("state.search='';chooseFilter(null,null,'show-results');drawChooser().includes('Retirer Empire')"));
  assert.ok(filters("chooseFilter('race','empire');!drawChooser().includes('Balthasar Gelt')"));

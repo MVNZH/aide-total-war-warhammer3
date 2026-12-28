@@ -1,4 +1,4 @@
-/* Documentation index. Scores do not estimate win rates or probability of correctness. */
+/* Source reliability index (v2.3). It rates how verifiable the guide is for a lord, not the lord himself nor a win rate. */
 const GUILD='https://warhammerguild.com/reviews/total-war-warhammer-3-legendary-lords-tier-list/';
 const SEGA='https://support.sega.com/hc/en-gb/articles/21453293116561-Immortal-Empires-DLC-Ownership-Guide';
 const PATCH='https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723';
@@ -171,8 +171,44 @@ function officialNotes(l){
  if(!refs.length)return '';
  return '<details class="fold"><summary>Règles de campagne · Creative Assembly</summary>'+refs.map(ref=>'<p>'+esc(ref.why)+' <a class="highlight" href="'+safeHref(ref.url)+'" target="_blank" rel="noopener noreferrer">'+esc(ref.title.replace('Creative Assembly · ',''))+'</a></p>').join('')+'</details>';
 }
+/* Reliability of what the guide says about a lord. Facts first (game files, official texts), then advice (players, written guides).
+   10 points stay out of reach until the advice has been tested in a real campaign. */
+const UNKNOWN_ACCESS=/^(Accès particulier|Mode de recrutement)/,METHOD_ONLY=/^(Bandes de guerre|Vérifie|Consulte|Examine|Inspecte)/;
+function recruitmentTrust(l){
+ let total=0,known=0;
+ for(const plan of l.builds)for(const [id,n] of Object.entries(plan)){
+  const u=getUnit(l,id);if(!u||['hero','caster'].includes(u.role))continue;
+  const hint=recruitmentHint(l,id);total+=n;known+=UNKNOWN_ACCESS.test(hint)?0:METHOD_ONLY.test(hint)?n/2:n;
+ }
+ return total?known/total:0;
+}
+function trustParts(l){
+ const share=recruitmentTrust(l),refs=campaignReferences(l);
+ const official=Math.min(12,refs.reduce((n,r)=>n+(r.points>=6?7:r.scope==='race'?1:!r.points?0:r.context==='reward'?1:r.context==='victory'?2:3),0)+(['bhashiva','nagash'].includes(l.id)?7:0)+(l.source!==l.campaignUrl&&l.source?.includes('community.creative-assembly.com')?4:0));
+ const videos=relevantVideos(l).filter(v=>v.notes?.length),own=videos.filter(v=>v.scope!=='race');
+ const worth=v=>(v.notes.length>=6?8:v.notes.length>=2?6:4)-(/incertaine|non indiqué|non confirmées|bêta|antérieure/.test(v.status)?1:0);
+ const players=own.length?Math.min(10,Math.max(...own.map(worth))+2*(own.length-1)):videos.length?3:0;
+ const extra=!!l.source&&l.source!==l.campaignUrl;
+ return [
+  ['Unités et recrutement',Math.round(12+8*share),20,'Fichiers du jeu 9.0.6. Bâtiment de recrutement connu pour '+Math.round(share*100)+' % des armées conseillées.'],
+  ['Faction, bonus, sorts, technologies',25-(LORD_TECHS[l.id]?0:3)-(l.id==='kairos'?3:0),25,!LORD_TECHS[l.id]?'Fichiers du jeu 9.0.6, sans arbre de technologies pour lui.':l.id==='kairos'?'Fichiers du jeu 9.0.6. Ses fragments de sorcellerie ne sont pas listés un par un.':'Fichiers et aide du jeu 9.0.6.'],
+  ['Compétences et bâtiments',11,15,'Base de données TW Database 9.0.4, un peu en retard sur le jeu (9.0.6).'],
+  ['Règles officielles',official,12,official>=9?'Mécaniques expliquées par Creative Assembly.':official>=3?'Quelques points confirmés par Creative Assembly.':'Très peu de textes officiels sur ce seigneur.'],
+  ['Conseils de joueurs',players,10,own.length?'Vidéo sur ce seigneur, passages relus.':videos.length?'Vidéo sur sa race seulement.':'Aucune vidéo relue pour lui.'],
+  ['Guides écrits',6+(extra?2:0),8,extra?'Fiche du seigneur, comparatif et une source de plus.':'Une fiche du seigneur et un comparatif.'],
+  ['Test en partie',0,10,'Aucun conseil du guide n’a encore été joué. Ces points restent à zéro.']
+ ];
+}
+const trustCache=new Map();
+function trustScore(l){
+ if(!trustCache.has(l.id)){const parts=trustParts(l),sum2=i=>parts.reduce((n,x)=>n+x[i],0);trustCache.set(l.id,{parts,score:Math.round(sum2(1)/sum2(2)*100)})}
+ return trustCache.get(l.id);
+}
+const TRUST_LEVELS=[['high',70,'solides'],['medium',60,'correctes'],['low',0,'limitées']];
+const trustLevel=score=>TRUST_LEVELS.find(x=>score>=x[1]);
 function evidence(l){
  const rows=[
+  {url:'https://github.com/Shazbot/WH3-Dump',title:'Fichiers du jeu 9.0.6 — '+DB[l.race].name,kind:'Race · fichiers du jeu',scope:'race',points:0,why:'Unités, chiffres, sorts, bonus, technologies et mécaniques de faction, extraits par le projet Shazbot/WH3-Dump.'},
   {url:l.campaignUrl,title:'Guide Annex — '+l.name,kind:'Campagne · fiche individuelle',scope:'campaign',points:25,why:'Identité, mécaniques et contexte de campagne. Ne valide pas le build complet.'},
   {url:GUILD,title:'Warhammer Guild — classement 9.0.6',kind:'Campagne · avis communautaire',scope:'campaign',points:10,why:'Comparaison des seigneurs et races ; jugement éditorial, pas de taux de victoire.'},
   {url:'https://wh3.ninja/races/'+DB[l.race].slug,title:'WH3 Ninja — roster '+DB[l.race].name,kind:'Race · données de jeu 9.0.6',scope:'race',points:20,why:'Vérification des unités, ordre de recrutement indicatif et DLC ; le roster n’est pas une tier list.'}
@@ -190,15 +226,20 @@ function evidence(l){
  rows.push(...campaignReferences(l));
  const unique=rows.filter((r,i)=>rows.findIndex(x=>x.url===r.url)===i);
  // An additional source on the same publisher is not independent evidence.
- const domains=new Set();let subtotal=0;
- for(const r of unique){const host=new URL(r.url).hostname.replace(/^www\./,'');r.points=domains.has(host)?Math.min(r.points,4):r.points;domains.add(host);subtotal+=r.points;}
- const recent=8;
- const raw=subtotal+recent;
- const factor=l.template?(specialLimits[l.id]?0.68:0.82):1;
- const score=Math.min(89,Math.round(raw*factor));
- return {score,rows:unique,campaign:unique.filter(r=>r.scope==='campaign').length,race:unique.filter(r=>r.scope==='race').length,domains:domains.size,recent,raw,factor,level:score>=70?'high':score>=45?'medium':'low'};
+ const domains=new Set();
+ for(const r of unique){const host=new URL(r.url).hostname.replace(/^www\./,'');r.points=domains.has(host)?Math.min(r.points,4):r.points;domains.add(host)}
+ const {score,parts}=trustScore(l);
+ return {score,parts,rows:unique,campaign:unique.filter(r=>r.scope==='campaign').length,race:unique.filter(r=>r.scope==='race').length,domains:domains.size,level:trustLevel(score)[0],label:trustLevel(score)[2]};
 }
-function evidenceBadge(l){const e=evidence(l);return '<span class="reliability '+e.level+'" title="Indice de documentation : '+e.score+'/100 · '+e.rows.length+' références"><span class="score-dot"></span><strong>Documentation '+e.score+'/100</strong><span> · '+e.rows.length+' sources</span></span>'}
+function evidenceBadge(l){const e=evidence(l);return '<span class="reliability '+e.level+'" title="Fiabilité des sources : '+e.label+'"><span class="score-dot"></span><strong>Sources '+e.score+'/100</strong></span>'}
+const sourceTrust=r=>{
+ const host=new URL(r.url).hostname;
+ return host==='github.com'?[0,'Fichiers du jeu']:/creative-assembly|sega\.com|steampowered/.test(host)?[1,'Officiel']:/twdatabase|wh3\.ninja/.test(host)?[2,'Base de données']:/youtube/.test(host)?[3,'Joueur, passages relus']:[4,'Guide écrit'];
+};
+function trustPanel(l){
+ const e=evidence(l);
+ return '<div class="g-trust"><p><strong>Sources '+e.label+' : '+e.score+'/100.</strong> La note dit à quel point les informations de ce guide sont vérifiables. Elle ne juge pas la force du seigneur.</p><ul>'+e.parts.map(([label,got,max,why])=>'<li><span>'+esc(label)+'<b>'+got+'/'+max+'</b></span><progress max="'+max+'" value="'+got+'" aria-label="'+esc(label)+'"></progress><small>'+esc(why)+'</small></li>').join('')+'</ul></div>';
+}
 // Source notes are paraphrased from inspected timed excerpts of auto-generated captions.
 const NAGASH_OFFICIAL='https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/104-total-war-warhammer-iii-lords-of-the-end-times-meet-nagash%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1%E3%84%B1';
 const BHASHIVA_OFFICIAL='https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/97';
@@ -266,16 +307,20 @@ function videoAdvice(l,topic){
 }
 function candidateVideo(l){
  const rows=relevantVideos(l);
- return rows.length?'<h3 class="spaced">Vidéos sélectionnées</h3><p class="note">Les extraits de transcription analysés contribuent modestement au score. Les vidéos simplement repérées restent hors score. Les notes synthétisent les passages vérifiés, pas la totalité de chaque vidéo.</p><ul class="evidence-list">'+rows.map(v=>'<li><a href="'+safeHref(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+'</a><p>'+esc(v.status)+(v.notes?' · Extraits analysés':' · Hors score')+'</p>'+(v.chapters?'<p>'+v.chapters.map(([t,label])=>'<a href="'+safeHref(v.url+'&t='+t+'s')+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join(' · ')+'</p>':'')+'</li>').join('')+'</ul>':'';
+ return rows.length?'<h3 class="spaced">Vidéos sélectionnées</h3><p class="note">Les passages relus comptent dans la note. Les vidéos simplement repérées ne comptent pas. Les notes synthétisent les passages vérifiés, pas la totalité de chaque vidéo.</p><ul class="evidence-list">'+rows.map(v=>'<li><a href="'+safeHref(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(v.title)+'</a><p>'+esc(v.status)+(v.notes?' · Extraits analysés':' · Hors score')+'</p>'+(v.chapters?'<p>'+v.chapters.map(([t,label])=>'<a href="'+safeHref(v.url+'&t='+t+'s')+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join(' · ')+'</p>':'')+'</li>').join('')+'</ul>':'';
 }
-function evidenceDetail(l){const e=evidence(l);return '<details class="evidence-detail"><summary>'+evidenceBadge(l)+'<span class="evidence-label">'+(l.template?'Armée et parcours personnalisés · base de race':'Guide personnalisé')+' · Voir les sources</span></summary><div class="evidence-body">'+documentationCoverage(l)+'<p><strong>'+e.campaign+' références de campagne · '+e.race+' de race · '+e.domains+' domaines distincts.</strong></p><p class="note">Indice documentaire, pas une probabilité de réussite. Barème initial du '+SCORE_DATE+'. '+(l.template?'Les armées et les parcours sont adaptés au seigneur. Les bâtiments restent principalement documentés par race. Les conseils ne sont pas tous validés en jeu.':'Les compositions sont personnalisées, mais elles ne sont pas testées en jeu.')+'</p><progress class="score-progress '+e.level+'" max="100" value="'+e.score+'" aria-label="Indice documentaire"></progress><ul class="evidence-list">'+e.rows.map(r=>'<li><a href="'+safeHref(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a><small>'+esc(r.kind)+' · +'+r.points+' points</small><p>'+esc(r.why)+'</p></li>').join('')+'</ul><p class="note">+8 pts actualité du roster (9.0.6). '+(l.template?'Coefficient de prudence : ×'+e.factor+' en raison du modèle partagé'+(specialLimits[l.id]?' et des restrictions spécifiques':'')+'. ':'')+'Maximum 89 tant que les recommandations ne sont pas validées en jeu. Les références générales ci-dessous ne gonflent pas l’indice.</p>'+candidateVideo(l)+'<p class="note"><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Patch officiel</a> · <a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Planificateur de compétences</a> · <a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">Comparaison des statistiques</a></p></div></details>'}
+function evidenceDetail(l){
+ const e=evidence(l),rows=[...e.rows].sort((a,b)=>sourceTrust(a)[0]-sourceTrust(b)[0]);
+ return '<details class="evidence-detail"><summary>'+evidenceBadge(l)+'<span class="evidence-label">Voir les sources</span></summary><div class="evidence-body">'+trustPanel(l)+
+ '<h3 class="spaced">Les '+rows.length+' références, de la plus sûre à la moins sûre</h3><ul class="evidence-list">'+rows.map(r=>'<li><a href="'+safeHref(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a><small>'+sourceTrust(r)[1]+' · '+(r.scope==='race'?'toute la race':'ce seigneur')+'</small><p>'+esc(r.why)+'</p></li>').join('')+'</ul>'+
+ candidateVideo(l)+'<p class="note"><a href="'+PATCH+'" target="_blank" rel="noopener noreferrer">Patch officiel</a> · <a href="'+PLANNER+'" target="_blank" rel="noopener noreferrer">Planificateur de compétences</a> · <a href="https://twwstats.com/" target="_blank" rel="noopener noreferrer">Comparaison des statistiques</a></p></div></details>';
+}
 
 function documentationCoverage(l){
- const names=DB[l.race].units;
- const linked=names.filter(u=>RECRUIT_FACTS[l.race]?.rows[u.id]).length;
+ const names=rosterOf(l).filter(u=>!['hero','caster'].includes(u.role)),linked=names.filter(u=>!UNKNOWN_ACCESS.test(recruitmentHint(l,u.id))).length;
  const scope=PROGRESSION[l.id]?PROGRESSION[l.id].scope||'Parcours conseillé':RANK_FACTS[l.id]?'Rangs partiels':'À documenter';
  const videos=relevantVideos(l).filter(v=>v.notes?.length);
  const refs=campaignReferences(l);
  const basis=refs.some(r=>r.scope==='campaign')?'Source officielle ciblée · portée précisée ci-dessous':refs.length?'Mécanique officielle de race uniquement':'Référence officielle à compléter';
- return '<div class="lesson"><strong>Couverture de la fiche</strong><p>'+basis+'<br>Compétences · '+scope+'<br>Recrutement · '+linked+'/'+names.length+' entrées reliées à une chaîne de race'+(l.race==='vampires'?' · 4 autres par levée des morts (méthode de race)':'')+'<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
+ return '<div class="lesson"><strong>Couverture de la fiche</strong><p>'+basis+'<br>Compétences · '+scope+'<br>Recrutement · '+linked+'/'+names.length+' unités avec un accès connu'+'<br>Vidéos exploitées · '+videos.filter(v=>v.scope!=='race').length+' ciblées, '+videos.filter(v=>v.scope==='race').length+' de race</p><p>Arbres et bâtiments · TW Database 9.0.4. Compatibilité 9.0.6 à vérifier. Compositions et placements · propositions éditoriales non testées en jeu.</p></div>';
 }

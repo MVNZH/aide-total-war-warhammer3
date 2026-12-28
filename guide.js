@@ -337,7 +337,7 @@ function drawStrategy2(l){
 
 function drawGuide2(l){
  const tabs={army:drawArmy2,skills:drawSkills2,magic:drawMagic2,chars:drawChars2,province:drawProvince2,tech:drawTech2,faction:drawFaction2,strategy:drawStrategy2};
- return '<div class="g">'+guideHeader(l)+guideTabs(l)+tabs[state.tab](l)+'<footer class="g-sources">'+evidenceDetail(l).replace(/<summary>.*?<\/summary>/,'<summary>Sources de ce guide</summary>')+'</footer></div>';
+ return '<div class="g">'+guideHeader(l)+guideTabs(l)+tabs[state.tab](l)+'<footer class="g-sources">'+evidenceDetail(l).replace(/<summary>.*?<\/summary>/,'<summary>Sources de ce guide '+evidenceBadge(l).replace('Sources ','')+'</summary>')+'</footer></div>';
 }
 
 /* Académie */
