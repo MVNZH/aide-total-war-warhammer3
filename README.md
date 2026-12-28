@@ -1,4 +1,4 @@
-# Forge & Front · v2.0
+# Forge & Front · v2.1
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -166,6 +166,12 @@ Dans Mon guide, ouvre la vue d’ensemble. Le parcours facultatif propose six d�
 Enregistre une campagne avant de changer de seigneur. Le format JSON version 1 accepte le champ facultatif `desk` et importe l’ancien effectif dans la première armée. Jusqu’à 20 armées par campagne. Les exemplaires d’un même type de personnage partagent niveau et domaine au sein d’une armée. Les préférences de langue et de packs restent sur le navigateur. Les limites de stockage locales s’appliquent.
 
 Les traductions françaises sont des aides de lecture. Le bouton « Noms anglais » rétablit les intitulés des données sources. Les priorités, scénarios et rangs de préférence sont des conseils éditoriaux. Chaque arbre de recherche renseigné renvoie à TW Database 9.0.6. Les cinq packs identifiés renvoient à Steam. Les cas non couverts restent à vérifier. Aucune nouvelle transcription ni hausse du score documentaire.
+
+## v2.1 · bonus et malus de départ
+
+- Onglet Faction, bloc « Bonus et malus » (`effects.js`) : effets de toute la faction, effets du seigneur et de son armée, effets communs à la race, pour les 110 seigneurs. Tables du jeu 9.0.6 : `faction_starting_general_effects`, compétences innées, lots `faction_trait`. Chaque chiffre français est comparé au texte anglais d'origine à la génération.
+- Ne sont pas repris : les effets cachés du jeu, la résistance à la séduction de Slaanesh, les tours et béliers par objet de siège (identiques pour toutes les races), et les simples annonces d'une mécanique déjà expliquée plus bas dans l'onglet.
+- Les capacités de bataille propres gardent leur nom anglais, sans description.
 
 ## v2.0 · refonte de la présentation
 

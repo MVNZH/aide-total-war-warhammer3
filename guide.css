@@ -177,6 +177,19 @@ div.g-flat{cursor:default}
 .g-techhead em{flex:none;font-size:.78rem;color:#cfe0ea;background:#26323b;border-radius:5px;padding:2px 7px}
 .g-tech .pay{display:inline-block;margin-top:6px;font-size:.8125rem;border-radius:5px;padding:2px 8px;color:#f3d9a4;background:#3a2f1d;box-shadow:inset 0 0 0 1px #a98b55}
 /* faction */
+.g-fxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.g-fxbox:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+.g .g-fxbox h3{font:600 1.02rem/1.3 var(--serif);color:var(--accent);margin-bottom:8px}
+.g-fx{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.g-fxbox:nth-child(3) .g-fx{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 26px}
+.g-fx li{display:flex;gap:10px;align-items:flex-start}
+.g-fx i{flex:none;width:0;height:0;margin-top:7px;border:6px solid transparent}
+.g-fx .up i{border-bottom:9px solid #8fc48f;border-top:0}
+.g-fx .down i{border-top:9px solid #e58a78;border-bottom:0}
+.g-fx b{display:block;font-weight:600;font-size:.95rem;color:#eef0ea}
+.g-fx .down b{color:#f3b3a5}
+.g-fx span{display:block;color:var(--muted);font-size:.875rem}
+.g-skillnames{margin-top:14px}
 .g-mechs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
 .g-mech{border:1px solid var(--line);border-radius:10px;background:#141a1f;padding:14px 16px;display:grid;gap:7px;align-content:start}
 .g-mech:only-child,.g-mech.wide{grid-column:1/-1}
@@ -213,7 +226,7 @@ div.g-flat{cursor:default}
  .g-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .g-tab{display:grid;gap:2px;padding:6px 1px;font-size:.75rem;letter-spacing:-.01em}
  .g-tab .emblem{width:30px}
- .g-mechs{grid-template-columns:minmax(0,1fr)}
+ .g-mechs,.g-fxs,.g-fxbox:nth-child(3) .g-fx{grid-template-columns:minmax(0,1fr)}
  .g-tech{gap:9px;padding:11px 12px}
  .g-scale li{grid-template-columns:minmax(0,1fr);gap:1px}
  .g-rose{position:static;transform:none;display:block;margin:2px auto 12px;width:84px;height:84px}

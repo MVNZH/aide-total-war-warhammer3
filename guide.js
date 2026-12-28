@@ -221,6 +221,16 @@ function boardView(b,open){
 function mechCard([title,en,what,todo],board,open,wide){
  return '<article class="g-mech'+(wide?' wide':'')+'"><h3>'+nb(title)+'</h3><small data-original>'+esc(en)+'</small><p>'+nb(what)+'</p><p class="g-do"><b>À faire</b> '+nb(todo)+'</p>'+(board?boardView(board,open):'')+'</article>';
 }
+/* Starting bonuses and drawbacks: sign, label, then who or when (effects.js). */
+function fxList(title,rows){
+ return '<div class="g-fxbox"><h3>'+nb(title)+'</h3>'+(rows.length?'<ul class="g-fx">'+rows.map(r=>{const bad=r[0]==='-',[label,who]=r.slice(1).split('~');return '<li class="'+(bad?'down':'up')+'"><i role="img" aria-label="'+(bad?'Malus':'Bonus')+'"></i><p><b>'+nb(label)+'</b>'+(who?'<span>'+nb(who)+'</span>':'')+'</p></li>'}).join('')+'</ul>':'<p class="g-legend">Aucun bonus ni malus passif. Tout passe par les mécaniques plus bas.</p>')+'</div>';
+}
+function startEffects(l){
+ const [faction,army,skills]=LORD_EFFECTS[l.id],race=RACE_EFFECTS[l.race],isSkill=r=>r[0]==='*',all=[...skills,...race.filter(isSkill)];
+ return inFrench('<section class="box" id="effets">'+gTitle('Bonus et malus','Actifs dès le premier tour')+
+ '<div class="g-fxs">'+fxList('Toute ta faction',faction)+(army.length?fxList(l.name+' et '+(l.name.startsWith('Les ')?'leur':'son')+' armée',army):'')+fxList('Commun · '+getRace(l).name,race.filter(r=>!isSkill(r)))+'</div>'+
+ (all.length?'<p class="g-legend g-skillnames"><b>Capacités de bataille</b> (noms du jeu en anglais) : '+all.map(r=>{const [name,who]=r.slice(1).split('~');return '<span data-original>'+esc(name)+'</span>'+(who?' ('+nb(who)+')':'')}).join(' · ')+'.</p>':'')+'</section>');
+}
 function drawFaction2(l){
  const {own,race}=mechanicCards(l),boards=factionBoards(l),ask=FACTION_ASK[l.id]||FACTION_ASK[l.race];
  const boardFor=title=>boards.find(b=>b.on===title);
@@ -228,7 +238,7 @@ function drawFaction2(l){
  const first=boards[0]&&[...own,...race].map(c=>boardFor(c[0])).find(Boolean);
  // A lone last card takes the full width.
  const cards=list=>{const plain=list.filter(c=>!boardFor(c[0])),alone=plain.length%2?plain[plain.length-1]:null;return inFrench('<div class="g-mechs">'+list.map(c=>{const b=boardFor(c[0]);return mechCard(c,b,b===first,!!b||c===alone)}).join('')+'</div>')};
- return (own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
+ return startEffects(l)+(own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
  '<section class="box">'+gTitle(getRace(l).name,own.length?'Commun à la faction':'Ce qui la rend unique')+(MECHANICS_OWN_RULES.has(l.id)?'<p class="g-legend">Cette campagne a ses propres règles : une mécanique commune peut y manquer.</p>':'')+cards(race)+'</section>'+
  (ask?inFrench(gThink(ask[0],ask[1])):'')+
  '<section class="box">'+gTitle('Ton cap')+'<p>'+esc(direction)+'</p></section>'+gLimit(l)+officialNotes(l).replace('class="fold"','class="g-fold"')+

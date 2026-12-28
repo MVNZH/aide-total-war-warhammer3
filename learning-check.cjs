@@ -22,6 +22,8 @@ for(const l of LORDS){
   check(ids.every(i=>TECH_ROWS[i]?.split('~').length===6&&TECH_ROWS[i].split('~')[5]),'technology rows '+l.id);
   check(army.every(([,units])=>units.length&&units.every(u=>getUnit(l,u)&&l.builds.some(b=>b[u]))),'technology units belong to the army '+l.id);
  }
+ const fx=LORD_EFFECTS[l.id];check(fx&&fx.length===3&&fx[0].length+fx[1].length>1,'starting effects '+l.id);
+ for(const [k,list] of [...fx,RACE_EFFECTS[l.race]].entries())for(const r of list)check('+-*'.includes(r[0])&&r.length>3&&r[1]!==' '&&r.split('~').length<=2&&!r.includes('{{')&&!r.includes('%+n')&&(k!==2||r[0]==='*'),'effect row '+l.id+' '+r);
  const {own,race}=mechanicCards(l),titles=[...own,...race].map(c=>c[0]);
  check(race.length>=2&&[...own,...race].every(c=>c.length===4&&c.every(Boolean))&&new Set(titles).size===titles.length,'faction mechanics '+l.id);
  check(factionBoards(l).every(b=>titles.includes(b.on)),'board card '+l.id);
