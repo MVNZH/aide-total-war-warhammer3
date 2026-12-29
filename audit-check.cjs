@@ -150,6 +150,7 @@ console.log(JSON.stringify({securityChecks:tests,funDistribution:distribution,ex
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(k){return this[k]??null},setItem(k,v){this[k]=v}}});
 const html=fs.readFileSync('./index.html','utf8');
 assert(html.includes('Content-Security-Policy'));assert(!html.includes('unsafe-inline'));assert(!html.includes('unsafe-eval'));assert(html.includes('connect-src \'none\''));assert(html.includes('name="referrer" content="no-referrer"'));
+const version=html.match(/class="version">(v[\d.]+)</)?.[1];assert(version&&fs.readFileSync('./app.js','utf8').includes('· '+version+' ·')&&fs.readFileSync('./README.md','utf8').startsWith('# Forge & Front · '+version)&&[...html.matchAll(/\?v=([\d.]+)/g)].every(m=>'v'+m[1]===version),'version number');
 const contents=files.map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 assert(!/(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\(|fetch\s*\(|new\s+WebSocket\s*\(|XMLHttpRequest\s*\(|navigator\.sendBeacon\s*\(|https?:\/\/[^\s]+@)/.test(contents),'dangerous sinks or embedded URI credentials');
 assert(!/style="/.test(contents),'inline style');
