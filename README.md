@@ -1,4 +1,4 @@
-# Forge & Front · v2.8
+# Forge & Front · v2.9
 
 Guide français de Total War: WARHAMMER III, campagne Empires immortels. 110 seigneurs, 25 races.
 Site statique en HTML, CSS et JavaScript : pas de compte, pas de serveur, pas de bibliothèque externe.
@@ -80,6 +80,7 @@ Ces tests vérifient les données et le fonctionnement. Ils ne disent pas si un 
 
 ## Historique
 
+- **2.9** : nouveau visuel de l’onglet Compétences, pour tous les personnages.
 - **2.8** : contrôle complet. Vrai niveau de ville et vrai bâtiment pour chaque unité, faction par faction ; unités impossibles à construire retirées ; armées corrigées en conséquence ; onglet Bâtiments refait ; montures de tous les personnages ; recherche en anglais ; retour à la même place dans la liste ; anciennes données et ancien code supprimés.
 - **2.7** : Forge des Nains, noms, prix et effets exacts des 87 objets.
 - **2.6** : parcours de compétences complet et file unique de technologies.

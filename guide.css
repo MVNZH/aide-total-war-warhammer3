@@ -328,3 +328,292 @@ div.g-flat{cursor:default}
 .g-sources{display:grid;gap:10px}
 .g-sources .fun-detail{margin:0;border:1px solid var(--line);border-radius:9px;background:#141a1f}
 .g-sources .fun-criterion small{white-space:nowrap}
+/* Onglet Compétences : visuel de la maquette du 29/12/2026.
+   Limité à cet onglet ; sans :has(), le navigateur garde l’ancien visuel. */
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) {
+  --route-surface: #161d23;
+  --route-card: #10171d;
+  --route-gold: #e8c580;
+  --route-border: #343e47;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-controls .field:has(#skillChar) {
+  padding: 12px 16px;
+  border: 1px solid var(--route-border);
+  border-radius: 12px;
+  background: var(--route-surface);
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) #skillChar {
+  min-height: 46px;
+  border-radius: 8px;
+  background-color: var(--route-card);
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .box:has(.g-lines) {
+  gap: 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1d252c 0%, #171d23 48%);
+  border-color: #3a444c;
+  box-shadow: 0 12px 32px #0002;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .box:has(.g-lines) > .g-title {
+  border-bottom: 1px solid #49504d;
+  padding-bottom: 13px;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .box:has(.g-lines) > .g-title h2 {
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  color: #f7e9cf;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .box:has(.g-lines) > .g-legend {
+  line-height: 1.55;
+  color: #c3cbd1;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: 8px;
+  padding: 0 0 4px;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum li {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--route-border);
+  border-bottom: 3px solid var(--kind, #a9b0ba);
+  border-radius: 9px;
+  background: #11181e;
+  font-size: .79rem;
+  color: #cdd5da;
+  line-height: 1.25;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum b {
+  display: block;
+  color: var(--kind, #a9b0ba);
+  font: 660 1.23rem/1.2 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-lines {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line,
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-lines > .g-line:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--route-border);
+  border-left: 3px solid var(--kind, #a9b0ba);
+  border-radius: 12px;
+  background: #10171d;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > header {
+  gap: 7px;
+  padding: 17px 14px;
+  min-width: 0;
+  background: #1c252d;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--kind, #a9b0ba) 9%, #1a232b), #182129 65%);
+  border-right: 1px solid var(--route-border);
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line header > span:first-child {
+  display: inline-flex;
+  align-items: baseline;
+  justify-self: start;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid #56616a;
+  border-radius: 6px;
+  color: #c7d0d5;
+  background: #0e161c;
+  font-size: .73rem;
+  letter-spacing: .035em;
+  font-weight: 600;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line header > span b {
+  color: var(--kind, #a9b0ba);
+  font: 680 1.2rem/1.2 var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line h3 {
+  margin: 2px 0 0;
+  color: var(--kind, #a9b0ba);
+  font-size: 1.03rem;
+  font-weight: 680;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line header p {
+  color: #c0c9d0;
+  font-size: .81rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells {
+  display: flex;
+  gap: 3px;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 7px 5px;
+  border-radius: 6px;
+  background: #0c1319;
+  border: 1px solid #343e47;
+  overflow-x: auto;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells i {
+  min-width: 13px;
+  max-width: 25px;
+  height: 23px;
+  flex: 1 1 16px;
+  border-radius: 4px;
+  background: #25313b;
+  box-shadow: inset 0 0 0 1px #47535c;
+  font-size: .71rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells .gap { margin-left: 3px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells .on {
+  color: #10171d;
+  background: var(--kind, #a9b0ba);
+  box-shadow: inset 0 0 0 1px #ffffff38;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells .had {
+  background: #19242d;
+  box-shadow: inset 0 0 0 1.5px var(--kind, #a9b0ba);
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > div {
+  min-width: 0;
+  gap: 9px;
+  align-content: start;
+  padding: 14px 16px;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > div > .g-legend {
+  margin: 0 0 1px;
+  color: #cad3db;
+  font-weight: 550;
+  font-size: .85rem;
+  line-height: 1.4;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route { gap: 7px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route > li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #414a53;
+  background: #182129;
+  min-width: 0;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route > li.main {
+  border-color: #a88a53;
+  background: linear-gradient(100deg, #32291c, #22241f 67%, #1c2123);
+  box-shadow: inset 3px 0 0 #e8c580;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route > li > i {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  border-radius: 7px;
+  font: 750 .86rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: #121920;
+  background: var(--kind, #a9b0ba);
+  box-shadow: 0 2px 5px #0003, inset 0 0 0 1px #ffffff35;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname {
+  align-items: flex-start;
+  gap: 5px 12px;
+  margin: 0 0 3px;
+  flex-wrap: wrap;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname > span {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname strong {
+  color: #f3efe6;
+  font-weight: 700;
+  font-size: .98rem;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname small {
+  color: #acb7bd;
+  font-size: .74rem;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname b {
+  padding: 3px 8px;
+  background: #3e3423;
+  border: 1px solid #756442;
+  border-radius: 5px;
+  font-size: .72rem;
+  line-height: 1.4;
+  color: #f2d394;
+  white-space: nowrap;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route li > div > p:not(.g-rname) {
+  color: #d3dbe0;
+  font-size: .875rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route .g-rtags { gap: 5px; margin-top: 8px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rtags span {
+  border: 1px solid #536a7b;
+  background: #172833;
+  color: #d0e1ec;
+  font-size: .72rem;
+  padding: 3px 7px;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-fold:has(.g-lines) {
+  border-color: #4a535b;
+  background: #121a20;
+  border-radius: 10px;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-fold:has(.g-lines) > summary {
+  padding: 15px 16px;
+  color: var(--route-gold);
+  font-weight: 650;
+}
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-fold:has(.g-lines)[open] > summary { border-bottom: 1px solid var(--route-border); margin-bottom: 12px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-fold:has(.g-lines) > .g-lines { margin: 0 10px 10px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) :is(#skillChar, .g-fold > summary):focus-visible {
+  outline: 2px solid var(--route-gold);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line,
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-lines > .g-line:first-child { grid-template-columns: minmax(0, 1fr); }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > header { border-right: 0; border-bottom: 1px solid var(--route-border); padding: 12px 13px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > div { padding: 12px 13px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells { width: fit-content; max-width: 100%; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells i { flex: 0 0 22px; }
+}
+@media (max-width: 480px) {
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-controls .field:has(#skillChar) { padding: 10px 12px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .box:has(.g-lines) { padding: 12px; gap: 14px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum li { padding: 8px; font-size: .7rem; overflow-wrap: anywhere; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-routesum b { font-size: 1rem; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-line > div { padding: 10px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route > li { padding: 9px 10px; gap: 8px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-route > li > i { width: 27px; height: 27px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-rname > span { flex-basis: 100%; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells i { flex: 0 1 21px; width: 21px; min-width: 13px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells { gap: 2px; padding: 6px 4px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells .gap { margin-left: 2px; }
+  .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-fold:has(.g-lines) > .g-lines { margin: 0 6px 8px; }
+}
+/* Lignes très longues (Prince Démon, Scribes Bleus…) : toutes les cases restent visibles. */
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) { gap: 2px; padding: 6px 3px; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) i { min-width: 10px; font-size: .64rem; }
+.g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) .gap { margin-left: 1px; }
