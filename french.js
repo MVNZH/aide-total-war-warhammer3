@@ -1,5 +1,11 @@
 /* Noms de la version française du jeu, par nom anglais. Ne change ni les valeurs du formulaire ni les clés des sauvegardes. */
 const FR_NAMES={
+ "Nightmaw": "Gueule ténébreuse",
+ "Bloodbeast": "Bête Sanglante",
+ "Darkwalker": "Marcheur sombre",
+ "Stoneshaker": "Agitepierre",
+ "Hellblade": "Lame infernale",
+ "Gorefeast": "Festin sanglant",
  "Bloodsoaked Champions": "Champions ensanglantés",
  "Fury of the Herd": "La fureur de la harde",
  "Skirmisher": "Tirailleur",
@@ -3342,10 +3348,8 @@ const FR_NAMES={
  "Corruptor": "Corrupteur",
  "Tyrant": "Tyran"
 };
-let englishNames=false,frPattern;
-try{englishNames=localStorage.getItem('ff-lang')==='en'}catch{}
+let frPattern;
 function frenchView(html){
- if(englishNames)return html;
  if(!frPattern){
   const words=Object.keys(FR_NAMES).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&'));
   frPattern=new RegExp('(^|[^\\p{L}0-9])('+words.join('|')+')(?![\\p{L}0-9])','gu');
@@ -3356,7 +3360,4 @@ function frenchView(html){
   if(keep||i%2||parts[i-1]?.includes('data-original')||!/[A-Z]/.test(part))return part;
   return part.replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(frPattern,(_,start,key)=>start+FR_NAMES[key]).replace(/&(?!(?:lt|gt|quot|#39);)/g,'&amp;');
  }).join('');
-}
-function languageChoice(){
- return '<div class="ff-language"><small class="note">'+(englishNames?'Libellés originaux des sources':'Noms repris de la version française du jeu')+'</small>'+deskButton('lang',englishNames?'Noms français':'Noms anglais')+'</div>';
 }

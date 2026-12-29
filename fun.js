@@ -15,13 +15,13 @@ const FUN_DATA=`
 katarin|34343|Magie et infanterie hybride, mais défense parfois répétitive.|favorite
 miao|34343|Bastion et rythme défensif ; les mêmes menaces peuvent revenir.
 zhao|33443|Économie et dragon polyvalent, mécanique moins singulière que les spécialisations de Cathay.
-skarbrand|52443|Très spectaculaire et mobile, mais l'absence de magie et le cycle des batailles réduisent la variété.|chill
+skarbrand|52443|Très spectaculaire et mobile, mais l’absence de magie et le cycle des batailles réduisent la variété.|chill
 kugath|34332|Pestes et soins intéressants ; le rythme lent peut lasser.
 kairos|45443|Manipulations et magie inventive ; exige un pilotage actif.
 nkari|43343|Flancs et séduction ; les armées de vitesse offrent moins de variété.
 daemon-prince|53422|Personnalisation originale, progression et accès aux unités potentiellement frustrants.|favorites,favorite,legend
 kostaltyn|23332|Soutien religieux et défense : boucle plus classique que les campagnes spécialisées.
-boris|23432|Ours et position hostile ; moins de diversité d'objectifs.
+boris|23432|Ours et position hostile ; moins de diversité d’objectifs.
 ostankya|54444|Malédictions et armées atypiques ; les contraintes de recrutement changent le style.
 yuan|55554|Affaires d’État et choix de fronts, formation de dragon et armées variées.
 bhashiva|44443|Contrats et Tigres donnent une identité forte ; progression spécialisée.
@@ -30,11 +30,11 @@ arbaal|53544|Défis lointains : grande variété de destinations, boucle de comb
 tamurkhan|55554|Chefs à rallier et troupes différentes, récompenses de progression très marquées.|play,favorite
 epidemius|33332|Pestes et progression cumulative ; rythme et combats de Nurgle parfois similaires.
 glottkin|45443|Démons, mortels et jardins ouvrent plusieurs plans ; économie spécifique.
-changeling|54532|Stratagèmes très atypiques, mais faible risque territorial peut réduire la tension.|chill,subjective
+changeling|54532|Complots très atypiques, mais faible risque territorial peut réduire la tension.|chill,subjective
 dechala|44443|Conquêtes et palais ; flancs et progression spécifique.
 masque|43332|Danse et vitesse très distinctives ; engagements semblables à répétition.
 belakor|55554|Failles, démons et choix de fronts renouvelables.|favorite
-greasus|34332|Richesse et pression économique ; beaucoup de combats d'Ogres similaires.
+greasus|34332|Richesse et pression économique ; beaucoup de combats d’Ogres similaires.
 skrag|34332|Offrandes et magie ; la composition peut se spécialiser rapidement.
 golgfag|54543|Contrats et mobilité changent les objectifs ; les missions peuvent se ressembler.|chill,subjective
 astragoth|55543|Économie industrielle, diverses unités et magie ; gestion complexe.|ginx
@@ -43,16 +43,16 @@ zhatan|45443|Économie et armées très variées ; seigneur de mêlée moins aty
 archaon|55554|Champions, vassaux, promotions et diversité des marques.|favorite,recommend
 kholek|43343|Vassaux et puissance du seigneur ; les grosses unités sont parfois répétitives.
 sigvald|33332|Mêlée et allégeance, le plan global ressemble à celui des autres Guerriers.
-azazel|45443|Seduction et bandes de guerre, combinaison d'outils distincte.|favorites
+azazel|45443|Séduction et bandes de guerre, combinaison d’outils distincte.|favorites
 festus|44433|Soins et pestes : excellente endurance, combats longs plus répétitifs.
 valkia|43343|Pression et victoires en chaîne ; la mêlée domine les compositions.
-vilitch|44332|Magie, manipulation et propreté des engagements ; la boucle peut sembler longue.|recommend
-franz|45544|Politique impériale et guerres sur des fronts contrastés, nombreux choix d'armée.|favorites,favorite
+vilitch|44332|Magie, téléportation et manipulation ; la boucle peut sembler longue.|recommend
+franz|45544|Politique impériale et guerres sur des fronts contrastés, nombreux choix d’armée.|favorites,favorite
 gelt|55544|Collèges et domaines de magie offrent plusieurs façons de jouer ; microgestion plus intense.|play,favorite
 volkmar|34433|Quête des Livres de Nagash, mais armées et guerres assez classiques.
 wulfhart|44443|Expédition, soutien impérial et hostilité locale donnent un rythme original.
 elspeth|45554|École de tir, améliorations et unités améthyste ; progression très visible.|ginx,favorite
-todbringer|34433|Ulric et menaces septentrionales ; variante de l'Empire plutôt qu'un style totalement nouveau.
+todbringer|34433|Ulric et menaces septentrionales ; variante de l’Empire plutôt qu’un style totalement nouveau.
 thorgrim|34343|Forteresses, rancunes et artillerie ; batailles défensives proches.|ginx
 ungrim|33332|Style tueur très affirmé, mais compositions et combats plus spécialisés.
 belegar|34343|Objectif de reconquête motivant ; début contraint, défense récurrente.|ginx,favorite,play
@@ -63,20 +63,20 @@ mannfred|34433|Livres de Nagash et magie ; conquête progressive assez tradition
 kemmler|23332|Nécromancie et Krell, style de mêlée/soins assez uniforme.
 vlad|34443|Duo et magie permettent plusieurs compositions ; environnement de guerre impérial.
 isabella|44443|Vampires et héros apportent un style très particulier.|ginx
-ghorst|32332|Zombies renforcés originaux, mais stratégie d'attrition peu variée.
-neferata|45443|Covens et réseau de pouvoir mettent en valeur une autre manière de progresser.
-grimgor|34443|Large roster et Waaagh!, avec une boucle d'agression assez classique.|ginx
+ghorst|32332|Zombies renforcés originaux, mais stratégie d’attrition peu variée.
+neferata|45443|Cercles et réseau de pouvoir mettent en valeur une autre manière de progresser.
+grimgor|34443|Large roster et Waaagh!, avec une boucle d’agression assez classique.|ginx
 azhag|34433|Mêlée et magie, mais mécaniques de campagne relativement classiques.
 wurrzag|33333|Orques sauvages et magie ; spécialisation de mêlée qui peut devenir monotone.
 skarsnik|43443|Recrutement de Gobelins et reconquête structurent un vrai défi.
-grom|55554|Cuisine et Gobelins buffés autorisent des expérimentations nombreuses.|play
+grom|55554|Cuisine et Gobelins renforcés permettent beaucoup d’essais.|play
 gorbad|55554|Plans tactiques : incitation explicite à changer les compositions.|play
 louen|23332|Chevalerie et charges satisfaisantes, mais roster et objectifs plus classiques.
 alberic|23322|Expédition originale par sa position, mais boucle chevaleresque peu diversifiée.|legend
-fay|33333|Soins et cavalerie : plus de subtilité tactique, même logique d'armée.
+fay|33333|Soins et cavalerie : plus de subtilité tactique, même logique d’armée.
 repanse|33333|Croisade et eau apportent un cadre ; certaines menaces reviennent.
 khazrak|33332|Embuscades amusantes, mais destruction répétée et moins de mécanique unique.
-malagor|44443|Sorcier volant et embuscades créent plusieurs angles d'attaque.
+malagor|44443|Sorcier volant et embuscades créent plusieurs angles d’attaque.
 morghur|33332|Mutation et corruption : forte identité, spécialisation de monstres.
 taurox|45454|Saccage, progression et Minotaures ; campagnes très actives.|ginx,legend
 orion|34343|Chasse sauvage et forêts, mais le tir mobile revient souvent.
@@ -88,11 +88,11 @@ throgg|33332|Trolls et monstres uniques en style, mais moins de diversité tacti
 sayl|44443|Manipulations et rituel changent la progression ; magie et monstres.
 tyrion|24443|Très bon apprentissage et roster riche, mécaniques de campagne moins distinctives.|favorite
 teclis|34443|Nombreux sorts et armées variées, campagne plus classique sur la carte.
-alarielle|44443|Esprits forestiers, soutien magique et défense d'Ulthuan.
+alarielle|44443|Esprits forestiers, soutien magique et défense d’Ulthuan.
 alith|43443|Marques, embuscades et harcèlement rendent les combats différents.
-eltharion|45443|Captures, reconstruction et Mistwalkers donnent plusieurs objectifs.
+eltharion|45443|Captures, reconstruction et Arpenteurs de brume donnent plusieurs objectifs.
 imrik|45443|Chasse aux dragons et progression des créatures ; affrontements variés.|favorite
-aislinn|55544|Navires-dragon et alliances côtières ; style d'expédition très différent.|play
+aislinn|55544|Vaisseaux-dragons et alliances côtières ; style d’expédition très différent.|play
 malekith|34433|Roster et sorcellerie polyvalents, conquête assez traditionnelle.
 morathi|34443|Corruption et magie variée ; stratégie de conquête classique.
 hellebron|33332|Nuits de Mort donnent un rythme distinct mais contraintes récurrentes.
@@ -105,23 +105,23 @@ tehenhauin|43443|Sacrifices et Skinks : style original, recrutement contraint au
 nakai|43432|Horde et vassal, combats variés mais boucle territoriale plus limitée.
 gorrok|24443|Excellent pour apprendre ; Kroak spectaculaire, mécanique de campagne simple.|ginx
 tiktaqto|43333|Armées aériennes atypiques, spécialisation qui réduit la variété.
-oxyotl|54554|Téléportations et missions, choix d'adversaires et escarmouches très variés.|favorites,play,chill,favorite
+oxyotl|54554|Téléportations et missions, choix d’adversaires et escarmouches très variés.|favorites,play,chill,favorite
 queek|23332|Guerriers des Clans et rivalités classiques, moins de mécanique de spécialisation.
 skrolk|33332|Pestes et magie, mais progression assez uniforme.
 ikit|55555|Atelier, armes spéciales et embuscades : expérimentation et évolution continues.|favorites,favorite
 snikch|54443|Contrats et assassinats, style furtif très singulier ; démarrage plus contraint.|favorite,subjective
 throt|55544|Mutations et monstres ouvrent de multiples compositions expérimentales.|favorite
 tretch|23322|Embuscades et ligne Skaven, bonus moins transformants que les autres clans.
-thanquol|45443|Boneripper et magie permettent un style différent dans un roster riche.
+thanquol|45443|Vorhax et magie permettent un style différent dans un roster riche.
 settra|34433|Dynasties et constructions motivantes mais début lent et capacités restrictives.|subjective
 khalida|23332|Tir de précision et dynasties : style plus étroit, progression longue.
 khatep|23322|Magie et exil intéressants ; répétition et lenteurs de plafonds possibles.
-arkhan|34433|Accès à d'autres morts-vivants et dynasties, progression parfois lente.
+arkhan|34433|Accès à d’autres morts-vivants et dynasties, progression parfois lente.
 harkon|44433|Piraterie et poudre, progression du navire ; certaines batailles se ressemblent.
 noctilus|45443|Expéditions et colosses nécrofex offrent liberté et compositions variées.
 aranessa|43332|Mercenaires et Sartosa amusants, mais progression spécialisée.
 cylostra|43333|Spectres et magie des Profondeurs, style assez spécialisé.|recommend
-nagash|55554|Roster mixte, nombreux déblocages et magie ; vaste potentiel d'expérimentation.|recommend,chill
+nagash|55554|Roster mixte, nombreux déblocages et magie ; vaste potentiel d’expérimentation.|recommend,chill
 `.trim().split('\n').map(row=>{const [id,digits,reason,refs='']=row.split('|');return [id,{values:[...digits].map(Number),reason,refs:refs?refs.split(','):[]}]});
 const FUN_PROFILES=Object.fromEntries(FUN_DATA);
 for(const l of LORDS){
@@ -131,7 +131,9 @@ for(const l of LORDS){
  l.funProfile=p;
 }
 function funNumber(n){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:1})}
-function funDetail(l){
+function funFold(l){
  const p=l.funProfile;
- return '<details class="fun-detail"><summary><span class="fun">✦ '+funNumber(l.fun)+'/5 plaisir</span><span class="evidence-label">Pourquoi cette note ?</span></summary><div class="fun-body"><p>'+esc(p.reason)+'</p><div class="fun-criteria">'+FUN_CRITERIA.map(([label,weight],i)=>'<div class="fun-criterion"><span>'+esc(label)+' <small>('+weight+' %)</small></span><progress max="5" value="'+p.values[i]+'" aria-label="'+esc(label)+'"></progress><strong>'+p.values[i]+'/5</strong></div>').join('')+'</div><p class="note">Appréciation éditoriale du potentiel de variété et de progression. Indépendante de la difficulté et du score documentaire. Les avis datés et non représentatifs servent de repères, pas de sondage.</p><p class="note"><a href="'+safeHref(l.campaignUrl)+'" target="_blank" rel="noopener noreferrer">Fiche de campagne</a>'+p.refs.map(id=>{const r=FUN_SOURCES[id];return ' · <a href="'+safeHref(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a>'}).join('')+'</p></div></details>';
+ return '<details class="fun-detail"><summary><span class="fun">★ '+funNumber(l.fun)+'/5 plaisir</span><span class="evidence-label">Pourquoi cette note ?</span></summary><div class="fun-body"><p>'+esc(p.reason)+'</p><div class="fun-criteria">'+
+ FUN_CRITERIA.map(([label,weight],i)=>'<div class="fun-criterion"><span>'+esc(label)+' <small>('+weight+' %)</small></span><progress max="5" value="'+p.values[i]+'" aria-label="'+esc(label)+'"></progress><strong>'+p.values[i]+'/5</strong></div>').join('')+
+ '</div><p class="note">Avis du guide sur la variété de la campagne. Il ne dit rien de la difficulté ni de la force du seigneur.'+(p.refs.length?' Avis de joueurs lus : '+p.refs.map(id=>{const r=FUN_SOURCES[id];return '<a data-original href="'+safeHref(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc(r.title)+'</a>'}).join(' · ')+'.':'')+'</p></div></details>';
 }

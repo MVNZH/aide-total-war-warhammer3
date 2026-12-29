@@ -1,5 +1,5 @@
 "use strict";
-// Domain spell names and effects: TW Database patch 9.0.4 (game-data export).
+// Spell lists, costs and effects are replaced by spellbook.js (9.0.6 game tables). Kept here: which lore each character casts and its reference page.
 // The order is an editorial recommendation, not an exact skill-node unlock schedule.
 const Lore=(label,slug,spells)=>({label,url:'https://twdatabase.com/spells/'+slug,spells});
 const SPELL_LORES={
@@ -198,31 +198,8 @@ const MIXED_SPELLS={
  yuan:Mixed('yuan-bo-the-jade-dragon',[['Jade Shield','Protège une unité importante.','hold'],['Net of Amyntok','Immobilise une menace pour les tirs.','fast large'],['Comet of Casandora','Bombarde des unités regroupées.','infantry armor'],['Talons of Night','Vortex sur une concentration ennemie.','infantry']],'Vérifie la forme du dragon requise par le sort.')
 };
 const SPELL_RUNE_URL='https://twdatabase.com/skill-planner/thorek-ironbrow';
-const SPELL_SYSTEM_URL='https://guideannex.com/game/total-war-warhammer-3/mechanics/magic/';
 function spellOptions(l,c){
  if(c?.name==='Nécromancien'&&l.race==='undead')return ['undeath','vampires'];
  if(c?.lores)return c.lores;
  return c?(Object.hasOwn(CHAR_LORES,c.name)?CHAR_LORES[c.name]:[]):(Object.hasOwn(LORD_LORES,l.id)?LORD_LORES[l.id]:[]);
-}
-function drawSpellGuide(l,c){
- if((!c&&l.id==='thorek')||['Maître des Runes','Seigneur des Runes'].includes(c?.name)){
-  return '<div class="spell-guide spaced"><h3>Runes à privilégier</h3><div class="skill-row"><span class="level">Priorité</span><div><h3>Rune of Wrath &amp; Ruin</h3><p>Dégâts contre les groupes ennemis.</p></div></div><div class="skill-row"><span class="level">Ensuite</span><div><h3>Rune of Slowness</h3><p>Donne du temps aux tireurs en ralentissant une menace.</p></div></div><div class="skill-row"><span class="level">Protection</span><div><h3>Rune of Negation</h3><p>Protège une unité importante sous pression, si la rune figure dans son arbre.</p></div></div><p class="note">Les runes ne consomment pas les Vents de Magie. Vérifie les runes disponibles sur ce personnage. <a class="highlight" href="'+safeHref(c?.name==='Maître des Runes'?'https://twdatabase.com/units/runesmith':c?.name==='Seigneur des Runes'?'https://twdatabase.com/skill-planner/runelord':SPELL_RUNE_URL)+'" target="_blank" rel="noopener noreferrer">Fiche runique</a>.</p></div>';
- }
- if(c?.name==='Aucun sorcier')return '<p class="note spaced">Khorne : pas de sorcier conventionnel à recruter.</p>';
- const mixed=!c?MIXED_SPELLS[l.id]:null;
- if(mixed)return '<div class="spell-guide spaced"><h3>Sorts à privilégier · arbre individuel</h3>'+spellLesson(mixed.spells)+mixed.spells.map(([name,why],i)=>'<div class="skill-row"><span class="level">'+(['Priorité 1','Priorité 2','Ensuite'][i]||'Situationnel')+'</span><div><h3>'+esc(name)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+'<p class="note">'+esc(mixed.why)+' Ordre indicatif dès déblocage, selon les prérequis. <a class="highlight" href="'+safeHref(mixed.url)+'" target="_blank" rel="noopener noreferrer">Arbre individuel vérifié (9.0.4)</a>.</p></div>';
- if(!c&&l.id==='kairos')return '<div class="spell-guide spaced"><h3>Sorts à privilégier · Fragments de sorcellerie</h3><p>Conserve en priorité un projectile efficace contre les grandes cibles, un sort de zone et une option de soin ou de contrôle. Les emplacements de fragments se débloquent par rang (5, 10, 15, 20 après les premiers) : choisis les sorts disponibles dans ton panneau plutôt qu’un arbre de domaine classique.</p><p class="note"><a class="highlight" href="https://twdatabase.com/skill-planner/kairos-fateweaver" target="_blank" rel="noopener noreferrer">Arbre de Kairos</a> · <a class="highlight" href="https://twdatabase.com/spells/lore-of-tzeentch" target="_blank" rel="noopener noreferrer">Sorts de Tzeentch à comparer</a>. Les choix de fragments précis restent à documenter.</p></div>';
- const options=spellOptions(l,c);
- if(!options.length){
-  if(c&&/sorcier|mage|sorts|magie/i.test(c.role)&&c.name!=='Aucun sorcier')return '<p class="note spaced">Sorts précis non vérifiés pour ce personnage ; consulte son arbre.</p>';
-  return '';
- }
- const chosen=options.includes(state.spellLore)?state.spellLore:options[0],p=SPELL_LORES[chosen],enemy=tacticalEnemy(state.enemy,state.strategyEnemyFocus);
- const current=enemy.tags.length?p.spells.find(s=>s[2].split(' ').some(t=>enemy.tags.includes(t))):null;
- const source='<a class="highlight" href="'+safeHref(p.url)+'" target="_blank" rel="noopener noreferrer">Fiche sorts (9.0.4)</a> · <a class="highlight" href="'+safeHref(SPELL_SYSTEM_URL)+'" target="_blank" rel="noopener noreferrer">Vents et surincantation</a>'+(chosen==='stealth'?' · <a class="highlight" href="'+safeHref(PATCH)+'" target="_blank" rel="noopener noreferrer">Correctifs 9.0.6</a>':'');
- return '<div class="spell-guide spaced"><h3>Sorts à privilégier · '+esc(p.label)+'</h3>'+(options.length>1?field('spellLore','Domaine (choisis celui présent dans ton arbre)',select('spellLore',options.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+
- '<p class="note">Ordre conseillé dès que les sorts sont débloqués ; ce n’est pas un rang de déblocage. Les seigneurs aux arbres particuliers peuvent n’avoir qu’une partie de ce domaine.</p>'+
- (current?'<div class="lesson spaced"><strong>Contre cet adversaire : '+esc(current[0])+'</strong><p>'+esc(current[1])+'</p></div>':'')+
- spellLesson(p.spells)+p.spells.map(([name,why],i)=>'<div class="skill-row"><span class="level">'+(['Priorité 1','Priorité 2','Ensuite'][i]||'Situationnel')+'</span><div><h3>'+esc(name)+'</h3><p>'+esc(why)+'</p></div></div>').join('')+
- '<p class="note">Améliore d’abord les sorts que tu utilises pour leur coût ou leur efficacité. Les sorciers partagent les mêmes Vents de Magie ; ne surincante que si le bénéfice vaut le coût. Noms anglais vérifiés au niveau du domaine, ordre éditorial ; les prérequis et le jeu font foi. '+source+'.</p></div>';
 }

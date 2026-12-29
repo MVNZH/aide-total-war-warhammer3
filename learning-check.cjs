@@ -4,6 +4,19 @@ const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll
 vm.runInNewContext(scripts+`
 let tests=0;
 function check(v,m){if(!v)throw Error(m);tests++}
+// Every lord has his own advice, and the notes and mounts of his characters are shown.
+for(const l of LORDS){
+ check(ARMY_TIPS[l.id]?.length>30&&(LORD_CAMPAIGN[l.id]||RACE_CAMPAIGN[l.race]).length>60&&l.funProfile.reason,'own advice '+l.id);
+ for(const c of charactersFor(l))for(const [rank,name] of (c.mounts?.length?c.mounts:HERO_MOUNTS[l.race]?.[c.name])||[])check(Number.isInteger(rank)&&rank>=1&&rank<=50&&name,'mount '+l.id+' '+c.name);
+ for(const old of ['Repanse','Boneripper','Mistwalker','ferraille','pas simulées','ne vérifie pas','modèle de race'])check(![l.desc,ARMY_TIPS[l.id],LORD_CAMPAIGN[l.id]||''].join(' ').includes(old),'old wording '+old+' '+l.id);
+}
+check(Object.keys(HERO_MOUNTS).every(r=>Object.keys(HERO_MOUNTS[r]).every(n=>LORDS.some(l=>l.race===r&&charactersFor(l).some(c=>c.name===n)))),'mounts of listed characters');
+for(const [word,id] of [['changeling','changeling'],['wood elves','orion'],['elfes des bois','orion'],['vampire coast','harkon']]){state.view='choose';state.visible=110;state.search=word;check(drawChooser().includes('data-lord="'+id+'"'),'search '+word)}
+state.search='';state.view='guide';
+// Packs, French names and prices of the DLC switches.
+resetLord('gelt');state.turn=35;missingPacks.add('hunter');check(blocked().includes('huntsmen')&&!rec().units.huntsmen,'missing pack');missingPacks.clear();
+check(frenchView('Awakening of the Wood → Earth Blood')==='Éveil du Bois → Sang de la Terre','french names');
+check(frenchView('<option value="Earth Blood">Earth Blood</option>')==='<option value="Earth Blood">Sang de la Terre</option>','stable values');
 // The forge: the list matches the crafting tables 9.0.6, and every advised item comes from it.
 {
  const all=FORGE.flatMap(g=>g[2]),picks=FACTION_BOARDS.dwarfs[0].picks;
@@ -20,7 +33,7 @@ for(const l of LORDS){
  switchGuide('skills');
  check((app.innerHTML.match(/<article class="g-line/g)||[]).length===LORD_ROUTES[l.id][1].length&&app.innerHTML.includes('class="main"'),'skill route '+l.id);
  switchGuide('province');
- check(app.innerHTML.includes('Quel bâtiment pour quelle unité')&&!app.innerHTML.includes('Technologies à viser'),'buildings '+l.id);
+ check((app.innerHTML.includes('niveau par niveau')||!RECRUIT[l.race])&&!app.innerHTML.includes('Technologies à viser'),'buildings '+l.id);
  const plan=LORD_TECHS[l.id];
  check(!plan===!!NO_TECH[l.race],'technologies or explanation '+l.id);
  if(plan){
@@ -54,13 +67,8 @@ for(const l of LORDS){
  for(const turn of [1,35,90]){
   state.turn=turn;
   const r=rec();
-  const ranking=armyTierRows(l,r.units),panel=armyTierPanel(l,r.units);
-  const tiers=drawTiers(l).split('<span class="tier-rank ').slice(1);
-  check(ranking.every(x=>tiers.some(section=>section.startsWith(x.base+'">'+x.label+'</span>')&&section.includes('data-unit="'+x.u.id+'"'))),'consistent tiers '+l.id);
-  const pool=available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role));
-  check(ranking.length===pool.length&&pool.every(u=>ranking.some(x=>x.u.id===u.id)),'rank pool '+l.id);
-  check(ranking.every((x,i)=>x.base===gradeFor(l,x.u)&&(!i||x.rank<=ranking[i-1].rank)&&x.label.endsWith('+')===!!r.units[x.u.id]),'rank order '+l.id);
-  check(panel.includes('data-ranks="all" hidden')&&panel.split('class="rank-pick"').length-1===[1,2,3,4,5].reduce((n,t)=>n+Math.min(2,pool.filter(u=>u.tier===t).length),0),'rank overview '+l.id);
+  const pool=available(l,5,blocked(),state.noDlc);tierRole='all';
+  check(pool.every(u=>tierListBody(l).includes('data-unit-info="'+u.id+'"')),'tier list '+l.id);
   for(const draw of [drawArmy2,drawChars2,drawProvince2,drawTech2,drawFaction2,drawStrategy2])check(!/undefined|NaN/.test(draw(l)),draw.name+' '+l.id+turn);
   check((drawArmy2(l).match(/<details class="g-row">/g)||[]).length===Object.keys(r.units).length&&sum(r.units)+1===20,'army rows '+l.id+turn);
   for(const a of currentTactics(l,r.units).ranks.choices){

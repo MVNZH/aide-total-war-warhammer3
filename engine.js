@@ -5,18 +5,35 @@ const autoTier=t=>t<=20?2:t<=55?3:t<=85?4:5;
 const GR={S:5,A:4,B:3,C:2,D:1};
 const getRace=l=>DB[l.race];
 // Drycha fields the malevolent versions of the forest spirits. Their save ids stay the same.
-const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads',1],kin:['Lémures malveillants','Malevolent Tree Kin',3],treeman:['Homme-Arbre malveillant','Malevolent Treeman',5]};
+const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads'],kin:['Lémures malveillants','Malevolent Tree Kin'],treeman:['Homme-Arbre malveillant','Malevolent Treeman']};
+/* Recruitment, from recruit.js. A path is [level, place, building]; an empty list means that this lord has no building for the unit. */
+const pathsOf=code=>!code?null:code==='0'?[]:code.split('/').map(x=>{const [a,i]=x.split('.');return [Number(a[0]),a.slice(1),i?PLACES[i]:'']});
+const recruitPaths=(l,id)=>pathsOf(RECRUIT_LORD[l.id]?.[id]??RECRUIT[l.race]?.[id]);
+const heroPaths=(l,name)=>pathsOf(RECRUIT_HEROES_LORD[l.id]?.[name]??RECRUIT_HEROES[l.race]?.[name]);
+// Units that come from a faction mechanic instead of a building.
+const SPECIAL_ACCESS={
+ vampires:{zombie:'dead',skel:'dead',spear:'dead',bats:'dead','corpse-cart':'dead2','spirit-host':'dead2','sylvanian-crossbowmen':'carstein','sylvanian-handgunners':'carstein'},
+ empire:{'amethyst-helstorm-rocket-battery':'nuln','amethyst-ironsides':'nuln','amethyst-land-ship':'nuln','amethyst-outriders':'nuln'},
+ tomb:{casket:'rite'}
+};
+// Level needed: the settlement, or the ogre camp and Aislinn’s dragonship when they come first. A landmark keeps the level of the unit.
+function unitLevel(l,u){
+ const p=recruitPaths(l,u.id);if(!p?.length||p.every(x=>x[1]==='s'))return u.tier;
+ const main=p.filter(x=>['','p','v','k'].includes(x[1]));
+ return Math.min(...(main.length?main:p).map(x=>x[0]));
+}
 function lordUnit(l,u){
- const spirit=l.id==='drycha'&&u?DRYCHA_SPIRITS[u.id]:null;
- return spirit?{...u,name:spirit[0],en:spirit[1],tier:spirit[2]}:u;
+ if(!u)return u;
+ const spirit=l.id==='drycha'?DRYCHA_SPIRITS[u.id]:null,tier=unitLevel(l,u);
+ return spirit?{...u,name:spirit[0],en:spirit[1],tier}:tier===u.tier?u:{...u,tier};
 }
 const getUnit=(l,id)=>lordUnit(l,getRace(l).units.find(u=>u.id===id)||(String(id).startsWith("staff")?extraStaff(l).find(u=>u.id===id):undefined));
 const phaseName=['Début de campagne','Milieu de campagne','Fin de campagne'];
 // A unit that the lord or his faction makes at least 20 % cheaper gains one grade.
 const favourOf=(l,u)=>typeof LORD_FAVOURS==='undefined'?0:LORD_FAVOURS[l.id]?.[u.id]||0;
 const gradeFor=(l,u)=>l.id==='thorek'&&u.id==='q'?'S':favourOf(l,u)<=-20?({A:'S',B:'A',C:'B',D:'C'}[u.grade]||u.grade):u.grade;
-// Can this lord field this unit? Rosters come from the game's own permissions, plus the few story locks.
-const canField=(l,u)=>(!u.only||u.only.includes(l.id))&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&
+// Can this lord field this unit? Rosters come from the game's own permissions and from the buildings of his faction, plus the few story locks.
+const canField=(l,u)=>(recruitPaths(l,u.id)?.length!==0||!!SPECIAL_ACCESS[l.race]?.[u.id])&&(!u.only||u.only.includes(l.id))&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&
  (l.id==='wurrzag'||!/^Savage Orc/.test(u.en))&&(l.id!=='skarsnik'||!/\bOrcs?\b/.test(u.en));
 const ownsPack=(l,u)=>!u.dlc||!!u.packs?.includes(LORD_PACK[l.id]);
 const rosterOf=l=>getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>canField(l,u));
@@ -48,9 +65,11 @@ function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverri
  const ranks=u=>GR[gradeFor(l,u)]||0;
  for(const [id,n] of Object.entries(recipe))if(byId.has(id))bump(id,n);
  const planned=id=>out[id]||0;
+ // Elspeth: five amethyst units at most in one army.
+ const amethyst=u=>u.id.startsWith('amethyst'),spare=()=>5-Object.entries(out).reduce((n,[id,c])=>n+(id.startsWith('amethyst')?c:0),0);
  function replacement(u){
   const pool=avail.filter(v=>(v.role!=='artillery'||u.role==='artillery'&&planned(v.id)<2)&&
-   (!['hero','caster'].includes(v.role)||!planned(v.id))&&(!['hero','caster'].includes(v.role)||v.role===u.role)&&(!['kroak','isabella'].includes(v.id)||!out[v.id]&&!recipe[v.id]));
+   (!['hero','caster'].includes(v.role)||!planned(v.id))&&(!['hero','caster'].includes(v.role)||v.role===u.role)&&(!['kroak','isabella'].includes(v.id)||!out[v.id]&&!recipe[v.id])&&(!amethyst(v)||spare()>0));
   return pool.map(v=>({v,score:(v.role===u.role?14:0)+((['archer','gun','artillery'].includes(v.role)&&['archer','gun','artillery'].includes(u.role))?6:0)+(v.role==='front'&&u.role==='monster'?4:0)+ranks(v)*2+v.tags.filter(t=>u.tags.includes(t)).length-(out[v.id]||0)*.35})).sort((a,b)=>b.score-a.score)[0]?.v;
  }
  for(const [id,n] of Object.entries(recipe)){
@@ -91,7 +110,7 @@ function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverri
     if(n<2||!group||used.has(id)||l.id==='drycha'&&DRYCHA_SPIRITS[id])continue;
     for(const to of avail){
      if(to.id===id||SWAP_GROUP[to.role]!==group||used.has('-'+to.id)||to.tier<from.tier-1||ranks(to)<ranks(from)-1)continue;
-     const room=heavy(to)?Math.min(giants,2-(out[to.id]||0)):7-(out[to.id]||0);
+     const room=Math.min(heavy(to)?Math.min(giants,2-(out[to.id]||0)):7-(out[to.id]||0),amethyst(to)?spare()+(amethyst(from)?7:0):7);
      if(room<1||group==='fire'&&reach(to)<reach(from)-40)continue;
      const gain=enemyScore(l,to,enemy.mix)-enemyScore(l,from,enemy.mix)+(out[to.id]?.12:0)-(favourOf(l,from)<=-20?.2:favourOf(l,from)?.1:0),why=specific(to,enemy.mix)-specific(from,enemy.mix);
      if(gain>=.1&&why>=.12&&(!best||(gain+why)*Math.min(n-1,3)>best.value))best={id,to:to.id,n:Math.min(left,Math.ceil((n-1)*.6),room),value:(gain+why)*Math.min(n-1,3)};

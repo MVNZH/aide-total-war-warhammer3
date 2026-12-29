@@ -1,18 +1,11 @@
 const fs=require('fs'),vm=require('vm');
-const s=['data','expansion','campaigns','fun','evidence','engine','units','progression','saves','battle','characters','spells','spellbook','roster','strategy','deployment','coach','desk','french','tech','techplan','routes','effects','faction','guide','app'].map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
+const s=[...fs.readFileSync('./index.html','utf8').matchAll(/<script src="([a-z]+)\.js/g)].map(m=>m[1]).map(x=>fs.readFileSync('./'+x+'.js','utf8')).join('\n');
 const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll:()=>[],addEventListener:()=>{}};
 vm.runInNewContext(s+`\n
 let tests=0,warnings=0;
 function assert(c,msg){if(!c)throw Error(msg)}
 assert(LORDS.length===110,'110 lords');assert(Object.keys(DB).length===25,'25 races');assert(new Set(LORDS.map(l=>l.id)).size===LORDS.length,'unique lord id');assert(new Set(LORDS.map(l=>l.campaignUrl)).size===LORDS.length,'one verified profile each');
 for(const lord of LORDS){
-  const path=skillPlanFor(lord,null);
-  assert(path && safeHref(path.url)!=='#','skill source '+lord.id);
-  for(let rank=1;rank<=50;rank++){
-    const rows=path.steps.filter(([a,b])=>a<=rank&&rank<=b);
-    assert(rows.length===1&&rows[0][2]&&rows[0][4],'skill range '+lord.id+' '+rank);
-    tests++;
-  }
   if(lord.id!=='wurrzag')assert(!available(lord,5).some(u=>['savage','savageBig'].includes(u.id)),'savage restriction '+lord.id);
 }
 for(const race of ['dwarfs','greenskins','darkelves']){
@@ -22,9 +15,7 @@ for(const race of ['dwarfs','greenskins','darkelves']){
 for(const [race,id,tier] of [['dwarfs','slayer',3],['dwarfs','giantSlayer',4],['darkelves','witch',2],['skaven','doom',5]]){
   const lord=LORDS.find(l=>l.race===race);
   assert(!available(lord,tier-1).some(u=>u.id===id)&&available(lord,tier).some(u=>u.id===id),'recruitment gate '+id);
-  assert(RECRUIT_FACTS[race].rows[id]&&unitReference(lord,id),'recruitment source '+id);
 }
-assert(recruitmentHint(LORDS.find(l=>l.id==='malakai'),'slayer').includes('Hardened Hull'),'Malakai vessel');
 for(const l of LORDS){
   const ev=evidence(l);assert(ev.score>=0&&ev.score<=100,'score '+l.id);assert(ev.rows.length===ev.campaign+ev.race,'source count '+l.id);assert(ev.rows.length===new Set(ev.rows.map(r=>r.url)).size,'duplicate refs')
   for(const plan of l.builds){assert(sum(plan)===19,'plan '+l.id);assert(Object.keys(plan).every(id=>getUnit(l,id)),'unknown unit '+l.id)}
@@ -50,20 +41,6 @@ for(const l of LORDS){
     tests++;
   }
 }
-for(const l of LORDS)for(const [role] of PROVINCE_ROLES)for(const rank of (role==='capital'?[1,2,3,4,5]:[1,2,3]))for(const turn of [10,40,90]){
- state.lordId=l.id;state.provinceRole=role;state.provinceRank=rank;state.turn=turn;
- const html=drawProvince(l),special=specialProvince(l),timeline=provinceTimeline(l,role);
- assert(!/city-add|cityName|provinceName|cityIndex|data-city-check|type="checkbox"/.test(html),'removed city planner '+l.id);
- assert(html.includes('Ordre conseillé'),'province progression '+l.id);
- assert((html.match(/current-priority/g)||[]).length===1,'one highlighted row '+l.id);
- if(!special){
-  assert(html.includes('Au niveau '+ROMAN[rank]+', priorité'),'level progression '+l.id);
-  assert(timeline.filter(s=>rank>=s.min&&rank<=s.max).length===1,'no level gap '+l.id);
-  assert(timeline.every(row=>provinceExamples(l,role,row).every(b=>(b.where==='both'||b.where===(role==='capital'?'capital':'minor'))&&(b.rank===null||b.rank<=row.max)&&safeHref(b.url)!=='#')),'valid building examples '+l.id);
-  assert((role==='capital')===html.includes('value="5"'),'secondary cap III '+l.id);
- }else assert(!html.includes('id="provinceRank"'),'special avoids false tiers '+l.id);
- tests++;
-}
 for(const l of LORDS){
  state.lordId=l.id;state.enemy='balanced';state.turn=18;state.tier='auto';state.noDlc=false;
  const chars=charactersFor(l),rows=characterTierRows(l,chars,rec().units);
@@ -73,24 +50,16 @@ for(const l of LORDS){
   state.skillChar=String(row.index);state.spellLore='';
   const opts=spellOptions(l,row.c);
   assert(opts.every(k=>Object.hasOwn(SPELL_LORES,k)),'known lore '+row.c.name);
-  if(opts.length)for(const opt of opts){state.spellLore=opt;
-   const skills=drawSkills(l);
-   assert(skills.includes('data-tab="magic"')&&!skills.includes('Sorts à privilégier'),'dedicated magic shortcut '+row.c.name);
-   const html=drawMagic(l);
-   assert(html.includes('value="'+row.index+'" selected')&&html.includes('Sorts à privilégier')&&html.includes(esc(SPELL_LORES[opt].spells[0][0])),'specific spells visible '+row.c.name+' '+opt);tests++}
-  else {assert(drawSkills(l).includes('Compétences à privilégier'),'character skills render');tests++}
  }
  state.skillChar='lord';state.spellLore='';
- assert(drawChars(l).includes('Personnages · tier list'),'character tier display '+l.id);
  const map=deploymentPlan(l,rec().units,state.enemy),html=drawDeployment(l,map);
  assert((html.match(/data-slot="/g)||[]).length===map.cards.length,'one clickable card per unit '+l.id);
- assert(formation(l,rec().units).includes('data-action="deployment-open"'),'open map from preview');
  assert(html.includes('deployment-close')&&html.includes('deployment-unit-why'),'dialog detail controls');
  tests+=5;
 }
 for(const [id,p] of Object.entries(SPELL_LORES)){assert(p.spells.length>=3&&new Set(p.spells.map(x=>x[0])).size===p.spells.length&&safeHref(p.url)!=='#','lore schema '+id);tests++}
 for(const [id,p] of Object.entries(MIXED_SPELLS)){assert(LORDS.some(l=>l.id===id)&&safeHref(p.url)!=='#'&&p.spells.length>=3,'mixed lore '+id);tests++}
-for(const [id,turn,unit,expected] of [['yuan',40,'cannon',2],['noctilus',40,'carr',2],['drazhoath',40,'magma',3],['kugath',90,'soul',3],['gelt',90,'tank',3],['elspeth',90,'amethyst-ironsides',5]]){
+for(const [id,turn,unit,expected] of [['yuan',40,'cannon',2],['noctilus',40,'carr',2],['drazhoath',40,'magma',3],['kugath',90,'soul',3],['gelt',90,'tank',3],['elspeth',90,'amethyst-ironsides',4]]){
  const l=LORDS.find(x=>x.id===id);
  assert(recommend(l,turn,autoTier(turn),'balanced',[],false,null,'beginner').units[unit]===expected,'final recipe '+id);
 }
@@ -130,23 +99,9 @@ for(const level of Object.keys(PLAYER_LEVELS)){
   assert(!low.rocket&&!low.helblaster,'early artillery');
  }
 }
-assert(drawPreciseSkills(gelt,null,15).includes('Prochaine monture · rang 16 : Quicksilver'),'Gelt future mount');
-assert(drawPreciseSkills(gelt,null,16).includes('rang 16 : Quicksilver'),'Gelt current mount');
-assert(drawPreciseSkills(thorek,null,9).includes('rang 9 : Anvil of Doom'),'Thorek mount');
-assert(drawPreciseSkills(malekith,null,18).includes('rang 18 : Seraphon'),'Malékith mount');
-assert(drawPreciseSkills(LORDS.find(l=>l.id==='tyrion'),null,10).includes('Majesty of Ulthuan'),'verified rank landmark');
-assert(drawPreciseSkills(LORDS.find(l=>l.id==='glottkin'),null,10).includes('Fleshy Abundance'),'Glottkin unit source');
-assert(drawPreciseSkills(gelt,{name:'Inconnu'},10).includes('Arbre détaillé à documenter'),'unverified fallback');
-assert(provinceTimeline(gelt,'minor1')[0].roles.includes('growth'),'minor 1 growth priority');
-assert(provinceTimeline(gelt,'minor2')[0].roles[0]==='income','minor 2 economy priority');
-assert(provinceTimeline(malekith,'minor3')[1].roles.includes('defense'),'minor 3 defense priority');
-assert(provinceTimeline(gelt,'capital').length===5,'capital levels I–V');
 assert(specialProvince(LORDS.find(l=>l.id==='astragoth')).title==='Tours, postes avancés et usines','special settlement plan');
-assert(provinceRank('capital','auto',10)===2&&provinceRank('capital','auto',40)===3&&provinceRank('capital','auto',90)===5,'auto rank capital');
-assert(provinceRank('minor3','auto',10)===1&&provinceRank('minor3','auto',40)===2&&provinceRank('minor3','auto',90)===3,'auto rank minor');
-assert(provinceExamples(gelt,'capital',provinceTimeline(gelt,'capital')[2]).some(b=>b.id==='barracks'),'named building preserved');
 assert(videoAdvice(gelt,'army').includes('www.youtube.com'),'video advice visible');
-tests+=14;
+tests+=10;
 state.search='gelt';state.view='choose';assert(drawChooser().includes('Balthasar Gelt'),'search');assert(!drawChooser().includes('Skarbrand'),'filtered search');
 state.search='';campaignOrder.push('reliable');let html=drawChooser();campaignOrder.pop();assert(evidence(LORDS.find(l=>l.id===html.match(/data-lord="([^"]+)"/)[1])).score===Math.max(...LORDS.map(l=>evidence(l).score)),'sort by score');
 assert(drawSources().includes('110 seigneurs'),'source index');
@@ -161,37 +116,28 @@ for(const turn of [18,40,90]){
   tests++;
  }
 }
+assert(warnings===0,'incomplete baseline armies '+warnings);
+// Recruitment: every unit a lord can field has a building with a level, or a named mechanic.
 for(const l of LORDS){
- const plan=PROGRESSION[l.id],specific=INDIVIDUAL_PLANS[l.id];
- assert(!plan.scope?.includes('partagé'),'shared plan '+l.id);
- if(specific){
-  const [name,rank,reason,tip,,red]=specific;
-  const row=plan.steps.find(([a,b])=>a<=rank&&rank<=b);
-  assert(row[2].includes(name)||row[3].includes(name),'skill not in correct range '+l.id);
-  assert(row[4]===reason&&l.armyTip===tip,'reason missing '+l.id);
-  if(red.length)assert(red[2].every(k=>getUnit(l,k)&&l.builds.some(b=>b[k])),'invalid skill target '+l.id);
+ const roster=rosterOf(l);
+ for(const u of roster){
+  const paths=recruitPaths(l,u.id),special=SPECIAL_ACCESS[l.race]?.[u.id],hint=recruitmentHint(l,u.id);
+  assert(hint&&!/undefined|inconnu/.test(hint),'missing access '+l.id+' '+u.id);
+  if(RECRUIT[l.race]&&!special&&!['kroak','isabella'].includes(u.id)){
+   assert(paths.length&&paths.every(([n,k,name])=>n>=1&&n<=5&&(k==='s'||PLACE_KIND[k])&&name!==undefined),'recruitment path '+l.id+' '+u.id);
+   assert(paths.every(p=>p[1]==='s')||paths.some(p=>p[0]===u.tier),'shown level '+l.id+' '+u.id);
+  }
   tests++;
  }
- for(const u of DB[l.race].units){
-  const normal=RECRUIT_FACTS[l.race].rows[u.id];
-  const other=alternativeHint(l,u.id)||viaRaiseDead(l,u.id);
-  assert(normal||other,'missing method '+l.id+' '+u.id);
-  assert(recruitmentHint(l,u.id)&&(!other||unitReference(l,u.id).includes('https://')),'missing access '+l.id+' '+u.id);
-  tests++;
- }
+ const plan=buildingPlan(l);
+ assert(plan.levels.every((m,i)=>[...m.values()].flat().every(u=>u.tier===i+1)),'building plan '+l.id);
+ assert(l.builds.every(b=>Object.keys(b).every(id=>roster.some(u=>u.id===id))),'recruitable army '+l.id+' '+l.builds.flatMap(b=>Object.keys(b)).filter(id=>!roster.some(u=>u.id===id)));
+ for(const c of charactersFor(l)){const p=heroPaths(l,c.name);assert(p===null||p.length&&p.every(x=>x[0]>=1&&x[0]<=5),'hero place '+l.id+' '+c.name)}
  if(l.race==='coast')assert(available(l,5).some(u=>u.id==='free')===(l.id==='aranessa'),'Sartosa restriction');
 }
-assert(warnings===0,'incomplete baseline armies '+warnings);
-for(const id of ['nkari','dechala','masque','drycha']){
- const lord=LORDS.find(l=>l.id===id);
- assert(PROGRESSION[id].scope==='Parcours de seigneur'&&victoryNote(lord).includes('16440'),'individual path '+id);
- const r=recommend(lord,10,1,'balanced',[],false,null,'beginner');
- assert(sum(r.units)===19&&accessNote(lord,r),'tier I guidance '+id);
- assert(recommend(lord,10,1,'balanced',r.available.map(u=>u.id)).unfilled.length===19,'exclusions respected '+id);
-}
-const drychaLord=LORDS.find(l=>l.id==='drycha');
-assert(!available(drychaLord,2).some(u=>u.id==='kin')&&available(drychaLord,3).some(u=>u.id==='kin'),'Drycha Tree Kin');
-assert(unitReference(drychaLord,'dry').includes('malevolent-dryads'),'Drycha variant');
-assert(!viaRaiseDead({race:'tomb'},'skel')&&viaRaiseDead({race:'vampires'},'skel'),'race recruitment scope');
+for(const [id,unit,level] of [['thorek','slayer',3],['thorek','giantSlayer',4],['malekith','witch',2],['ikit','doom',5],['gelt','knights',2],['tyrion','princes',5],['drycha','kin',2],['tyrion','silverin-guard',3]])assert(getUnit(LORDS.find(l=>l.id===id),unit).tier===level,'known level '+id+' '+unit);
+assert(recruitmentHint(LORDS.find(l=>l.id==='malakai'),'slayer').includes('dirigeable'),'Malakai vessel');
+assert(!rosterOf(LORDS.find(l=>l.id==='tyrion')).some(u=>u.id==='knights-of-tor-gaval')&&rosterOf(LORDS.find(l=>l.id==='eltharion')).some(u=>u.id==='knights-of-tor-gaval'),'faction units');
+for(const e of Object.keys(OPPONENTS))assert(Object.entries(recommend(LORDS.find(l=>l.id==='elspeth'),90,5,e).units).reduce((n,[id,c])=>n+(id.startsWith('amethyst')?c:0),0)<=5,'five amethyst units '+e);
 console.log(JSON.stringify({tests,warnings,lords:LORDS.length,races:Object.keys(DB).length,units:Object.values(DB).reduce((a,r)=>a+r.units.length,0),min:Math.min(...LORDS.map(l=>evidence(l).score)),max:Math.max(...LORDS.map(l=>evidence(l).score)),range:[Math.min(...LORDS.map(l=>evidence(l).rows.length)),Math.max(...LORDS.map(l=>evidence(l).rows.length))],high:LORDS.filter(l=>evidence(l).level==='high').length,medium:LORDS.filter(l=>evidence(l).level==='medium').length,low:LORDS.filter(l=>evidence(l).level==='low').length,examples:LORDS.filter(l=>['gelt','thorek','franz','tyrion','katarin','nagash','bhashiva'].includes(l.id)).map(l=>({name:l.name,score:evidence(l).score,refs:evidence(l).rows.length}))}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

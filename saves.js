@@ -11,7 +11,7 @@ function normalizeCampaign(x){
 }
 function readCampaigns(raw){
  if(typeof raw!=='string'||raw.length>MAX_SAVE_BYTES)throw Error('Fichier trop volumineux ou invalide.');
- const obj=JSON.parse(raw);
+ let obj;try{obj=JSON.parse(raw)}catch{throw Error('Ce fichier n’est pas une sauvegarde lisible.')}
  if(!isRecord(obj)||obj.format!=='forge-front-campaigns'||obj.version!==1||!Array.isArray(obj.campaigns)||obj.campaigns.length>MAX_SAVES)throw Error('Format de sauvegarde non reconnu.');
  const seen=new Set();
  const result=obj.campaigns.map((x,i)=>{
@@ -103,6 +103,12 @@ function drawSaves(){
  (campaigns.length?'<div class="grid">'+campaigns.map((c,i)=>'<div class="box"><h3>'+esc(c.name)+'</h3><p class="small-text">'+esc(LORDS.find(l=>l.id===c.data.lordId)?.name)+' · '+phaseName[stageOf(c.data.turn)]+'</p><p class="note">'+(c.id===activeSave?'Campagne active · ':'')+esc(new Date(c.updated).toLocaleDateString('fr-FR'))+'</p><div class="row-actions"><button class="secondary" data-action="campaign-open" data-id="'+c.id+'">Reprendre</button><button class="plain" data-action="campaign-remove" data-id="'+c.id+'">Supprimer</button></div></div>').join('')+'</div>':'<p class="empty">Aucune campagne enregistrée.</p>')+
  '<div class="box spaced"><h2>Sauvegarde portable</h2><div class="row-actions"><button class="secondary" data-action="campaign-export" '+(!campaigns.length?'disabled':'')+'>Exporter mes campagnes</button></div><div class="field spaced"><label for="campaign-import">Importer un fichier JSON (ajoute des copies)</label><input type="file" id="campaign-import" accept=".json,application/json"></div><p class="note">Les sauvegardes restent sur ce navigateur. Exporte-les pour changer d’appareil ou avant d’effacer tes données.</p>'+recoveryButtons()+'<p role="status"  class="note">'+esc(saveNotice||(!campaignStorageAvailable?'Stockage indisponible ou illisible.':'') )+'</p></div>';
 }
+// Les erreurs du navigateur sont en anglais : on les remplace par une phrase utile.
+function saveError(e,max){
+ if(e?.name==='QuotaExceededError')return 'le stockage de ce navigateur est plein.';
+ if(e?.name&&e.name!=='Error')return 'ce navigateur bloque le stockage local. Autorise-le pour ce site, ou change de navigateur.';
+ return String(e?.message||'erreur inconnue.').slice(0,max);
+}
 async function handleCampaignAction(b){
  const act=b.dataset.action;if(!act?.startsWith('campaign-'))return false;
  try{
@@ -127,13 +133,13 @@ async function handleCampaignAction(b){
    const url=URL.createObjectURL(new Blob([encodeCampaigns(campaigns)],{type:'application/json'}));
    const a=document.createElement('a');a.href=url;a.download='forge-front-campagnes.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);saveNotice='Fichier exporté.';
   }
- }catch(e){saveNotice='Opération non effectuée : '+String(e.message).slice(0,160)}
+ }catch(e){saveNotice='Opération non effectuée : '+saveError(e,160)}
  render();return true;
 }
 async function importCampaignFile(el){
  try{
   const f=el.files?.[0];if(!f)return;if(f.size>MAX_SAVE_BYTES)throw Error('Fichier trop volumineux.');
-  const items=readCampaigns(await f.text()).map(c=>({...c,id:newId()}));await transaction(list=>storeCampaigns([...list,...items]));saveNotice=items.length+' campagne(s) importée(s), sans écrasement.';
- }catch(e){saveNotice='Import refusé : '+String(e.message).slice(0,150)}
+  const items=readCampaigns(await f.text()).map(c=>({...c,id:newId()}));await transaction(list=>storeCampaigns([...list,...items]));saveNotice=items.length+(items.length>1?' campagnes importées':' campagne importée')+', sans écrasement.';
+ }catch(e){saveNotice='Import refusé : '+saveError(e,150)}
  render();
 }
