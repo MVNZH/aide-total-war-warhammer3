@@ -3,7 +3,7 @@
 const mechanicRow=s=>s.split('~');
 const RACE_MECHANICS={
 dwarfs:[
- 'La Forge~The Forge~Fabrique des objets magiques et des runes avec le Sermandor. Certains demandent aussi des ressources de commerce.~Équipe d’abord ton seigneur avec quatre petits objets. Recycle ceux que tu n’utilises plus : tu récupères du Sermandor.',
+ 'La Forge~The Forge~Fabrique des objets magiques et des runes avec le Sermandor.~Équipe d’abord ton seigneur avec quatre petits objets, un par emplacement. Recycle ceux que tu n’utilises plus : tu récupères du Sermandor.',
  'Âge du jugement~Age of Reckoning~Un cycle de 15 tours. Plus tu règles de rancunes, plus le bonus des 15 tours suivants est fort.~Vise les armées et les villes qui portent un grand chiffre au-dessus d’elles. Vers le tour 10, regarde la jauge : le palier suivant est peut-être à une bataille.',
  'Le Souterrain~The Underway~Passe sous les montagnes au lieu de les contourner.~Prépare-toi à être intercepté : une armée ennemie proche peut te forcer à te battre pendant le trajet.'],
 empire:[
@@ -198,15 +198,116 @@ sisters:['Forge de Daith~Forge of Daith~Une victoire donne une faveur, une par t
 const MECHANICS_SKIP={dechala:['Dévots','Armées de disciples'],nakai:['Toile géomantique'],gorrok:['Libérateur d’Itza'],sayl:['Allégeance aux Dieux'],changeling:['Mode Téléportation'],miao:['Le Grand Bastion'],ostankya:['La Cour et l’Orthodoxie','La Cour de Givre'],aislinn:['Protecteurs des Royaumes']};
 const MECHANICS_OWN_RULES=new Set(['dechala','nakai','sayl','changeling','ostankya','aislinn','wulfhart','glottkin']);
 
-/* At-a-glance boards, shown inside the card named in `on`. Row: label, note, effect, tone (good, mid, bad), English names. */
+/* The whole dwarf forge, from the crafting tables 9.0.6 and the French names shown in the forge. Generated. Group: plural title, slot, rows. Row: cost, name, effect, how many you get when it is more than one. */
+const FORGE=[
+["Armes","Arme",[
+ [30,"Marteau du Vétéran","Défense experte contre les charges · Défense en mêlée +6"],
+ [30,"Pioche du Mineur","Dégâts perforants +32 · Bonus contre l’infanterie +6"],
+ [90,"Hache de Barbe de Fer","Attaques enflammées · Défense en mêlée +8 · Puissance des armes +16 %"],
+ [90,"Hache du Pourfendeur de Trolls","Attaques enflammées · Bonus contre les grands +20"],
+ [90,"Marteau de l’Ancien Garde","Contre les Peaux-Vertes, les Ogres… : résistance ultime +5 %, attaque en mêlée +12, puissance des armes +12 %"],
+ [200,"Arbalète du Ranger","Dégâts des tirs +50 · Portée +10 % · Vitesse de rechargement +15 %"],
+ [200,"Hache du Tueur","Bonus de charge +20 · Attaque en mêlée +8 · Vitesse +10 %"],
+ [200,"Pioche du Prospecteur","Attaques destructrices : la cible perd de l’armure · Dégâts perforants +80"],
+ [500,"Hache de Tueur de Dragons","Pouvoir : attaque en mêlée +5, puissance des armes +10 % · Bonus contre les grands +15 · Puissance des armes +15 %"],
+ [500,"Maillet du Gardien de Fer","Pouvoir : parfaite vigueur · Bonus contre l’infanterie +15 · Puissance des armes +15 %"],
+ [500,"Marteau du Gardien","Pouvoir, ennemis proches : vitesse −30 % · Attaques d’engelure · Défense en mêlée +10"],
+ [1000,"Brisétoile","Attaques qui découragent : la cible perd du commandement · Pouvoir : puissance des armes +50 % · Attaque en mêlée +6 · Puissance des armes +20 %"],
+ [1000,"Fléau des Elfes","Contre les Elfes : puissance des armes +25 %, attaque en mêlée +10 · Attaques magiques"]]],
+["Armures","Armure",[
+ [30,"Brassards du Tueur","Bonus de charge +10 · Vitesse +10 %"],
+ [30,"Heaume du Mineur","Immunisé contre la psychologie · Armure +25"],
+ [90,"Armure de Barbe de Fer","Armure +40 · Résistance au feu +20 %"],
+ [90,"Armure de l’Ancien Garde","Résistance ultime +15 % contre les Peaux-Vertes, les Ogres… · Armure +15"],
+ [90,"Peau du Pourfendeur de Trolls","Armure +15 · Bonus contre les grands +5 · Résistance aux sorts +25 %"],
+ [200,"Armure du Vétéran","Armure +35 · Défense en mêlée +5"],
+ [200,"Cape du Ranger","Déploiement de l’avant-garde · Résistance aux projectiles +10 % · Résistance physique +8 %"],
+ [200,"Cotte de mailles du Prospecteur","Tir embusqué · Traquer · Coureur · Vitesse +5 %"],
+ [500,"Armure d’écailles de Tueur de Dragons","Provoque la terreur · Résistance physique +15 % · Vitesse +10 %"],
+ [500,"Bouclier du Gardien de Fer","Pouvoir : résistance ultime +10 % · Défense en mêlée +10 · Chance de bloquer les tirs +20 %"],
+ [500,"Heaume du Gardien","Pouvoir, alliés proches : résistance aux sorts +20 %, résistance aux projectiles +10 % · Armure +20 · Commandement des alliés proches +4 · Aura de commandement plus large +30 %"],
+ [1000,"Armure d’Alaric","Masse d’unité +20 % · Défense experte contre les charges · Armure +35 · Résistance ultime +20 %"],
+ [1000,"Plates en métal stellaire","Pouvoir, ennemis proches : attaque en mêlée −8 · Armure +10 · Défense en mêlée +15 · Résistance aux projectiles +10 %"]]],
+["Talismans","Talisman",[
+ [30,"Anneau du Tueur","Bonus contre les grands +5 · Résistance ultime +5 %"],
+ [30,"Gourde du Vétéran","Attaque en mêlée +3 · Défense en mêlée +3 · Fatigue −10 %"],
+ [90,"Amulette du Pourfendeur de Trolls","Défense contre les charges des grands · Provoque la peur · Bonus de charge +25 · Vitesse +10 %"],
+ [90,"Charge du Prospecteur","Attaques enflammées · Dégâts des armes +60 · Casseur de murs"],
+ [200,"Attrape-rats du Gardien","Attaques qui étourdissent : la cible perd vitesse et défense · Bonus contre l’infanterie +10 · Puissance des armes +10 % contre les Skavens"],
+ [200,"Lanterne du Mineur","Pouvoir : repéreur · Déploiement de l’avant-garde · Dégâts perforants +50"],
+ [200,"Pierre de bannissement du Gardien de Fer","Contre les Guerriers du Chaos, les Démons du Chaos… : résistance ultime +15 %, puissance des armes +10 % · Corruption −5"],
+ [200,"Sacoche du Ranger","Reconstitution des pertes +15 % · Munitions +15 % · Résistance physique +10 %"],
+ [500,"Anneau de Barbe de Fer","Pouvoir, ennemis proches : résistance au feu −20 % · Résistance au feu +50 %"],
+ [500,"Choppe de l’Ancien Garde","Pouvoir : soigne · Fatigue −33 %"],
+ [500,"Croc de Tueur de Dragons","Pouvoir : défense en mêlée +10, résistance ultime +10 % · Résistance ultime +10 %"],
+ [1000,"Anneau de Grimnir","Pouvoir, alliés proches : attaque en mêlée +5, commandement +12 · Attaque en mêlée +10 · Puissance des armes +10 %"],
+ [1000,"La Chaîne de l’Ankor","Immunisé contre la psychologie · Défense en mêlée +6 · Résistance physique +15 %"]]],
+["Objets enchantés","Objet enchanté",[
+ [30,"Ceinture du Tueur","Pouvoir : attaque en mêlée +10, puissance des armes +30 %"],
+ [30,"Corne à boire du Mineur","Fatigue −20 %"],
+ [30,"Gantelets du Vétéran","Armure +20 · Défense en mêlée +3"],
+ [30,"Perçoir du Ranger","Traquer · Coureur · Résistance physique +5 % · Vitesse +10 %"],
+ [90,"Fût de l’Ancien Garde","Commandement des alliés proches +10 · Aura de commandement plus large +25 % · Fatigue −15 %"],
+ [200,"Brassards de Barbe de Fer","Pouvoir : vitesse +10 %, résistance physique +20 % · Armure +15 · Défense en mêlée +4"],
+ [200,"Gantelets du Pourfendeur de Trolls","Coureur · Bonus contre les grands +10 · Attaque en mêlée +5"],
+ [200,"Longue-vue du Prospecteur","Pouvoir, alliés proches : précision +15 · Puissance des tirs +20 %"],
+ [500,"Bottes de Tueur de Dragons","Armure +20 · Bonus de charge +25 · Résistance au feu +30 % · Vitesse +10 %"],
+ [500,"Ceinture du Gardien","Pouvoir : résistance ultime +40 % · Indémoralisable · Armure +20"],
+ [500,"Chope du Gardien de Fer","Pouvoir : soigne · Immunisé contre la psychologie · Fatigue −20 %"],
+ [1000,"Cor des Ancêtres","Pouvoir : invoque une unité · Résistance physique +15 %"],
+ [1000,"Sceptre de Pierre","Pouvoir : une attaque de zone · Attaque en mêlée +15"]]],
+["Runes de personnage","Rune de personnage",[
+ [300,"Rune Tranchante","Dégâts perforants +50",3],
+ [300,"Rune de Chance","Résistance ultime +10 %",3],
+ [300,"Rune de Fer","Armure +20 · Résistance physique +5 %",3],
+ [300,"Rune de Feu","Attaques enflammées · Dégâts des armes +70",3],
+ [300,"Rune de Force","Bonus contre les grands +15",3],
+ [300,"Rune de Frappe","Puissance des armes +20 %",3],
+ [300,"Rune de Fureur","Pouvoir : bonus de charge +10 %, attaque en mêlée +10, puissance des armes +10 % · Attaque en mêlée +5",3],
+ [300,"Rune de Parade","Défense en mêlée +8",3],
+ [300,"Rune de Peur","Provoque la peur · Provoque la terreur · Commandement ennemi −3",3],
+ [300,"Rune de Protection","Résistance aux projectiles +15 %",3],
+ [300,"Rune d’Impact","Attaques qui étourdissent : la cible perd vitesse et défense · Bonus de charge +25",3],
+ [500,"Rune Majeure de Gromril","Armure +50 · Résistance physique +10 %"],
+ [500,"Rune Majeure de Passage","Coureur · Vitesse +25 %"],
+ [500,"Rune Majeure de Skalf Marteau Noir","Dégâts perforants +10 · Puissance des armes +30 %"],
+ [500,"Rune Majeure de Snorri Joues de Fer","Attaque en mêlée +25"],
+ [500,"Rune Majeure de Vol","Pouvoir : un tir puissant"],
+ [500,"Rune Majeure d’Alaric le Fou","Dégâts des armes −75 · Dégâts perforants +75"],
+ [500,"Rune Majeure d’Inflexibilité","Défense en mêlée +12"],
+ [500,"Rune Majeure d’Insulte","Pouvoir : blesse les ennemis proches"]]],
+["Runes d’étendard, pour un régiment","Pour un régiment",[
+ [300,"Rune de Bataille","Bonus contre l’infanterie +8 · Commandement +4 · Attaque en mêlée +6",3],
+ [300,"Rune de Courage","Bonus de charge +15 · Pouvoir, alliés proches : immunisé à la psychologie",3],
+ [300,"Rune de Désarroi","Pouvoir, ennemis proches : vitesse −10 %, bonus de charge −10 %",3],
+ [300,"Rune de Sanctuaire","Résistance aux sorts +30 % · Résistance physique +15 %",3],
+ [300,"Rune de Stoïcisme","Pouvoir, alliés proches : indémoralisable · Défense experte contre les charges · Bonus contre les grands +8",3],
+ [300,"Rune de Strollaz","Déploiement de l’avant-garde · Vitesse +20 %",3],
+ [300,"Rune des Ancêtres","Pouvoir, alliés proches : défense experte contre les charges · Fatigue −25 %",3],
+ [500,"Rune Majeure de Groth le Borgne","Provoque la peur contre les Peaux-Vertes · Attaques qui découragent : la cible perd du commandement · Pouvoir, alliés proches : commandement +8 · Provoque la terreur"],
+ [500,"Rune Majeure de Grungni","Pouvoir, alliés proches : résistance aux projectiles +20 % · Résistance ultime +10 %"],
+ [500,"Rune Majeure de Stromni Barberouge","Pouvoir, alliés proches : attaque en mêlée +5, commandement +4 · Attaque en mêlée +8"],
+ [500,"Rune Majeure de Valaya","Parfaite vigueur · Résistance aux sorts +50 %"]]],
+["Runes de machine, pour ton artillerie","Pour l’artillerie",[
+ [300,"Rune Chercheuse de Flakkson","Bonus contre les grands en hausse, tirs autoguidés",3],
+ [300,"Rune Incandescente","Dégâts explosifs en plus, et le commandement ennemi baisse",3],
+ [300,"Rune de Pénétration","Tirs plus perforants, qui traversent mieux",3],
+ [500,"Rune Majeure de Camouflage","Tir embusqué · Traquer · Résistance aux projectiles +20 %"],
+ [500,"Rune Majeure d’Immolation","Pouvoir : une attaque de zone · Puissance des tirs +20 %"]]]
+];
+const FORGE_ITEMS=new Map(FORGE.flatMap(([,slot,rows])=>rows.map(r=>[r[1],[slot,r]])));
+
+/* At-a-glance boards, shown inside the card named in `on`. Row: label, note, effect, tone (good, mid, bad), English names.
+   `picks` replaces `rows` for the forge: price, when, item names taken from FORGE, tone. */
 const FACTION_BOARDS={
 dwarfs:[
- {on:'La Forge',title:'Quoi forger, selon ton Sermandor',note:'Un objet par emplacement : arme, armure, talisman, objet enchanté.',rows:[
-  ['30','Premiers tours','Pioche du Mineur : dégâts perforants +32. Gantelets du Vétéran : armure +20, défense +3. Anneau du Tueur : résistance ultime +5 %.','','Miner’s Pickaxe · Veteran’s Gauntlets · Slayer’s Ring'],
-  ['90','Seigneur en ligne','Armure de Barbe de Fer : armure +40. Hache de Barbe de Fer : puissance +16 %, défense +8. Fût de l’Ancien Garde : aura de commandement +10.','','Ironbeard’s Armour · Ironbeard’s Axe · Old Guard’s Keg'],
-  ['200','Tireur ou perceur','Arbalète du Ranger : tirs +50, portée +10 %. Pioche du Prospecteur : dégâts perforants +80. Lanterne du Mineur : perforants +50, avant-garde.','','Ranger’s Crossbow · Prospector’s Pickaxe · Miner’s Lantern'],
-  ['300 · 500','Runes','Rune de Fortune : résistance ultime +10 %. Rune Majeure de Gromril (500) : armure +50, résistance physique +10 %.','','Rune of Luck · Master Rune of Gromril'],
-  ['500 · 1 000','Fin de partie','Ceinture du Gardien : indémoralisable, armure +20. Armure d’Alaric (1 000) : armure +35, résistance ultime +20 %.','good','Gatekeeper’s Belt · Alaric’s Armour']]},
+ {on:'La Forge',title:'Quoi forger, selon ton Sermandor',note:'Le nombre est le prix de chaque objet. Une arme de quête occupe déjà l’emplacement de ton seigneur ? Forge les autres pièces.',picks:[
+  ['30','Premiers tours',['Pioche du Mineur','Heaume du Mineur','Anneau du Tueur','Gantelets du Vétéran']],
+  ['90','Seigneur en première ligne',['Hache de Barbe de Fer','Armure de Barbe de Fer','Charge du Prospecteur','Fût de l’Ancien Garde']],
+  ['200','Pour percer les armures',['Pioche du Prospecteur','Lanterne du Mineur','Brassards de Barbe de Fer']],
+  ['200','Personnage qui tire',['Arbalète du Ranger','Longue-vue du Prospecteur']],
+  ['300 · 500','Runes',['Rune de Chance','Rune Majeure de Gromril','Rune de Stoïcisme','Rune de Pénétration']],
+  ['500 · 1 000','Fin de partie',['Maillet du Gardien de Fer','Armure d’Alaric','Croc de Tueur de Dragons','Ceinture du Gardien'],'good']]},
  {on:'Âge du jugement',title:'L’Âge du jugement, tous les 15 tours',note:'Part de l’objectif atteinte à la fin du cycle.',rows:[
   ['0–24 %','Elgi','Croissance −15, autorité −2.','bad'],['25–49 %','Skruff','Arbalétriers et Tueurs rancuniers à louer.','mid'],['50–74 %','Tromm','Croissance +10, autorité +1. Longues Barbes et catapultes des rancunes à louer.','mid'],['75–99 %','Gorm','Croissance +25, autorité +3. Dracs de fer et Marteliers à louer.','good'],['100 %','Gnollengrom','Croissance +50, autorité +5. Une armée temporaire offerte.','good']]}],
 cathay:[
@@ -268,4 +369,4 @@ function mechanicCards(l){
  const skip=MECHANICS_SKIP[l.id]||[];
  return {own:(LORD_MECHANICS[l.id]||[]).map(mechanicRow),race:RACE_MECHANICS[l.race].map(mechanicRow).filter(c=>!skip.includes(c[0]))};
 }
-function factionBoards(l){return [...(FACTION_BOARDS[l.race]||[]),...(l.id==='yuan'?[YUAN_BOARD]:[]),...(l.id==='skrag'?[SKRAG_BOARD]:[])]}
+function factionBoards(l){return [...(FACTION_BOARDS[l.race]||[]).map(b=>b.picks&&l.id==='thorek'?{...b,note:b.note+' Thorek paie les runes moitié prix.'}:b),...(l.id==='yuan'?[YUAN_BOARD]:[]),...(l.id==='skrag'?[SKRAG_BOARD]:[])]}

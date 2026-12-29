@@ -4,6 +4,13 @@ const app={innerHTML:''}; const document={querySelector:()=>app,querySelectorAll
 vm.runInNewContext(scripts+`
 let tests=0;
 function check(v,m){if(!v)throw Error(m);tests++}
+// The forge: the list matches the crafting tables 9.0.6, and every advised item comes from it.
+{
+ const all=FORGE.flatMap(g=>g[2]),picks=FACTION_BOARDS.dwarfs[0].picks;
+ check(all.length===87&&FORGE_ITEMS.size===87&&FORGE.map(g=>g[2].length).join()==='13,13,13,13,19,11,5','forge size');
+ check(all.every(r=>[30,90,200,300,500,1000].includes(r[0])&&r[1]&&r[2]&&!/undefined|%\+n|\{\{/.test(r[2])),'forge rows');
+ check(picks.every(([price,,names])=>names.every(n=>FORGE_ITEMS.has(n)&&price.replace(' 000','000').split(' · ').map(Number).includes(FORGE_ITEMS.get(n)[1][0]))),'forge advice exists at the shown price');
+}
 for(const l of LORDS){
  chooseLord(l.id);
  check(state.tab==='army'&&!TAB.some(([k])=>k==='home'),'no overview '+l.id);

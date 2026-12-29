@@ -1,4 +1,4 @@
-# Forge & Front · v2.6
+# Forge & Front · v2.7
 Guide communautaire français pour Total War: WARHAMMER III, Empires Immortels.
 Projet autonome, distinct d'EVA Tracker. Site statique en HTML/CSS/JavaScript sans dépendance de production, CDN, backend ou API.
 
@@ -215,6 +215,12 @@ L'interface du guide est dans `guide.js` et `guide.css`. Deux jeux de données s
 - Quelques libellés restent propres au guide, quand le jeu n’affiche qu’un mot trop court pour s’y retrouver : « Seigneur nain », « Seigneur bretonnien », « Ingénieur impérial », et les précisions entre parenthèses.
 - La recherche de seigneur accepte encore les anciens noms (Ironbrow, Skulltaker, Repanse…). Les titres des DLC et des pages citées ne sont pas traduits.
 - Le fichier du jeu n’est pas dans le dépôt : seuls les noms affichés par le guide y figurent. Les sauvegardes existantes restent valables, les identifiants n’ont pas changé.
+
+## v2.7 · la Forge des Nains
+- La carte « La Forge » liste les 87 objets et runes que le jeu 9.0.6 permet de forger, par emplacement, avec leur prix et leur effet. Les noms sont ceux affichés dans la forge : « Rune de Chance » remplace « Rune de Fortune », qui est le nom de l’objet une fois fabriqué.
+- Le tableau de conseils ne peut citer que des objets de cette liste ; `learning-check.cjs` le vérifie, prix compris. Les choix restent ceux du guide.
+- Retiré : la phrase sur les ressources de commerce. Aucune recette de la forge n’en demande dans les tables 9.0.6.
+- Les pouvoirs d’objets sont signalés par « Pouvoir » : leurs éventuelles conditions ne figurent pas dans les données lues.
 
 ## v2.6 · parcours de compétences et ordre des technologies
 - Compétences : chaque personnage a un parcours numéroté, un point par rang, ligne par ligne. La page nomme la ligne par sa première compétence, montre les cases à prendre et marque les passages obligés. 110 seigneurs et 289 fiches de personnages ; trois personnages n’ont aucun arbre dans les données du jeu.

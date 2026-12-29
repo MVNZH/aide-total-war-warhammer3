@@ -315,12 +315,20 @@ function drawTech2(l){
 
 /* Faction */
 const ROSE='<svg class="g-rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><circle r="38"/><path class="thin" d="M0-33 6-6 33 0 6 6 0 33-6 6-33 0-6-6Z" transform="rotate(45)scale(.8)"/><path d="M0-44 8-8 44 0 8 8 0 44-8 8-44 0-8-8Z"/><circle class="core" r="6"/></svg>';
+const forgePrice=n=>n>=1000?'1 000':String(n);
+/* Forge: item, slot and effect always come from the forge list itself. */
+const forgeItem=(name,effect,meta)=>'<li><b>'+nb(name)+'</b> <small>'+nb(meta)+'</small><p>'+nb(effect)+'</p></li>';
+function forgePick(name,price){const [slot,[cost,,effect,n]]=FORGE_ITEMS.get(name);return forgeItem(name,effect,slot+(price.includes('·')?' · '+forgePrice(cost):'')+(n?' · '+n+' par fabrication':''))}
+function forgeList(){
+ return '<details class="g-scale-box g-forge" data-fold="Tous les objets de la forge"><summary>Tout ce que tu peux forger · '+FORGE_ITEMS.size+' objets</summary><p class="g-legend">Les noms sont ceux affichés dans la forge. <b>Pouvoir</b> : lis son infobulle en jeu, il peut avoir une condition ou un temps de recharge.</p>'+
+ FORGE.map(([title,,rows])=>'<details><summary>'+nb(title)+' <small>'+rows.length+'</small></summary><ul class="g-items">'+rows.map(([cost,name,effect,n])=>forgeItem(name,effect,forgePrice(cost)+' Sermandor'+(n?' les '+n:''))).join('')+'</ul></details>').join('')+'</details>';
+}
 function boardView(b,open){
- const rows=b.rows.map(([label,note,effect,tone,en])=>'<li class="'+(tone||'')+'"><b>'+esc(label)+'</b><div>'+(note?'<strong>'+nb(note)+'</strong>':'')+'<p>'+nb(effect)+'</p>'+(en?'<small data-original>'+esc(en)+'</small>':'')+'</div></li>').join('');
+ const rows=b.picks?b.picks.map(([label,note,names,tone])=>'<li class="'+(tone||'')+'"><b>'+nb(label)+'</b><div><strong>'+nb(note)+'</strong><ul class="g-items">'+names.map(n=>forgePick(n,label)).join('')+'</ul></div></li>').join(''):b.rows.map(([label,note,effect,tone,en])=>'<li class="'+(tone||'')+'"><b>'+esc(label)+'</b><div>'+(note?'<strong>'+nb(note)+'</strong>':'')+'<p>'+nb(effect)+'</p>'+(en?'<small data-original>'+esc(en)+'</small>':'')+'</div></li>').join('');
  return '<details class="g-scale-box" data-fold="'+esc(b.title)+'"'+(open?' open':'')+'><summary>'+nb(b.title)+'</summary>'+(b.note?'<p class="g-legend">'+nb(b.note)+'</p>':'')+(b.compass?'<div class="g-compass">'+ROSE+'<ul>'+rows+'</ul></div>':'<ul class="g-scale">'+rows+'</ul>')+'</details>';
 }
 function mechCard([title,en,what,todo],board,open,wide){
- return '<article class="g-mech'+(wide?' wide':'')+'"><h3>'+nb(title)+'</h3><small data-original>'+esc(en)+'</small><p>'+nb(what)+'</p><p class="g-do"><b>À faire</b> '+nb(todo)+'</p>'+(board?boardView(board,open):'')+'</article>';
+ return '<article class="g-mech'+(wide?' wide':'')+'"><h3>'+nb(title)+'</h3><small data-original>'+esc(en)+'</small><p>'+nb(what)+'</p><p class="g-do"><b>À faire</b> '+nb(todo)+'</p>'+(board?boardView(board,open)+(board.picks?forgeList():''):'')+'</article>';
 }
 /* Starting bonuses and drawbacks: sign, label, then who or when (effects.js). */
 function fxList(title,rows){
