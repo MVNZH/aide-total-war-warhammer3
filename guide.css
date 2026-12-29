@@ -617,3 +617,475 @@ div.g-flat{cursor:default}
 .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) { gap: 2px; padding: 6px 3px; }
 .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) i { min-width: 10px; font-size: .64rem; }
 .g:has(.g-tab[data-tab="skills"][aria-current="page"]) .g-cells:has(> :nth-child(14)) .gap { margin-left: 1px; }
+
+/* Onglets Bâtiments et Technologies : visuel de la maquette du 29/12/2026.
+   Même langage que Compétences. Sans :has(), l’ancien visuel reste. */
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) {
+  --route-surface: #161d23;
+  --route-card: #10171d;
+  --route-gold: #e8c580;
+  --route-border: #343e47;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box {
+  gap: 18px;
+  border: 1px solid #3a444c;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #1d252c 0%, #171d23 48%);
+  box-shadow: 0 12px 32px #0002;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box > .g-title {
+  gap: 6px 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #49504d;
+  align-items: baseline;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box > .g-title h2 {
+  color: #f7e9cf;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box > .g-title span {
+  color: #d7bd87;
+  font-size: .79rem;
+  text-align: left;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box > :is(.g-legend,.g-lead) {
+  color: #c3cbd1;
+  line-height: 1.55;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .g-fold {
+  border-color: #4a535b;
+  background: #121a20;
+  border-radius: 10px;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .g-fold > summary {
+  padding: 14px 16px;
+  color: var(--route-gold);
+  font-weight: 650;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .g-fold:has(.g-techs)[open] > summary {
+  border-bottom: 1px solid var(--route-border);
+  margin-bottom: 12px;
+}
+.g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) :is(summary,button):focus-visible {
+  outline: 2px solid var(--route-gold);
+  outline-offset: 3px;
+}
+/* Bâtiments : chaque palier est un panneau, chaque bâtiment une carte. */
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps {
+  gap: 13px;
+  min-width: 0;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article {
+  grid-template-columns: minmax(110px, 17%) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  min-width: 0;
+  border: 1px solid var(--route-border);
+  border-left: 3px solid var(--route-gold);
+  border-radius: 12px;
+  background: var(--route-card);
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article > header {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding: 16px 13px;
+  min-width: 0;
+  background: linear-gradient(155deg,#302b21,#192129 83%);
+  border-right: 1px solid var(--route-border);
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article > header strong {
+  color: var(--route-gold);
+  background: #0e161c;
+  border: 1px solid #71664d;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: 680 1.13rem/1.2 var(--font);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article > div {
+  min-width: 0;
+  padding: 13px 15px;
+  gap: 8px;
+  align-content: start;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks {
+  grid-template-columns: repeat(auto-fit,minmax(min(224px,100%),1fr));
+  gap: 8px;
+  min-width: 0;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks > :is(div,details) {
+  min-width: 0;
+  background: linear-gradient(110deg,#2c291f,#1b242a 72%);
+  border: 1px solid #665a41;
+  border-radius: 8px;
+  box-shadow: inset 3px 0 0 #b89a5c;
+  padding: 12px 13px;
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks > div strong {
+  display: block;
+  color: #f3efe6;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks > div em {
+  display: inline-block;
+  margin: 6px 0 0;
+  color: #dce8f1;
+  background: #172833;
+  border: 1px solid #536a7b;
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: .72rem;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks p {
+  margin-top: 6px;
+  color: #d3dbe0;
+  font-size: .875rem;
+  line-height: 1.48;
+}
+/* Ne pas donner un faux statut obligatoire aux niveaux sans bâtiment conseillé. */
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article:not(:has(.g-unlocks,h3)) {
+  border-left-color: #83929c;
+  background: #151d23;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article:not(:has(.g-unlocks,h3)) > header {
+  background: #1b242b;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article:not(:has(.g-unlocks,h3)) > header strong {
+  color: #c3ccd2;
+  border-color: #56616a;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article:not(:has(.g-unlocks,h3)) > div {
+  align-content: center;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article:not(:has(.g-unlocks,h3)) > div > p {
+  color: #c3cbd1;
+  font-size: .86rem;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-three {
+  grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap: 10px;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-three > div {
+  min-width: 0;
+  padding: 15px 14px;
+  background: #121b22;
+  border: 1px solid #46515b;
+  border-top: 3px solid #b89a5c;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) :is(.g-three,.g-steps) h3 {
+  color: #f1d8a7;
+  line-height: 1.4;
+  font-size: 1rem;
+  font-weight: 690;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-three p {
+  margin-top: 7px;
+  color: #d3dbe0;
+  line-height: 1.52;
+}
+@media (max-width: 720px) {
+  .g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article {grid-template-columns:minmax(0,1fr)}
+  .g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article > header {border-right:0;border-bottom:1px solid var(--route-border);padding:11px 12px}
+  .g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-steps > article > div {padding:10px 12px}
+  .g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-unlocks {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width: 480px) {
+  .g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box {padding:12px;gap:14px}
+  .g:has(> .g-tabs > .g-tab:is([data-tab="province"],[data-tab="tech"])[aria-current="page"]) > .box > .g-title {flex-wrap:wrap;gap:5px 12px}
+}
+
+/* Technologies : chemin de recherche continu, numéroté dans l’ordre conseillé (pas le tracé de l’arbre du jeu). */
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li {align-content: center; overflow-wrap: anywhere}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li b {letter-spacing: -.025em}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-note {color: #e5dfd1}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech > i {flex: 0 0 35px}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead strong {min-width: 0; overflow-wrap: anywhere}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main small {overflow-wrap: anywhere}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .pay {box-shadow: none}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass {color: #c2ccd2}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > i {flex: 0 0 29px}
+@media (max-width: 480px) {.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech > i {flex-basis:29px}}
+@media (max-width: 480px) {.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > i {flex-basis:26px}}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) {
+  --research-gold: #e8c580;
+  --research-ink: #11191f;
+  --research-rail: #52616b;
+  --research-edge: #38454c;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) > .box {
+  padding: clamp(13px, 2.4vw, 22px);
+  gap: 12px;
+  background: linear-gradient(135deg,#1d262c,#141b21 70%);
+  border: 1px solid #3c494e;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) > .box > .g-title {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #414a4d;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) > .box > .g-title h2 {
+  color: #f2e7d0;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  letter-spacing: -.025em;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-verdict > .g-lead {
+  font-size: .94rem;
+  line-height: 1.45;
+  max-width: 80ch;
+}
+/* overview: three continuous stages, no faux buttons */
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-verdict .g-routesum {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 2px;
+  padding: 0;
+  border: 1px solid #445159;
+  border-radius: 8px;
+  background: #10191f;
+  overflow: hidden;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  margin: 0;
+  min-width: 0;
+  font-size: .8rem;
+  line-height: 1.3;
+  font-weight: 600;
+  border: 0;
+  border-bottom: 2px solid var(--kind,#a9b0ba);
+  border-radius: 0;
+  background: #1c252b;
+  background: linear-gradient(110deg,color-mix(in srgb,var(--kind,#a9b0ba) 12%,#1b242a),#192229);
+  color: #e1e6e8;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li b {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--kind,#a9b0ba);
+  border-radius: 50%;
+  background: #121b22;
+  font: 700 .88rem/1 var(--font);
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-verdict .g-note {
+  padding: 9px 11px;
+  gap: 2px;
+  background: #231f19;
+  border: 0;
+  border-left: 2px solid #ad8e55;
+  border-radius: 0 5px 5px 0;
+  font-size: .84rem;
+}
+/* Timeline: every actual research stays in exactly the same order. */
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  padding: 2px 0;
+  margin: 0;
+  min-width: 0;
+  isolation: isolate;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: 2px;
+  background: linear-gradient(#92784e,#52616b 23%,#52616b 78%,#92784e);
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs > li {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr);
+  align-items: start;
+  gap: 12px;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs > li > i {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  width: 33px;
+  height: 33px;
+  margin-top: 6px;
+  border: 1px solid #89939a;
+  border-radius: 50%;
+  background: #18232b;
+  box-shadow: 0 0 0 3px #161e24;
+  color: #d5dbe0;
+  font: 650 .82rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs > .g-tech > i {
+  color: #10171d;
+  background: var(--kind,#a9b0ba);
+  border: 1px solid var(--kind,#a9b0ba);
+  font-weight: 780;
+  box-shadow: 0 0 0 3px #161e24;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech > .g-main {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: start;
+  gap: 3px 11px;
+  min-width: 0;
+  padding: 9px 12px;
+  background: #19242b;
+  border: 1px solid #46535b;
+  border-left: 2px solid var(--kind,#a9b0ba);
+  border-radius: 6px;
+  box-shadow: none;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 5px 10px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead strong {
+  flex: 1 1 180px;
+  color: #f4ede1;
+  font-size: .97rem;
+  line-height: 1.25;
+  font-weight: 680;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--kind,#a9b0ba);
+  font: 650 .73rem/1.3 var(--font);
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead em::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main > small {
+  grid-column: 1/-1;
+  margin: 0 0 2px;
+  color: #aeb8bf;
+  font-size: .72rem;
+  line-height: 1.2;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main > p {
+  margin: 0;
+  grid-column: 1/-1;
+  color: #dce5e8;
+  font-size: .85rem;
+  line-height: 1.38;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main > .g-for {
+  color: #b7cbd4;
+  font-size: .77rem;
+  font-weight: 400;
+  line-height: 1.38;
+  margin-top: 0;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main > .pay {
+  grid-column: 1/-1;
+  justify-self: start;
+  margin: 3px 0 0;
+  padding: 2px 7px;
+  border: 1px solid #b39760;
+  border-radius: 4px;
+  background: #29261d;
+  color: #f3d9a4;
+  font-size: .72rem;
+  font-weight: 620;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech .g-main > .g-lock {
+  grid-column: 1/-1;
+  padding: 3px 7px;
+  margin: 3px 0 0;
+  background: #29231d;
+  border: 0;
+  border-left: 2px solid #ba925c;
+  border-radius: 0 4px 4px 0;
+  color: #f0c797;
+  font-size: .76rem;
+  font-weight: 400;
+}
+/* A prerequisite is a compact row, not a second priority card. */
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > p {
+  min-width: 0;
+  display: block;
+  padding: 7px 10px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px dashed #3e4c54;
+  color: #c2cdd2;
+  font-size: .8rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > p strong {
+  color: #cbd4d8;
+  font-weight: 550;
+  font-size: .85rem;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > p small {
+  font-size: .71rem;
+  color: #9cabb4;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > p span {
+  color: #b1bfc5;
+  font-size: .77rem;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-fold > .g-techs {
+  margin: 0 13px 10px;
+}
+@media (max-width: 480px) {
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li {gap:4px;padding:8px 5px;font-size:.7rem;align-items:flex-start;flex-direction:column}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-routesum > li b {width:23px;height:23px;flex-basis:23px;font-size:.77rem}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs::before {left:13px}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs > li {grid-template-columns:28px minmax(0,1fr);gap:7px}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techs > li > i {height:27px;width:27px;font-size:.73rem}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-tech > .g-main {padding:8px 9px;gap:3px 6px}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-techhead strong {flex:1 1 100%;font-size:.92rem}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-pass > p {padding:6px 6px}
+  .g:has(> .g-tabs > .g-tab[data-tab="tech"][aria-current="page"]) .g-fold > .g-techs {margin:0 6px 8px}
+}
+/* Unités sans bâtiment précis : une liste à lire, pas un titre de quinze noms. */
+.g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-origin h3 {color:#e3e9ec;font-size:.95rem;font-weight:500;line-height:1.55}
