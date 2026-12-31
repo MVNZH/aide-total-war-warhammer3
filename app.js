@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
-const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammerguild.com','wh3.ninja','support.sega.com','community.creative-assembly.com','twdatabase.com','www.honga.net','honga.net','totalwarhammerplanner.com','twwstats.com','www.reddit.com','www.youtube.com','glasp.co','academy.totalwar.com','allgameguides.com','github.com','steamcommunity.com','www.gamepressure.com','videogames.si.com','itswarhammertime.blogspot.com','www.gameskinny.com','www.pcgamesn.com']);
+const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammerguild.com','wh3.ninja','support.sega.com','community.creative-assembly.com','twdatabase.com','www.honga.net','honga.net','totalwarhammerplanner.com','twwstats.com','www.reddit.com','www.youtube.com','glasp.co','academy.totalwar.com','allgameguides.com','github.com','steamcommunity.com','www.gamepressure.com','web.archive.org','itswarhammertime.blogspot.com','www.gameskinny.com','www.pcgamesn.com']);
 function safeHref(raw){try{const u=new URL(String(raw));if(u.protocol!=='https:'||u.username||u.password||u.port||!LINK_HOSTS.has(u.hostname))return '#';return esc(u.href)}catch{return '#'}}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||a));
 const difficulty=['','Accessible','Intermédiaire','Exigeante'];
