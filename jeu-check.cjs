@@ -247,6 +247,15 @@ for(const l of LORDS){
  check(/toutes les trois provinces dévastées/.test(text),'limite de nécropoles');
  check(!/Une nécropole apporte des sceaux renforcés\\. /.test(text),'nécropole sans rituel : aucun sceau');
 }
+/* Victoire courte : un objectif lisible par seigneur, des ennemis qui existent, et trois repères relevés dans le script du jeu 9.0.6. */
+check(Object.keys(VICTORY_SHORT).length===LORDS.length,'victoire courte : 110 seigneurs');
+for(const l of LORDS){
+ const v=VICTORY_SHORT[l.id];check(!!v&&v[1].length>0,l.id+' : objectifs de victoire');if(!v)continue;
+ for(const x of v[0])check(x[0]!=='@'||x.slice(1)!==l.id&&LORDS.some(o=>o.id===x.slice(1)),l.id+' : ennemi '+x);
+ const page=victoryBox(l);check(!/undefined|NaN|@/.test(page)&&page.includes('Avis du guide'),l.id+' : victoire affichée');
+ check(drawFaction2(l).includes('Ta victoire courte'),l.id+' : victoire dans Faction');
+}
+check(VICTORY_SHORT.astragoth[0].join()==='@grimgor'&&VICTORY_SHORT.zhatan[0].join()==='@miao,@sayl'&&VICTORY_SHORT['daemon-prince'][0].join()==='@malus,@epidemius','victoires : trois repères du jeu');
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
