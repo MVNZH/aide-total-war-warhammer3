@@ -1,6 +1,6 @@
 # Registre des sources par seigneur
 
-Contrôle du 29/12/2026, jeu 9.0.6. Fichier écrit par `node registre.cjs` à partir des données du site.
+Contrôle du 31/12/2026, jeu 9.0.6. Fichier écrit par `node registre.cjs` à partir des données du site.
 
 La note mesure la solidité des sources, pas la force du seigneur. Détail, dans l’ordre : unités et recrutement /20, faction, sorts et technologies /25, compétences et bâtiments /15, textes officiels /12, vidéos relues /10, guides écrits /8, test en partie /10. Personne n’a de point pour le test en partie : les conseils n’ont pas été joués.
 

@@ -3,7 +3,7 @@ const GUILD='https://warhammerguild.com/reviews/total-war-warhammer-3-legendary-
 const SEGA='https://support.sega.com/hc/en-gb/articles/21453293116561-Immortal-Empires-DLC-Ownership-Guide';
 const PATCH='https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723';
 const PLANNER='https://totalwarhammerplanner.com/';
-const SCORE_DATE='29/12/2026';
+const SCORE_DATE='31/12/2026';
 // Each entry refers to a named passage, not to the publisher's homepage.
 // Several articles by Creative Assembly remain a single publisher for scoring.
 const PATCH_905_PATH='forums/7-patch-notes-amp-announcements/threads/16440';
