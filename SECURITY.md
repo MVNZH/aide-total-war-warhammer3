@@ -1,4 +1,4 @@
-# Sécurité · v2.10
+# Sécurité · v2.11
 
 Revue du code et contrôles automatiques locaux. Ce n’est ni une certification ni un test d’intrusion.
 

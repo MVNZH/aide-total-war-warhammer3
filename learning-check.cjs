@@ -17,6 +17,19 @@ state.search='';state.view='guide';
 resetLord('gelt');state.turn=35;missingPacks.add('hunter');check(blocked().includes('huntsmen')&&!rec().units.huntsmen,'missing pack');missingPacks.clear();
 check(frenchView('Awakening of the Wood → Earth Blood')==='Éveil du Bois → Sang de la Terre','french names');
 check(frenchView('<option value="Earth Blood">Earth Blood</option>')==='<option value="Earth Blood">Sang de la Terre</option>','stable values');
+// DLC: every unit from another DLC has a substitute that needs none, and the army stays full without any of them.
+for(const l of LORDS){
+ state.lordId=l.id;state.enemy='balanced';
+ for(const [turn] of PHASES_UI){
+  state.turn=turn;state.noDlc=false;const r=rec(),dlc=Object.keys(r.units).map(id=>getUnit(l,id)).filter(u=>foreignPacks(l,u).length);
+  check(dlc.every(u=>dlcFallback(l,r,u).includes('× ')),'DLC substitute '+l.id+' '+turn);
+  if(dlc.length)check(dlcBox(l).includes(esc(PACKS[dlc[0].packs[0]])),'DLC choice '+l.id);
+  for(const u of dlc)check(planWithout(l,u.packs).sub.filter(s=>s.from===u.id).every(s=>Object.keys(s.to).every(id=>!foreignPacks(l,getUnit(l,id)).length)),'substitute without DLC '+l.id+' '+u.id);
+  state.noDlc=true;const base=rec();
+  check(sum(base.units)===19&&!base.unfilled.length&&Object.keys(base.units).every(id=>!foreignPacks(l,getUnit(l,id)).length),'army without DLC '+l.id+' '+turn);
+ }
+}
+state.noDlc=false;resetLord('gelt');
 // The forge: the list matches the crafting tables 9.0.6, and every advised item comes from it.
 {
  const all=FORGE.flatMap(g=>g[2]),picks=FACTION_BOARDS.dwarfs[0].picks;
@@ -43,7 +56,7 @@ for(const l of LORDS){
   const queue=TECH_PLANS[l.id],steps=queue.slice(2,5).flat(),wanted=steps.concat(queue[5]).filter(x=>x[0]!=='p').map(x=>Number(x.slice(1).split('.')[0]));
   check(/^[ea]$/.test(queue[0])&&TECH_WHY[queue[1]]&&queue[2].length&&new Set(steps).size===steps.length&&[...new Set(ids)].every(i=>wanted.includes(i))&&steps.every(x=>x[0]==='p'?TECH_PASS[x.slice(1)]?.[0]:TECH_ROWS[x.slice(1)]),'technology queue '+l.id);
   check(ids.every(i=>TECH_ROWS[i]?.split('~').length===6&&TECH_ROWS[i].split('~')[5]),'technology rows '+l.id);
-  check(army.every(([,units])=>units.length&&units.every(u=>getUnit(l,u)&&l.builds.some(b=>b[u]))),'technology units belong to the army '+l.id);
+  check(army.every(([,units])=>units.length&&units.every(u=>getUnit(l,u)&&(l.builds.some(b=>b[u])||(ARMY_ALT[l.id]||[]).some(x=>x&&Object.values(x).includes(u))))),'technology units belong to the army '+l.id);
  }
  const fx=LORD_EFFECTS[l.id];check(fx&&fx.length===3&&fx[0].length+fx[1].length>1,'starting effects '+l.id);
  for(const [k,list] of [...fx,RACE_EFFECTS[l.race]].entries())for(const r of list)check('+-*'.includes(r[0])&&r.length>3&&r[1]!==' '&&r.split('~').length<=2&&!r.includes('{{')&&!r.includes('%+n')&&(k!==2||r[0]==='*'),'effect row '+l.id+' '+r);

@@ -1,4 +1,4 @@
-# Forge & Front · v2.10
+# Forge & Front · v2.11
 
 Guide français de Total War: WARHAMMER III, campagne Empires immortels. 110 seigneurs, 25 races.
 Site statique en HTML, CSS et JavaScript : pas de compte, pas de serveur, pas de bibliothèque externe.
@@ -80,6 +80,7 @@ Ces tests vérifient les données et le fonctionnement. Ils ne disent pas si un 
 
 ## Historique
 
+- **2.11** : les DLC comptent dans les armées. Une unité de DLC entre dans l’armée quand elle est meilleure, et chaque ligne dit quoi prendre du jeu de base sans ce DLC. Le choix de tes DLC est au-dessus de l’armée.
 - **2.10** : même visuel pour les onglets Bâtiments (chaque niveau de ville en panneau, chaque bâtiment en carte) et Technologies (un chemin de recherche numéroté). Trois effets de technologies réécrits.
 - **2.9** : nouveau visuel de l’onglet Compétences, pour tous les personnages.
 - **2.8** : contrôle complet. Vrai niveau de ville et vrai bâtiment pour chaque unité, faction par faction ; unités impossibles à construire retirées ; armées corrigées en conséquence ; onglet Bâtiments refait ; montures de tous les personnages ; recherche en anglais ; retour à la même place dans la liste ; anciennes données et ancien code supprimés.

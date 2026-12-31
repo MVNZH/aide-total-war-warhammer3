@@ -1089,3 +1089,10 @@ div.g-flat{cursor:default}
 }
 /* Unités sans bâtiment précis : une liste à lire, pas un titre de quinze noms. */
 .g:has(> .g-tabs > .g-tab[data-tab="province"][aria-current="page"]) .g-origin h3 {color:#e3e9ec;font-size:.95rem;font-weight:500;line-height:1.55}
+/* DLC : ce que l’armée utilise, et quoi prendre à la place. */
+.g-dlc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border:1px solid #536a7b;border-left:3px solid #7fa9c4;border-radius:8px;background:#172229;padding:10px 13px}
+.g-dlc p{flex:1 1 100%;font-size:.9rem;color:#ccd8df}
+.g-dlc p strong{color:#e6f0f6}
+.g-dlc .toggle{margin:0;font-size:.86rem}
+.g-row .g-alt{display:block;margin-top:4px;color:#b9d3e2;font-size:.8rem;overflow-wrap:anywhere}
+.g-row .g-alt b{color:#8fbdd8;font-weight:650}

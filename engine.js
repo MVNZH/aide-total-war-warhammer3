@@ -59,7 +59,7 @@ function eligiblePhase(l,tier,phase){
  return phase
 }
 function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverride=null,playerLevel='intermediate',focus='auto'){
- const enemy=typeof tacticalEnemy==='function'?tacticalEnemy(enemyKey,focus):OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),recipe=l.builds[eligiblePhase(l,tier,phase)],avail=available(l,tier,excluded,withoutDlc),byId=new Map(avail.map(u=>[u.id,u]));
+ const enemy=typeof tacticalEnemy==='function'?tacticalEnemy(enemyKey,focus):OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),stage=eligiblePhase(l,tier,phase),recipe=l.builds[stage],swaps=typeof ARMY_ALT==='undefined'?0:ARMY_ALT[l.id]?.[stage],avail=available(l,tier,excluded,withoutDlc),byId=new Map(avail.map(u=>[u.id,u]));
  const out={},sub=[],unfilled=[];
  const bump=(id,n)=>{out[id]=(out[id]||0)+n};
  const ranks=u=>GR[gradeFor(l,u)]||0;
@@ -68,7 +68,10 @@ function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverri
  // Elspeth: five amethyst units at most in one army.
  const amethyst=u=>u.id.startsWith('amethyst'),spare=()=>5-Object.entries(out).reduce((n,[id,c])=>n+(id.startsWith('amethyst')?c:0),0);
  function replacement(u){
-  const pool=avail.filter(v=>(v.role!=='artillery'||u.role==='artillery'&&planned(v.id)<2)&&
+  // Missing because of a DLC, not because of the level: named substitute first, and never a unit from yet another DLC.
+  const locked=u.dlc&&u.tier<=tier,named=locked?[swaps?.[u.id],...(typeof DLC_ALT==='undefined'?[]:DLC_ALT[l.race]?.[u.id]||[])].find(id=>byId.has(id)&&ownsPack(l,byId.get(id))):0;
+  if(named)return byId.get(named);
+  const pool=avail.filter(v=>(!locked||ownsPack(l,v))&&(v.role!=='artillery'||u.role==='artillery'&&planned(v.id)<2)&&
    (!['hero','caster'].includes(v.role)||!planned(v.id))&&(!['hero','caster'].includes(v.role)||v.role===u.role)&&(!['kroak','isabella'].includes(v.id)||!out[v.id]&&!recipe[v.id])&&(!amethyst(v)||spare()>0));
   return pool.map(v=>({v,score:(v.role===u.role?14:0)+((['archer','gun','artillery'].includes(v.role)&&['archer','gun','artillery'].includes(u.role))?6:0)+(v.role==='front'&&u.role==='monster'?4:0)+ranks(v)*2+v.tags.filter(t=>u.tags.includes(t)).length-(out[v.id]||0)*.35})).sort((a,b)=>b.score-a.score)[0]?.v;
  }

@@ -76,9 +76,31 @@ function unitStatChips(l,u){
   s[9]?chip('Portée',s[9]+' m')+chip('Tir',s[10]+(s[11]?' (dont '+s[11]+' perforants)':'')):''].join('')+'</p>';
 }
 const favourNote=(l,u)=>favourOf(l,u)?'<p class="g-favour">★ '+(-favourOf(l,u))+' % d’entretien en moins '+(favourOf(l,u)<=-20?': sa note monte d’un cran avec ton seigneur.':'avec ton seigneur.')+'</p>':'';
-function unitRow(l,u,n,change=0){
+/* Without a DLC: the same army is computed again without that pack, and the row tells what takes the free places. */
+const foreignPacks=(l,u)=>u.dlc&&!ownsPack(l,u)?u.packs:[];
+function planWithout(l,packs){
+ const gone=new Set([...missingPacks,...packs]);
+ return recommend(l,state.turn,autoTier(state.turn),state.enemy,getRace(l).units.filter(u=>u.packs?.length&&u.packs.every(k=>gone.has(k))).map(u=>u.id),state.noDlc,stageOf(state.turn),'intermediate');
+}
+function dlcFallback(l,r,u){
+ const packs=foreignPacks(l,u);if(!packs.length)return '';
+ const other=planWithout(l,packs),to={},put=(id,n)=>{if(n>0&&id!==u.id)to[id]=(to[id]||0)+n};
+ for(const s of other.sub){const before=r.sub.find(x=>x.from===s.from);if(s.from===u.id||before?.to[u.id])for(const [id,n] of Object.entries(s.to))put(id,n-(before?.to[id]||0))}
+ // Units bent toward this enemy: without the DLC, the ones they replaced stay.
+ for(const a of r.adjustments)if(a.to===u.id&&!foreignPacks(l,getUnit(l,a.from)).some(k=>packs.includes(k)))put(a.from,1);
+ if(!Object.keys(to).length)for(const x of diffBuild(r.units,other.units))put(x.id,x.n);
+ let left=r.units[u.id];const parts=[],first=Object.keys(to)[0],total=sum(to);if(first&&total<left)to[first]+=left-total;
+ for(const [id,n] of Object.entries(to)){const k=Math.min(n,left);if(k)parts.push(k+'× '+getUnit(l,id).name);left-=k}
+ return parts.length?'<small class="g-alt"><b>Sans ce DLC :</b> '+esc(parts.join(', '))+'</small>':'';
+}
+function dlcBox(l){
+ if(state.noDlc)return '<div class="g-dlc"><p><strong>Armée sans DLC</strong> Seules les unités du jeu de base'+(LORD_PACK[l.id]?' et du DLC de ton seigneur':'')+' sont proposées.</p><label class="toggle"><input type="checkbox" data-control="noDlc" checked> Écarter les unités DLC</label></div>';
+ const full=recommend(l,state.turn,autoTier(state.turn),state.enemy,[],false,stageOf(state.turn),'intermediate').units,packs=[...new Set(Object.keys(full).flatMap(id=>foreignPacks(l,getUnit(l,id))))];
+ return packs.length?'<div class="g-dlc"><p><strong>Tu as '+(packs.length>1?'ces DLC':'ce DLC')+' ?</strong> Décoche ce qui te manque : l’armée s’adapte.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'</div>':'';
+}
+function unitRow(l,u,n,change=0,fallback=''){
  const access=recruitmentHint(l,u.id);
- return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(ROLE_SHORT[u.role])+' · '+needLabel(l,u)+packLabel(l,u)+'</small></span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
+ return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(ROLE_SHORT[u.role])+' · '+needLabel(l,u)+packLabel(l,u)+'</small>'+fallback+'</span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
  (change?'<p>Contre cet adversaire : '+(change>0?'+':'−')+Math.abs(change)+'.</p>':'')+
  '<dl><dt>À revoir quand</dt><dd>'+esc(KEEP_RULE[u.role])+'</dd><dt>Où le recruter</dt><dd>'+access+'</dd>'+(u.en?'<dt>Nom anglais</dt><dd data-original>'+esc(u.en)+'</dd>':'')+'</dl></div></details>';
 }
@@ -139,7 +161,7 @@ function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
  const base=state.enemy==='balanced'?null:planFor(l,state.turn,'balanced').units,diff=base?diffBuild(base,r.units):[];
  const before=phase&&!base?diffBuild(planFor(l,PHASES_UI[phase-1][0],'balanced').units,r.units):[];
- const rows=Object.entries(r.units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role));
+ const rows=Object.entries(r.units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role)||r.units[b]-r.units[a]);
  const [ask,answer]=armyInsight(tacticProfile(l,r.units)),packs=racePacks(l);
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
  '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
@@ -147,10 +169,10 @@ function drawArmy2(l){
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
- '<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n)).join('')+'</div></section>'+
+ dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div></section>'+
  gLimit(l)+gThink(ask,answer)+
  '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
- '<details class="g-fold" data-fold="dlc"><summary>Je n’ai pas tous les DLC</summary><p>Décoche ceux que tu n’as pas : les armées et la tier list s’adaptent.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
+ '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
 }
 const hasPlaces=l=>!!RECRUIT[l.race];
 const toLeader=l=>l.name.startsWith('Les ')?'aux '+l.name.slice(4):l.name.startsWith('Le ')?'au '+l.name.slice(3):'à '+l.name;
@@ -326,7 +348,7 @@ const NO_TECH={
 function drawTech2(l){
  const plan=LORD_TECHS[l.id],none=NO_TECH[l.race];
  if(!plan)return '<section class="box">'+gTitle(none[0])+'<p class="g-lead">'+nb(none[1])+'</p><button type="button" class="secondary" data-tab="faction">Voir les mécaniques de faction →</button></section>'+gThink('Que débloquer en premier ?','Ce qui sert à chaque tour, avant ce qui sert à une seule bataille. Un petit bonus de revenu pris tôt rapporte pendant toute la campagne.');
- const [first,why,...rest]=TECH_PLANS[l.id],steps=rest.slice(0,3),far=rest[3],army=new Map(plan[1]),own=new Set(plan[2]),unitNames=ids=>(ids||[]).map(id=>getUnit(l,id)?.name).filter(Boolean);
+ const [first,why,...rest]=TECH_PLANS[l.id],steps=rest.slice(0,3),far=rest[3],army=new Map(plan[1]),own=new Set(plan[2]),used=new Set(l.builds.flatMap((_,i)=>Object.keys(planFor(l,PHASES_UI[i][0],'balanced').units))),unitNames=ids=>(ids||[]).filter(id=>used.has(id)).map(id=>getUnit(l,id)?.name).filter(Boolean);
  const eco=first==='e',titles=eco?['L’économie d’abord','Puis ton armée','Plus tard']:['Ton armée d’abord','Puis l’économie','Plus tard'];
  let number=0;
  const lists=steps.map(step=>{const start=number+1;return inFrench('<ol class="g-techs" start="'+start+'">'+step.map(x=>{number++;const id=Number(x.slice(1));return x[0]==='p'?techPass(TECH_PASS[id],number):techCard(id,x[0],number,unitNames(army.get(id)),own.has(id)?toLeader(l):'')}).join('')+'</ol>')});
