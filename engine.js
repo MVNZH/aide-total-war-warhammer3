@@ -39,7 +39,7 @@ const canField=(l,u)=>(recruitPaths(l,u.id)?.length!==0||!!SPECIAL_ACCESS[l.race
 const ownsPack=(l,u)=>!u.dlc||!!u.packs?.includes(LORD_PACK[l.id]);
 const rosterOf=l=>getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>canField(l,u));
 // Heroes chosen for the advised armies who have no entry of their own in the unit tables.
-const advisedStaff=l=>extraStaff(l).filter(u=>ARMY_CHARS[l.id]?.roles[u.id]).map(u=>lordUnit(l,u));
+const advisedStaff=l=>extraStaff(l).filter(u=>l.staffIds?l.staffIds.includes(u.id):ARMY_CHARS[l.id]?.roles[u.id]).map(u=>lordUnit(l,u));
 function available(l,tier,excluded=[],withoutDlc=false){return rosterOf(l).filter(u=>u.tier<=tier&&!excluded.includes(u.id)&&(!withoutDlc||ownsPack(l,u)))}
 // Daemon Prince: glory a unit may ask for in each phase. Late game: what the Chaos Undivided path opens.
 const GLORY_BUDGET=[330,700];

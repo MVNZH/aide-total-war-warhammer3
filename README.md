@@ -46,7 +46,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 | `engine.js` | Unités accessibles, choix de l’armée, notes |
 | `data.js`, `expansion.js`, `campaigns.js`, `characters.js`, `roster.js` | Seigneurs, races, personnages |
 | `units.js`, `recruit.js` | Unités et chiffres ; bâtiments et niveaux par faction |
-| `heroes.js` | Personnages de chaque armée conseillée : rôle, raison, accès, place cédée |
+| `heroes.js` | Personnages de chaque armée conseillée : rôle, raison, accès, place cédée ; armées suivantes |
 | `routes.js`, `progression.js` | Parcours de compétences ; montures, règles des provinces |
 | `spells.js`, `spellbook.js` | Domaines de magie ; sorts et notes |
 | `tech.js`, `techplan.js` | Technologies conseillées ; leur ordre |

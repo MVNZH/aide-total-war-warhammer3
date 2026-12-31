@@ -179,6 +179,17 @@ function gloryPaths(l,phase){
   const units={};for(const [id,n] of Object.entries(a.units)){const to=open.has(id)?id:DLC_ALT.daemons[id]?.find(x=>open.has(x))||id;units[to]=(units[to]||0)+n}
   return '<div><h3>'+GLORY_GODS[god]+'</h3><p>'+nb(a.why)+'</p><ul>'+Object.entries(units).map(([id,n])=>{const u=getUnit(l,id);return '<li><b>'+n+'×</b> '+esc(u.name)+(GLORY[id]?' <small>gloire '+points(GLORY[id][god])+'</small>':'')+'</li>'}).join('')+'</ul></div>'}).join('')+'</div></details>';
 }
+/* Tes armées suivantes : seulement ce qui change par rapport à la première. */
+function nextArmiesBox(l){
+ const armies=nextArmies(l),plan=NEXT_ARMIES[l.id];if(!armies.length)return '';
+ const without=x=>x.dlc?'<small class="g-next-dlc">Sans le DLC '+esc(x.dlc.split(' · ').pop())+' : '+esc(x.other||'à remplacer')+'</small>':'';
+ return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(plan.intro)+'</p>'+
+ armies.map((a,i)=>'<section><h3>'+(i+2)+'e armée · '+esc(a.job)+'</h3><dl><dt>Chef</dt><dd>'+esc(a.chief)+without(a)+'</dd>'+
+  a.chars.map(c=>'<dt>'+(getUnit(l,c.id).role==='caster'?'Sorcier':'Héros')+'</dt><dd>'+esc(c.name)+' <small>'+esc(c.role)+'</small>'+without(c)+'</dd>').join('')+
+  '<dt>Quand</dt><dd>'+nb(a.when)+'</dd><dt>Pourquoi</dt><dd>'+nb(a.why)+'</dd></dl>'+gChanges(l,a.diff.filter(x=>!a.chars.some(c=>c.id===x.id&&x.n===1)))+'</section>').join('')+
+ (armies.length<2?'<p>La 3e armée attend le milieu de campagne.</p>':'')+
+ '<p class="g-legend">'+nb(plan.places)+' Chaque armée de plus augmente l’entretien de toutes les autres : +1 % en facile et normale, +2 % en difficile, +4 % au-dessus.</p></details>';
+}
 function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
  const base=state.enemy==='balanced'?null:planFor(l,state.turn,'balanced').units,diff=base?diffBuild(base,r.units):[];
@@ -191,7 +202,7 @@ function drawArmy2(l){
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
- dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase,r.units)+'</section>'+
+ dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase,r.units)+'</section>'+nextArmiesBox(l)+
  gloryPaths(l,phase)+gLimit(l)+gThink(ask,answer)+
  '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
  '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');

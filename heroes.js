@@ -14,7 +14,7 @@ const LORE_JOBS={
 // Héros sans domaine de magie.
 const HERO_JOBS={
  'Thane':['Mêlée','bloque une menace dans ta ligne'],'Maître Ingénieur':['Soutien au tir','rend tes tireurs et tes canons plus efficaces'],'Maître des Runes':['Soutien runique','aide ta ligne avec ses runes, sans Vents de Magie'],
- 'Prêtre-Guerrier':['Soutien de mêlée','aide ta ligne avec ses prières'],'Capitaine de l’Empire':['Mêlée','protège tes tireurs'],'Noble':['Mêlée','intercepte ce qui menace ta ligne'],
+ 'Prêtre-Guerrier':['Soutien de mêlée','aide ta ligne avec ses prières'],'Répurgateur':['Tueur de personnages','désigne un chef ennemi à tes tireurs'],'Ingénieur impérial':['Soutien au tir','soutient tes tireurs et tes canons'],'Capitaine de l’Empire':['Mêlée','protège tes tireurs'],'Noble':['Mêlée','intercepte ce qui menace ta ligne'],
  'Gardien des Portes':['Tir et tenue de ligne','tient ta ligne et abat les cibles importantes'],'Chef':['Mêlée','aide ta ligne à tenir'],'Assassin':['Tueur de personnages','tue les seigneurs isolés'],'Maître de Meute':['Soutien des monstres','renforce tes monstres'],
  'Vétéran Scarifié Saurus':['Mêlée','bloque ou chasse les grosses menaces'],'Roi Revenant':['Mêlée','renforce un point de ta ligne'],'Isabella (avec Vlad)':['Soin','combat aux côtés de Vlad et relève tes morts'],
  'Faucheur de Sang':['Mêlée','renforce ton groupe d’assaut'],'Cultiste de Khorne':['Soutien de mêlée','accompagne ton groupe d’assaut'],'Cultiste':['Soutien de mêlée','accompagne ta ligne'],
@@ -94,3 +94,36 @@ function applyArmyChars(){
  }
 }
 applyArmyChars();
+/* Tes armées suivantes : une ligne par armée, [début, milieu, fin], null quand elle n’a pas encore sa place. Choix du guide.
+   Des personnages différents dans chaque armée : chaque type de héros a un nombre de places limité. */
+const NEXT_ARMIES={
+ gelt:{
+  intro:'Gelt reste dans la première. Les étiquettes montrent ce qui change par rapport à elle.',
+  places:'Le bonus de Gelt (+5 en Vents de Magie par sorcier) vaut aussi ici. Chaque sorcier demande une place : les Collèges de Magie en donnent, puis le Campus des Sorciers.',
+  armies:[
+   {job:'Tenir tes villes',chief:['Général de l’Empire'],cast:'Sorcier Flamboyant@fire',hero:['Capitaine de l’Empire'],
+    units:[{spears:8,cross:7,mortar:2,knights:1},{halberds:7,cross:6,mortar:2,knights:2},{halberds:7,guns:5,cannon:2,helblaster:1,reik:2}],
+    why:'Des régiments moins chers, faits pour attendre l’ennemi pendant que Gelt attaque.',
+    when:'Une ville est exposée quand Gelt part, et ton revenu reste positif avec cette armée en plus.'},
+   {job:'Prendre des villes',chief:['Maître Ingénieur impérial','Général de l’Empire'],cast:'Sorcier Céleste@heavens',hero:['Ingénieur impérial','Répurgateur'],
+    units:[null,{greatswords:4,halberds:4,cross:3,cannon:4,reik:2},{greatswords:5,halberds:3,guns:3,cannon:2,helblaster:1,demi:3}],
+    why:'Les canons frappent de loin, puis les Joueurs d’Épée vont au contact.',
+    when:'Un deuxième front s’ouvre, et tes villes sont déjà gardées par la 2e armée.'}]}
+};
+/* Chaque armée suivante passe par le même calcul que la première : niveau, DLC et adversaire comptent aussi. */
+function nextArmies(l){
+ const plan=NEXT_ARMIES[l.id],phase=stageOf(state.turn);if(!plan)return [];
+ const first=rec().units,list=charactersFor(l),staff=extraStaff(l);
+ const packs=name=>charDlc(l,list.find(c=>c.name===name)),owned=name=>!packs(name)||!state.noDlc&&!charPacks(list.find(c=>c.name===name)).every(k=>missingPacks.has(k));
+ const spare=(names,name)=>packs(name)?names.find(n=>!packs(n)):'';
+ return plan.armies.filter(a=>a.units[phase]).map(a=>{
+  const hero=a.hero.find(owned),chars=[a.cast,phase?hero:null].filter(Boolean).map(code=>{
+   const [name,lore]=code.split('@'),id=getRace(l).units.find(u=>['hero','caster'].includes(u.role)&&staffMatches(u,name))?.id||staff.find(u=>u.name===name).id;
+   return {id,name,dlc:packs(name),other:name===hero?spare(a.hero,name):'',role:lore?LORE_JOBS[lore][0]+' ('+SPELL_LORES[lore].label+')':HERO_JOBS[name][0]};
+  });
+  const recipe={...a.units[phase],...Object.fromEntries(chars.map(c=>[c.id,1]))};
+  const r=planFor({...l,builds:l.builds.map(()=>recipe),staffIds:chars.map(c=>c.id)},state.turn,state.enemy);
+  const chief=a.chief.find(owned);
+  return {job:a.job,why:a.why,when:a.when,chief,dlc:packs(chief),other:spare(a.chief,chief),chars,units:r.units,unfilled:r.unfilled,diff:diffBuild(first,r.units)};
+ });
+}

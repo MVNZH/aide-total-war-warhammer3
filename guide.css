@@ -1098,3 +1098,13 @@ div.g-flat{cursor:default}
 .g-row .g-alt b{color:#8fbdd8;font-weight:650}
 .g-fold .g-three ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
 .g-fold .g-three small{white-space:nowrap}
+.g-next>p{font-size:.9rem}
+.g-next>section{border:1px solid var(--line);border-radius:9px;background:#1b2027;padding:12px 13px;display:grid;gap:9px}
+.g-next h3{font-size:1.05rem;color:#f3d9a4}
+.g-next dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0;font-size:.9rem}
+.g-next dt{color:var(--muted)}
+.g-next dd{margin:0;font-weight:400}
+.g-next small{color:var(--muted);font-size:.78rem}
+.g-next .g-next-dlc{display:block;color:#b9d3e2}
+.g-next .g-changes{gap:5px}
+.g-next .change{padding:2px 7px;font-size:.78rem}

@@ -105,6 +105,37 @@ check(getUnit(by('gelt'),'staff6').name==='Ingénieur impérial'&&getUnit(by('ku
 const gelt=by('gelt');
 check(chars(gelt,gelt.builds[0]).join()==='priest','Gelt début : un Prêtre-Guerrier, sa magie suffit');
 for(const i of [1,2])check(chars(gelt,gelt.builds[i]).sort().join()==='life,light,priest','Gelt '+i+' : Jade, Lumineux et Prêtre-Guerrier');
+// Tes armées suivantes : seulement des différences, mais des armées complètes et recrutables.
+check(typeof NEXT_ARMIES!=='undefined'&&NEXT_ARMIES.gelt,'armées suivantes de Gelt');
+for(const id of Object.keys(typeof NEXT_ARMIES==='undefined'?{}:NEXT_ARMIES)){
+ const l=by(id);state.lordId=id;
+ [10,35,90].forEach((turn,phase)=>{
+  for(const noDlc of [false,true])for(const enemy of Object.keys(OPPONENTS).filter(k=>k==='balanced'||OPPONENTS[k].mix)){
+   state.turn=turn;state.noDlc=noDlc;state.enemy=enemy;
+   const first=rec().units,next=nextArmies(l),where=id+' '+phase+' '+enemy+' '+noDlc;
+   check(next.length===(phase?2:1),'nombre d’armées '+where);
+   check(new Set(next.map(a=>a.job)).size===next.length,'même rôle '+where);
+   for(const a of next){
+    const own=chars(l,a.units),lead=charactersFor(l).find(c=>c.name===a.chief);
+    check(sum(a.units)===19&&!a.unfilled.length,'vingt unités, armée suivante '+where);
+    check(Object.keys(a.units).every(u=>getUnit(l,u).tier<=[2,3,5][phase]&&(!noDlc||ownsPack(l,getUnit(l,u)))),'recrutable, armée suivante '+where);
+    check(lead&&chief(lead)&&!lead.unique&&lead.name!==l.name&&(!noDlc||!charDlc(l,lead)),'chef secondaire '+where);
+    check(own.every(u=>!getUnit(l,u).unique&&!['kroak','isabella'].includes(u)&&a.units[u]===1),'personnage unique '+where);
+    check(own.filter(u=>getUnit(l,u).role==='caster').length===1&&own.length===(phase?2:1),'sorcier et héros '+where+' '+own);
+    const again={...first};for(const {id:u,n} of a.diff){again[u]=(again[u]||0)+n;if(!again[u])delete again[u]}
+    check(JSON.stringify(Object.entries(again).sort())===JSON.stringify(Object.entries(a.units).sort()),'différence fidèle '+where);
+    check(a.why&&a.when,'raison et moment '+where);
+   }
+   const picks=[first,...next.map(a=>a.units)].flatMap(b=>chars(l,b));
+   check(new Set(picks).size===picks.length,'héros en concurrence '+where+' '+picks);
+   const page=drawArmy2(l),fold=page.slice(page.indexOf('Tes armées suivantes')).split('</details>')[0];
+   check(next.every(a=>fold.includes(a.chief)&&a.diff.every(x=>fold.includes(esc(getUnit(l,x.id).name)))),'affichage '+where);
+   check(!/undefined|NaN/.test(fold),'texte '+where);
+  }
+  state.noDlc=false;state.enemy='balanced';
+ });
+}
+state.lordId='franz';state.turn=35;check(!drawArmy2(by('franz')).includes('Tes armées suivantes'),'Gelt seulement pour l’instant');
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
