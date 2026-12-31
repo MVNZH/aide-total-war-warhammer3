@@ -547,7 +547,7 @@ function drawFaction2(l){
  const first=boards[0]&&[...own,...race].map(c=>boardFor(c[0])).find(Boolean);
  // A lone last card takes the full width.
  const cards=list=>{const plain=list.filter(c=>!boardFor(c[0])),alone=plain.length%2?plain[plain.length-1]:null;return inFrench('<div class="g-mechs">'+list.map(c=>{const b=boardFor(c[0]);return mechCard(c,b,b===first,!!b||c===alone)}).join('')+'</div>')};
- return startBox(l)+victoryBox(l)+startEffects(l)+(own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
+ return startBox(l)+victoryBox(l)+playerBox(l)+startEffects(l)+(own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
  '<section class="box">'+gTitle(getRace(l).name,own.length?'Commun à la faction':'Ce qui la rend unique')+(MECHANICS_OWN_RULES.has(l.id)?'<p class="g-legend">Cette campagne a ses propres règles : une mécanique commune peut y manquer.</p>':'')+cards(race)+'</section>'+
  (ask?inFrench(gThink(ask[0],ask[1])):'')+
  '<section class="box">'+gTitle('Ton cap')+'<p>'+esc(direction)+'</p></section>'+gLimit(l)+officialNotes(l).replace('class="fold"','class="g-fold"')+
