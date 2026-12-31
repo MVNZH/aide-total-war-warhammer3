@@ -264,9 +264,12 @@ function recruitmentHint(l,id){
  if(!paths?.length)return 'Lieu de recrutement inconnu, à vérifier en jeu.';
  return (l.race==='vampires'&&!['hero','caster'].includes(getUnit(l,id)?.role)&&paths[0][1]!=='s'?'Résurrection, une fois construit : ':paths[0][1]==='s'?'Site particulier : ':'')+esc(paths.map(p=>p[1]==='s'?p[2]:placeText(p)).join(' ou '));
 }
+const GLORY_GODS={khorne:'Khorne',nurgle:'Nurgle',slaanesh:'Slaanesh',tzeentch:'Tzeentch',undivided:'Chaos universel'};
+const points=n=>String(n).replace(/(?=\d{3}$)/,n>999?'\u202f':'');
+const gloryText=(l,u)=>l.race==='daemons'&&GLORY[u.id]?' · gloire '+Object.entries(GLORY[u.id]).map(([g,n])=>points(n)+' '+GLORY_GODS[g]).join(' ou '):'';
 function needLabel(l,u){
  const special=SPECIAL_ACCESS[l.race]?.[u.id],paths=recruitPaths(l,u.id);
  if(special)return {nuln:'Armurerie d’Améthyste',rite:'incantation',chief:'chef de Tamurkhan'}[special]||'Résurrection';
  if(!paths?.length)return u.id==='kroak'||u.id==='isabella'?'héros unique':'rang '+ROMAN[u.tier];
- return placeLevel(paths.find(p=>p[0]===u.tier)||paths[0]);
+ return placeLevel(paths.find(p=>p[0]===u.tier)||paths[0])+gloryText(l,u);
 }

@@ -59,9 +59,9 @@ chorfs:[
  'Forge de l’enfer~Hell-Forge~Les armements augmentent tes plafonds d’unités et améliorent des catégories entières.~Monte d’abord les plafonds. Une amélioration coûte des armements à chaque tour, selon le nombre d’unités concernées.',
  'Tour de Zharr · Convois militaires~Tower of Zharr · Military Convoys~L’influence achète des sièges puissants. Les convois échangent tes biens contre ce qui te manque.~Vise un district presque complet : son bonus profite à tous les Nains du Chaos. Envoie un convoi vers la ressource qui te bloque.'],
 daemons:[
- 'Gloire démoniaque~Daemonic Glory~Dédie tes victoires, tes villes et tes bâtiments à un dieu pour gagner sa gloire et ses récompenses.~Avance avec un ou deux dieux. En les servant tous, tu attends plus longtemps chaque palier.',
+ 'Gloire démoniaque~Daemonic Glory~Dédie tes victoires, tes villes et tes bâtiments à un dieu pour gagner sa gloire et ses récompenses.~Les premiers paliers (35 à 660) ouvrent les unités de base de chaque dieu. Ensuite, avance avec un ou deux dieux : en les servant tous, tu attends plus longtemps chaque palier.',
  'Dons démoniaques~Daemonic Gifts~Des morceaux de corps pour ton prince : ils changent ses armes et ses capacités.~Regarde l’armée ennemie avant la bataille, puis change une pièce ou deux.',
- 'Dévouement~Dedication~Avec assez de gloire, tu choisis un dieu, ou le Chaos universel. C’est définitif.~Attends d’avoir essayé les unités de chacun. Après ce choix, les autres dieux ne donnent plus de gloire.'],
+ 'Dévouement~Dedication~Avec assez de gloire, tu choisis un dieu, ou le Chaos universel. C’est définitif.~Attends d’avoir essayé les unités de chacun. Un seul dieu ouvre son plus grand démon à 4 400 de gloire ; le Chaos universel ouvre ceux des quatre, entre 5 060 et 5 390. Avec un seul dieu, les autres ne donnent plus de gloire.'],
 darkelves:[
  'Esclaves~Slaves~Gagnés en bataille et par les ports. Tes bâtiments d’infrastructure en consomment pour rapporter bien plus.~Garde un stock moyen. Trop haut, il fait baisser l’autorité : dépense-le en dictat, en rite ou en construction immédiate.',
  'Arches Noires~Black Arks~Des forteresses flottantes. Autour d’elles, tes armées recrutent, se soignent et reçoivent un bombardement.~Avance le long des côtes. Le rite de Mathlann rend une arche disponible.',

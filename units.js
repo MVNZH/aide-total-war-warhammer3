@@ -1969,7 +1969,7 @@ const LORD_ARMIES={
 "zhao":[{"peasants":5,"jade":7,"pbow":3,"ironhail":2,"onyx-crowmen":2},{"jade":5,"jadehal":4,"cross":5,"cannon":2,"zhangu-war-drum":1,"alchemist":1,"astromancer":1},{"guard":6,"celestial":3,"crane":2,"rocket":2,"sentinel":3,"great-longma-riders":2,"alchemist":1}],
 "kugath":[{"nurg":10,"plague":5,"dog":1,"toad":3},{"plague":6,"ex":4,"for":1,"beast":4,"spawn":2,"plague-drones-of-nurgle":2},{"ex":5,"chosen-of-nurgle":3,"plague-drones-of-nurgle-deaths-heads":3,"beast":2,"soul":3,"toad-dragon":1,"unclean":2}],
 "kairos":[{"blue":8,"pink":7,"fury":4},{"for":4,"pink":6,"flam":5,"scream":2,"spawn":2},{"chosen-of-tzeentch-halberds":3,"ex":5,"flam":2,"exalted-flamer-of-tzeentch":2,"doom-knights-of-tzeentch":3,"soul":1,"lord":3}],
-"daemon-prince":[{"nurg":7,"blue":6,"blood":4,"hounds":2},{"plague":6,"pink":5,"blood":4,"hounds":2,"flamer":2},{"exalted-plaguebearers-of-nurgle":3,"exalt":3,"exalted-pink-horrors-of-tzeentch":3,"pleasureseekers":3,"exalted-flamer-of-tzeentch":2,"skullcrushers-of-khorne":2,"great-unclean-one":1,"thirst":1,"keeper-of-secrets":1}],
+"daemon-prince":[{"nurg":7,"blue":6,"blood":4,"hounds":2},{"plague":6,"pink":5,"blood":4,"hounds":2,"beast-of-nurgle":2},{"exalted-plaguebearers-of-nurgle":3,"exalt":3,"exalted-pink-horrors-of-tzeentch":3,"heartseekers-of-slaanesh":3,"exalted-flamer-of-tzeentch":2,"skullcrushers-of-khorne":2,"great-unclean-one":1,"thirst":1,"keeper-of-secrets":1}],
 "kostaltyn":[{"kos":6,"ksp":4,"arm":7,"der":2},{"arm":4,"tzar":3,"armoured-kossars-great-weapons":3,"strel":4,"wing":3,"der":2},{"tzar":8,"ice":3,"strel":3,"bear":3,"grom":1,"elem":1}],
 "boris":[{"kos":7,"ksp":4,"arm":4,"der":4},{"tzar":4,"arm":3,"strel":5,"wing":5,"light-war-sleds":2},{"tzar":5,"ice":3,"strel":3,"bear":6,"grom":1,"elem":1}],
 "ostankya":[{"kos":6,"ksp":4,"arm":4,"der":5},{"arm":4,"tzar":2,"strel":3,"akshina-ambushers":3,"feral-ice-bears":4,"the-things-in-the-woods":3},{"tzar":5,"strel":3,"akshina-ambushers":3,"feral-ice-bears":3,"grom":1,"elem":2,"incarnate-elemental-of-beasts":2}],
@@ -2084,6 +2084,7 @@ const DLC_ALT={"dwarfs":{"slayer-pirates":["thunder"],"goblin-hewers":["organ","
 "beastmen":{"chimera":["cygor"],"jabberslythe":["mino"],"ghorgon":["mino"]},
 "wood":{"great-stag-knights":["wild-riders-shields","wild"],"zoats":["kin"]},
 "norsca":{"cursd-ettin":["mam"]},
+"daemons":{"skullreapers":["exalt"],"wrathmongers":["exalt"],"champions-of-slaanesh":["exalted-daemonettes-of-slaanesh"],"pleasureseekers":["heartseekers-of-slaanesh"]},
 "darkelves":{"kharibdyss":["hydra"],"bloodwrack-shrine":["cold-one-chariots"]},
 "tomb":{"morghast-archai":["necropolis-knights-halberds"]},
 "coast":{"maneaters-ogre-pistols":["hand"],"maneaters":["free"]}};
@@ -2156,7 +2157,7 @@ const ARMY_TIPS={
  "zhao":"Fixe le centre avec les Guerriers de Jade et garde une Sentinelle pour repousser la percée.",
  "kugath":"Les Nurglings achètent du temps pour les tirs. Évite de les poursuivre hors de portée des soutiens.",
  "kairos":"Éloigne Kairos des tirs pendant que les Horreurs provoquent un regroupement.",
- "daemon-prince":"Chaque dieu a son rôle : Nurgle tient, Khorne tue, Tzeentch tire, Slaanesh contourne. Attribue une place à chacun avant de lancer l’assaut.",
+ "daemon-prince":"Nurgle tient, Khorne tue, Tzeentch tire, Slaanesh contourne. Les armées de début et de milieu demandent peu de gloire. Celle de fin suppose que tu as choisi le Chaos universel.",
  "kostaltyn":"Ancre les tireurs derrière deux groupes solides. Garde des espaces pour les Streltsi.",
  "boris":"Les ours servent de réserve contre les grandes unités avant de poursuivre les tireurs.",
  "ostankya":"Utilise les Derviches pour entraîner un poursuivant devant les Kossars. Garde les ours pour percer un côté.",
@@ -2269,4 +2270,10 @@ const ARMY_TIPS={
  for(const l of LORDS)l.builds=LORD_ARMIES[l.id];
 }
 const unitStats=(l,u)=>UNIT_STATS[l.race+'/'+u.en]||UNIT_STATS[u.en];
-
+/* Prince Démon dévoué à un seul dieu : armée de fin, avec les seules unités que ce dieu ouvre. Choix du guide. */
+const GLORY_ARMIES={
+ khorne:{why:'Tout au contact : les Sanguinaires engagent, la cavalerie frappe sur les côtés.',units:{exalt:6,skullreapers:3,wrathmongers:2,'skullcrushers-of-khorne':3,skullcannon:1,'soul-grinder-of-khorne':2,thirst:2}},
+ nurgle:{why:'Une ligne qui ne cède pas, pendant que les Broyeurs tirent et que les Drones contournent.',units:{'exalted-plaguebearers-of-nurgle':8,'beast-of-nurgle':2,'plague-drones-of-nurgle-deaths-heads':4,'soul-grinder-of-nurgle':3,'great-unclean-one':2}},
+ slaanesh:{why:'La vitesse avant tout : charge sur un côté, recule, recommence. Ta ligne tient peu.',units:{'exalted-daemonettes-of-slaanesh':6,'champions-of-slaanesh':3,pleasureseekers:2,'heartseekers-of-slaanesh':3,'fiends-of-slaanesh':1,'soul-grinder-of-slaanesh':2,'keeper-of-secrets':2}},
+ tzeentch:{why:'Le tir fait le travail : garde les Horreurs en ligne et les cavaliers en réserve.',units:{'exalted-pink-horrors-of-tzeentch':8,flamer:2,'exalted-flamer-of-tzeentch':2,'doom-knights-of-tzeentch':3,'soul-grinder-of-tzeentch':2,'lord-of-change':2}}
+};

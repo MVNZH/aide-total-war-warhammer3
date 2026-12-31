@@ -28,7 +28,7 @@ function guideHeader(l){
 const NOTES_SHARED=["Une unité n’est recrutable que si le cycle de son bâtiment en a mis en réserve.", "Tu lèves des bandes simples sur place, puis tu les transformes en unités plus fortes grâce à leur expérience.", "Tes meilleures unités sont plafonnées. La Forge de l’enfer relève ces plafonds contre des armements.", "Recruter et entretenir est gratuit, mais le nombre d’armées et d’unités est plafonné. L’Arche des Âmes Damnées demande un rituel : la Grande Incantation de Tahoth."];
 const CAMPAIGN_NOTES={
  "changeling":"Il ne gouverne pas de villes : ses bâtiments sont des cultes cachés chez les autres.",
- "daemon-prince":"Tes troupes dépendent de la gloire gagnée auprès de chaque dieu. L’armée conseillée en mélange plusieurs : garde surtout les unités du dieu que tu sers.",
+ "daemon-prince":"Chaque unité demande une gloire précise, écrite sur sa ligne. Les premiers paliers sont bas : essaie plusieurs dieux. Ensuite, choisis : un seul dieu, ou le Chaos universel. Le choix est définitif.",
  "kugath":0,
  "tamurkhan":0,
  "epidemius":0,
@@ -157,6 +157,14 @@ function showTierRole(b){
  tierRole=b.dataset.tierRole;box.innerHTML=frenchView(tierListBody(lord()));
  box.querySelector('[data-tier-role="'+tierRole+'"]')?.focus();
 }
+/* Daemon Prince: his late army once he serves a single god. */
+function gloryPaths(l,phase){
+ if(l.race!=='daemons'||phase<2)return '';
+ const open=new Set(available(l,5,blocked(),state.noDlc).map(u=>u.id));
+ return '<details class="g-fold" data-fold="Un seul dieu"><summary>Tu sers un seul dieu ? Son armée de fin</summary><div class="g-three">'+Object.entries(GLORY_ARMIES).map(([god,a])=>{
+  const units={};for(const [id,n] of Object.entries(a.units)){const to=open.has(id)?id:DLC_ALT.daemons[id]?.find(x=>open.has(x))||id;units[to]=(units[to]||0)+n}
+  return '<div><h3>'+GLORY_GODS[god]+'</h3><p>'+nb(a.why)+'</p><ul>'+Object.entries(units).map(([id,n])=>{const u=getUnit(l,id);return '<li><b>'+n+'×</b> '+esc(u.name)+(GLORY[id]?' <small>gloire '+points(GLORY[id][god])+'</small>':'')+'</li>'}).join('')+'</ul></div>'}).join('')+'</div></details>';
+}
 function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
  const base=state.enemy==='balanced'?null:planFor(l,state.turn,'balanced').units,diff=base?diffBuild(base,r.units):[];
@@ -165,12 +173,12 @@ function drawArmy2(l){
  const [ask,answer]=armyInsight(tacticProfile(l,r.units)),packs=racePacks(l);
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
  '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
- '<p class="g-lead">'+nb(ARMY_TIPS[l.id])+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus.</p>':'')+roleBar(l,r.units)+
+ '<p class="g-lead">'+nb(ARMY_TIPS[l.id])+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus'+(l.race==='daemons'?', une fois la gloire atteinte':l.id==='tamurkhan'&&Object.keys(r.units).some(id=>SPECIAL_ACCESS.nurgle[id])?', sauf les unités de tes chefs':'')+'.</p>':'')+roleBar(l,r.units)+
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
  dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div></section>'+
- gLimit(l)+gThink(ask,answer)+
+ gloryPaths(l,phase)+gLimit(l)+gThink(ask,answer)+
  '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
  '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
 }
