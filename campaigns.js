@@ -3,21 +3,21 @@
 const verifiedSlugs=["tzarina-katarin","miao-ying","zhao-ming","skarbrand","kugath-plaguefather","kairos-fateweaver","nkari","daemon-prince","kostaltyn","boris-ursus","mother-ostankya","yuan-bo","bhashiva","skulltaker","arbaal-the-undefeated","tamurkhan","epidemius","glottkin","the-changeling","dechala","the-masque","belakor","greasus-goldtooth","skrag-the-slaughterer","golgfag-maneater","astragoth-ironhand","drazhoath-the-ashen","zhatan-the-black","archaon-the-everchosen","kholek-suneater","sigvald-the-magnificent","azazel","festus-the-leechlord","valkia-the-bloody","vilitch-the-curseling","karl-franz","balthasar-gelt","volkmar-the-grim","markus-wulfhart","elspeth-von-draken","boris-todbringer","thorgrim-grudgebearer","ungrim-ironfist","belegar-ironhammer","grombrindal","thorek-ironbrow","malakai-makaisson","mannfred-von-carstein","heinrich-kemmler","vlad-von-carstein","isabella-von-carstein","helman-ghorst","neferata","grimgor-ironhide","azhag-the-slaughterer","wurrzag","skarsnik","grom-the-paunch","gorbad-ironclaw","louen-leoncoeur","alberic-de-bordeleaux","fay-enchantress","repanse-de-lyonesse","khazrak-the-one-eye","malagor-the-dark-omen","morghur-the-shadowgave","taurox","orion","durthu","drycha","sisters-of-twilight","wulfrik-the-wanderer","throgg","sayl-the-faithless","tyrion","teclis","alarielle-the-radiant","alith-anar","eltharion","imrik","aislinn","malekith","morathi","crone-hellebron","malus-darkblade","lokhir-fellheart","rakarth","lord-mazdamundi","kroq-gar","tehenhauin","nakai-the-wanderer","gor-rok","tiktaqto","oxyotl","queek-headtaker","lord-skrolk","ikit-claw","deathmaster-snikch","throt-the-unclean","tretch-craventail","thanquol","settra-the-imperishable","high-queen-khalida","grand-hierophant-khatep","arkhan-the-black","luthor-harkon","count-noctilus","aranessa-saltspite","cylostra-direfin","nagash"];
 const campaignRows=`
 katarin|Tsarine Katarina|kislev|La Cour de Givre|2|5|Magie de glace et troupes hybrides : ralentis pour prolonger les tirs.
-miao|Miao Ying|cathay|Provinces du Nord|1|4|Grand Bastion et défense par le tir.
-zhao|Zhao Ming|cathay|Provinces de l’Ouest|1|4|Commerce et alchimie ; combine sa mêlée de dragon avec le soutien des tireurs.
-skarbrand|Skarbrand|khorne|Exilés de Khorne|3|5|Enchaîne les batailles.
-kugath|Ku’gath Père des Épidémies|nurgle|Véroleurs de Nurgle|3|4|Pestes et attrition ; regroupe les troupes pour exploiter son soutien.
+miao|Miao Ying, le Dragon de Tempête|cathay|Provinces du Nord|1|4|Grand Bastion et défense par le tir.
+zhao|Zhao Ming, le Dragon de Fer|cathay|Provinces de l’Ouest|1|4|Commerce et alchimie ; combine sa mêlée de dragon avec le soutien des tireurs.
+skarbrand|Skarbrand l’Exilé|khorne|Exilés de Khorne|3|5|Enchaîne les batailles.
+kugath|Ku’gath, Père des Épidémies|nurgle|Véroleurs de Nurgle|3|4|Pestes et attrition ; regroupe les troupes pour exploiter son soutien.
 kairos|Kairos le Tisseur de Destins|tzeentch|Oracles de Tzeentch|3|5|Contrôle magique et manipulation ; garde tes barrières en vie entre les engagements.
 nkari|N’Kari|slaanesh|Séducteurs de Slaanesh|3|5|Charges latérales et mobilité.
 daemon-prince|Prince Démon|daemons|Légion du Chaos|3|4|Personnalise le seigneur et choisis les bénédictions en fonction de ton rôle d’armée.
 kostaltyn|Kostaltyn|kislev|La Grande Orthodoxie|2|4|Le soutien religieux favorise une ligne qui dure ; privilégie les Patriarches.
 boris|Boris Ursus|kislev|Revivalistes d’Ursun|3|4|Le seigneur de mêlée accompagne les ours ; prépare une réponse aux grandes cibles.
 ostankya|Mère Ostankya|kislev|Filles de la Forêt|3|5|Sorcellerie, malédictions et bêtes de la forêt : une Kislev à part.
-yuan|Yuan Bo|cathay|La Cour de Jade|2|5|Affaires d’État et dragon polyvalent ; exploite les bonus qui servent la composition choisie.
-bhashiva|Bhashiva|cathay|Griffes du Tigre Blanc|3|4|Guerriers tigres et serments : une armée mobile qui grandit avec ses reliques.
+yuan|Yuan Bo, le Dragon de Jade|cathay|La Cour de Jade|2|5|Affaires d’État et dragon polyvalent ; exploite les bonus qui servent la composition choisie.
+bhashiva|Bhashiva le Tigre Blanc|cathay|Griffes du Tigre Blanc|3|4|Guerriers tigres et serments : une armée mobile qui grandit avec ses reliques.
 skulltaker|Preneur de Crânes|khorne|Vagabonds rouges|2|5|Chasse les seigneurs ennemis pour renforcer la cape de crânes ; concentre la mêlée sur les cibles de grande valeur.
 arbaal|Arbaal l’Invincible|khorne|Prétendants de Khorne|2|5|Défis lointains : choisis les batailles que ton armée peut enchaîner.
-tamurkhan|Tamurkhan|nurgle|L’Ost des Vers|2|5|Rallie les chefs et leurs troupes ; appuie la ligne avec les grosses cibles.
+tamurkhan|Tamurkhan le Seigneur des Vers|nurgle|L’Ost des Vers|2|5|Rallie les chefs et leurs troupes ; appuie la ligne avec les grosses cibles.
 epidemius|Epidemius|nurgle|Intendants de la Pestilence|3|4|Propage les pestes et concentre tes combats sur les ennemis affaiblis.
 glottkin|Les Glottkin|warriors|Ost des Triplés|3|5|Garde une ligne mortelle solide et utilise les démons disponibles dans tes jardins.
 changeling|Le Changelin|tzeentch|Les Trompeurs|2|5|Cultes et complots remplacent une expansion ordinaire ; choisis tes batailles.
@@ -30,14 +30,14 @@ golgfag|Golgfag Mangeur d’Hommes|ogres|Les Mangeurs d’Hommes|2|5|Contrats me
 astragoth|Astragoth Main-de-Fer|chorfs|Disciples d’Hashut|3|5|Sorcellerie de Hashut en première ligne ; protège les tromblons et industrialise.
 drazhoath|Drazhoath le Cendreux|chorfs|La Légion d’Azgorh|3|5|Magie et monstres ; laisse l’artillerie affaiblir les grandes formations.
 zhatan|Zhatan le Noir|chorfs|L’Ost de guerre de Zharr|2|4|Seigneur de mêlée : fixe la ligne pour la poudre et développe les capacités.
-archaon|Archaon|warriors|Ost de guerre de l’Apocalypse|2|5|Unifie les champions et fais progresser tes guerriers vétérans.
+archaon|Archaon, Seigneur de la Fin des Temps|warriors|Ost de guerre de l’Apocalypse|2|5|Unifie les champions et fais progresser tes guerriers vétérans.
 kholek|Kholek Dévore-le-Soleil|warriors|Hérauts des Tempêtes|2|5|Les vassaux renforcent son potentiel ; appuie sa mêlée avec une ligne durable.
-sigvald|Sigvald le Magnifique|warriors|L’Ost Décadent|2|4|Duelliste : laisse-le fixer les personnages pendant les charges latérales.
+sigvald|Prince Sigvald le Magnifique|warriors|L’Ost Décadent|2|4|Duelliste : laisse-le fixer les personnages pendant les charges latérales.
 azazel|Azazel|warriors|Les Légions Extatiques|2|5|Séduction et mobilité aérienne ; associe les mortels à du soutien rapide.
 festus|Festus la Sangsue|warriors|Les Fécondés|2|5|Pestes et soins prolongent les engagements ; une ligne résistante est rentable.
 valkia|Valkia la Sanglante|warriors|Légion de la Reine du Carnage|2|5|Enchaîne les victoires et évite les périodes sans recrutement ; pas de sorcier conventionnel.
 vilitch|Vilitch le Maudit|warriors|Marionnettes de l’Anarchie|2|4|Téléportation et magie de Tzeentch ; attaque une menace isolée.
-franz|Karl Franz|empire|Reikland|3|5|Politique impériale et armes combinées.
+franz|Empereur Karl Franz|empire|Reikland|3|5|Politique impériale et armes combinées.
 gelt|Balthasar Gelt|empire|L’Ordre Doré|2|5|Collèges de magie et magie du Métal.
 volkmar|Volkmar le Sévère|empire|Culte de Sigmar|2|4|Prêtre combattant et Livres de Nagash : fais soutenir la ligne par ses pouvoirs.
 wulfhart|Markus Wulfhart|empire|L’Expédition du jagdsmarshall|3|4|Chasseur de monstres ; adapte l’armée au soutien impérial et à l’hostilité locale.
@@ -46,7 +46,7 @@ todbringer|Boris Todbringer|empire|Middenland|3|4|Temple d’Ulric et guerriers 
 thorgrim|Thorgrim le Rancunier|dwarfs|Karaz-a-Karak|2|4|Rancunes et forteresses ; privilégie la tenue de ligne et les tirs protégés.
 ungrim|Ungrim Poing de Fer|dwarfs|Karak Kadrin|2|5|Tueur de monstres : privilégie les Tueurs accessibles en complément des tirs.
 belegar|Belegar Marteau-de-fer|dwarfs|Clan Angrund|3|4|Reprendre Karak aux Huit Pics ; fais attention aux coûts avant de recruter l’élite.
-grombrindal|Grombrindal|dwarfs|Le Throng ancestral|2|4|Les dieux ancêtres offrent des bonus au choix ; prends ceux qui servent ta guerre.
+grombrindal|Grombrindal – Le Nain Blanc|dwarfs|Le Throng ancestral|2|4|Les dieux ancêtres offrent des bonus au choix ; prends ceux qui servent ta guerre.
 thorek|Thorek Tête en Fer|dwarfs|Expédition de Tête-en-fer|2|5|Runes et artefacts.
 malakai|Malakai Makaisson|dwarfs|Maîtres de l’Innovation|2|5|Aventures et machines de guerre : protège les unités à distance et l’Esprit de Grungni.
 mannfred|Mannfred von Carstein|vampires|Le Conclave de Drakenhof|3|4|Magie et Livres de Nagash ; ne dépense pas toute la magie sur une cible médiocre.
@@ -61,14 +61,14 @@ wurrzag|Wurrzag|greenskins|Les Mains sanglantes|2|5|Orques sauvages et magie de 
 skarsnik|Skarsnik|greenskins|La Lune Crochue|3|5|Gobelins d’abord ; les Orques se débloquent après Karak aux Huit Pics.
 grom|Grom la Panse|greenskins|Haches brisées|2|5|La cuisine renforce les Gobelins ; construis autour des ingrédients et bonus actifs.
 gorbad|Gorbad Griff’ Eud’ Fer|greenskins|Orques de Griff’ Eud’ Fer|2|5|L’Plan récompense les bonnes combinaisons d’unités : ajuste ton armée à la tactique choisie.
-louen|Louen Cœur de Lion|bretonnia|Couronne|2|5|Mène les charges chevaleresques ; utilise les paysans pour fixer.
+louen|Roy Louen Cœur de Lion|bretonnia|Couronne|2|5|Mène les charges chevaleresques ; utilise les paysans pour fixer.
 alberic|Albéric de Bordeleaux|bretonnia|Errants de Bordeleaux|3|4|Expédition en Lustrie : prépare tes chevaliers à combattre les monstres.
 fay|Fée Enchanteresse|bretonnia|Gasconnie|2|5|Magie de la Vie : préserve tes chevaliers et relance les charges.
 repanse|Jeanne de Lyonesse|bretonnia|Chevaliers de Lyonesse|2|4|Croisade désertique : sécurise l’eau et combat les morts-vivants par concentration.
 khazrak|Khazrak le Borgne|beastmen|Harde de Khazrak le Borgne|2|4|Embuscades : isole l’armée ennemie et détruis ses tireurs.
 malagor|Malagor Mauvais-Présage|beastmen|Émissaire du Désastre|2|5|Sorcier volant : déclenche les sorts sur les groupes fixés.
 morghur|Morghur l’Enfant de l’Ombre|beastmen|Harde guerrière de l’Enfant de l’Ombre|2|4|Corruption et mutation : les Rejetons du Chaos peuvent soutenir la ligne.
-taurox|Taurox|beastmen|Tribu de Cornegouge|2|5|Enchaîne les victoires par le saccage ; utilise les Minotaures contre les grosses cibles.
+taurox|Taurox le Taureau d’Airain|beastmen|Tribu de Cornegouge|2|5|Enchaîne les victoires par le saccage ; utilise les Minotaures contre les grosses cibles.
 orion|Orion|wood|Talsyn|2|5|Chasse sauvage et tir mobile ; évite d’exposer les archers.
 durthu|Durthu|wood|Argwylon|2|4|Les esprits forestiers fixent les menaces pour les tirs ; privilégie leur endurance.
 drycha|Drycha|wood|Bosquet de guerre du Malheur|3|4|Esprits de la forêt appelés sur place ; peu d’Elfes dans ses rangs.
@@ -82,14 +82,14 @@ alarielle|Alarielle la Radieuse|elves|Avelorn|2|5|Soutien naturel et esprits ; s
 alith|Alith Anar|elves|Nagarythe|2|5|Embuscades et tir de harcèlement avec les Guerriers des Ombres.
 eltharion|Eltharion le Sinistre|elves|Yvresse|3|5|Capture des seigneurs pour réparer Athel Tamarha et gagner ses Arpenteurs de brume.
 imrik|Imrik|elves|Chevaliers de Caledor|3|5|Les dragons sont très forts en concentration ; n’en oublie pas la ligne et l’économie.
-aislinn|Aislinn|elves|Patrouille Maritime des Hauts Elfes|2|5|Vaisseaux-dragons et conquêtes côtières ; exploite la mobilité navale.
+aislinn|Seigneur des Mers Aislinn|elves|Patrouille Maritime des Hauts Elfes|2|5|Vaisseaux-dragons et conquêtes côtières ; exploite la mobilité navale.
 malekith|Malékith|darkelves|Naggarond|2|5|Combattant et sorcier : ses forces de tir profitent d’un front stable.
 morathi|Morathi|darkelves|Culte du Plaisir|3|5|Magie et corruption de Slaanesh ; privilégie les sorts qui ouvrent la ligne.
-hellebron|Hellebron|darkelves|Har Ganeth|3|4|Nuits de Mort : appuie les troupes offensives par des tirs perforants.
+hellebron|Hellebron l’Ancienne|darkelves|Har Ganeth|3|4|Nuits de Mort : appuie les troupes offensives par des tirs perforants.
 malus|Malus Darkblade|darkelves|Hag Graef|3|5|Possession de Tz’arkan : choisis son engagement en fonction de sa transformation.
 lokhir|Lokhir Cœur de Pierre|darkelves|L’Effroi Béni|2|5|Arches Noires et corsaires : profite du recrutement embarqué.
 rakarth|Rakarth|darkelves|Les Mille Gueules|2|5|Collection de monstres : combine-les avec des tireurs protégés.
-mazda|Mazdamundi|lizards|Hexoatl|2|5|Magie Slann : accompagne une ligne de Saurus résistants.
+mazda|Seigneur Mazdamundi|lizards|Hexoatl|2|5|Magie Slann : accompagne une ligne de Saurus résistants.
 kroq|Kroq-Gar|lizards|Ultimes Défenseurs|2|5|Saurus et chasse aux grosses cibles ; exploite la puissance du seigneur.
 tehenhauin|Tehenhauin|lizards|Culte de Sotek|3|4|Skinks et sacrifices : profite des avantages des troupes légères.
 nakai|Nakai le Vagabond|lizards|Esprit de la jungle|3|4|Horde et vassal : renforce les Kroxigors selon les bonus et capacités.
@@ -99,7 +99,7 @@ oxyotl|Oxyotl|lizards|Fantômes de Pahuax|2|5|Chasse au Chaos par missions ; fav
 queek|Queek Coupe-Têtes|skaven|Clan Mors|2|4|Mêlée et guerriers des clans ; protège les armes spéciales si tu en utilises.
 skrolk|Seigneur Skrolk|skaven|Clan Pestilens|3|4|Pestes et prêtres ; fixe l’ennemi pour les sorts et invocations.
 ikit|Ikit la Griffe|skaven|Clan Skryre|2|5|Atelier et équipes d’armes.
-snikch|Snikch|skaven|Clan Eshin|3|5|Assassinats et unités furtives ; privilégie le flanc et les unités Eshin disponibles.
+snikch|Maître Assassin Snikch|skaven|Clan Eshin|3|5|Assassinats et unités furtives ; privilégie le flanc et les unités Eshin disponibles.
 throt|Throt le Galeux|skaven|Clan Moulder|2|5|Mutations et monstres ; choisis leurs améliorations selon la cible.
 tretch|Tretch la-Queue-qui-Frétille|skaven|Clan Rictus|2|4|Troupes et embuscades ; choisis tes combats plutôt que le duel frontal.
 thanquol|Thanquol|skaven|Clan Skruten|3|5|Magie et Vorhax : utilise les troupes pour immobiliser les cibles.

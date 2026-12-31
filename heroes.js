@@ -15,7 +15,7 @@ const LORE_JOBS={
 // Héros sans domaine de magie.
 const HERO_JOBS={
  'Thane':['Mêlée','bloque une menace dans ta ligne'],'Maître Ingénieur':['Soutien au tir','rend tes tireurs et tes canons plus efficaces'],'Maître des Runes':['Soutien runique','aide ta ligne avec ses runes, sans Vents de Magie'],
- 'Prêtre-Guerrier':['Soutien de mêlée','aide ta ligne avec ses prières'],'Répurgateur':['Tueur de personnages','désigne un chef ennemi à tes tireurs'],'Ingénieur impérial':['Soutien au tir','soutient tes tireurs et tes canons'],'Capitaine de l’Empire':['Mêlée','protège tes tireurs'],'Noble':['Mêlée','intercepte ce qui menace ta ligne'],
+ 'Prêtre-Guerrier':['Soutien de mêlée','aide ta ligne avec ses prières'],'Répurgateur':['Tueur de personnages','désigne un chef ennemi à tes tireurs'],'Ingénieur':['Soutien au tir','soutient tes tireurs et tes canons'],'Capitaine de l’Empire':['Mêlée','protège tes tireurs'],'Noble':['Mêlée','intercepte ce qui menace ta ligne'],
  'Gardien des Portes':['Tir et tenue de ligne','tient ta ligne et abat les cibles importantes'],'Chef':['Mêlée','aide ta ligne à tenir'],'Assassin':['Tueur de personnages','tue les seigneurs isolés'],'Maître de Meute':['Soutien des monstres','renforce tes monstres'],
  'Vétéran Scarifié Saurus':['Mêlée','bloque ou chasse les grosses menaces'],'Roi Revenant':['Mêlée','renforce un point de ta ligne'],'Isabella (avec Vlad)':['Soin','combat aux côtés de Vlad et relève tes morts'],
  'Faucheur de Sang':['Mêlée','renforce ton groupe d’assaut'],'Cultiste de Khorne':['Soutien de mêlée','accompagne ton groupe d’assaut'],'Cultiste':['Soutien de mêlée','accompagne ta ligne'],
@@ -106,7 +106,7 @@ const HOLD='Une ville est exposée quand ton seigneur part, et ton revenu reste 
 const SECOND_FRONT='Un deuxième front s’ouvre, et tes villes sont déjà gardées par la 2e armée.';
 const NEXT_PLANS={
  dwarfs:{'*':[
-  {job:'Tenir tes villes',chief:['Seigneur nain'],cast:[],hero:['Maître des Runes','Thane','Maître Ingénieur'],
+  {job:'Tenir tes villes',chief:['Seigneur'],cast:[],hero:['Maître des Runes','Thane','Maître Ingénieur'],
    units:['warriors6 miners5 q6 grudge2','longbeards7 q6 thunder3 grudge3','iron6 longbeards3 q6 organ2 cannon2'],
    why:'Une ligne solide devant des arbalètes et des machines : elle attend l’ennemi.'},
   {job:'Prendre des villes',chief:['Seigneur des Runes'],cast:[],hero:['Tueur de Dragons','Maître Ingénieur','Thane'],
@@ -114,14 +114,14 @@ const NEXT_PLANS={
    why:'Les canons frappent de loin, puis les Marteliers entrent.'}],
   one:'Un seul héros : les Nains ont peu de types de héros et pas de sorcier.',
   thorgrim:[{units:['warriors6 miners5 q6 grudge2','longbeards9 q6 thunder2 grudge2','iron4 longbeards6 q5 organ2 cannon2']}],
-  ungrim:[{},{chief:['Tueur de Démons','Seigneur nain'],units:[null,'longbeards6 slayer4 thunder3 cannon4 grudge2','iron6 giantSlayer4 flame3 cannon3 organ3'],why:'Les canons frappent de loin, puis les Tueurs entrent. Ils coûtent moins à recruter dans toute ta faction.'}],
+  ungrim:[{},{chief:['Tueur de Démons','Seigneur'],units:[null,'longbeards6 slayer4 thunder3 cannon4 grudge2','iron6 giantSlayer4 flame3 cannon3 organ3'],why:'Les canons frappent de loin, puis les Tueurs entrent. Ils coûtent moins à recruter dans toute ta faction.'}],
   belegar:[{when:'Karak aux Huit Pics est repris : le malus d’entretien disparaît, et tu peux payer cette armée.'}],
   malakai:[{},{units:[null,'longbeards7 thunder2 cannon4 grudge3 gyrocopters-brimstone-guns3','iron6 thunder2 cannon4 flame-cannons2 organ3 gyrobombers2'],why:'Des machines, payées moins cher dans toute ta faction, derrière une ligne solide.'}]},
  empire:{'*':[
   {job:'Tenir tes villes',chief:['Général de l’Empire'],cast:['Sorcier Flamboyant@fire'],hero:['Capitaine de l’Empire','Prêtre-Guerrier'],
    units:['spears9 cross7 mortar2 knights1','halberds9 cross6 mortar2 knights2','halberds9 guns5 cannon2 helblaster1 reik2'],
    why:'Des régiments simples, faits pour attendre l’ennemi pendant que ton seigneur attaque.'},
-  {job:'Prendre des villes',chief:['Maître Ingénieur impérial','Général de l’Empire'],cast:['Sorcier Céleste@heavens'],hero:['Ingénieur impérial','Répurgateur'],
+  {job:'Prendre des villes',chief:['Maître Ingénieur','Général de l’Empire'],cast:['Sorcier Céleste@heavens'],hero:['Ingénieur','Répurgateur'],
    units:[null,'greatswords5 halberds5 cross3 cannon4 reik2','greatswords7 halberds3 guns3 cannon2 helblaster1 demi3'],
    why:'Les canons frappent de loin, puis les Joueurs d’Épée vont au contact.'}],
   gelt:[{},{},'Chaque sorcier demande une place : les Collèges de Magie en donnent, puis le Campus des Sorciers.'],
@@ -146,7 +146,7 @@ const NEXT_PLANS={
    units:[null,'jadehal6 ironhail5 cannon4 lancers4','guard6 crane5 rocket3 sentinel3 great-longma-riders2'],
    why:'L’artillerie et la poudre ouvrent la voie à l’infanterie.'}],
   one:'Un seul personnage : Cathay n’a qu’un type de héros de mêlée, le Gardien des Portes.',
-  bhashiva:[{chief:['Guerrier tigre Sawai','Seigneur Magistrat'],units:['peasants7 tiger-warriors4 pbow6 cross2','jadehal6 tiger-warriors4 cross6 cannon3','guard5 jadehal3 tiger-warriors3 cross5 cannon3'],why:'Des troupes de Cathay pour tenir, avec quelques Guerriers tigres, payés moins cher dans toute ta faction.'},
+  bhashiva:[{chief:['Guerrier tigre sawai','Seigneur Magistrat'],units:['peasants7 tiger-warriors4 pbow6 cross2','jadehal6 tiger-warriors4 cross6 cannon3','guard5 jadehal3 tiger-warriors3 cross5 cannon3'],why:'Des troupes de Cathay pour tenir, avec quelques Guerriers tigres, payés moins cher dans toute ta faction.'},
    {units:[null,'tiger-warriors7 tiger-warrior-stalkers3 cannon4 lancers5','iron-claw-tiger-warriors7 tiger-warriors3 cannon4 great-longma-riders5'],why:'Les canons frappent de loin, puis les Guerriers tigres et la cavalerie entrent.'},
    'Ta faction a un nombre limité de seigneurs et d’unités de Cathay : vérifie-le avant de recruter.']},
  skaven:{'*':[
@@ -277,7 +277,7 @@ const NEXT_PLANS={
   {job:'Tenir tes villes',chief:['Prophétesse (Vie)'],cast:['Damoiselle (Bête ou Cieux)@heavens','Damoiselle (Vie)@life'],hero:['Paladin'],
    units:['spears9 men-at-arms5 bow5','men-at-arms-shields7 men-at-arms-polearms4 peasant-bowmen-fire-arrows6 treb2','spears9 men-at-arms-polearms3 peasant-bowmen-fire-arrows5 treb2'],
    why:'Des paysans, faciles à payer, derrière tes murs. Les chevaliers restent avec ton seigneur.'},
-  {job:'Prendre des villes',chief:['Seigneur bretonnien'],cast:['Damoiselle (Bête ou Cieux)@beasts'],hero:['Paladin'],
+  {job:'Prendre des villes',chief:['Seigneur'],cast:['Damoiselle (Bête ou Cieux)@beasts'],hero:['Paladin'],
    units:[null,'pil7 quest5 err4 treb3','foot-squires5 quest7 pil3 blessed-field-trebuchets4'],
    why:'Les trébuchets ouvrent la voie, puis les chevaliers et les Pèlerins de bataille entrent.',when:'Un deuxième front s’ouvre, et ce seigneur a prononcé son vœu : sans lui, l’entretien de ses chevaliers est bien plus lourd.'},
   'Le nombre de paysans est partagé entre toutes tes armées : regarde le compteur en haut de l’écran.']},

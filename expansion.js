@@ -29,7 +29,7 @@ treb|Trébuchets de terrain|Field Trebuchets|artillery|2|B|range infantry
 grail|Chevaliers du Graal|Grail Knights|mobile|4|S|fast large armor
 guard|Gardiens du Graal|Grail Guardians|front|4|S|hold armor
 hippo|Chevaliers Hippogriffes royaux|Royal Hippogryph Knights|monster|5|S|fast armor
-`,'Seigneur bretonnien|Seigneur secondaire|Commandement et mêlée à cheval|Vœux et cavalerie;Paladin|Héros|Fixe les ennemis et mène les charges|Défense et monture;Damoiselle (Vie)|Sorcier|Soigne les chevaliers coûteux|Soins puis magie de soutien','Économie|Choisis fermes ou industrie selon les synergies;Écuries|Débloque les chevaliers par étapes;Vœux|Vérifie les vœux avant d’empiler la cavalerie élite','Économie;Cavalerie et chevalerie;Défense et alliances');
+`,'Seigneur|Seigneur secondaire|Commandement et mêlée à cheval|Vœux et cavalerie;Paladin|Héros|Fixe les ennemis et mène les charges|Défense et monture;Damoiselle (Vie)|Sorcier|Soigne les chevaliers coûteux|Soins puis magie de soutien','Économie|Choisis fermes ou industrie selon les synergies;Écuries|Débloque les chevaliers par étapes;Vœux|Vérifie les vœux avant d’empiler la cavalerie élite','Économie;Cavalerie et chevalerie;Défense et alliances');
 addRace('chorfs','Nains du Chaos','chaos-dwarfs','⚒','Industrie & artillerie','gun',`
 lab|Travailleurs gobelins|Goblin Labourers|front|1|C|cheap hold
 orc|Travailleurs orques|Orc Labourers|front|1|B|cheap infantry

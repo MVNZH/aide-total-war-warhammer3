@@ -112,8 +112,8 @@ const SKILL_TREES={
 "cylostra":["skill-planner/cylostra-direfin",[[18,"Rotting Leviathan"]]],
 "nagash":["skill-planner/nagash",[]]};
 const HERO_TREES={
-"Seigneur nain":["skill-planner/lord-dwarfs"],
-"Maître Ingénieur":["skill-planner/master-engineer"],
+"dwarfs|Seigneur":["skill-planner/lord-dwarfs"],
+"dwarfs|Maître Ingénieur":["skill-planner/master-engineer"],
 "Thane":["skill-planner/thane"],
 "Maître des Runes":["skill-planner/runesmith"],
 "Seigneur des Runes":["skill-planner/runelord"],
@@ -124,7 +124,7 @@ const HERO_TREES={
 "Sorcier Lumineux":["skill-planner/light-wizard"],
 "Sorcier Flamboyant":["skill-planner/bright-wizard"],
 "Capitaine de l’Empire":["skill-planner/empire-captain"],
-"Ingénieur impérial":["skill-planner/engineer"],
+"Ingénieur":["skill-planner/engineer"],
 "Technomage":["skill-planner/warlock-engineer"],
 "Chef de Guerre orque":["skill-planner/orc-warboss"],
 "Chaman Orque":["skill-planner/orc-shaman"],
@@ -136,7 +136,7 @@ const HERO_TREES={
 // Montures des autres personnages : [rang, monture], noms français et rangs des tables du jeu 9.0.6.
 const HERO_MOUNTS={
 dwarfs:{"Seigneur des Runes":[[14,"Enclume du Destin"]]},
-empire:{"Général de l’Empire":[[4,"Cheval de guerre bardé"],[12,"Pégase Impérial"],[16,"Griffon Impérial"]],"Prêtre-Guerrier":[[4,"Cheval de guerre bardé"]],"Sorcier de Jade":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Lumineux":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Flamboyant":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Capitaine de l’Empire":[[4,"Cheval de guerre bardé"],[12,"Pégase Impérial"]],"Ingénieur impérial":[[7,"Cheval de guerre bardé"],[13,"Coursier Mécanique"]],"Maître Ingénieur impérial":[[7,"Cheval de guerre bardé"],[13,"Coursier Mécanique"],[20,"Tank à vapeur"]],"Sorcier d’Or":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Céleste":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Gris":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier d’Ambre":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"],[22,"Griffon Impérial"]],"Sorcier d’Améthyste":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]]},
+empire:{"Général de l’Empire":[[4,"Cheval de guerre bardé"],[12,"Pégase Impérial"],[16,"Griffon Impérial"]],"Prêtre-Guerrier":[[4,"Cheval de guerre bardé"]],"Sorcier de Jade":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Lumineux":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Flamboyant":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Capitaine de l’Empire":[[4,"Cheval de guerre bardé"],[12,"Pégase Impérial"]],"Ingénieur":[[7,"Cheval de guerre bardé"],[13,"Coursier Mécanique"]],"Maître Ingénieur":[[7,"Cheval de guerre bardé"],[13,"Coursier Mécanique"],[20,"Tank à vapeur"]],"Sorcier d’Or":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Céleste":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier Gris":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]],"Sorcier d’Ambre":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"],[22,"Griffon Impérial"]],"Sorcier d’Améthyste":[[7,"Cheval de guerre bardé"],[16,"Pégase Impérial"]]},
 elves:{"Prince":[[7,"Coursier Elfique en ithilmar"],[12,"Grand Aigle"],[14,"Griffon"],[16,"Dragon solaire"],[20,"Dragon stellaire"]],"Noble":[[7,"Coursier Elfique en ithilmar"],[12,"Char en ithilmar"],[12,"Grand Aigle"]],"Mage (Vie)":[[7,"Coursier Elfique en ithilmar"],[14,"Char en ithilmar"]],"Mage (Feu)":[[7,"Coursier Elfique en ithilmar"],[14,"Char en ithilmar"],[22,"Dragon solaire"]],"Archimage (Vie)":[[11,"Coursier Elfique en ithilmar"],[14,"Char en ithilmar"],[16,"Grand Aigle"],[22,"Dragon lunaire"]]},
 cathay:{"Seigneur Magistrat":[[4,"Cheval de guerre"],[10,"Lanterne Céleste"]],"Alchimiste":[[7,"Cheval de guerre"],[15,"Lanterne Céleste"]],"Astromancien":[[5,"Cheval de guerre"],[13,"Grand Oiseau de Lune"],[18,"Boussole de guerre de Wu Xing"]],"Seigneur Shugengan au Sang de Dragon":[[5,"Cheval de guerre"],[15,"Longma de Jade"]]},
 skaven:{"Technomaître":[[7,"Ratasphère"],[15,"Roue Infernale"]],"Prêtre de la Peste":[[11,"Chaudron des Mille Véroles"],[16,"Creuset de la Peste"]],"Prophète Gris":[[16,"Cloche Hurlante"]]},
@@ -152,7 +152,7 @@ warriors:{"Seigneur du Chaos":[[4,"Destrier du Chaos"],[10,"Char du Chaos"],[14,
 ogres:{"Chasseur":[[15,"Mastauroc"]]},
 chorfs:{"Sorcier-Prophète":[[10,"Grand Taurus"],[15,"Lammasu"],[19,"Taurus Calamitas"]],"Sorcier Artisan démoniaque":[[10,"Grand Taurus"],[15,"Lammasu"],[19,"Taurus Calamitas"]]},
 greenskins:{"Chef de Guerre orque":[[6,"Sanglier de guerre"],[10,"Char à Sangliers Orque"],[15,"Vouivre"]],"Chaman Orque":[[6,"Sanglier de guerre"]],"Grand Chef Orque Noir":[[4,"Sanglier de guerre"]]},
-bretonnia:{"Seigneur bretonnien":[[1,"Cheval de guerre bardé"],[8,"Pégase Royal"],[14,"Hippogriffe"]],"Paladin":[[1,"Cheval de guerre bardé"],[8,"Pégase"]],"Damoiselle (Vie)":[[5,"Cheval de guerre bardé"],[10,"Licorne"]],"Prophétesse (Vie)":[[5,"Cheval de guerre bardé"],[13,"Pégase Royal"]]},
+bretonnia:{"Seigneur":[[1,"Cheval de guerre bardé"],[8,"Pégase Royal"],[14,"Hippogriffe"]],"Paladin":[[1,"Cheval de guerre bardé"],[8,"Pégase"]],"Damoiselle (Vie)":[[5,"Cheval de guerre bardé"],[10,"Licorne"]],"Prophétesse (Vie)":[[5,"Cheval de guerre bardé"],[13,"Pégase Royal"]]},
 beastmen:{"Seigneur des Bêtes":[[8,"Char à Sangleboucs"],[12,"Char à Razorgor"]],"Chaman Bray":[[12,"Char à Sangleboucs"],[16,"Char à Razorgor"]]},
 wood:{"Seigneur Sylvain":[[4,"Coursier Elfique"],[10,"Grand Cerf"],[12,"Grand Aigle"],[18,"Dragon des Forêts"]],"Enchanteur":[[7,"Coursier Elfique"],[10,"Licorne"],[16,"Grand Aigle"]],"Capitaine de Clairière":[[4,"Coursier Elfique"],[10,"Grand Cerf"],[12,"Grand Aigle"]]},
 norsca:{"Chef de tribu Maraudeur":[[4,"Cheval de guerre norse"],[10,"Char à Maraudeur"],[18,"Mammouth de guerre"]],"Sorcier chaman":[[7,"Cheval de guerre norse"],[14,"Char à Maraudeur"]]},
@@ -161,7 +161,7 @@ tomb:{"Roi des Tombes":[[4,"Coursier Squelette"],[10,"Char Squelette"],[14,"Sphi
 coast:{"Amiral de la flotte vampire":[[10,"Prométhéen pourrissant"]],"Artilleur revenant":[[10,"Prométhéen pourrissant"]],"Capitaine de flotte vampire":[[10,"Prométhéen pourrissant"]]},
 undead:{"Seigneur Vampire":[[8,"Cauchemar bardé"],[10,"Destrier Infernal"],[18,"Dragon Zombie"]],"Nécromancien":[[8,"Cauchemar"],[10,"Charrette macabre"],[13,"Charrette macabre (Brasero Infernal)"],[16,"Charrette macabre (Bourdon Maudit)"]],"Prêtre Liche":[[7,"Coursier Squelette"]]}
 };
-const treeOf=(l,c)=>c?HERO_TREES[c.name]:SKILL_TREES[l.id];
+const treeOf=(l,c)=>c?HERO_TREES[l.race+'|'+c.name]||HERO_TREES[c.name]:SKILL_TREES[l.id];
 const treeUrl=t=>'https://twdatabase.com/'+t[0];
 function cleanCities(raw){
  if(!Array.isArray(raw))return [];

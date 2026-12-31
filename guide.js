@@ -232,7 +232,7 @@ function gloryPaths(l,phase){
 }
 /* Tes armées suivantes : seulement ce qui change par rapport à la première. */
 function nextArmiesBox(l){
- const armies=nextArmies(l),plan=nextPlan(l),me=l.name.replace(/ \(.*/,'');
+ const armies=nextArmies(l),plan=nextPlan(l),me=upper(leader(l));
  const without=x=>x.dlc?'<small class="g-next-dlc">Sans le DLC '+esc(x.dlc.split(' · ').pop())+' : '+esc(x.other||'garde un régiment de plus')+'</small>':'';
  return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(me+(me.startsWith('Les ')?' restent':' reste')+' dans la première. Les étiquettes montrent ce qui change par rapport à elle.')+'</p>'+
  armies.map((a,i)=>'<section><h3>'+(i+2)+'e armée · '+esc(a.job)+'</h3><dl><dt>Chef</dt><dd>'+esc(a.chief)+without(a)+'</dd>'+
@@ -249,7 +249,7 @@ function drawArmy2(l){
  const rows=Object.entries(r.units).sort(([a],[b])=>EMBLEMS.indexOf(getUnit(l,a).role)-EMBLEMS.indexOf(getUnit(l,b).role)||r.units[b]-r.units[a]);
  const [ask,answer]=armyInsight(tacticProfile(l,r.units)),packs=racePacks(l);
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
- '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
+ '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+leader(l))+
  '<p class="g-lead">'+nb(armyTip(l,phase,r.units))+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus'+(l.race==='daemons'?', une fois la gloire atteinte':l.id==='tamurkhan'&&Object.keys(r.units).some(id=>SPECIAL_ACCESS.nurgle[id])?', sauf les unités de tes chefs':'')+'.</p>':'')+roleBar(l,r.units)+
  (base?enemyBox(l,enemy,r):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
@@ -260,7 +260,11 @@ function drawArmy2(l){
  '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
 }
 const hasPlaces=l=>!!RECRUIT[l.race];
-const toLeader=l=>l.name.startsWith('Les ')?'aux '+l.name.slice(4):l.name.startsWith('Le ')?'au '+l.name.slice(3):'à '+l.name;
+// Dans une phrase : le nom sans son surnom après la virgule, avec l’article que demande un titre.
+const LEADER_ARTICLE=[[/^(Les?) /,''],[/^Empereur /,'l’'],[/^(Fée|Haute Reine|Tsarine) /,'la '],[/^Sœurs /,'les '],[/^(Prince|Seigneur|Roy|Comte|Maître) /,'le ']];
+const leader=l=>{const n=l.name.replace(/(, | – | \().*/,''),a=LEADER_ARTICLE.find(([r])=>r.test(n));return !a?n:a[1]?a[1]+n:n[0].toLowerCase()+n.slice(1)};
+const toLeader=l=>{const n=leader(l);return n.startsWith('les ')?'aux '+n.slice(4):n.startsWith('le ')?'au '+n.slice(3):'à '+n};
+const upper=s=>s[0].toUpperCase()+s.slice(1);
 function showUnitInfo(b){
  const l=lord(),u=getUnit(l,b.dataset.unitInfo),line=b.closest('.g-tierline');if(!u||!line)return;
  const open=b.getAttribute('aria-expanded')==='true';
@@ -501,7 +505,7 @@ function fxList(title,rows){
 function startEffects(l){
  const [faction,army,skills]=LORD_EFFECTS[l.id],race=RACE_EFFECTS[l.race],isSkill=r=>r[0]==='*',all=[...skills,...race.filter(isSkill)];
  return inFrench('<section class="box" id="effets">'+gTitle('Bonus et malus','Actifs dès le premier tour')+
- '<div class="g-fxs">'+fxList('Toute ta faction',faction)+(army.length?fxList(l.name+' et '+(l.name.startsWith('Les ')?'leur':'son')+' armée',army):'')+fxList('Commun · '+getRace(l).name,race.filter(r=>!isSkill(r)))+'</div>'+
+ '<div class="g-fxs">'+fxList('Toute ta faction',faction)+(army.length?fxList(upper(leader(l))+' et '+(leader(l).startsWith('les ')?'leur':'son')+' armée',army):'')+fxList('Commun · '+getRace(l).name,race.filter(r=>!isSkill(r)))+'</div>'+
  (all.length?'<p class="g-legend g-skillnames"><b>Capacités de bataille</b> : '+all.map(r=>{const [name,who]=r.slice(1).split('~');return '<span data-original'+(FR_NAMES[name]?' title="'+esc(name)+'"':'')+'>'+esc(FR_NAMES[name]||name)+'</span>'+(who?' ('+nb(who)+')':'')}).join(' · ')+'.</p>':'')+'</section>');
 }
 function drawFaction2(l){

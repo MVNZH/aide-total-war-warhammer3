@@ -16,6 +16,19 @@ for(const [word,id] of [['homme lezard','nakai'],['hommes-lézards','nakai'],['h
 for(const word of ['débutant','facile']){state.search=word;check(!drawChooser().includes('data-lord="kugath"')&&LORDS.filter(l=>l.difficulty===1).every(l=>drawChooser().includes('data-lord="'+l.id+'"')),'only easy lords for '+word)}
 state.search='zzz';check(drawChooser().includes('Aucun seigneur'),'empty search');
 state.search='';state.view='guide';
+// Noms du jeu en français, tels que le jeu les écrit.
+for(const [id,name] of Object.entries({franz:'Empereur Karl Franz',miao:'Miao Ying, le Dragon de Tempête',zhao:'Zhao Ming, le Dragon de Fer',yuan:'Yuan Bo, le Dragon de Jade',skarbrand:'Skarbrand l’Exilé',kugath:'Ku’gath, Père des Épidémies',bhashiva:'Bhashiva le Tigre Blanc',tamurkhan:'Tamurkhan le Seigneur des Vers',archaon:'Archaon, Seigneur de la Fin des Temps',sigvald:'Prince Sigvald le Magnifique',grombrindal:'Grombrindal – Le Nain Blanc',louen:'Roy Louen Cœur de Lion',taurox:'Taurox le Taureau d’Airain',aislinn:'Seigneur des Mers Aislinn',hellebron:'Hellebron l’Ancienne',mazda:'Seigneur Mazdamundi',snikch:'Maître Assassin Snikch'}))check(LORDS.find(l=>l.id===id).name===name,'name '+id);
+{
+ const names=(id)=>charactersFor(LORDS.find(l=>l.id===id)).map(c=>c.name);
+ check(names('thorgrim').includes('Seigneur')&&names('louen').includes('Seigneur')&&names('gelt').includes('Ingénieur')&&names('gelt').includes('Maître Ingénieur')&&names('bhashiva').includes('Guerrier tigre sawai'),'character names');
+ for(const l of LORDS)for(const c of charactersFor(l))check(!/Seigneur nain|Seigneur bretonnien|ngénieur impérial|Sawai/.test(c.name),'invented name '+l.id+' '+c.name);
+ const tree=(id,name)=>{const l=LORDS.find(l=>l.id===id);return treeOf(l,charactersFor(l).find(c=>c.name===name))?.[0]||''};
+ check(tree('thorgrim','Seigneur')==='skill-planner/lord-dwarfs'&&!tree('louen','Seigneur')&&!tree('gelt','Maître Ingénieur')&&tree('gelt','Ingénieur')==='skill-planner/engineer'&&tree('thorgrim','Maître Ingénieur')==='skill-planner/master-engineer','each race keeps its own tree');
+ const chief=LORDS.find(l=>l.id==='thorgrim'),packs=(id,name)=>{const l=LORDS.find(l=>l.id===id);return charPacks(charactersFor(l).find(c=>c.name===name)).join()};
+ check(packs('gelt','Maître Ingénieur')==='todEls'&&packs('gelt','Ingénieur')==='todEls'&&!packs('thorgrim','Maître Ingénieur'),'DLC of engineers');
+ const said=id=>toLeader(LORDS.find(l=>l.id===id));
+ check(said('franz')==='à l’Empereur Karl Franz'&&said('mazda')==='au Seigneur Mazdamundi'&&said('fay')==='à la Fée Enchanteresse'&&said('miao')==='à Miao Ying'&&said('glottkin')==='aux Glottkin'&&said('archaon')==='à Archaon','reserved to a lord');
+}
 // Packs, French names and prices of the DLC switches.
 resetLord('gelt');state.turn=35;missingPacks.add('hunter');check(blocked().includes('huntsmen')&&!rec().units.huntsmen,'missing pack');missingPacks.clear();
 check(frenchView('Awakening of the Wood → Earth Blood')==='Éveil du Bois → Sang de la Terre','french names');

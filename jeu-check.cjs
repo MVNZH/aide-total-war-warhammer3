@@ -129,7 +129,7 @@ for(const l of LORDS){
  check(l.race!=='khorne'&&l.id!=='valkia'||l.builds.every(b=>chars(l,b).every(u=>getUnit(l,u).role==='hero')),'Khorne sans lanceur '+l.id);
 }
 // Les anciennes sauvegardes désignent ces héros par leur position : elle ne bouge pas.
-check(getUnit(by('gelt'),'staff6').name==='Ingénieur impérial'&&getUnit(by('kugath'),'staff1').name==='Pouacre'&&getUnit(by('settra'),'staff2').name==='Nécrotecte','positions des sauvegardes');
+check(getUnit(by('gelt'),'staff6').name==='Ingénieur'&&getUnit(by('kugath'),'staff1').name==='Pouacre'&&getUnit(by('settra'),'staff2').name==='Nécrotecte','positions des sauvegardes');
 {
  // Sans le DLC d’un héros, la note parle de son remplaçant.
  const l=by('miao');state.lordId='miao';state.noDlc=true;state.turn=90;

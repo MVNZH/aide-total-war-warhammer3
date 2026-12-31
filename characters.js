@@ -4,8 +4,8 @@
 const ExtraChar=(name,role,why,skill,slug,dlc='')=>({...H(name,role,why,skill),source:'https://twdatabase.com/units/'+slug,dlc});
 const EXTRA_CHARACTERS={
  empire:[
-  ExtraChar('Ingénieur impérial','Héros — ingénieur','Soutient les formations de poudre et ajoute un personnage de tir.','Priorise les compétences de soutien aux armes de ton armée.','engineer','Thrones of Decay'),
-  {...ExtraChar('Maître Ingénieur impérial','Seigneur secondaire — ingénieur','Commande une autre armée spécialisée dans les tirs.','Soutien au tir avant les bonus personnels.','master-engineer','Thrones of Decay'),source:'https://twdatabase.com/dlc/thrones-of-decay-empire'},
+  ExtraChar('Ingénieur','Héros — ingénieur','Soutient les formations de poudre et ajoute un personnage de tir.','Priorise les compétences de soutien aux armes de ton armée.','engineer','Thrones of Decay'),
+  {...ExtraChar('Maître Ingénieur','Seigneur secondaire — ingénieur','Commande une autre armée spécialisée dans les tirs.','Soutien au tir avant les bonus personnels.','master-engineer','Thrones of Decay'),source:'https://twdatabase.com/dlc/thrones-of-decay-empire',packs:['todEls']},
   ExtraChar('Sorcier d’Or','Sorcier — Métal','Affaiblit les armures et bombarde les masses.','Searing Doom et Plague of Rust.','gold-wizard'),
   ExtraChar('Sorcier Céleste','Sorcier — Cieux','Combine dégâts de zone et bonus de mêlée.','Wind Blast et Harmonic Convergence.','celestial-wizard'),
   ExtraChar('Sorcier Gris','Sorcier — Ombre','Affaiblit les ennemis et punit les lignes denses.','Miasma et Penumbral Pendulum.','grey-wizard'),
@@ -26,8 +26,8 @@ const EXTRA_CHARACTERS={
 // Explicit judgments per race rather than assigning S to every generic hero.
 // "S" means top priority for a fitting build, never universal availability.
 const CHAR_GRADES={
- dwarfs:{'Seigneur nain':'A','Maître Ingénieur':'S','Thane':'A','Maître des Runes':'A','Seigneur des Runes':'A','Tueur de Dragons':'B'},
- empire:{'Général de l’Empire':'A','Prêtre-Guerrier':'A','Sorcier de Jade':'S','Sorcier Lumineux':'A','Sorcier Flamboyant':'A','Capitaine de l’Empire':'B','Ingénieur impérial':'S','Maître Ingénieur impérial':'A','Sorcier d’Or':'A','Sorcier Céleste':'A','Sorcier Gris':'A','Sorcier d’Ambre':'B','Sorcier d’Améthyste':'A'},
+ dwarfs:{'Seigneur':'A','Maître Ingénieur':'S','Thane':'A','Maître des Runes':'A','Seigneur des Runes':'A','Tueur de Dragons':'B'},
+ empire:{'Général de l’Empire':'A','Prêtre-Guerrier':'A','Sorcier de Jade':'S','Sorcier Lumineux':'A','Sorcier Flamboyant':'A','Capitaine de l’Empire':'B','Ingénieur':'S','Maître Ingénieur':'A','Sorcier d’Or':'A','Sorcier Céleste':'A','Sorcier Gris':'A','Sorcier d’Ambre':'B','Sorcier d’Améthyste':'A'},
  elves:{'Prince':'A','Noble':'A','Mage (Vie)':'S','Mage (Feu)':'A','Archimage (Vie)':'S'},
  cathay:{'Seigneur Magistrat':'A','Alchimiste':'S','Astromancien':'A','Seigneur Shugengan au Sang de Dragon':'A'},
  skaven:{'Technomaître':'S','Technomage':'S','Prêtre de la Peste':'S','Prophète Gris':'A','Sorcier Eshin':'B'},
@@ -36,7 +36,7 @@ const CHAR_GRADES={
  slaanesh:{'Héraut de Slaanesh':'A','Cultiste':'B','Tentatrice (Ombres)':'S','Tentatrice (Slaanesh)':'S'},
  khorne:{'Héraut de Khorne':'A','Faucheur de Sang':'S','Cultiste de Khorne':'A'},
  beastmen:{'Seigneur des Bêtes':'A','Chaman Bray':'S','Chef Minotaure':'A'},
- bretonnia:{'Seigneur bretonnien':'A','Paladin':'A','Damoiselle (Vie)':'S','Prophétesse (Vie)':'S'},
+ bretonnia:{'Seigneur':'A','Paladin':'A','Damoiselle (Vie)':'S','Prophétesse (Vie)':'S'},
  chorfs:{'Sorcier-Prophète':'S','Châtelain Infernal':'A','Sorcier Artisan démoniaque':'S'},
  daemons:{'Héraut de Nurgle':'S','Héraut de Tzeentch':'S','Cultiste':'A'},
  darkelves:{'Despote':'A','Sorcière':'S','Matriarche':'A'},
@@ -55,7 +55,7 @@ const CHAR_GRADES={
 function characterRating(l,c,units){
  const roles=roleCount(l,units),shoot=(roles.archer||0)+(roles.gun||0)+(roles.artillery||0),name=c.name;
  let grade=CHAR_GRADES[l.race]?.[name]||c.grade||'A',why=c.why;
- if(['Maître Ingénieur','Ingénieur impérial','Maître Ingénieur impérial','Technomaître','Technomage','Artilleur revenant','Châtelain Infernal'].includes(name)){
+ if(['Maître Ingénieur','Ingénieur','Technomaître','Technomage','Artilleur revenant','Châtelain Infernal'].includes(name)){
   if(shoot>=5){grade='S';why+=' Particulièrement rentable avec '+shoot+' régiments de tir dans ce plan.'}
   else {grade='A';why+=' À privilégier quand ton armée aura davantage de tireurs.'}
  }

@@ -59,7 +59,7 @@ const RECRUIT_LORD={
 /* Heroes, by the name shown in the guide: the first building that allows them. Same code. */
 const RECRUIT_HEROES={
 "dwarfs":{"Maître Ingénieur":"2.18","Thane":"2.4","Maître des Runes":"2.32","Tueur de Dragons":"3.20"},
-"empire":{"Prêtre-Guerrier":"2.43","Sorcier de Jade":"2.49","Sorcier Lumineux":"2.49","Sorcier Flamboyant":"2.49","Capitaine de l’Empire":"2.34","Ingénieur impérial":"2.40","Sorcier d’Or":"2.49","Sorcier Céleste":"2.49","Sorcier Gris":"2.49","Sorcier d’Ambre":"2.49","Sorcier d’Améthyste":"2.49","Répurgateur":"2.35","Prêtre d’Ulric":"2.46"},
+"empire":{"Prêtre-Guerrier":"2.43","Sorcier de Jade":"2.49","Sorcier Lumineux":"2.49","Sorcier Flamboyant":"2.49","Capitaine de l’Empire":"2.34","Ingénieur":"2.40","Sorcier d’Or":"2.49","Sorcier Céleste":"2.49","Sorcier Gris":"2.49","Sorcier d’Ambre":"2.49","Sorcier d’Améthyste":"2.49","Répurgateur":"2.35","Prêtre d’Ulric":"2.46"},
 "elves":{"Noble":"2.95","Mage (Vie)":"3.86","Mage (Feu)":"3.86","Maître du Savoir de Hœth":"4.59","Mage (autres domaines)":"3.86","Demoiselle d’honneur":"3.94","Mage des Brumes":"3.574"},
 "cathay":{"Alchimiste":"3.121","Astromancien":"3.114","Gardien des Portes":"3.100","Prêche-Griffe":"3.124"},
 "skaven":{"Technomage":"3.132","Prêtre de la Peste":"3.137","Sorcier Eshin":"4.140","Chef":"2.4","Assassin":"2.128","Maître de Meute":"3.136"},

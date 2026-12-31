@@ -21,7 +21,7 @@ U('thane','Thane','Thane','hero',2,'A','hold hero','Un personnage de mêlée pou
 U('eng','Maître Ingénieur','Master Engineer','hero',2,'S','support hero range','Amplifie la valeur de nombreuses unités de tir.'),
 U('rune','Maître des Runes','Runesmith','caster',2,'A','support hero hold','Soutient la ligne avec des runes ; il ne fonctionne pas comme un sorcier ordinaire.')
 ],[
-H('Seigneur nain','Seigneur secondaire','Solide pour commander une armée de ligne et de tir.','Ligne rouge (tirs), déplacements, défense personnelle.'),
+H('Seigneur','Seigneur secondaire','Solide pour commander une armée de ligne et de tir.','Ligne rouge (tirs), déplacements, défense personnelle.'),
 H('Maître Ingénieur','Héros recommandé','Améliore les performances de l’armée de tir ; excellent si elle comporte beaucoup de tireurs.','Soutien au tir et munitions selon les compétences disponibles.'),
 H('Thane','Héros de mêlée','Fixe une menace dans un couloir sans multiplier les unités de ligne.','Défense, résistance, protection des tireurs.'),
 H('Maître des Runes','Soutien runique','Des effets de soutien utiles sans utiliser des Vents de Magie conventionnels.','Runes adaptées à l’ennemi et soutien à l’armée.')
@@ -201,14 +201,14 @@ const L=(id,name,race,faction,difficulty,fun,desc,source)=>({id,name,race,factio
 const LORDS=[
 L('thorek','Thorek Tête en Fer','dwarfs','Expédition de Tête-en-fer',2,5,'Apprends à placer une ligne défensive et à exploiter des arbalétriers puissants.','https://twdatabase.com/factions/ironbrows-expedition'),
 L('gelt','Balthasar Gelt','empire','L’Ordre Doré',2,5,'Magie du Métal, Collèges de magie et puissance de feu.','https://community.creative-assembly.com/total-war/total-war-warhammer/blogs/14'),
-L('franz','Karl Franz','empire','Reikland',3,5,'Armée polyvalente, diplomatie impériale et guerres sur plusieurs fronts.','https://guideannex.com/game/total-war-warhammer-3/lords/karl-franz/'),
+L('franz','Empereur Karl Franz','empire','Reikland',3,5,'Armée polyvalente, diplomatie impériale et guerres sur plusieurs fronts.','https://guideannex.com/game/total-war-warhammer-3/lords/karl-franz/'),
 L('tyrion','Tyrion','elves','Eataine',1,4,'Bon choix pour apprendre la ligne, les archers et la cavalerie.','https://guideannex.com/game/total-war-warhammer-3/lords/tyrion/'),
-L('miao','Miao Ying','cathay','Provinces du Nord',1,4,'Armée de tir équilibrée, harmonie et défense du Grand Bastion.','https://guideannex.com/game/total-war-warhammer-3/lords/miao-ying/'),
+L('miao','Miao Ying, le Dragon de Tempête','cathay','Provinces du Nord',1,4,'Armée de tir équilibrée, harmonie et défense du Grand Bastion.','https://guideannex.com/game/total-war-warhammer-3/lords/miao-ying/'),
 L('ikit','Ikit la Griffe','skaven','Clan Skryre',2,5,'Un laboratoire vivant : équipes d’armes, embuscades et gestion de nourriture.','https://guideannex.com/game/total-war-warhammer-3/lords/ikit-claw/'),
 L('gorrok','Gor-Rok','lizards','Itza',1,5,'Infanterie résistante et sorts dévastateurs de Kroak : très pédagogique.','https://guideannex.com/game/total-war-warhammer-3/lords/gor-rok/'),
 L('vlad','Vlad von Carstein','vampires','Sylvanie',2,5,'Une armée de morts-vivants qui gagne sur la durée et les personnages.','https://guideannex.com/game/total-war-warhammer-3/lords/vlad-von-carstein/'),
 L('nkari','N’Kari','slaanesh','Séducteurs de Slaanesh',3,5,'Très rapide et amusant, mais demande de maîtriser les flancs et la microgestion.','https://guideannex.com/game/total-war-warhammer-3/lords/nkari/'),
-L('skarbrand','Skarbrand','khorne','Exilés de Khorne',3,5,'Combat agressif et rythme soutenu, sans microgestion magique.','https://guideannex.com/game/total-war-warhammer-3/lords/skarbrand/')
+L('skarbrand','Skarbrand l’Exilé','khorne','Exilés de Khorne',3,5,'Combat agressif et rythme soutenu, sans microgestion magique.','https://guideannex.com/game/total-war-warhammer-3/lords/skarbrand/')
 ];
 const OPPONENTS={
 // mix = share of the faction's 9.0.6 roster, in %: large targets, armour 80+, ranged, artillery, flying, fast. Roster shares, not army shares.

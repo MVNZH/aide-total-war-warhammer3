@@ -4,7 +4,8 @@
    - seuils de gloire du Prince Démon (recruit.js, GLORY) ;
    - recherches exigées par une autre recherche (techplan.js) ;
    - bâtiments, promotions et Dons des Guerriers du Chaos (recruit.js, WARBANDS et RECRUIT_HEROES.warriors) ;
-   - sceaux de la Pyramide Noire de Nagash (techplan.js, SEALS).
+   - sceaux de la Pyramide Noire de Nagash (techplan.js, SEALS) ;
+   - noms français de cinq personnages (clés de routes.js et recruit.js).
    Lancer : node corrections.cjs <dossier WH3-Dump> <noms-français.json>
    Le JSON associe chaque clé de texte du jeu à son texte français. Il ne va pas dans le dépôt.
    Relancer le script ne change plus rien. */
@@ -268,4 +269,12 @@ edit('techplan.js',[
  [/^const TECH_PASS=\[[\s\S]*?^\];/m,'const TECH_PASS=[\n'+TECH_PASS.map(compact).join(',\n')+'\n];'],
  ...Object.entries(TECH_PLANS).map(([id,plan])=>[new RegExp('^"'+id+'":\\[.*\\](?=,?$)','m'),compact(id)+':'+compact(plan)])
 ]);
+/* Noms de personnages : la clé suit le nom français du jeu. [race, ancien nom du site, unité du jeu]. */
+for(const [race,old,unit] of [['dwarfs','Seigneur nain','wh_main_dwf_cha_lord_0'],['bretonnia','Seigneur bretonnien','wh_main_brt_cha_lord_0'],['empire','Ingénieur impérial','wh3_dlc25_emp_cha_engineer'],['empire','Maître Ingénieur impérial','wh3_dlc25_emp_cha_master_engineer'],['cathay','Guerrier tigre Sawai','wh3_cp1_cth_cha_sawai']]){
+ const name=french('land_units_onscreen_name_'+unit).replace(/'/g,'’');if(!name)throw Error('nom français absent : '+unit);
+ const routes=fs.readFileSync('routes.js','utf8').replace('\n"'+race+'|'+old+'":',()=>'\n"'+race+'|'+name+'":');
+ if(!routes.includes('\n"'+race+'|'+name+'":'))throw Error('personnage introuvable dans routes.js : '+race+' '+name);
+ fs.writeFileSync('routes.js',routes);
+ fs.writeFileSync('recruit.js',fs.readFileSync('recruit.js','utf8').replace(new RegExp('^("'+race+'":\\{.*)"'+old+'":','m'),(m,before)=>before+'"'+name+'":'));
+}
 console.log(report.join('\n'));
