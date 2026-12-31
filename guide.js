@@ -181,14 +181,15 @@ function gloryPaths(l,phase){
 }
 /* Tes armées suivantes : seulement ce qui change par rapport à la première. */
 function nextArmiesBox(l){
- const armies=nextArmies(l),plan=NEXT_ARMIES[l.id];if(!armies.length)return '';
- const without=x=>x.dlc?'<small class="g-next-dlc">Sans le DLC '+esc(x.dlc.split(' · ').pop())+' : '+esc(x.other||'à remplacer')+'</small>':'';
- return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(plan.intro)+'</p>'+
+ const armies=nextArmies(l),plan=nextPlan(l),me=l.name.replace(/ \(.*/,'');
+ const without=x=>x.dlc?'<small class="g-next-dlc">Sans le DLC '+esc(x.dlc.split(' · ').pop())+' : '+esc(x.other||'garde un régiment de plus')+'</small>':'';
+ return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(me+(me.startsWith('Les ')?' restent':' reste')+' dans la première. Les étiquettes montrent ce qui change par rapport à elle.')+'</p>'+
  armies.map((a,i)=>'<section><h3>'+(i+2)+'e armée · '+esc(a.job)+'</h3><dl><dt>Chef</dt><dd>'+esc(a.chief)+without(a)+'</dd>'+
   a.chars.map(c=>'<dt>'+(getUnit(l,c.id).role==='caster'?'Sorcier':'Héros')+'</dt><dd>'+esc(c.name)+' <small>'+esc(c.role)+'</small>'+without(c)+'</dd>').join('')+
-  '<dt>Quand</dt><dd>'+nb(a.when)+'</dd><dt>Pourquoi</dt><dd>'+nb(a.why)+'</dd></dl>'+gChanges(l,a.diff.filter(x=>!a.chars.some(c=>c.id===x.id&&x.n===1)))+'</section>').join('')+
+  (a.note?'<dt>À savoir</dt><dd>'+nb(a.note)+'</dd>':'')+'<dt>Quand</dt><dd>'+nb(a.when)+'</dd><dt>Pourquoi</dt><dd>'+nb(a.why)+'</dd></dl>'+gChanges(l,a.diff.filter(x=>!a.chars.some(c=>c.id===x.id&&x.n===1)))+'</section>').join('')+
  (armies.length<2?'<p>La 3e armée attend le milieu de campagne.</p>':'')+
- '<p class="g-legend">'+nb(plan.places)+' Chaque armée de plus augmente l’entretien de toutes les autres : +1 % en facile et normale, +2 % en difficile, +4 % au-dessus.</p></details>';
+ (plan.stays?'<p class="g-legend"><strong>Reste vrai ici :</strong> '+nb(plan.stays)+'.</p>':'')+(plan.lost?'<p class="g-legend"><strong>Seulement dans la première armée :</strong> '+nb(plan.lost)+'.</p>':'')+
+ '<p class="g-legend">'+nb([plan.tip,NO_ARMY_TAX(l)?'Dans ta faction, lever une armée de plus n’alourdit pas l’entretien des autres.':'Chaque armée de plus augmente l’entretien de toutes les autres : +1 % en facile et normale, +2 % en difficile, +4 % au-dessus.'].filter(Boolean).join(' '))+'</p></details>';
 }
 function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
