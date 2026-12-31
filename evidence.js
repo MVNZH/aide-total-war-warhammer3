@@ -193,17 +193,17 @@ function trustParts(l){
  const official=Math.min(12,refs.reduce((n,r)=>n+(r.points>=6?7:r.scope==='race'?1:!r.points?0:r.context==='reward'?1:r.context==='victory'?2:3),0)+(['bhashiva','nagash'].includes(l.id)?7:0)+(l.source!==l.campaignUrl&&l.source?.includes('community.creative-assembly.com')?4:0));
  const videos=relevantVideos(l).filter(v=>v.notes?.length),own=videos.filter(v=>v.scope!=='race');
  const worth=v=>(v.notes.length>=6?8:v.notes.length>=2?6:4)-(/incertaine|non indiqué|non confirmées|bêta|antérieure/.test(v.status)?1:0);
- // Une source écrite relue vaut 5 points si elle date de 2026, 3 sinon. Un même auteur ne compte qu’une fois.
- const guide=PLAYER_GUIDES[l.id],author=v=>v.title.split(' — ')[0],values=own.map(worth);
- const authors=new Set(own.map(author));if(guide){values.push(/2026/.test(guide[1])?5:3);authors.add('SusaVile TW')}
- const players=values.length?Math.min(10,Math.max(...values)+2*(authors.size-1)):videos.length?3:0;
+ // Un guide écrit relu, seul : 5 points s’il date de 2026, 2 de 2024 ou 2025, 1 de 2023. Ajouté à une vidéo d’un autre auteur : 2 points s’il date de 2026, 1 sinon.
+ const guide=PLAYER_GUIDES[l.id],year=guide?Number(guide[1].slice(-4)):0,alone=year>=2026?5:year>=2024?2:year?1:0;
+ const authors=new Set(own.map(v=>v.title.split(' — ')[0])),video=own.length?Math.max(...own.map(worth))+2*(authors.size-1):videos.length?3:0;
+ const players=Math.min(10,Math.max(alone,video+(video&&guide&&!authors.has('SusaVile TW')?(year>=2026?2:1):0)));
  const extra=!!l.source&&l.source!==l.campaignUrl;
  return [
   ['Unités et recrutement',Math.round(12+8*share),20,'Fichiers du jeu 9.0.6. '+(share===1?'Lieu de recrutement connu pour toute l’armée conseillée.':'Le bâtiment exact n’est pas donné pour cette race : le guide explique la méthode.')],
   ['Faction, bonus, sorts, technologies',25-(LORD_TECHS[l.id]?0:3)-(l.id==='kairos'?3:0),25,!LORD_TECHS[l.id]?'Fichiers du jeu 9.0.6, sans arbre de technologies pour lui.':l.id==='kairos'?'Fichiers du jeu 9.0.6. Ses fragments de sorcellerie ne sont pas listés un par un.':'Fichiers et aide du jeu 9.0.6.'],
   ['Compétences et bâtiments',RECRUIT[l.race]||l.race==='warriors'?15:12,15,RECRUIT[l.race]||l.race==='warriors'?'Arbres, bâtiments et niveaux : fichiers du jeu 9.0.6.':'Arbres de compétences : fichiers du jeu 9.0.6. Bâtiments : règles générales seulement.'],
   ['Règles officielles',official,12,official>=9?'Mécaniques expliquées par Creative Assembly.':official>=3?'Quelques points confirmés par Creative Assembly.':'Très peu de textes officiels sur ce seigneur.'],
-  ['Conseils de joueurs',players,10,[own.length?'Vidéo sur ce seigneur, passages relus.':'',guide?'Guide de joueur relu en entier, '+guide[1]+'.':''].filter(Boolean).join(' ')||(videos.length?'Vidéo sur sa race seulement.':'Aucun conseil de joueur relu pour lui.')],
+  ['Conseils de joueurs',players,10,[own.length?'Vidéo sur ce seigneur, passages relus.':'',guide?'Guide de joueur, passages relus, '+guide[1]+'.':''].filter(Boolean).join(' ')||(videos.length?'Vidéo sur sa race seulement.':'Aucun conseil de joueur relu pour lui.')],
   ['Guides écrits',6+(extra?2:0),8,extra?'Fiche du seigneur, comparatif et une source de plus.':'Une fiche du seigneur et un comparatif.'],
   ['Test en partie',0,10,'Aucun conseil du guide n’a encore été joué. Ces points restent à zéro.']
  ];
@@ -224,7 +224,7 @@ function evidence(l){
  ];
  if(l.sega)rows.push({url:SEGA,title:'SEGA — accès aux DLC',kind:'Campagne · officiel, disponibilité',scope:'campaign',points:5,why:'Confirme la présence du seigneur dans le guide de propriété du contenu. Ne valide pas une stratégie.'});
  if(l.source&&l.source!==l.campaignUrl)rows.push({url:l.source,title:'Référence complémentaire — '+l.name,kind:'Campagne · guide/données',scope:'campaign',points:12,why:'Source complémentaire ciblée. Le poids dépend de sa distinction avec le guide principal.'});
- const guide=PLAYER_GUIDES[l.id];if(guide)rows.push({url:guideUrl(guide),title:'SusaVile — guide de campagne sur Steam ('+guide[1]+')',kind:'Campagne · guide de joueur, relu en entier',scope:'campaign',points:3,why:'Expansion, voisins, alliances et armées, selon un joueur. Ses conditions de victoire sont dépassées : le guide prend celles des fichiers du jeu 9.0.6.'});
+ const guide=PLAYER_GUIDES[l.id];if(guide)rows.push({url:guideUrl(guide),title:'SusaVile — guide de campagne sur Steam ('+guide[1]+')',kind:'Campagne · guide de joueur, passages relus',scope:'campaign',points:3,why:'Expansion, voisins, alliances et armées, selon un joueur. Ses conditions de victoire sont dépassées : le guide prend celles des fichiers du jeu 9.0.6.'});
  for(const v of relevantVideos(l))if(v.notes?.length)rows.push({url:v.url,title:v.title,kind:(v.scope==='race'?'Race':'Campagne')+' · vidéo, extraits transcrits',scope:v.scope||'campaign',points:v.points||2,why:'Conseils contextualisés et horodatés. Contexte et version selon la fiche vidéo. Ne valide pas l’ensemble du guide.'});
  if(l.id==='bhashiva')rows.push({url:BHASHIVA_OFFICIAL,title:'Creative Assembly — présentation de Bhashiva (8.0)',kind:'Campagne · officiel, mécaniques',scope:'campaign',points:12,why:'Confirme les reliques du Tiger Court, les faveurs et limites de recrutement de Shang-Yang et les chaînes de constructions propres à la campagne.'});
  if(l.id==='nagash')rows.push({url:NAGASH_OFFICIAL,title:'Creative Assembly — présentation de Nagash',kind:'Campagne · officiel, mécaniques',scope:'campaign',points:12,why:'Confirme le fonctionnement distinct des nécropoles, des colonies secondaires et de l’énergie nécromancienne.'});

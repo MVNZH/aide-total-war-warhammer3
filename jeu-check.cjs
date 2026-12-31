@@ -256,6 +256,22 @@ for(const l of LORDS){
  check(drawFaction2(l).includes('Ta victoire courte'),l.id+' : victoire dans Faction');
 }
 check(VICTORY_SHORT.astragoth[0].join()==='@grimgor'&&VICTORY_SHORT.zhatan[0].join()==='@miao,@sayl'&&VICTORY_SHORT['daemon-prince'][0].join()==='@malus,@epidemius','victoires : trois repères du jeu');
+/* Conseils de joueurs : guides connus, dates lisibles, et chaque faction dite « confirmée » se retrouve dans les données de départ ou de victoire. */
+check(Object.keys(PLAYER_GUIDES).length>=100&&new Set(Object.values(PLAYER_GUIDES).map(g=>g[0])).size===Object.keys(PLAYER_GUIDES).length,'guides de joueurs : un par seigneur');
+for(const id of Object.keys(PLAYER_GUIDES)){
+ const l=LORDS.find(x=>x.id===id);check(!!l,'guide de joueur : seigneur '+id);if(!l)continue;
+ const [num,date,notes]=PLAYER_GUIDES[id],s=STARTS[id],known=new Set([...VICTORY_SHORT[id][0].map(x=>x[0]==='@'?LORDS.find(o=>o.id===x.slice(1)).faction:x),...s.war,...s.ally,...s.pact,...s.trade]);
+ check(num.length===10&&Number(num)>0&&date.slice(-4)>='2023'&&date.slice(-4)<='2026',id+' : numéro et date du guide');
+ check(notes.some(n=>n[0]==='start')&&notes.some(n=>n[0]==='army'),id+' : départ et armée');
+ for(const n of notes){
+  check(['start','army'].includes(n[0])&&n[1].length>30&&n[1].length<230&&!/  |undefined/.test(n[1]),id+' : conseil lisible');
+  if(n[2])for(const x of n[2]){const f=x[0]==='@'?LORDS.find(o=>o.id===x.slice(1)).faction:x;check(known.has(f),id+' : non confirmé par le jeu : '+x)}
+ }
+ check(drawFaction2(l).includes('Conseils de joueur')&&videoAdvice(l,'army').includes(num)&&evidence(l).rows.some(r=>r.url===guideUrl(PLAYER_GUIDES[id])),id+' : guide affiché et cité');
+}
+const advice=id=>trustParts(LORDS.find(l=>l.id===id)).find(x=>x[0]==='Conseils de joueurs')[1];
+check(advice('astragoth')===5&&advice('vilitch')===2&&advice('cylostra')===1&&advice('todbringer')===0,'barème des guides : un vieux guide compte peu');
+check(!PLAYER_GUIDES.gelt,'Gelt : guide dépassé écarté');
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

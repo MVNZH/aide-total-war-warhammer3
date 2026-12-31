@@ -1,4 +1,4 @@
-# Forge & Front · v2.13
+# Forge & Front · v2.14
 
 Guide français de Total War: WARHAMMER III, campagne Empires immortels. 110 seigneurs, 25 races.
 Site statique en HTML, CSS et JavaScript : pas de compte, pas de serveur, pas de bibliothèque externe.
@@ -17,7 +17,7 @@ On choisit un seigneur, puis on lit l’essentiel par onglet.
 | Personnages | Les héros et les seigneurs de deuxième armée, notés S, A ou B |
 | Bâtiments | Le bâtiment qui donne chaque unité conseillée et le niveau de ville demandé |
 | Technologies | Une seule file, dans l’ordre, avec la priorité : économie ou armée |
-| Faction | Ton départ (villes, province, guerres du tour 1), bonus et malus de départ, mécaniques propres, plateaux (Forge, boussole Wu Xing…) |
+| Faction | Ton départ (villes, province, guerres du tour 1), ta victoire courte, conseils de joueur, bonus et malus de départ, mécaniques propres, plateaux (Forge, boussole Wu Xing…) |
 | Bataille | Les formations possibles avec cette armée, schéma et consignes |
 
 À côté : l’Académie (principes généraux, sièges et les 12 formations), Mes parties (sauvegardes) et Sources.
@@ -29,6 +29,8 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 - **Faits** (unités, chiffres, bâtiments, compétences, sorts, technologies, effets de faction) : fichiers du jeu 9.0.6, projet [Shazbot/WH3-Dump](https://github.com/Shazbot/WH3-Dump), commit ca81f8b.
 - **Noms français** : version française du jeu, relevés le 28/12/2026. Le fichier du jeu n’est pas dans le dépôt, seuls les noms affichés y figurent.
 - **Conseils, notes S à C, armées, ordre des compétences et des technologies** : choix du guide, appuyés sur ces chiffres. Ils n’ont pas été testés en jeu.
+- **Victoire courte** : objectifs lus dans les scripts de campagne du même projet, reformulés. Certains noms de lieux sont traduits par le guide ou laissés en anglais.
+- **Conseils de joueur** : guides de campagne de SusaVile sur Steam, passages relus, reformulés et datés, pour 102 seigneurs. La plupart datent de 2023 et 2024. Leurs objectifs de victoire et leurs chiffres ne sont pas repris : ils sont dépassés. Une mention signale les factions citées que les fichiers 9.0.6 confirment comme cible, ennemi ou allié de départ. Sans guide retenu : Gelt, dont le départ a changé, et les seigneurs que l’auteur n’a pas traités.
 - **Fiabilité des sources, sur 100** : le barème est sur la page Sources, le détail par seigneur dans [DOCUMENTATION.md](DOCUMENTATION.md).
 
 ## Limites
@@ -56,6 +58,8 @@ Dans `evidence.js`, ajoute le patch à `GAME_UPDATES` avec `out:true` et les pag
 | `tech.js`, `techplan.js` | Technologies conseillées ; leur ordre |
 | `faction.js`, `effects.js` | Mécaniques et plateaux ; bonus et malus |
 | `strategy.js`, `deployment.js` | Formations, placement des régiments, Académie |
+| `victory.js` | Victoire courte de chaque seigneur |
+| `players.js` | Conseils tirés des guides écrits de joueurs |
 | `evidence.js`, `fun.js` | Sources et fiabilité ; indice de plaisir |
 | `french.js` | Noms français du jeu |
 | `saves.js`, `desk.js` | Sauvegardes et préférences |
@@ -86,6 +90,7 @@ Ces tests vérifient les données et le fonctionnement. Ils ne disent pas si un 
 
 ## Historique
 
+- **2.14** : « Ta victoire courte » pour les 110 seigneurs, d’après les fichiers du jeu. Conseils de joueur pour 102 seigneurs : début de campagne, diplomatie, armée. Barème de fiabilité étendu aux guides écrits.
 - **2.13** : « Ton départ » dans Faction (villes, province, guerres et accords du tour 1), comparaison de deux unités dans la tier list, trois leçons sur les sièges, alerte quand un patch du jeu touche une page.
 - **2.12** : passe complète. Chaque armée dit quel héros ou sorcier ajouter et pourquoi, et donne une 2e et une 3e armée. « Contre qui ? » dit quoi changer. Bâtiments exacts pour Nurgle et les Guerriers du Chaos, recherches obligatoires comptées, sceaux de Nagash. Conseils par phase, noms exacts du jeu, recherche plus souple, nom de sauvegarde gardé en cas d’échec, onglets lisibles sur tablette.
 - **2.11** : les DLC comptent dans les armées. Une unité de DLC entre dans l’armée quand elle est meilleure, et chaque ligne dit quoi prendre du jeu de base sans ce DLC. Le choix de tes DLC est au-dessus de l’armée.
