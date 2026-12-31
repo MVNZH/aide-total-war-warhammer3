@@ -126,18 +126,29 @@ function campaignRankingControls(){
 // Anciens noms du guide et noms anglais, pour la recherche seulement. Le nom anglais complet vient de SKILL_TREES.
 const RACE_ALIASES={wood:'elfes des bois',darkelves:'druchii',elves:'asur',warriors:'chaos undivided',coast:'pirates',undead:'mort vivant',lizards:'hommes lezards seraphon',beastmen:'hommes betes'};
 const LORD_ALIASES={"thorek":"Thorek Ironbrow","ikit":"Ikit Claw","katarin":"Tzarina Katarin","kugath":"Ku’gath Plaguefather","kairos":"Kairos Fateweaver","skulltaker":"Skulltaker","arbaal":"Arbaal l’Invaincu","dechala":"Dechala","greasus":"Greasus Goldtooth","skrag":"Skrag le Massacreur","golgfag":"Golgfag Maneater","astragoth":"Astragoth Ironhand","archaon":"Archaon l’Élu des Dieux","kholek":"Kholek Suneater","festus":"Festus","valkia":"Valkia","vilitch":"Vilitch","thorgrim":"Thorgrim Grudgebearer","ungrim":"Ungrim Ironfist","belegar":"Belegar Ironhammer","grimgor":"Grimgor Boît’En Fer","gorbad":"Gorbad Ironclaw","alberic":"Alberic de Bordeleaux","repanse":"Repanse de Lyonesse","malagor":"Malagor","morghur":"Morghur","sayl":"Sayl le Sans-Foi","eltharion":"Eltharion","malekith":"Malekith","lokhir":"Lokhir Fellheart","queek":"Queek Headtaker","skrolk":"Lord Skrolk","tretch":"Tretch Craventail","khalida":"Reine Khalida","khatep":"Grand Hiérophante Khatep","aranessa":"Aranessa Saltspite","cylostra":"Cylostra Direfin"};
+// Mots de difficulté : ils montrent le niveau, pas un texte.
+const LEVEL_WORDS=[[],['debutant','facile','simple','accessible'],['intermediaire','moyen'],['difficile','expert','exigeant','exigeante']];
+const wordsOf=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.length>3?w.replace(/[sx]$/,''):w);
+function searchLords(text){
+ const q=norm(text.trim()),words=wordsOf(text),level=LEVEL_WORDS.findIndex(list=>words.some(w=>list.includes(w))),rest=words.filter(w=>!LEVEL_WORDS[level]?.includes(w));
+ return LORDS.filter(l=>{
+  if(!q)return true;
+  const about=[l.name,LORD_ALIASES[l.id],SKILL_TREES[l.id]?.[0].split('/')[1],l.faction,getRace(l).name,getRace(l).slug,RACE_ALIASES[l.race],getRace(l).style,l.desc].join(' | '),known=wordsOf(about);
+  if(level<0&&norm(about).includes(q))return true;
+  return (level<0||l.difficulty===level)&&words.length>0&&rest.every(w=>known.some(k=>k.startsWith(w)));
+ });
+}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'\s–-]+/g,'').toLocaleLowerCase('fr');
 function drawChooser(){
  const target=1;
- const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'\s–-]+/g,'').toLocaleLowerCase('fr');
- const q=norm(state.search.trim());
- let list=LORDS.filter(l=>(!q||norm([l.name,LORD_ALIASES[l.id],SKILL_TREES[l.id]?.[0].split('/')[1],l.faction,getRace(l).name,getRace(l).slug,RACE_ALIASES[l.race],getRace(l).style,l.desc].join(' | ')).includes(q))&&matchesCampaign(l));
+ let list=searchLords(state.search).filter(matchesCampaign);
  list.sort(campaignRanking(target));
  const extraCount=Object.values(campaignFilters).reduce((n,group)=>n+group.size,0)+campaignOrder.length;
  return '<section class="intro panorama"><p class="kicker">Empires immortels</p><h1>Choisis ton seigneur</h1><p>Trouve la campagne qui correspond à ton style de jeu.</p></section>'+
  '<div class="filter-panel multi-panel '+(extraFilters?'expanded':'')+'">'+
  field('search','Rechercher un seigneur','<input id="search" data-control="search" type="search" maxlength="100" placeholder="Nom, faction ou style de jeu…" value="'+esc(state.search)+'">','seek')+
  campaignRankingControls()+campaignControls(list.length)+
- '<div class="section-title roster-title"><h2 tabindex="-1">'+(q||extraCount?'Sélection de seigneurs':'Seigneurs recommandés')+'</h2><small aria-live="polite">'+list.length+' / '+LORDS.length+'</small></div><div class="grid">'+
+ '<div class="section-title roster-title"><h2 tabindex="-1">'+(state.search.trim()||extraCount?'Sélection de seigneurs':'Seigneurs recommandés')+'</h2><small aria-live="polite">'+list.length+' / '+LORDS.length+'</small></div><div class="grid">'+
  (list.length?list.slice(0,state.visible).map(l=>'<button class="lord-card faction-'+l.race+'" data-lord="'+l.id+'"><span class="lord-title">'+crest(l)+'<span><small>'+esc(getRace(l).name)+'</small><strong>'+esc(l.name)+'</strong></span></span><span class="lord-copy">'+esc(l.desc)+'</span><span class="metrics">'+badge(l)+'</span></button>').join(''):'<div class="empty">Aucun seigneur pour ces filtres. Retire un critère ou réinitialise la recherche.</div>')+
  '</div>'+(list.length>state.visible?'<div class="more-row"><button class="secondary" data-action="more">Afficher plus ('+(list.length-state.visible)+' restants)</button></div>':'');
 }

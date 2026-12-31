@@ -12,6 +12,9 @@ for(const l of LORDS){
 }
 check(Object.keys(HERO_MOUNTS).every(r=>Object.keys(HERO_MOUNTS[r]).every(n=>LORDS.some(l=>l.race===r&&charactersFor(l).some(c=>c.name===n)))),'mounts of listed characters');
 for(const [word,id] of [['changeling','changeling'],['wood elves','orion'],['elfes des bois','orion'],['vampire coast','harkon']]){state.view='choose';state.visible=110;state.search=word;check(drawChooser().includes('data-lord="'+id+'"'),'search '+word)}
+for(const [word,id] of [['homme lezard','nakai'],['hommes-lézards','nakai'],['hommeslezards','nakai'],['elfe sylvain','orion'],['nain du chaos','astragoth'],['débutant','miao'],['debutants','miao'],['facile','miao'],['karl franz','franz'],['miao ying','miao'],['snikch','snikch'],['aislinn','aislinn']]){state.search=word;check(drawChooser().includes('data-lord="'+id+'"'),'search '+word)}
+for(const word of ['débutant','facile']){state.search=word;check(!drawChooser().includes('data-lord="kugath"')&&LORDS.filter(l=>l.difficulty===1).every(l=>drawChooser().includes('data-lord="'+l.id+'"')),'only easy lords for '+word)}
+state.search='zzz';check(drawChooser().includes('Aucun seigneur'),'empty search');
 state.search='';state.view='guide';
 // Packs, French names and prices of the DLC switches.
 resetLord('gelt');state.turn=35;missingPacks.add('hunter');check(blocked().includes('huntsmen')&&!rec().units.huntsmen,'missing pack');missingPacks.clear();
