@@ -59,14 +59,48 @@ for(const [id,plan] of Object.entries(typeof ARMY_CHARS==='undefined'?{}:ARMY_CH
    check(sum(r.units)===19&&!r.unfilled.length,'vingt unités '+id+' '+phase+' '+enemy);
    check(own.every(u=>r.units[u]===1&&plan.roles[u]),'rôle et nombre '+id+' '+phase+' '+enemy+' '+own);
    check(new Set(own.map(u=>plan.roles[u][0])).size===own.length,'même rôle deux fois '+id+' '+phase);
-   check(casters.length<=2&&(casters.length<2||plan.phases[phase].why),'trop de lanceurs '+id+' '+phase);
+   check(casters.length<=2&&(casters.length<2||plan.phases[phase].why||plan.phases[phase].note),'trop de lanceurs '+id+' '+phase);
    check(own.length===chars(l,l.builds[phase]).length,'personnages gardés '+id+' '+phase+' '+enemy);
   }
-  check(plan.phases[phase].place,'place cédée '+id+' '+phase);
+  check(!chars(l,l.builds[phase]).length||/place/.test(charNote(l,phase)),'place cédée '+id+' '+phase);
   state.turn=turn;page=drawArmy2(l);
   for(const u of chars(l,l.builds[phase]))check(page.includes(plan.roles[u][0]+' · 1 par armée'),'rôle affiché '+id+' '+phase+' '+u);
  });
  if(plan.option)check(getUnit(l,plan.option.unit)&&l.builds[2][plan.option.instead]&&page.includes(plan.option.when),'option '+id);
+}
+// Les 110 seigneurs : chaque personnage est recrutable à ce moment, dans un domaine qu’il connaît, sans DLC s’il le faut.
+check(LORDS.every(l=>typeof ARMY_CHARS!=='undefined'&&ARMY_CHARS[l.id]),'personnages décidés pour '+LORDS.filter(l=>ARMY_CHARS[l.id]).length+' seigneurs sur 110');
+for(const l of LORDS){
+ const plan=ARMY_CHARS[l.id];if(!plan)continue;
+ [10,35,90].forEach((turn,phase)=>{
+  const own=chars(l,l.builds[phase]),free=chars(l,recommend(l,turn,autoTier(turn),'balanced',[],true,phase).units);
+  check(own.every(u=>getUnit(l,u).tier<=[2,3,5][phase]),'personnage hors niveau '+l.id+' '+phase+' '+own);
+  check(own.every(u=>!/undefined|inconnu/.test(recruitmentHint(l,u)+needLabel(l,getUnit(l,u)))),'lieu du personnage '+l.id+' '+own);
+  check(free.every(u=>ownsPack(l,getUnit(l,u))),'personnage DLC sans remplaçant '+l.id+' '+phase);
+  check(own.length||plan.phases[phase].why,'absence expliquée '+l.id+' '+phase);
+  check(phase===0||own.length>=1,'armée sans personnage '+l.id+' '+phase);
+ });
+ for(const [u,[,,lore]] of Object.entries(plan.roles))if(lore){
+  const c=charactersFor(l).find(c=>c.name===plan.names[u]);
+  check(spellOptions(l,c).includes(lore),'domaine inconnu '+l.id+' '+u+' '+lore);
+  check(!spellOptions(l,null).includes(lore),'même domaine que le seigneur '+l.id+' '+lore);
+ }
+ // Un héros de soutien doit avoir des unités à soutenir, et un lanceur en moins s’explique.
+ l.builds.forEach((b,phase)=>{
+  const jobs=chars(l,b).map(u=>plan.roles[u][0]),shots=Object.entries(b).reduce((n,[u,k])=>n+(['archer','gun','artillery'].includes(getUnit(l,u).role)?k:0),0);
+  check(!jobs.includes('Soutien au tir')||shots>=3,'soutien au tir sans tireurs '+l.id+' '+phase+' '+shots);
+  check(phase===0||jobs.length===2&&chars(l,b).some(u=>getUnit(l,u).role==='caster'&&plan.roles[u][2])||(plan.phases[phase].note||plan.phases[phase].why||'').length>9,'écart sans raison '+l.id+' '+phase);
+ });
+ check(Object.values(plan.roles).every(r=>r[0].split('(').length<3),'libellé du rôle '+l.id);
+ check(l.race!=='khorne'&&l.id!=='valkia'||l.builds.every(b=>chars(l,b).every(u=>getUnit(l,u).role==='hero')),'Khorne sans lanceur '+l.id);
+}
+// Les anciennes sauvegardes désignent ces héros par leur position : elle ne bouge pas.
+check(getUnit(by('gelt'),'staff6').name==='Ingénieur impérial'&&getUnit(by('kugath'),'staff1').name==='Pouacre'&&getUnit(by('settra'),'staff2').name==='Nécrotecte','positions des sauvegardes');
+{
+ // Sans le DLC d’un héros, la note parle de son remplaçant.
+ const l=by('miao');state.lordId='miao';state.noDlc=true;state.turn=90;
+ const page=drawArmy2(l),note=page.slice(page.indexOf('Pourquoi ces personnages')).split('</ul>')[0];
+ check(note.includes('Astromancien')&&!note.includes('Gardien'),'note du remplaçant sans DLC');state.noDlc=false;
 }
 const gelt=by('gelt');
 check(chars(gelt,gelt.builds[0]).join()==='priest','Gelt début : un Prêtre-Guerrier, sa magie suffit');

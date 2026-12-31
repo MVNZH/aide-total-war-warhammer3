@@ -110,3 +110,10 @@ assert(!/target="_blank" rel="noopener"/.test(contents),'missing noreferrer');
 assert(!/(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16}|sk-[A-Za-z0-9_-]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/.test(contents+'\n'+html),'secret-like pattern');
 assert.equal(fs.readFileSync('./DOCUMENTATION.md','utf8'),require('./registre.cjs'),'DOCUMENTATION.md : lancer node registre.cjs');
 console.log('CSP, URL, XSS, state schema, dependency-free code and secret signature checks passed.');
+// Comme dans un navigateur : un fichier après l’autre. Un fichier qui appelle du code chargé plus tard s’arrête ici.
+{
+ const vm=require('vm'),node=()=>({innerHTML:'',textContent:'',classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},querySelector:()=>null,querySelectorAll:()=>[]});
+ const page=vm.createContext({URL,console,navigator:{},location:{hash:''},requestAnimationFrame(){},document:{querySelector:node,querySelectorAll:()=>[],addEventListener(){}},window:{addEventListener(){},scrollTo(){}},localStorage:{getItem:()=>null,setItem(){}},sessionStorage:{getItem:()=>null,setItem(){},removeItem(){}}});
+ for(const f of files)try{vm.runInContext(fs.readFileSync('./'+f+'.js','utf8'),page)}catch(e){throw Error('chargement de '+f+'.js : '+e.message)}
+ assert(vm.runInContext('LORDS.every(l=>ARMY_CHARS[l.id])',page),'personnages chargés dans l’ordre des fichiers');
+}

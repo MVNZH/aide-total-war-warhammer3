@@ -80,7 +80,7 @@ const favourNote=(l,u)=>favourOf(l,u)?'<p class="g-favour">★ '+(-favourOf(l,u)
 const foreignPacks=(l,u)=>u.dlc&&!ownsPack(l,u)?u.packs:[];
 function planWithout(l,packs){
  const gone=new Set([...missingPacks,...packs]);
- return recommend(l,state.turn,autoTier(state.turn),state.enemy,getRace(l).units.filter(u=>u.packs?.length&&u.packs.every(k=>gone.has(k))).map(u=>u.id),state.noDlc,stageOf(state.turn),'intermediate');
+ return recommend(l,state.turn,autoTier(state.turn),state.enemy,[...getRace(l).units,...extraStaff(l)].filter(u=>u.packs?.length&&u.packs.every(k=>gone.has(k))).map(u=>u.id),state.noDlc,stageOf(state.turn),'intermediate');
 }
 function dlcFallback(l,r,u){
  const packs=foreignPacks(l,u);if(!packs.length)return '';
@@ -100,9 +100,16 @@ function dlcBox(l){
 }
 /* A character shows what he is for and how many to bring, once his lord has been worked out (ARMY_CHARS). */
 const charRole=(l,u)=>{const r=ARMY_CHARS[l.id]?.roles[u.id];return r?r[0]+' · '+r[1]+' par armée':ROLE_SHORT[u.role]};
-function charNote(l,phase){
+function charNote(l,phase,units=l.builds[phase]){
  const plan=ARMY_CHARS[l.id];if(!plan)return '';
- const {why,place}=plan.phases[phase],o=phase===2&&plan.option;
+ const {why,place,casts,note,gave}=plan.phases[phase],o=phase===2&&plan.option;
+ if(!place){
+  const text=t=>t?'<p>'+nb(esc(t))+'</p>':'';
+  const lines=Object.keys(units).map(id=>plan.text[id]).filter(Boolean);
+  if(!lines.length)return '<div class="g-note"><strong>Pas encore de personnage</strong>'+text(why)+'</div>';
+  return '<div class="g-note"><strong>Pourquoi ces personnages</strong>'+text(casts)+'<ul>'+lines.map(x=>'<li>'+nb(esc(x))+'</li>').join('')+'</ul>'+text(note)+
+   text((lines.length>1?'Ils prennent':'Il prend')+' la place de '+Object.entries(gave).map(([id,n])=>n+' × '+getUnit(l,id).name).join(' et de ')+', ce que tu as en plus grand nombre.')+'</div>';
+ }
  return '<div class="g-note"><strong>Pourquoi ces personnages</strong><p>'+nb(why)+'</p><p>'+nb(place)+'</p>'+(o?'<p><b>Variante, une fois le '+esc(o.when)+' construit.</b> '+nb(o.why)+'</p>':'')+'</div>';
 }
 function unitRow(l,u,n,change=0,fallback=''){
@@ -184,7 +191,7 @@ function drawArmy2(l){
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
- dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase)+'</section>'+
+ dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase,r.units)+'</section>'+
  gloryPaths(l,phase)+gLimit(l)+gThink(ask,answer)+
  '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
  '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');

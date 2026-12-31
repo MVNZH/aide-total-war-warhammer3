@@ -8,7 +8,7 @@ const getRace=l=>DB[l.race];
 const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads'],kin:['Lémures malveillants','Malevolent Tree Kin'],treeman:['Homme-Arbre malveillant','Malevolent Treeman']};
 /* Recruitment, from recruit.js. A path is [level, place, building]; an empty list means that this lord has no building for the unit. */
 const pathsOf=code=>!code?null:code==='0'?[]:code.split('/').map(x=>{const [a,i]=x.split('.');return [Number(a[0]),a.slice(1),i?PLACES[i]:'']});
-const recruitPaths=(l,id)=>pathsOf(RECRUIT_LORD[l.id]?.[id]??RECRUIT[l.race]?.[id]);
+const recruitPaths=(l,id)=>String(id).startsWith('staff')?heroPaths(l,extraStaff(l).find(u=>u.id===id)?.name):pathsOf(RECRUIT_LORD[l.id]?.[id]??RECRUIT[l.race]?.[id]);
 const heroPaths=(l,name)=>pathsOf(RECRUIT_HEROES_LORD[l.id]?.[name]??RECRUIT_HEROES[l.race]?.[name]);
 // Units that come from a faction mechanic instead of a building.
 const SPECIAL_ACCESS={
@@ -38,6 +38,8 @@ const canField=(l,u)=>(recruitPaths(l,u.id)?.length!==0||!!SPECIAL_ACCESS[l.race
  (l.id==='wurrzag'||!/^Savage Orc/.test(u.en))&&(l.id!=='skarsnik'||!/\bOrcs?\b/.test(u.en));
 const ownsPack=(l,u)=>!u.dlc||!!u.packs?.includes(LORD_PACK[l.id]);
 const rosterOf=l=>getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>canField(l,u));
+// Heroes chosen for the advised armies who have no entry of their own in the unit tables.
+const advisedStaff=l=>extraStaff(l).filter(u=>ARMY_CHARS[l.id]?.roles[u.id]).map(u=>lordUnit(l,u));
 function available(l,tier,excluded=[],withoutDlc=false){return rosterOf(l).filter(u=>u.tier<=tier&&!excluded.includes(u.id)&&(!withoutDlc||ownsPack(l,u)))}
 // Daemon Prince: glory a unit may ask for in each phase. Late game: what the Chaos Undivided path opens.
 const GLORY_BUDGET=[330,700];
@@ -63,7 +65,7 @@ function eligiblePhase(l,tier,phase){
  return phase
 }
 function recommend(l,turn,tier,enemyKey,excluded=[],withoutDlc=false,stageOverride=null,playerLevel='intermediate',focus='auto'){
- const enemy=typeof tacticalEnemy==='function'?tacticalEnemy(enemyKey,focus):OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),stage=eligiblePhase(l,tier,phase),recipe=l.builds[stage],swaps=typeof ARMY_ALT==='undefined'?0:ARMY_ALT[l.id]?.[stage],avail=available(l,tier,excluded,withoutDlc).filter(u=>gloryFits(l,u,stage)),byId=new Map(avail.map(u=>[u.id,u]));
+ const enemy=typeof tacticalEnemy==='function'?tacticalEnemy(enemyKey,focus):OPPONENTS[enemyKey]||OPPONENTS.balanced,phase=stageOverride??stageOf(turn),stage=eligiblePhase(l,tier,phase),recipe=l.builds[stage],swaps=typeof ARMY_ALT==='undefined'?0:ARMY_ALT[l.id]?.[stage],avail=[...available(l,tier,excluded,withoutDlc),...advisedStaff(l).filter(u=>u.tier<=tier&&!excluded.includes(u.id)&&(!withoutDlc||ownsPack(l,u)))].filter(u=>gloryFits(l,u,stage)),byId=new Map(avail.map(u=>[u.id,u]));
  const out={},sub=[],unfilled=[];
  const bump=(id,n)=>{out[id]=(out[id]||0)+n};
  const ranks=u=>GR[gradeFor(l,u)]||0;

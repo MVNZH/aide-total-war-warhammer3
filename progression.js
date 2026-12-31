@@ -257,10 +257,10 @@ const ACCESS_TEXT={
 };
 const GARDEN=new Set(['Plaguebearers of Nurgle','Exalted Plaguebearers of Nurgle','Nurglings','Beast of Nurgle','Great Unclean One','Plague Drones of Nurgle',"Plague Drones of Nurgle (Death's Heads)",'Plague Toads of Nurgle','Pox Riders of Nurgle','Rot Flies','Soul Grinder of Nurgle']);
 function recruitmentHint(l,id){
- if(id==='kroak'||id==='isabella')return 'Héros unique : regarde tes personnages avant de lui garder une place.';
+ const access=heroAccess(l,getUnit(l,id));if(access)return access[1];
  const special=SPECIAL_ACCESS[l.race]?.[id],paths=recruitPaths(l,id);
  if(special)return ACCESS_TEXT[special];
- if(l.race==='warriors')return l.id==='glottkin'&&GARDEN.has(getUnit(l,id)?.en)?'Jardin de Corruption : ses bâtiments cycliques remplissent ta réserve d’invocation.':'Recrutement de bandes, immédiat dans la province, ou promotion d’une unité expérimentée.';
+ if(l.race==='warriors'&&!getUnit(l,id)?.staff)return l.id==='glottkin'&&GARDEN.has(getUnit(l,id)?.en)?'Jardin de Corruption : ses bâtiments cycliques remplissent ta réserve d’invocation.':'Recrutement de bandes, immédiat dans la province, ou promotion d’une unité expérimentée.';
  if(!paths?.length)return 'Lieu de recrutement inconnu, à vérifier en jeu.';
  return (l.race==='vampires'&&!['hero','caster'].includes(getUnit(l,id)?.role)&&paths[0][1]!=='s'?'Résurrection, une fois construit : ':paths[0][1]==='s'?'Site particulier : ':'')+esc(paths.map(p=>p[1]==='s'?p[2]:placeText(p)).join(' ou '));
 }
@@ -269,7 +269,8 @@ const points=n=>String(n).replace(/(?=\d{3}$)/,n>999?'\u202f':'');
 const gloryText=(l,u)=>l.race==='daemons'&&GLORY[u.id]?' · gloire '+Object.entries(GLORY[u.id]).map(([g,n])=>points(n)+' '+GLORY_GODS[g]).join(' ou '):'';
 function needLabel(l,u){
  const special=SPECIAL_ACCESS[l.race]?.[u.id],paths=recruitPaths(l,u.id);
+ const access=heroAccess(l,u);if(access)return access[0];
  if(special)return {nuln:'Armurerie d’Améthyste',rite:'incantation',chief:'chef de Tamurkhan'}[special]||'Résurrection';
- if(!paths?.length)return u.id==='kroak'||u.id==='isabella'?'héros unique':'rang '+ROMAN[u.tier];
+ if(!paths?.length)return 'rang '+ROMAN[u.tier];
  return placeLevel(paths.find(p=>p[0]===u.tier)||paths[0])+gloryText(l,u);
 }

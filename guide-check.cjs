@@ -119,11 +119,11 @@ for(const turn of [18,40,90]){
 assert(warnings===0,'incomplete baseline armies '+warnings);
 // Recruitment: every unit a lord can field has a building with a level, or a named mechanic.
 for(const l of LORDS){
- const roster=rosterOf(l);
+ const roster=[...rosterOf(l),...advisedStaff(l)];
  for(const u of roster){
   const paths=recruitPaths(l,u.id),special=SPECIAL_ACCESS[l.race]?.[u.id],hint=recruitmentHint(l,u.id);
   assert(hint&&!/undefined|inconnu/.test(hint),'missing access '+l.id+' '+u.id);
-  if(RECRUIT[l.race]&&!special&&!['kroak','isabella'].includes(u.id)){
+  if(RECRUIT[l.race]&&!special&&!heroAccess(l,u)){
    assert(paths.length&&paths.every(([n,k,name])=>n>=1&&n<=5&&(k==='s'||PLACE_KIND[k])&&name!==undefined),'recruitment path '+l.id+' '+u.id);
    assert(paths.every(p=>p[1]==='s')||paths.some(p=>p[0]===u.tier),'shown level '+l.id+' '+u.id);
   }

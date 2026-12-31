@@ -10,13 +10,18 @@ let missingPacks=new Set();
 try{const raw=JSON.parse(localStorage.getItem('ff-packs'));if(Array.isArray(raw))missingPacks=new Set(raw.filter(k=>typeof k==='string'&&Object.hasOwn(PACKS,k)))}catch{}
 const chief=c=>c.role.includes('Seigneur')||['Seigneur Shugengan au Sang de Dragon','Prophète Gris','Héraut de Tzeentch'].includes(c.name);
 const chiefs=l=>charactersFor(l).flatMap((c,i)=>chief(c)?[[String(i),c.name]]:[]);
+const STAFF_ALIASES={scar:'Vétéran Scarifié Saurus',kroak:'Seigneur Kroak',isabella:'Isabella (avec Vlad)',cult:'Cultiste',alluress:'Tentatrice (Ombres)',gore:'Faucheur de Sang'};
+const staffMatches=(u,name)=>STAFF_ALIASES[u.id]===name||u.name===name||u.name.startsWith(name+' (');
+const staffCache=new Map();
 function extraStaff(l){
+ if(staffCache.has(l.id))return staffCache.get(l.id);
  const known=getRace(l).units.filter(u=>['hero','caster'].includes(u.role));
- const aliases={scar:'Vétéran Scarifié Saurus',isabella:'Isabella (avec Vlad)',cult:'Cultiste',alluress:'Tentatrice (Ombres)',gore:'Faucheur de Sang'};
- return charactersFor(l).flatMap((c,i)=>{
-  if(chief(c)||c.name==='Aucun sorcier'||known.some(u=>aliases[u.id]===c.name||u.name===c.name||u.name.startsWith(c.name+' (')))return [];
-  return [{id:'staff'+i,name:c.name,en:'',role:spellOptions(l,c).length?'caster':'hero',tags:['hero','support'],tier:1,grade:'B',why:c.why,staff:true,unique:c.unique}];
+ const staff=charactersFor(l).flatMap((c,i)=>{
+  if(chief(c)||c.name==='Aucun sorcier'||known.some(u=>staffMatches(u,c.name)))return [];
+  return [{id:'staff'+i,name:c.name,en:'',role:spellOptions(l,c).length?'caster':'hero',tags:['hero','support'],tier:1,grade:'B',why:c.why,staff:true,unique:c.unique,packs:charPacks(c),dlc:charPacks(c).length>0}];
  });
+ staffCache.set(l.id,staff);
+ return staff;
 }
 function cleanDesk(raw,l,legacy={}){
  const x=isRecord(raw)?raw:{},choices=chiefs(l),chars=charactersFor(l);
