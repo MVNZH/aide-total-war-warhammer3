@@ -48,6 +48,29 @@ if(typeof GLORY!=='undefined'){
   check(Object.keys(a.units).every(id=>getUnit(dp,id)&&(!GLORY[id]||GLORY[id][god])),'unité d’un autre dieu '+god);
  }
 }
+// Personnages dans l’armée : rôle, nombre, place, et jamais deux fois le même rôle.
+let page='';
+const chars=(l,units)=>Object.keys(units).filter(id=>['hero','caster'].includes(getUnit(l,id).role));
+for(const [id,plan] of Object.entries(typeof ARMY_CHARS==='undefined'?{}:ARMY_CHARS)){
+ const l=by(id);state.lordId=id;state.tab='army';state.enemy='balanced';
+ [10,35,90].forEach((turn,phase)=>{
+  for(const noDlc of [false,true])for(const enemy of Object.keys(OPPONENTS)){
+   const r=recommend(l,turn,autoTier(turn),enemy,[],noDlc,phase),own=chars(l,r.units),casters=own.filter(u=>getUnit(l,u).role==='caster');
+   check(sum(r.units)===19&&!r.unfilled.length,'vingt unités '+id+' '+phase+' '+enemy);
+   check(own.every(u=>r.units[u]===1&&plan.roles[u]),'rôle et nombre '+id+' '+phase+' '+enemy+' '+own);
+   check(new Set(own.map(u=>plan.roles[u][0])).size===own.length,'même rôle deux fois '+id+' '+phase);
+   check(casters.length<=2&&(casters.length<2||plan.phases[phase].why),'trop de lanceurs '+id+' '+phase);
+   check(own.length===chars(l,l.builds[phase]).length,'personnages gardés '+id+' '+phase+' '+enemy);
+  }
+  check(plan.phases[phase].place,'place cédée '+id+' '+phase);
+  state.turn=turn;page=drawArmy2(l);
+  for(const u of chars(l,l.builds[phase]))check(page.includes(plan.roles[u][0]+' · 1 par armée'),'rôle affiché '+id+' '+phase+' '+u);
+ });
+ if(plan.option)check(getUnit(l,plan.option.unit)&&l.builds[2][plan.option.instead]&&page.includes(plan.option.when),'option '+id);
+}
+const gelt=by('gelt');
+check(chars(gelt,gelt.builds[0]).join()==='priest','Gelt début : un Prêtre-Guerrier, sa magie suffit');
+for(const i of [1,2])check(chars(gelt,gelt.builds[i]).sort().join()==='life,light,priest','Gelt '+i+' : Jade, Lumineux et Prêtre-Guerrier');
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

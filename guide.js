@@ -98,9 +98,16 @@ function dlcBox(l){
  const full=recommend(l,state.turn,autoTier(state.turn),state.enemy,[],false,stageOf(state.turn),'intermediate').units,packs=[...new Set(Object.keys(full).flatMap(id=>foreignPacks(l,getUnit(l,id))))];
  return packs.length?'<div class="g-dlc"><p><strong>Tu as '+(packs.length>1?'ces DLC':'ce DLC')+' ?</strong> Décoche ce qui te manque : l’armée s’adapte.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'</div>':'';
 }
+/* A character shows what he is for and how many to bring, once his lord has been worked out (ARMY_CHARS). */
+const charRole=(l,u)=>{const r=ARMY_CHARS[l.id]?.roles[u.id];return r?r[0]+' · '+r[1]+' par armée':ROLE_SHORT[u.role]};
+function charNote(l,phase){
+ const plan=ARMY_CHARS[l.id];if(!plan)return '';
+ const {why,place}=plan.phases[phase],o=phase===2&&plan.option;
+ return '<div class="g-note"><strong>Pourquoi ces personnages</strong><p>'+nb(why)+'</p><p>'+nb(place)+'</p>'+(o?'<p><b>Variante, une fois le '+esc(o.when)+' construit.</b> '+nb(o.why)+'</p>':'')+'</div>';
+}
 function unitRow(l,u,n,change=0,fallback=''){
  const access=recruitmentHint(l,u.id);
- return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(ROLE_SHORT[u.role])+' · '+needLabel(l,u)+packLabel(l,u)+'</small>'+fallback+'</span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
+ return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(charRole(l,u))+' · '+needLabel(l,u)+packLabel(l,u)+'</small>'+fallback+'</span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
  (change?'<p>Contre cet adversaire : '+(change>0?'+':'−')+Math.abs(change)+'.</p>':'')+
  '<dl><dt>À revoir quand</dt><dd>'+esc(KEEP_RULE[u.role])+'</dd><dt>Où le recruter</dt><dd>'+access+'</dd>'+(u.en?'<dt>Nom anglais</dt><dd data-original>'+esc(u.en)+'</dd>':'')+'</dl></div></details>';
 }
@@ -177,7 +184,7 @@ function drawArmy2(l){
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
- dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div></section>'+
+ dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase)+'</section>'+
  gloryPaths(l,phase)+gLimit(l)+gThink(ask,answer)+
  '<section class="box">'+gTitle('Tier list des unités')+'<div id="tier-list">'+tierListBody(l)+'</div></section>'+
  '<details class="g-fold" data-fold="dlc"><summary>Mes DLC</summary><p>Décoche ceux que tu n’as pas : les armées, les bâtiments et la tier list s’adaptent, pour tous tes seigneurs.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'<label class="toggle"><input type="checkbox" data-control="noDlc" '+(state.noDlc?'checked':'')+'> Écarter toutes les unités DLC'+(LORD_PACK[l.id]?', sauf celles du DLC de ton seigneur':'')+'</label></details>'+videoAdvice(l,'army');
@@ -332,7 +339,7 @@ function drawProvince2(l){
  const units=us=>us.map(u=>esc(u.name)+(['hero','caster'].includes(u.role)?' (héros)':'')).join(', ');
  const minor=special?[]:MINOR_CITIES;
  const caveat=PROVINCE_CAVEATS[l.race];
- return (known?'<section class="box">'+gTitle(title,'Pour tes trois armées conseillées')+'<p class="g-legend">Construis ces bâtiments dès que ta '+ground+' atteint le niveau. Entre deux, monte la croissance, puis les revenus.</p><div class="g-steps">'+levels.map((m,i)=>'<article><header><strong>Niv. '+ROMAN[i+1]+'</strong></header><div>'+
+ return (known?'<section class="box">'+gTitle(title,'Pour tes trois armées conseillées')+'<p class="g-legend">Construis ces bâtiments dès que ta '+ground+' atteint le niveau. Entre deux, monte la croissance, puis les revenus.'+(l.race==='nurgle'?' Tu ne construis que l’étape 1 : les suivantes viennent seules.':'')+'</p><div class="g-steps">'+levels.map((m,i)=>'<article><header><strong>Niv. '+ROMAN[i+1]+'</strong></header><div>'+
   (m.size?'<div class="g-unlocks">'+[...m].map(([key,us])=>{const p=JSON.parse(key);return '<div><strong>'+esc(p[2]||'Bâtiment principal')+'</strong>'+(p[1]&&!['h','k'].includes(p[1])?'<em>'+PLACE_KIND[p[1]]+'</em>':'')+'<p>→ '+units(us)+'</p></div>'}).join('')+'</div>':'<p>Rien d’obligatoire pour ces armées : croissance ou revenus.</p>')+'</div></article>').join('')+'</div></section>':'')+
  (other.size?'<section class="box">'+gTitle(known?'Sans bâtiment':'D’où viennent tes unités')+'<div class="g-three g-origin">'+[...other].map(([hint,us])=>'<div><h3>'+units(us)+'</h3><p>'+hint+'</p></div>').join('')+'</div></section>':'')+
  (special?'<section class="box">'+gTitle(special.title,'Dans cet ordre')+'<p class="g-lead">'+nb(special.intro)+'</p><div class="g-steps">'+special.steps.map(([t,w],i)=>'<article><header><strong>'+PHASES_UI[i][1]+'</strong></header><div><h3>'+esc(t)+'</h3><p>'+nb(w)+'</p></div></article>').join('')+'</div></section>':'')+

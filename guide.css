@@ -1096,3 +1096,5 @@ div.g-flat{cursor:default}
 .g-dlc .toggle{margin:0;font-size:.86rem}
 .g-row .g-alt{display:block;margin-top:4px;color:#b9d3e2;font-size:.8rem;overflow-wrap:anywhere}
 .g-row .g-alt b{color:#8fbdd8;font-weight:650}
+.g-fold .g-three ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px}
+.g-fold .g-three small{white-space:nowrap}

@@ -40,7 +40,7 @@ const nurgle={};
 for(const {building_level:chain,lifecycle_state:key} of table('building_levels_lifecycle_states_junctions')){
  if(!/^wh3_main_nur_[1-5]_1$/.test(chain))continue;
  const state=states.get(key),stage=Number(state.shadowed_building_level.split('_').pop()),level=Number(buildings.get(state.shadowed_building_level).primary_slot_building_building_level_requirement);
- const label=(k)=>{const found=Object.keys(fr).find(x=>x.startsWith('building_culture_variants_name_'+k+'wh')||x==='building_culture_variants_name_'+k);return french(found)};
+ const label=(k)=>{const found=Object.keys(fr).find(x=>x.startsWith('building_culture_variants_name_'+k+'wh')||x==='building_culture_variants_name_'+k);return french(found).replace(/'/g,'’')};
  const base=label(chain).replace(/ \([^)]*\)$/,''),step=label(state.shadowed_building_level).match(/\(([^)]*)\)$/)[1];
  for(const row of pools.get(state.entry_payload)||[]){
   const name=unitName(row.unit||row.unit_key||row.main_unit),found=DB.nurgle.units.find(u=>low(u.en)===name);

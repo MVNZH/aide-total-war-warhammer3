@@ -1956,7 +1956,7 @@ const LORD_FAVOURS={"tyrion":{"rangers":-50,"archers":-50,"spears":-50,"silverin
 // Three armies per lord (start, middle, end): 19 regiments, all buildable by his faction at that stage.
 const LORD_ARMIES={
 "thorek":[{"warriors":8,"q":8,"grudge":2,"thane":1},{"longbeards":5,"q":8,"grudge":2,"cannon":1,"eng":1,"flame":1,"thunder":1},{"iron":5,"q":5,"organ":2,"flame":1,"thunderbarge":1,"cannon":1,"troll":1,"eng":1,"thane":1,"rune":1}],
-"gelt":[{"spears":7,"cross":6,"guns":3,"mortar":2,"knights":1},{"halberds":5,"guns":2,"nuln-ironsides":3,"cross":3,"mortar":2,"knights-of-the-black-rose":2,"life":1,"light":1},{"tank":3,"halberds":4,"hochland-long-rifles":1,"nuln-ironsides":4,"rocket":2,"helblaster":1,"demi":1,"life":1,"light":1,"fire":1}],
+"gelt":[{"spears":6,"cross":6,"guns":3,"mortar":2,"knights":1,"priest":1},{"halberds":5,"guns":2,"nuln-ironsides":3,"cross":2,"mortar":2,"knights-of-the-black-rose":2,"life":1,"light":1,"priest":1},{"tank":3,"halberds":4,"hochland-long-rifles":1,"nuln-ironsides":4,"rocket":2,"helblaster":1,"demi":1,"life":1,"light":1,"priest":1}],
 "franz":[{"spears":6,"swords":2,"cross":6,"mortar":2,"knights":2,"priest":1},{"halberds":5,"greatswords":2,"guns":2,"nuln-ironsides":3,"reik":3,"cannon":2,"life":1,"priest":1},{"halberds":4,"greatswords":3,"hochland-long-rifles":1,"nuln-ironsides":3,"demi":3,"rocket":2,"tank":1,"life":1,"priest":1}],
 "tyrion":[{"spears":9,"archers":8,"riders":2},{"silverin-guard":3,"lothern-sea-guard-shields":3,"archers-light-armour":5,"silver-helms-shields":4,"bolt":2,"noble":1,"mage":1},{"phoenix":4,"silverin-guard":3,"sisters":4,"swordmaster":2,"princes":2,"frostheart-phoenix":1,"dragon":1,"noble":1,"mage":1}],
 "miao":[{"peasants":4,"jade":4,"pbow":5,"cross":4,"onyx-crowmen":2},{"jade":4,"jadehal":2,"jade-warrior-crossbows-shields":7,"cannon":2,"lancers":1,"zhangu-war-drum":1,"alchemist":1,"astromancer":1},{"guard":5,"celestial":6,"crane":3,"rocket":2,"great-longma-riders":2,"alchemist":1}],
@@ -2144,7 +2144,7 @@ const ARMY_ALT={"gelt":[0,{"nuln-ironsides":"guns","knights-of-the-black-rose":"
 // How to use that army, in one or two sentences.
 const ARMY_TIPS={
  "thorek":"Garde beaucoup d’Arbalétriers jusqu’à la fin : avec Thorek, ils rechargent 15 % plus vite. Place-les derrière les Guerriers, un peu en hauteur si possible.",
- "gelt":"Chaque sorcier ajoute 5 à la réserve de Vents de Magie de l’armée : emmènes-en deux ou trois. Ils partagent cette réserve, alors lance un seul gros sort à la fois.",
+ "gelt":"Chaque sorcier ajoute 5 à la réserve de Vents de Magie de l’armée : emmènes-en deux dès le milieu de campagne. Vous partagez cette réserve à trois : lance un seul gros sort à la fois.",
  "franz":"Les arquebusiers et l’artillerie gagnent la bataille si la ligne leur en laisse le temps. Garde la cavalerie pour finir ce qui recule.",
  "tyrion":"Garde Tyrion près du point de rupture et laisse les archers tirer sur le flanc découvert.",
  "miao":"Échelonne tes tireurs pour éviter qu’une percée bloque toute la ligne.",
@@ -2276,4 +2276,13 @@ const GLORY_ARMIES={
  nurgle:{why:'Une ligne qui ne cède pas, pendant que les Broyeurs tirent et que les Drones contournent.',units:{'exalted-plaguebearers-of-nurgle':8,'beast-of-nurgle':2,'plague-drones-of-nurgle-deaths-heads':4,'soul-grinder-of-nurgle':3,'great-unclean-one':2}},
  slaanesh:{why:'La vitesse avant tout : charge sur un côté, recule, recommence. Ta ligne tient peu.',units:{'exalted-daemonettes-of-slaanesh':6,'champions-of-slaanesh':3,pleasureseekers:2,'heartseekers-of-slaanesh':3,'fiends-of-slaanesh':1,'soul-grinder-of-slaanesh':2,'keeper-of-secrets':2}},
  tzeentch:{why:'Le tir fait le travail : garde les Horreurs en ligne et les cavaliers en réserve.',units:{'exalted-pink-horrors-of-tzeentch':8,flamer:2,'exalted-flamer-of-tzeentch':2,'doom-knights-of-tzeentch':3,'soul-grinder-of-tzeentch':2,'lord-of-change':2}}
+};
+/* Personnages de l’armée conseillée : rôle et nombre par armée, raison du choix, place cédée. Choix du guide. */
+const ARMY_CHARS={
+ gelt:{roles:{priest:['Soutien de mêlée',1],life:['Soin',1],light:['Contrôle',1],fire:['Dégâts de zone',1]},
+  phases:[
+   {why:'Gelt lance déjà la magie du Métal. Il te manque un personnage solide pour aider ta ligne.',place:'Le Prêtre-Guerrier prend la place d’un régiment de Lanciers : c’est ton unité la plus nombreuse.'},
+   {why:'Deux sorciers en plus de Gelt, car chacun ajoute 5 à la réserve de Vents de Magie : le Jade soigne, le Lumineux retient l’ennemi. Le Prêtre-Guerrier aide la ligne.',place:'Le Prêtre-Guerrier prend la place d’un régiment de Guerriers à arbalète : tu gardes assez de tireurs.'},
+   {why:'Le même trio. Le Jade soigne tes Tanks à vapeur, le Lumineux retient l’ennemi sous tes tirs, le Prêtre-Guerrier aide la ligne.',place:'Pas de Sorcier Flamboyant ici : tes canons et Gelt font déjà les gros dégâts. Sa place va au Prêtre-Guerrier.'}],
+  option:{unit:'fire',instead:'light',when:'Temple des Vents Élémentaires',why:'Il donne un bonus à tous tes Sorciers de Bataille. Si l’ennemi vient en masse, prends alors le Sorcier Flamboyant à la place du Lumineux.'}}
 };
