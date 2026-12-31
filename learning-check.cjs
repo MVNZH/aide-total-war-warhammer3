@@ -45,6 +45,12 @@ state.search='';state.view='guide';
  check(compareReasons([30,20,20,25,5,0,0,10,30],[90,20,20,25,25,0,0,10,30]).length===0&&compareReasons([90,20,20,25,25,0,0,10,30],[30,20,20,25,5,0,0,10,30]).length===2,'reasons follow the numbers');
  for(const l of LORDS)for(const u of comparable(l))check(unitStats(l,u)&&!compareUnits(l,u,comparable(l)[0]).includes('undefined'),'compare '+l.id+' '+u.id);
 }
+// Sièges : trois leçons, présentées comme un avis, avec la refonte annoncée.
+{
+ state.view='strategy';state.strategySection='learning';const html=drawAcademy();
+ check(SIEGE_LESSONS.length===3&&SIEGE_LESSONS.every(x=>x.sources.length>=2&&x.sources.every(s=>STRATEGY_SOURCES[s])&&html.includes(esc(x.name)))&&html.includes('9.1'),'siege lessons');
+}
+state.view='guide';
 // Noms du jeu en français, tels que le jeu les écrit.
 for(const [id,name] of Object.entries({franz:'Empereur Karl Franz',miao:'Miao Ying, le Dragon de Tempête',zhao:'Zhao Ming, le Dragon de Fer',yuan:'Yuan Bo, le Dragon de Jade',skarbrand:'Skarbrand l’Exilé',kugath:'Ku’gath, Père des Épidémies',bhashiva:'Bhashiva le Tigre Blanc',tamurkhan:'Tamurkhan le Seigneur des Vers',archaon:'Archaon, Seigneur de la Fin des Temps',sigvald:'Prince Sigvald le Magnifique',grombrindal:'Grombrindal – Le Nain Blanc',louen:'Roy Louen Cœur de Lion',taurox:'Taurox le Taureau d’Airain',aislinn:'Seigneur des Mers Aislinn',hellebron:'Hellebron l’Ancienne',mazda:'Seigneur Mazdamundi',snikch:'Maître Assassin Snikch'}))check(LORDS.find(l=>l.id===id).name===name,'name '+id);
 {

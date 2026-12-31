@@ -11,16 +11,16 @@ On choisit un seigneur, puis on lit l’essentiel par onglet.
 
 | Onglet | Contenu |
 |---|---|
-| Armée | L’armée conseillée en début, milieu et fin de campagne, ajustée à l’adversaire ; la tier list de toutes les unités du seigneur |
+| Armée | L’armée conseillée en début, milieu et fin de campagne, ajustée à l’adversaire ; la tier list de toutes les unités du seigneur, avec comparaison de deux unités |
 | Compétences | Un parcours numéroté, un point par rang, pour le seigneur et chacun de ses personnages ; les montures et leur rang |
 | Sorts | Les sorts à prendre en premier, notés selon leur usage |
 | Personnages | Les héros et les seigneurs de deuxième armée, notés S, A ou B |
 | Bâtiments | Le bâtiment qui donne chaque unité conseillée et le niveau de ville demandé |
 | Technologies | Une seule file, dans l’ordre, avec la priorité : économie ou armée |
-| Faction | Bonus et malus de départ, mécaniques propres, plateaux (Forge, boussole Wu Xing…) |
+| Faction | Ton départ (villes, province, guerres du tour 1), bonus et malus de départ, mécaniques propres, plateaux (Forge, boussole Wu Xing…) |
 | Bataille | Les formations possibles avec cette armée, schéma et consignes |
 
-À côté : l’Académie (principes généraux et les 12 formations), Mes parties (sauvegardes) et Sources.
+À côté : l’Académie (principes généraux, sièges et les 12 formations), Mes parties (sauvegardes) et Sources.
 
 Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas à la place du joueur.
 
