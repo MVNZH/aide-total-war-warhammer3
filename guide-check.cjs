@@ -130,7 +130,7 @@ for(const l of LORDS){
   tests++;
  }
  const plan=buildingPlan(l);
- assert(plan.levels.every((m,i)=>[...m.values()].flat().every(u=>u.tier===i+1)),'building plan '+l.id);
+ assert(l.race==='warriors'||plan.levels.every((m,i)=>[...m.values()].flat().every(u=>u.tier===i+1)),'building plan '+l.id);
  assert(l.builds.every(b=>Object.keys(b).every(id=>roster.some(u=>u.id===id))),'recruitable army '+l.id+' '+l.builds.flatMap(b=>Object.keys(b)).filter(id=>!roster.some(u=>u.id===id)));
  for(const c of charactersFor(l)){const p=heroPaths(l,c.name);assert(p===null||p.length&&p.every(x=>x[0]>=1&&x[0]<=5),'hero place '+l.id+' '+c.name)}
  if(l.race==='coast')assert(available(l,5).some(u=>u.id==='free')===(l.id==='aranessa'),'Sartosa restriction');

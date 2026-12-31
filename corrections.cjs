@@ -2,7 +2,8 @@
    - bâtiments cycliques de Nurgle et niveaux de ville (recruit.js, RECRUIT.nurgle) ;
    - unités sans bâtiment pour Wulfrik et Throgg (recruit.js, RECRUIT_LORD) ;
    - seuils de gloire du Prince Démon (recruit.js, GLORY) ;
-   - recherches exigées par une autre recherche (techplan.js).
+   - recherches exigées par une autre recherche (techplan.js) ;
+   - bâtiments, promotions et Dons des Guerriers du Chaos (recruit.js, WARBANDS et RECRUIT_HEROES.warriors).
    Lancer : node corrections.cjs <dossier WH3-Dump> <noms-français.json>
    Le JSON associe chaque clé de texte du jeu à son texte français. Il ne va pas dans le dépôt.
    Relancer le script ne change plus rien. */
@@ -122,14 +123,95 @@ for(const l of LORDS){
  if(added.length){plan.splice(2,3,...steps);report.push(l.id+' : '+added.join(', ')+' → '+steps.map(s=>s.length).join('/'))}
 }
 
+/* 5. Guerriers du Chaos : d’où vient chaque unité, du plus simple au plus long.
+   « 2f.i » bâtiment de forteresse sombre et niveau, « 4j.i » étape du Jardin de Corruption, « s » sans bâtiment,
+   « v.unité » changement d’armes, « d.unité.t » marque d’un dieu, « m7.unité.t » promotion au rang 7, « g4.i » Don du Chaos et son délai ; i et t sont des rangs dans PLACES. */
+const woc=LORDS.filter(l=>l.race==='warriors'),nice=t=>french(t).trim().replace(/'/g,'’');
+const buildingName=k=>{const found=Object.keys(fr).find(x=>x==='building_culture_variants_name_'+k)||Object.keys(fr).find(x=>x.startsWith('building_culture_variants_name_'+k+'wh'));return nice(found)};
+const members=group(table('campaign_group_members'),'group'),criteria=group(table('campaign_group_member_criteria_factions'),'member'),giftSets=table('faction_initiative_sets');
+const inFeature=(feature,f)=>(members.get(feature)||[]).some(m=>(criteria.get(m.id)||[]).some(c=>c.faction===f));
+const setItems=group(table('initiative_set_items'),'set'),giftPay=table('campaign_payload_to_initiative_junctions'),promotions=table('unit_upgrade_to_unit_groups'),promotionTech=group(table('unit_upgrade_to_tech_requirements'),'unit_upgrade');
+const unitGroups=table('unit_to_unit_group_junctions'),poolRows=table('mercenary_pool_to_groups_junctions'),poolUnits=new Map(table('mercenary_unit_groups').map(r=>[r.key,r]));
+const unitSets=group(table('unit_set_to_unit_junctions'),'unit_set'),capacity=new Map(),addCapacity=(effect,unit)=>capacity.set(effect,[...(capacity.get(effect)||[]),unit]);
+const CAP='mercenary_province_pool_capacity_mod',valuesOf=r=>Object.values(r);
+for(const r of table('effect_bonus_value_unit_record_junctions'))if(valuesOf(r).includes(CAP))addCapacity(r.effect,valuesOf(r).find(v=>mainUnits.has(v)));
+for(const r of table('effect_bonus_value_ids_unit_sets'))if(valuesOf(r).includes(CAP))for(const u of unitSets.get(valuesOf(r).find(v=>unitSets.has(v)))||[])addCapacity(r.effect,u.unit_record||valuesOf(u).find(v=>mainUnits.has(v)));
+const effectRows=table('building_effects_junction'),fortress=new Map(),heroPlaces={champion:[],wizard:[]};
+const settlementLevel=k=>Number(buildings.get(k).primary_slot_building_building_level_requirement)||Number(k.split('_').pop());
+for(const r of effectRows){
+ const main=/^wh3_dlc20_settlement_woc_dark_fortress_[1-5]$/.test(r.building),own=/^wh3_dlc20_woc_dark_fortress_/.test(r.building),altar=/^wh3_dlc20_woc_chaos_altar_(recruit|replenishment)_1$/.test(r.building);
+ const hero=r.effect.match(/^wh_main_effect_agent_enable_recruitment_(champion|wizard)_chaos$/)?.[1];
+ if(hero&&(own||altar))heroPlaces[hero].push([altar?1:0,settlementLevel(r.building),r.building]);
+ if(!main&&!own||!(Number(r.value)>0))continue;
+ for(const unit of capacity.get(r.effect)||[]){const level=settlementLevel(r.building),old=fortress.get(unit);if(!old||level<old[0])fortress.set(unit,[level,main?'':buildingName(r.building)])}
+}
+const garden=new Map();
+for(const {building_level:chain,lifecycle_state:key} of table('building_levels_lifecycle_states_junctions')){
+ if(!/^wh3_dlc29_woc_nurgle_garden_cyclical/.test(chain))continue;
+ const state=states.get(key),at=state.shadowed_building_level,stage=Number(at.split('_').pop()),level=settlementLevel(at),name=buildingName(chain).replace(/ \([^)]*\)$/,'')+', étape '+stage+' ('+buildingName(at).match(/\(([^)]*)\)$/)[1].replace(/^./,c=>c.toUpperCase())+')';
+ for(const row of pools.get(state.entry_payload)||[]){const old=garden.get(row.unit);if(!old||level<old[0]||level===old[0]&&stage<old[2])garden.set(row.unit,[level,name,stage])}
+}
+const spare=DB.warriors.units,orderOf=id=>spare.findIndex(u=>u.id===id),idOfUnit=key=>{const name=unitName(key);return spare.find(u=>low(u.en)===name)?.id},warbands={};
+for(const l of woc){
+ const f=factionOf(l),sub=factions.get(f).subculture,mine=new Set(spare.filter(u=>!u.only||u.only.includes(l.id)).map(u=>u.id));
+ const sets=new Set(nodeSets.filter(s=>!s.campaign_key&&(s.faction_key===f||!s.faction_key&&(s.subculture===sub||!s.subculture&&s.culture===cultures.get(sub)))).map(s=>s.key)),techs=new Set(nodes.filter(n=>sets.has(n.technology_node_set)&&(!n.faction_key||n.faction_key===f)&&!n.campaign_key).map(n=>n.technology_key));
+ const open=(r,test)=>test.test(r.pool)&&(r.faction_requirement===f||!r.faction_requirement&&r.subculture_requirement===sub);
+ const found={},put=(id,code)=>{if(id&&mine.has(id))(found[id]??=[]).push(code)},level=new Map();
+ const techCode=list=>[...new Set(list.map(t=>nice('technologies_onscreen_name_'+t)))].map(t=>'.'+place(t)).join('');
+ for(const r of poolRows)if(open(r,/^wh3_dlc20_chs_province_pool$/)){
+  const g=poolUnits.get(r.group),id=idOfUnit(g.unit_record),b=fortress.get(g.unit_record);
+  if(!id||found[id])continue;
+  if(b)put(id,b[0]+'f.'+(b[1]?place(b[1]):''));else if(Number(g.max_count)>0)put(id,'s');
+ }
+ if(l.id==='glottkin')for(const [unit,[n,name]] of garden)if(!found[idOfUnit(unit)])put(idOfUnit(unit),n+'j.'+place(name));
+ for(const {initiative_set,campaign_lookup} of giftSets)if(inFeature(campaign_lookup,f))for(const {item} of setItems.get(initiative_set)||[])for(const pay of giftPay.filter(p=>p.initiative===item))for(const row of pools.get(pay.payload)||[]){
+  const id=idOfUnit(row.unit),code='g'+pay.refresh_time+'.'+place(nice('initiatives_localised_name_'+item));if(!found[id]?.includes(code))put(id,code);
+ }
+ // Promotions, du plus petit total de rangs au plus grand. Une unité déjà donnée par un bâtiment garde ce bâtiment en premier.
+ const inGroup=new Map();for(const r of unitGroups){const id=idOfUnit(r.unit);if(id&&mine.has(id)&&!inGroup.get(r.unit_group)?.includes(id))inGroup.set(r.unit_group,[...(inGroup.get(r.unit_group)||[]),id])}
+ const cost={};for(const id of Object.keys(found))cost[id]=0;
+ for(let turn=0;turn<12;turn++){
+  let changed=false;
+  for(const p of promotions){
+   const from=(inGroup.get(p.base_unit_group)||[]).filter(id=>id in cost).sort((a,b)=>cost[a]-cost[b]||orderOf(a)-orderOf(b))[0];if(!from)continue;
+   const need=(promotionTech.get(p.upgrade_key)||[]).map(r=>r.technology),usable=need.filter(t=>techs.has(t));if(need.length&&!usable.length)continue;
+   const swap=p.base_unit_group===p.target_unit_group,mark=p.resource_cost.endsWith('_marking'),rank=Number(p.required_rank),total=cost[from]+rank+(swap?0.1:mark?0.2:0.3);
+   for(const id of inGroup.get(p.target_unit_group)||[]){
+    if(id===from||cost[id]<=total)continue;
+    cost[id]=total;level.set(id,(swap?'v.':mark?'d.':'m'+rank+'.')+from+techCode(usable));changed=true;
+   }
+  }
+  if(!changed)break;
+ }
+ // Chemin de promotion d’une unité qui vient aussi d’un Don.
+ for(const p of promotions){
+  const need=(promotionTech.get(p.upgrade_key)||[]).map(r=>r.technology),usable=need.filter(t=>techs.has(t)),rank=Number(p.required_rank);if(need.length&&!usable.length||p.base_unit_group===p.target_unit_group||p.resource_cost.endsWith('_marking'))continue;
+  const from=(inGroup.get(p.base_unit_group)||[]).filter(id=>id in cost).sort((a,b)=>cost[a]-cost[b]||orderOf(a)-orderOf(b))[0];
+  if(from)for(const id of inGroup.get(p.target_unit_group)||[])if(id!==from&&found[id]&&!level.has(id)&&!/[fsj]/.test(found[id][0]))level.set(id,'m'+rank+'.'+from+techCode(usable));
+ }
+ for(const [id,code] of level)(found[id]??=[]).push(code);
+ const row=warbands[l.id]={};for(const u of spare)if(found[u.id])row[u.id]=found[u.id].join('/');
+ const none=[...mine].filter(id=>!row[id]);if(none.length)report.push(l.id+', origine absente des tables : '+none.join(', '));
+}
+// Ce que la plupart des seigneurs partagent va sous « * ».
+const shared={};for(const u of spare){const count={};for(const l of woc){const c=warbands[l.id][u.id];if(c)count[c]=(count[c]||0)+1}const best=Object.entries(count).sort((a,b)=>b[1]-a[1])[0];if(best)shared[u.id]=best[0]}
+const bands={'*':shared};for(const l of woc){const own={};for(const u of spare){const c=warbands[l.id][u.id]||'';if(c!==(shared[u.id]||'')&&(!u.only||u.only.includes(l.id)))own[u.id]=c}if(Object.keys(own).length)bands[l.id]=own}
+report.push('Guerriers du Chaos : '+Object.keys(shared).length+' unités sur '+spare.length);
+const heroCode=list=>list.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).filter((x,i,all)=>all.findIndex(y=>y[0]===x[0])===i).map(([altar,n,k])=>n+(altar?'u':'f')+'.'+place(buildingName(k))).join('/');
+const bandText='{\n'+Object.entries(bands).map(([k,v])=>compact(k)+':'+compact(v)).join(',\n')+'\n}';
+const wocHeroes={'Héros Exalté':heroCode(heroPlaces.champion),'Sorcier du Chaos':heroCode(heroPlaces.wizard)};
+
 /* Écriture : seules les lignes concernées changent. */
 const edit=(file,changes)=>{let text=fs.readFileSync(file,'utf8');for(const [pattern,line] of changes){if(!pattern.test(text))throw Error('ligne introuvable dans '+file+' : '+pattern);text=text.replace(pattern,()=>line)}fs.writeFileSync(file,text)};
-const recruit=fs.readFileSync('recruit.js','utf8'),hasNurgle=/^const RECRUIT=\{[\s\S]*?^"nurgle":.*$[\s\S]*?^\};/m.test(recruit)&&/^"nurgle":\{"nurg"/m.test(recruit),hasGlory=/^const GLORY=/m.test(recruit);
+const recruit=fs.readFileSync('recruit.js','utf8'),hasBands=/^const WARBANDS=/m.test(recruit),heroLine=recruit.match(/^"warriors":(\{"Héros Exalté".*\})(?=,?$)/m)?.[1],
+ hasNurgle=/^const RECRUIT=\{[\s\S]*?^"nurgle":.*$[\s\S]*?^\};/m.test(recruit)&&/^"nurgle":\{"nurg"/m.test(recruit),hasGlory=/^const GLORY=/m.test(recruit);
 edit('recruit.js',[
  [/^const PLACES=.*$/m,'const PLACES='+compact(PLACES)+';'],
  hasNurgle?[/^"nurgle":\{"nurg".*$/m,'"nurgle":'+compact(nurgleLine)+',']:[/^const RECRUIT=\{$/m,'const RECRUIT={\n"nurgle":'+compact(nurgleLine)+','],
  ...['wulfrik','throgg'].map(id=>[new RegExp('^"'+id+'":\\{.*\\}(?=,?$)','m'),compact(id)+':'+compact(RECRUIT_LORD[id])]),
- hasGlory?[/^const GLORY=.*$/m,'const GLORY='+compact(glory)+';']:[/$(?![\s\S])/,'/* Prince Démon : gloire à atteindre pour ouvrir chaque unité, par dieu ; undivided = Chaos universel. */\nconst GLORY='+compact(glory)+';\n']
+ [/^"warriors":\{"Héros Exalté".*\}(?=,?$)/m,'"warriors":'+compact({...JSON.parse(heroLine),...wocHeroes})],
+ hasGlory?[/^const GLORY=.*$/m,'const GLORY='+compact(glory)+';']:[/$(?![\s\S])/,'/* Prince Démon : gloire à atteindre pour ouvrir chaque unité, par dieu ; undivided = Chaos universel. */\nconst GLORY='+compact(glory)+';\n'],
+ hasBands?[/^const WARBANDS=\{[\s\S]*?^\};/m,'const WARBANDS='+bandText+';']:[/$(?![\s\S])/,'/* Guerriers du Chaos : origine de chaque unité, « * » pour tous puis les écarts par seigneur. Codes expliqués dans corrections.cjs. */\nconst WARBANDS='+bandText+';\n']
 ]);
 edit('techplan.js',[
  [/^const TECH_PASS=\[[\s\S]*?^\];/m,'const TECH_PASS=[\n'+TECH_PASS.map(compact).join(',\n')+'\n];'],

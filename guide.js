@@ -345,22 +345,28 @@ function buildingPlan(l){
  l.builds.forEach((_,phase)=>{
   for(const id of Object.keys(planFor(l,PHASES_UI[phase][0],'balanced').units)){
    if(seen.has(id))continue;seen.add(id);
-   const u=getUnit(l,id),path=recruitPaths(l,id)?.find(p=>p[0]===u.tier&&p[1]!=='s');
-   const [map,key]=path?[levels[u.tier-1],JSON.stringify(path)]:[other,recruitmentHint(l,id)];
+   const u=getUnit(l,id),band=warbandAccess(l,id)?.find(x=>x.level),path=band?[band.level,band.kind,band.name]:recruitPaths(l,id)?.find(p=>p[0]===u.tier&&p[1]!=='s');
+   const [map,key]=path?[levels[path[0]-1],JSON.stringify(path)]:[other,recruitmentHint(l,id)];
    if(!map.has(key))map.set(key,[]);map.get(key).push(u);
   }
  });
+ // Warriors of Chaos: a promoted unit first needs the building of the unit it starts from.
+ if(l.race==='warriors')for(const id of [...seen]){
+  const base=warbandRoot(l,id),x=warbandAccess(l,base)?.[0];if(seen.has(base)||!x)continue;seen.add(base);
+  const [map,key]=x.level?[levels[x.level-1],JSON.stringify([x.level,x.kind,x.name])]:[other,recruitmentHint(l,base)];
+  if(!map.has(key))map.set(key,[]);map.get(key).push({...getUnit(l,base),base:true});
+ }
  return {levels,other};
 }
-const groundOf=l=>l.race==='beastmen'||l.id==='nakai'?['Ta horde, niveau par niveau','horde']:l.race==='ogres'?['Tes camps et tes villes, niveau par niveau','ville ou ton camp']:l.id==='aislinn'?['Tes villes et ton vaisseau-dragon, niveau par niveau','ville ou ton vaisseau']:l.id==='changeling'?['Tes cultes, niveau par niveau','ville infiltrée']:l.race==='chorfs'?['Tes tours, niveau par niveau','tour']:['Ta capitale, niveau par niveau','ville'];
+const groundOf=l=>l.race==='warriors'?['Tes forteresses sombres, niveau par niveau','forteresse sombre']:l.race==='beastmen'||l.id==='nakai'?['Ta horde, niveau par niveau','horde']:l.race==='ogres'?['Tes camps et tes villes, niveau par niveau','ville ou ton camp']:l.id==='aislinn'?['Tes villes et ton vaisseau-dragon, niveau par niveau','ville ou ton vaisseau']:l.id==='changeling'?['Tes cultes, niveau par niveau','ville infiltrée']:l.race==='chorfs'?['Tes tours, niveau par niveau','tour']:['Ta capitale, niveau par niveau','ville'];
 function drawProvince2(l){
  const special=specialProvince(l),{levels,other}=buildingPlan(l),[title,ground]=groundOf(l),known=levels.some(m=>m.size);
- const units=us=>us.map(u=>esc(u.name)+(['hero','caster'].includes(u.role)?' (héros)':'')).join(', ');
+ const units=us=>us.map(u=>esc(u.name)+(u.base?' (à promouvoir)':['hero','caster'].includes(u.role)?' (héros)':'')).join(', ');
  const minor=special?[]:MINOR_CITIES;
  const caveat=PROVINCE_CAVEATS[l.race];
- return (known?'<section class="box">'+gTitle(title,'Pour tes trois armées conseillées')+'<p class="g-legend">Construis ces bâtiments dès que ta '+ground+' atteint le niveau. Entre deux, monte la croissance, puis les revenus.'+(l.race==='nurgle'?' Tu ne construis que l’étape 1 : les suivantes viennent seules.':'')+'</p><div class="g-steps">'+levels.map((m,i)=>'<article><header><strong>Niv. '+ROMAN[i+1]+'</strong></header><div>'+
-  (m.size?'<div class="g-unlocks">'+[...m].map(([key,us])=>{const p=JSON.parse(key);return '<div><strong>'+esc(p[2]||'Bâtiment principal')+'</strong>'+(p[1]&&!['h','k'].includes(p[1])?'<em>'+PLACE_KIND[p[1]]+'</em>':'')+'<p>→ '+units(us)+'</p></div>'}).join('')+'</div>':'<p>Rien d’obligatoire pour ces armées : croissance ou revenus.</p>')+'</div></article>').join('')+'</div></section>':'')+
- (other.size?'<section class="box">'+gTitle(known?'Sans bâtiment':'D’où viennent tes unités')+'<div class="g-three g-origin">'+[...other].map(([hint,us])=>'<div><h3>'+units(us)+'</h3><p>'+hint+'</p></div>').join('')+'</div></section>':'')+
+ return (known?'<section class="box">'+gTitle(title,'Pour tes trois armées conseillées')+'<p class="g-legend">Construis ces bâtiments dès que ta '+ground+' atteint le niveau. Entre deux, monte la croissance, puis les revenus.'+(l.race==='nurgle'?' Tu ne construis que l’étape 1 : les suivantes viennent seules.':l.id==='glottkin'?' Au Jardin de la Corruption, c’est le niveau du jardin qui compte. Tu ne construis que l’étape 1 : les suivantes viennent seules.':'')+'</p><div class="g-steps">'+levels.map((m,i)=>'<article><header><strong>Niv. '+ROMAN[i+1]+'</strong></header><div>'+
+  (m.size?'<div class="g-unlocks">'+[...m].map(([key,us])=>{const p=JSON.parse(key);return '<div><strong>'+esc(p[2]||(p[1]==='f'?'La forteresse elle-même':'Bâtiment principal'))+'</strong>'+(p[1]&&!['h','k','f'].includes(p[1])?'<em>'+PLACE_KIND[p[1]]+'</em>':'')+'<p>→ '+units(us)+'</p></div>'}).join('')+'</div>':'<p>Rien d’obligatoire pour ces armées : croissance ou revenus.</p>')+'</div></article>').join('')+'</div></section>':'')+
+ (other.size?'<section class="box">'+gTitle(l.race==='warriors'?'Par promotion ou par Don du Chaos':known?'Sans bâtiment':'D’où viennent tes unités')+'<div class="g-three g-origin">'+[...other].map(([hint,us])=>'<div><h3>'+units(us)+'</h3><p>'+hint+'</p></div>').join('')+'</div></section>':'')+
  (special?'<section class="box">'+gTitle(special.title,'Dans cet ordre')+'<p class="g-lead">'+nb(special.intro)+'</p><div class="g-steps">'+special.steps.map(([t,w],i)=>'<article><header><strong>'+PHASES_UI[i][1]+'</strong></header><div><h3>'+esc(t)+'</h3><p>'+nb(w)+'</p></div></article>').join('')+'</div></section>':'')+
  (minor.length?'<section class="box">'+gTitle('Tes villes secondaires')+(caveat?'<p class="g-lead">'+nb(caveat)+'</p>':'')+'<div class="g-three">'+minor.map(([t,w])=>'<div><h3>'+esc(t)+'</h3><p>'+nb(w)+'</p></div>').join('')+'</div></section>':'')+
  (['warriors','tomb'].includes(l.race)||l.id==='changeling'?'':gThink('Faut-il une deuxième caserne ?','Seulement si tes renforts perdent trop de tours en route. Sinon, elle bloque un emplacement et de l’argent qui rapporteraient plus ailleurs.'))+

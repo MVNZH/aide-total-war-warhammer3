@@ -244,7 +244,7 @@ const specialProvince=l=>SPECIAL_PROVINCES[l.id]||SPECIAL_PROVINCES[l.race]||nul
 function cleanProvinceRole(value){return PROVINCE_ROLES.includes(value)?value:'capital'}
 function cleanProvinceRank(value,role){const max=role==='capital'?5:3;return value==='auto'?'auto':Number.isInteger(value)&&value>=1&&value<=max?value:'auto'}
 /* Where a unit is recruited, in one line. Buildings and levels: recruit.js. */
-const PLACE_KIND={'':'ville',h:'horde',a:'Arche noire',n:'navire',p:'camp',d:'dirigeable',v:'vaisseau-dragon',k:'culte',g:'Jardin de Morr'};
+const PLACE_KIND={'':'ville',h:'horde',a:'Arche noire',n:'navire',p:'camp',d:'dirigeable',v:'vaisseau-dragon',k:'culte',g:'Jardin de Morr',f:'forteresse sombre',u:'autel du Chaos',j:'Jardin de la Corruption'};
 const placeLevel=([level,kind])=>kind==='s'?'site particulier':PLACE_KIND[kind]+' niveau '+ROMAN[level];
 const placeText=p=>(p[2]||'Bâtiment principal')+' ('+placeLevel(p)+')';
 const ACCESS_TEXT={
@@ -255,12 +255,21 @@ const ACCESS_TEXT={
  nuln:'Armurerie d’Améthyste, au niveau II de l’École Impériale d’Artillerie. Cinq unités d’Améthyste au plus par armée.',
  rite:'Grande Incantation de Tahoth : elle en rend une recrutable, dans n’importe quelle armée.'
 };
-const GARDEN=new Set(['Plaguebearers of Nurgle','Exalted Plaguebearers of Nurgle','Nurglings','Beast of Nurgle','Great Unclean One','Plague Drones of Nurgle',"Plague Drones of Nurgle (Death's Heads)",'Plague Toads of Nurgle','Pox Riders of Nurgle','Rot Flies','Soul Grinder of Nurgle']);
+function warbandText(l,x){
+ const from=x.from&&esc(getUnit(l,x.from).name),tech=x.tech?' Technologie : '+esc(x.tech)+'.':'';
+ if(x.kind==='s')return 'Déjà dans la réserve de bandes de tes provinces, sans bâtiment.';
+ if(x.kind==='f')return (x.name?esc(x.name)+', forteresse sombre':'Ta forteresse sombre elle-même,')+' niveau '+ROMAN[x.level]+'.';
+ if(x.kind==='j')return 'Jardin de la Corruption niveau '+ROMAN[x.level]+' : '+esc(x.name)+'.';
+ if(x.kind==='g')return 'Don du Chaos « '+esc(x.name)+' », payé en âmes : tout de suite, puis tous les '+x.turns+' tours.';
+ if(x.kind==='v')return 'Change les armes de : '+from+'.'+tech;
+ if(x.kind==='d')return 'Donne la marque de son dieu à : '+from+'.'+tech;
+ return 'Promotion de : '+from+(x.rank?', au rang '+x.rank:', sans rang minimal')+'.'+tech;
+}
 function recruitmentHint(l,id){
  const access=heroAccess(l,getUnit(l,id));if(access)return access[1];
  const special=SPECIAL_ACCESS[l.race]?.[id],paths=recruitPaths(l,id);
  if(special)return ACCESS_TEXT[special];
- if(l.race==='warriors'&&!getUnit(l,id)?.staff)return l.id==='glottkin'&&GARDEN.has(getUnit(l,id)?.en)?'Jardin de Corruption : ses bâtiments cycliques remplissent ta réserve d’invocation.':'Recrutement de bandes, immédiat dans la province, ou promotion d’une unité expérimentée.';
+ if(l.race==='warriors'&&!getUnit(l,id)?.staff)return warbandAccess(l,id).map(x=>warbandText(l,x)).join(' Ou ');
  if(!paths?.length)return 'Lieu de recrutement inconnu, à vérifier en jeu.';
  return (l.race==='vampires'&&!['hero','caster'].includes(getUnit(l,id)?.role)&&paths[0][1]!=='s'?'Résurrection, une fois construit : ':paths[0][1]==='s'?'Site particulier : ':'')+esc(paths.map(p=>p[1]==='s'?p[2]:placeText(p)).join(' ou '));
 }
@@ -271,6 +280,7 @@ function needLabel(l,u){
  const special=SPECIAL_ACCESS[l.race]?.[u.id],paths=recruitPaths(l,u.id);
  const access=heroAccess(l,u);if(access)return access[0];
  if(special)return {nuln:'Armurerie d’Améthyste',rite:'incantation',chief:'chef de Tamurkhan'}[special]||'Résurrection';
+ if(l.race==='warriors'&&!u.staff){const x=warbandAccess(l,u.id)?.[0];return !x?'':x.kind==='s'?'sans bâtiment':x.kind==='g'?'Don du Chaos':x.level?PLACE_KIND[x.kind]+' niveau '+ROMAN[x.level]:x.rank?'promotion au rang '+x.rank:x.kind==='d'?'marque d’un dieu':x.kind==='v'?'changement d’armes':'promotion'}
  if(!paths?.length)return 'rang '+ROMAN[u.tier];
  return placeLevel(paths.find(p=>p[0]===u.tier)||paths[0])+gloryText(l,u);
 }

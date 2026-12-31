@@ -9,6 +9,20 @@ const DRYCHA_SPIRITS={dry:['Dryades malveillantes','Malevolent Dryads'],kin:['LÃ
 /* Recruitment, from recruit.js. A path is [level, place, building]; an empty list means that this lord has no building for the unit. */
 const pathsOf=code=>!code?null:code==='0'?[]:code.split('/').map(x=>{const [a,i]=x.split('.');return [Number(a[0]),a.slice(1),i?PLACES[i]:'']});
 const recruitPaths=(l,id)=>String(id).startsWith('staff')?heroPaths(l,extraStaff(l).find(u=>u.id===id)?.name):pathsOf(RECRUIT_LORD[l.id]?.[id]??RECRUIT[l.race]?.[id]);
+/* Warriors of Chaos: warbands, promotions and Gifts instead of a recruitment building (see WARBANDS). */
+function warbandAccess(l,id){
+ if(l.race!=='warriors')return null;
+ const code=WARBANDS[l.id]?.[id]??WARBANDS['*'][id];if(!code)return null;
+ return code.split('/').map(x=>{
+  if(x==='s')return {kind:'s'};
+  const [head,a,...techs]=x.split('.'),[,n,k]=head.match(/^(\d*)([a-z]?)/),m=head.match(/^([mg])(\d+)$/);
+  if(m?.[1]==='g')return {kind:'g',turns:Number(m[2]),name:PLACES[a]};
+  if(m||k==='v'||k==='d')return {kind:m?'m':k,from:a,rank:m?Number(m[2]):0,tech:techs.map(t=>PLACES[t]).join(', ')};
+  return {kind:k,level:Number(n),name:a?PLACES[a]:''};
+ });
+}
+// Where a promotion starts: the first unit of the chain that a building, a Gift or the warband pool gives.
+function warbandRoot(l,id){for(let n=0;n<6;n++){const x=warbandAccess(l,id)?.[0];if(!x?.from)return id;id=x.from}return id}
 const heroPaths=(l,name)=>pathsOf(RECRUIT_HEROES_LORD[l.id]?.[name]??RECRUIT_HEROES[l.race]?.[name]);
 // Units that come from a faction mechanic instead of a building.
 const SPECIAL_ACCESS={
@@ -34,7 +48,7 @@ const phaseName=['DÃ©but de campagne','Milieu de campagne','Fin de campagne'];
 const favourOf=(l,u)=>typeof LORD_FAVOURS==='undefined'?0:LORD_FAVOURS[l.id]?.[u.id]||0;
 const gradeFor=(l,u)=>l.id==='thorek'&&u.id==='q'?'S':favourOf(l,u)<=-20?({A:'S',B:'A',C:'B',D:'C'}[u.grade]||u.grade):u.grade;
 // Can this lord field this unit? Rosters come from the game's own permissions and from the buildings of his faction, plus the few story locks.
-const canField=(l,u)=>(recruitPaths(l,u.id)?.length!==0||!!SPECIAL_ACCESS[l.race]?.[u.id])&&(!u.only||u.only.includes(l.id))&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&
+const canField=(l,u)=>(l.race!=='warriors'||!!u.staff||!!warbandAccess(l,u.id))&&(recruitPaths(l,u.id)?.length!==0||!!SPECIAL_ACCESS[l.race]?.[u.id])&&(!u.only||u.only.includes(l.id))&&(u.id!=='kroak'||l.id==='gorrok')&&(u.id!=='isabella'||l.id==='vlad')&&
  (l.id==='wurrzag'||!/^Savage Orc/.test(u.en))&&(l.id!=='skarsnik'||!/\bOrcs?\b/.test(u.en));
 const ownsPack=(l,u)=>!u.dlc||!!u.packs?.includes(LORD_PACK[l.id]);
 const rosterOf=l=>getRace(l).units.map(u=>lordUnit(l,u)).filter(u=>canField(l,u));

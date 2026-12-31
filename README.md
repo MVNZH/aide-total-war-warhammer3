@@ -34,7 +34,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 ## Limites
 
 - Une mise à jour du jeu peut changer un chiffre ou un nom. La 9.1 est annoncée pour février 2027.
-- Guerriers du Chaos : ils recrutent par bandes, le guide explique la méthode sans bâtiment exact par unité.
+- Guerriers du Chaos : ils recrutent par bandes. Le guide donne le bâtiment, la promotion ou le Don du Chaos de chaque unité, mais pas le nombre de tours ni d’âmes que cela demande.
 - Kairos : ses Fragments de sorcellerie ne sont pas listés un par un.
 - Trois personnages n’ont aucun arbre de compétences dans les données du jeu.
 

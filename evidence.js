@@ -44,7 +44,7 @@ const SHORT_VICTORY={
  masque:'Great Tempter augmente la capacité et le budget de séduction. Cherche en priorité les troupes qui gêneraient le passage de tes Démonettes.',
  dechala:'Great Tempter améliore notamment le budget de corruption des unités. Compare le coût à la menace que tu écartes de tes flancs.',
  drycha:'The Council of Beasts augmente la capacité des esprits sauvages. Réévalue tes réserves avant de remplacer des Dryades.',
- glottkin:'Grotesque Gardener raccourcit les cycles des Jardins de Corruption. Consulte la prochaine étape avant de remplacer des troupes perdues.',
+ glottkin:'Grotesque Gardener raccourcit les cycles des Jardins de la Corruption. Consulte la prochaine étape avant de remplacer des troupes perdues.',
  neferata:'Mistress of Silence augmente le gain de Manipulation par tour et son plafond. Réévalue alors les actions coûteuses du réseau.',
  gorbad:'Da Planner accélère la recherche. Compare les nouvelles dates de fin avant de choisir la prochaine technologie.',
  ostankya:'The Motherland’s Embrace réduit le temps et le coût de construction des chaînes Tanière des animaux et Forêt hantée. Profite du bonus pour les développer dans tes provinces sûres.',
@@ -77,7 +77,7 @@ const SHORT_VICTORY={
 const CA_CAMPAIGNS={
  aislinn:[['blogs/81-tides-of-torment-meet-aislinn','Tides of Torment · postes avancés et colonies','Les postes avancés dans les colonies cédées aux princes elfes produisent la ressource Dévouement. Elle finance notamment le déblocage de navires et de chaînes de bâtiments dans Asur Domination. Les colonies conservées servent à équiper la flotte.',6]],
  glottkin:[
-  ['blogs/105-total-war-warhammer-iii-lords-of-the-end-times-meet-glottkin','9.0 · Jardins de Corruption','Le nombre de jardins est limité. Leur cycle donne accès à des démons de Nurgle en complément des bandes des Guerriers du Chaos.',6],
+  ['blogs/105-total-war-warhammer-iii-lords-of-the-end-times-meet-glottkin','9.0 · Jardins de la Corruption','Le nombre de jardins est limité. Leur cycle donne accès à des démons de Nurgle en complément des bandes des Guerriers du Chaos.',6],
   [PATCH_906_PATH,'9.0.6 · victoire longue','Seules les provinces impériales clés indiquées dans les objectifs doivent être contrôlées ou vassalisées. Il n’est plus nécessaire de couvrir tout l’Empire.',3]],
  neferata:[
   ['blogs/103-total-war-warhammer-iii-lords-of-the-end-times-free-lc-neferata','9.0 · réseau de pouvoir','Chez les factions que tu manipules, détruire une armée ou assassiner un héros réduit la dissimulation de tes cercles. Les opérations importantes demandent aussi de la capacité de Manipulation.',6],
@@ -177,8 +177,7 @@ function recruitmentTrust(l){
  let total=0,known=0;
  for(const plan of l.builds)for(const [id,n] of Object.entries(plan)){
   const u=getUnit(l,id);if(!u||['hero','caster'].includes(u.role))continue;
-  // Warbands and cyclical buildings: the method is known, not the exact building.
-  total+=n;known+=recruitPaths(l,id)?.length||SPECIAL_ACCESS[l.race]?.[id]?n:n/2;
+  total+=n;known+=recruitPaths(l,id)?.length||SPECIAL_ACCESS[l.race]?.[id]||warbandAccess(l,id)?n:n/2;
  }
  return total?known/total:0;
 }
@@ -192,7 +191,7 @@ function trustParts(l){
  return [
   ['Unités et recrutement',Math.round(12+8*share),20,'Fichiers du jeu 9.0.6. '+(share===1?'Lieu de recrutement connu pour toute l’armée conseillée.':'Le bâtiment exact n’est pas donné pour cette race : le guide explique la méthode.')],
   ['Faction, bonus, sorts, technologies',25-(LORD_TECHS[l.id]?0:3)-(l.id==='kairos'?3:0),25,!LORD_TECHS[l.id]?'Fichiers du jeu 9.0.6, sans arbre de technologies pour lui.':l.id==='kairos'?'Fichiers du jeu 9.0.6. Ses fragments de sorcellerie ne sont pas listés un par un.':'Fichiers et aide du jeu 9.0.6.'],
-  ['Compétences et bâtiments',RECRUIT[l.race]?15:12,15,RECRUIT[l.race]?'Arbres, bâtiments et niveaux : fichiers du jeu 9.0.6.':'Arbres de compétences : fichiers du jeu 9.0.6. Bâtiments : règles générales seulement.'],
+  ['Compétences et bâtiments',RECRUIT[l.race]||l.race==='warriors'?15:12,15,RECRUIT[l.race]||l.race==='warriors'?'Arbres, bâtiments et niveaux : fichiers du jeu 9.0.6.':'Arbres de compétences : fichiers du jeu 9.0.6. Bâtiments : règles générales seulement.'],
   ['Règles officielles',official,12,official>=9?'Mécaniques expliquées par Creative Assembly.':official>=3?'Quelques points confirmés par Creative Assembly.':'Très peu de textes officiels sur ce seigneur.'],
   ['Conseils de joueurs',players,10,own.length?'Vidéo sur ce seigneur, passages relus.':videos.length?'Vidéo sur sa race seulement.':'Aucune vidéo relue pour lui.'],
   ['Guides écrits',6+(extra?2:0),8,extra?'Fiche du seigneur, comparatif et une source de plus.':'Une fiche du seigneur et un comparatif.'],

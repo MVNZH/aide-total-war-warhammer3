@@ -14,6 +14,40 @@ check(recruitmentHint(by('kugath'),'plague').includes('Coquelicots de la peste')
 check(/chef/i.test(recruitmentHint(by('tamurkhan'),'ghorgon')),'Tamurkhan : le Ghorgon vient d’un chef');
 for(const id of ['kugath','tamurkhan','epidemius'])check(by(id).builds.every((b,i)=>Object.keys(b).every(u=>tierOf(id,u)<=[2,3,5][i])),'Nurgle : armée hors niveau '+id);
 
+// Guerriers du Chaos : bâtiment, promotion ou Don de chaque unité, depuis les tables du jeu.
+for(const [id,unit,kind,level,name] of [['archaon','mar','f',1,'Garnison tribale'],['archaon','war','f',2,'Pavillon des combattants'],['archaon','knight','f',3,'Grange à chevaux'],['archaon','troll','f',2,'Grotte des Rejetons'],['archaon','chaos-giant','f',3,'Antre des Manticores'],['archaon','chimera','f',4,'Grotte sombre'],['archaon','chaos-chariots','f',3,'Hall des haches'],['kholek','dragonOgre','f',1,''],['valkia','skullreapers','f',3,'Hall des haches'],['valkia','marauders-of-khorne','f',1,'Garnison tribale'],['glottkin','nurglings','j',1,'Orchidée miasmatique, étape 1 (Ensemencement)'],['glottkin','great-unclean-one','j',4,'Bosquet gangréneux, étape 1 (Ensemencement)']]){
+ const x=warbandAccess(by(id),unit)?.[0];check(x?.kind===kind&&x.level===level&&x.name===name,'bande '+id+' '+unit+' : '+JSON.stringify(x));
+}
+for(const [id,unit,from,rank,tech] of [['archaon','chosen','war',7,'Rite d’ascension'],['archaon','champ','chosen',0,''],['archaon','chaos-trolls-armoured','troll',3,''],['belakor','exalted-bloodletters-of-khorne','bloodletters-of-khorne',4,null],['festus','rot-knights','knight',8,'Montures de Démon']]){
+ const x=warbandAccess(by(id),unit)?.find(x=>x.kind==='m');check(x?.from===from&&x.rank===rank&&(tech===null||x.tech===tech),'promotion '+id+' '+unit+' : '+JSON.stringify(x));
+}
+for(const [id,unit,gift,turns] of [['valkia','bloodthirster','Poings de Khorne',4],['archaon','hellcannon','Déluge des Feux de l’Enfer',4],['azazel','daemonettes-of-slaanesh','Joyeuse déchéance',3],['vilitch','lord-of-change','Contemplateurs ailés',4]]){
+ const x=warbandAccess(by(id),unit)?.find(x=>x.kind==='g');check(x?.name===gift&&x.turns===turns,'Don '+id+' '+unit+' : '+JSON.stringify(x));
+}
+for(const l of LORDS.filter(l=>l.race==='warriors')){
+ state.lordId=l.id;state.enemy='balanced';
+ const roster=new Set(rosterOf(l).map(u=>u.id)),root=id=>{const x=warbandAccess(l,id)?.[0];return x&&['m','v','d'].includes(x.kind)?root(x.from):x};
+ // Unités que les réserves du jeu ne donnent pas à ce seigneur.
+ for(const id of {festus:['dog','rot-flies','plague-toads-of-nurgle','pox-riders-of-nurgle'],valkia:['dog'],kholek:['skullreapers'],belakor:['skullreapers']}[l.id]||[])check(!roster.has(id),l.id+' : '+id+' sans origine dans les tables');
+ // Aucune chaîne de promotion ne part d’une unité que ce seigneur n’a pas.
+ for(const id of roster)for(const x of warbandAccess(l,id)||[])if(x.from)check(roster.has(x.from)&&x.from!==id&&!!root(x.from),l.id+' '+id+' vient de '+x.from);
+ for(const noDlc of [false,true])[10,35,90].forEach((turn,phase)=>{
+  state.turn=turn;state.noDlc=noDlc;
+  for(const units of [rec().units,...nextArmies(l).map(a=>a.units)])for(const id of Object.keys(units)){
+   if(String(id).startsWith('staff'))continue;
+   const x=root(id);check(!!x,l.id+' '+id+' sans origine');check(!x?.level||x.level<=[2,3,5][phase],l.id+' '+id+' : forteresse '+x?.level+' en phase '+phase);
+   check(!/undefined|NaN|inconnu|unité expérimentée/.test(recruitmentHint(l,id)+needLabel(l,getUnit(l,id))),'texte '+l.id+' '+id);
+  }
+ });
+ state.noDlc=false;state.turn=10;
+ check(recruitmentTrust(l)===1&&!/pas donné|règles générales/.test(JSON.stringify(trustParts(l))),'confiance '+l.id+' : bâtiments connus');
+ const page=drawProvince2(l);
+ check(page.includes('Tes forteresses sombres')&&l.builds.every((b,i)=>Object.keys(planFor(l,[10,35,90][i],'balanced').units).every(id=>{const x=root(id);return !x?.name||x.kind==='s'||page.includes(esc(x.name))})),'page Bâtiments '+l.id);
+ check(!/undefined|NaN|unité expérimentée|Jardin de Corruption/.test(page),'texte page Bâtiments '+l.id);
+ l.builds.forEach((b,i)=>Object.keys(planFor(l,[10,35,90][i],'balanced').units).forEach(id=>check(page.includes(esc(getUnit(l,id).name)),'page Bâtiments '+l.id+' sans '+id)));
+ for(const [hero,place] of [['Héros Exalté','Pavillon des combattants'],['Sorcier du Chaos','Temple du Chaos']])check(heroPaths(l,hero).some(p=>p[1]==='f'&&p[0]===2&&p[2]===place),'héros '+l.id+' '+hero);
+}
+
 // Norsca : l’autel des Guerriers du Chaos sans marque est réservé à Sayl.
 for(const id of ['wulfrik','throgg'])for(const unit of ['chaos-warriors','chaos-warriors-great-weapons','chaos-warriors-halberds','chaos-spawn'])check(!rosterOf(by(id)).some(u=>u.id===unit),id+' : '+unit+' sans bâtiment');
 check(rosterOf(by('sayl')).some(u=>u.id==='chaos-warriors'),'Sayl garde ses Guerriers du Chaos');
