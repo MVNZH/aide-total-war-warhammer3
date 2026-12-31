@@ -101,9 +101,9 @@ tzeentch:[
  'Mode Téléportation~Teleport Stance~Ton armée saute sans pouvoir être interceptée et peut attaquer à l’arrivée.~Elle ne bouge plus ensuite ce tour-ci : vérifie qui peut t’atteindre. La technologie du même nom rend le saut gratuit.',
  'Manifestations impies~Unholy Manifestations~Des pouvoirs débloqués par la corruption de Tzeentch dans le monde.~Répands la corruption, puis garde une Manifestation pour un siège.'],
 undead:[
- 'Terre des Morts~Land of the Dead~Une nécropole dans une capitale change sa province et les provinces voisines.~Place tes nécropoles à deux provinces d’écart pour couvrir plus de terrain. Prends au moins la moitié des villes d’une province pour y lancer le Rituel de non-mort.',
+ 'Terre des Morts~Land of the Dead~Une nécropole dans une capitale change sa province et les provinces voisines.~Place tes nécropoles à deux provinces d’écart. Prends plus de la moitié des villes d’une province pour y lancer le Rituel de la Non-Mort. La limite de nécropoles monte d’une toutes les trois provinces dévastées ; au-delà, tu reçois une pénalité.',
  'Énergie nécromancienne~Necromantic Energy~Produite par la Terre des Morts. Elle paie tes villes et tes armées.~Étends d’abord la zone, puis recrute. Une armée de plus sans énergie ne grandit pas.',
- 'La Pyramide Noire~The Black Pyramid~Elle remplace les technologies : tu y actives des sceaux pour tes troupes, tes personnages et Nagash.~Une nécropole apporte des sceaux renforcés. Active ceux de tes unités les plus nombreuses.',
+ 'La Pyramide Noire~The Black Pyramid~Elle remplace les technologies : tu y actives des sceaux pour tes troupes, tes personnages et Nagash.~Une nécropole n’apporte ses sceaux qu’après le Rituel de la Non-Mort dans sa province. L’ordre conseillé est à la page Technologies.',
  'Mortarques~Mortarchs~Neuf grands serviteurs à soumettre. Certains apportent toute leur faction.~Vise en premier celui dont les terres touchent les tiennes.'],
 coast:[
  'Infamie~Infamy~Elle monte avec les batailles, les villes et les criques. Au sommet t’attendent les couplets du Chant marin perdu.~Prépare ton armée avant de doubler un rival : il viendra te défier.',

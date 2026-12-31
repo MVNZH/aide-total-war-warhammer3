@@ -221,6 +221,32 @@ for(const l of LORDS){
  }
  state.enemy='balanced';state.turn=10;
 }
+// Nagash : sceaux de la Pyramide Noire, et ce qui les donne.
+{
+ const S=typeof SEALS==='undefined'?null:SEALS;check(!!S,'sceaux de Nagash absents');
+ if(S){
+  const rows=S.steps.flat(),gates=rows.filter(x=>x.gate);let n=0;
+  for(const x of rows){
+   if(x.gate)check(n>=x.gate,'portail '+x.gate+' après '+n+' sceaux seulement');
+   n+=x.count||1;
+   check(x.fr&&x.en&&x.group&&x.effect&&!/undefined|NaN|[?%]n|[{}\\[\\]?]/.test(x.fr+x.group+x.effect),'sceau mal lu : '+JSON.stringify(x));
+  }
+  check(S.steps.length===3&&S.steps[0].reduce((a,x)=>a+(x.count||1),0)===10,'première étape : les 10 sceaux du premier portail');
+  check(gates[0]?.gate===10&&gates.some(x=>x.gate===50),'portails 10 et 50');
+  check(rows[0].fr==='Sa marche finale commence'&&/déplacement de campagne \\+5/.test(rows[0].effect),'premier sceau');
+  check(/−40/.test(rows[1].effect)&&/−10/.test(rows[1].effect),'entretien de Nagash');
+  for(const name of ['Garde des Cryptes','Gardiens des Tombes','Ushabti','Artilleurs Pirates Zombies'])check(S.steps[1].some(x=>x.effect.includes('Appel de la tombe')&&x.effect.includes(name)),'étape 2 ouvre '+name);
+  for(const name of ['Archai de Morghast','Émissaires de Morghast'])check(S.steps[2].some(x=>x.effect.includes(name)),'étape 3 ouvre '+name);
+  check(JSON.stringify(S.necropolis)==='[2,3,4,5,8]'&&S.book===5&&JSON.stringify(S.mortarch)==='[5,10]'&&JSON.stringify(S.gates)==='[10,50,100]','ce qui donne des sceaux');
+  const page=drawTech2(by('nagash'));
+  for(const text of ['Rituel de la Non-Mort','Livre','Mortarque','Nécromancie','Portail I','avis'])check(page.includes(text),'page des sceaux : '+text);
+  check(!/undefined|NaN/.test(page),'page des sceaux propre');
+ }
+ const text=RACE_MECHANICS.undead.join(' ');
+ check(!/au moins la moitié des villes/.test(text)&&/plus de la moitié des villes/.test(text),'rituel : plus de la moitié');
+ check(/toutes les trois provinces dévastées/.test(text),'limite de nécropoles');
+ check(!/Une nécropole apporte des sceaux renforcés\\. /.test(text),'nécropole sans rituel : aucun sceau');
+}
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

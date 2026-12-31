@@ -3,7 +3,8 @@
    - unités sans bâtiment pour Wulfrik et Throgg (recruit.js, RECRUIT_LORD) ;
    - seuils de gloire du Prince Démon (recruit.js, GLORY) ;
    - recherches exigées par une autre recherche (techplan.js) ;
-   - bâtiments, promotions et Dons des Guerriers du Chaos (recruit.js, WARBANDS et RECRUIT_HEROES.warriors).
+   - bâtiments, promotions et Dons des Guerriers du Chaos (recruit.js, WARBANDS et RECRUIT_HEROES.warriors) ;
+   - sceaux de la Pyramide Noire de Nagash (techplan.js, SEALS).
    Lancer : node corrections.cjs <dossier WH3-Dump> <noms-français.json>
    Le JSON associe chaque clé de texte du jeu à son texte français. Il ne va pas dans le dépôt.
    Relancer le script ne change plus rien. */
@@ -201,6 +202,54 @@ const heroCode=list=>list.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).filter((x,i,all)=>al
 const bandText='{\n'+Object.entries(bands).map(([k,v])=>compact(k)+':'+compact(v)).join(',\n')+'\n}';
 const wocHeroes={'Héros Exalté':heroCode(heroPlaces.champion),'Sorcier du Chaos':heroCode(heroPlaces.wizard)};
 
+/* 6. Nagash : chemin réel dans la Pyramide Noire. Les objectifs et leur ordre sont un avis ; coûts, liens, portails, noms et effets viennent des tables. */
+const SEAL_GOALS=[
+ [['nagash_early_2','e'],['nagash_early_5','e'],['skeleton_2','a'],['skeleton_10','a'],['transit_11','p']],
+ [['guns_1','a'],['guards_6','a'],['guards_4','a'],['construct_monstrous_9','a']],
+ [['nagash_mid_2','e'],['nagash_mid_3','a'],['nagash_mid_8','e'],['guards_8','a'],['guns_5','a'],['construct_monstrous_5','a'],['nagash_mid_6','a'],['morghasts_5','a'],['morghasts_1','a']]
+];
+const sealPrefix='wh3_dlc29_black_pyramid_',sealEffect='wh3_dlc29_effect_initiative_set_point_increase_black_pyramid';
+const sealGraph=table('ui_graphs').find(r=>r.key==='black_pyramid'),sealNodes=new Map(table('ui_graph_nodes').filter(r=>r.graph==='black_pyramid').map(r=>[r.key,r]));
+const sealOf=new Map(table('initiative_to_ui_graph_node_junctions').filter(r=>r.initiative.startsWith(sealPrefix)).map(r=>[r.ui_graph_node,r.initiative])),nodeOf=new Map([...sealOf].map(([n,k])=>[k.slice(sealPrefix.length),n]));
+const initiatives=new Map(table('initiatives').map(r=>[r.key,r])),sealEffects=group(table('campaign_effect_list_effect_junctions'),'effect_list'),sealGates=new Map(table('ui_graph_node_unlock_thresholds').map(r=>[r.ui_graph_node,Number(r.unlock_threshold)]));
+const sealLinks=new Map([...sealNodes.keys()].map(k=>[k,new Set()]));for(const {child_node:a,parent_node:b} of table('ui_graph_node_links'))if(sealNodes.has(a)&&sealNodes.has(b)){sealLinks.get(a).add(b);sealLinks.get(b).add(a)}
+if([...sealOf].some(([n,k])=>n!==sealGraph.origin_node&&initiatives.get(k).point_cost!=='1'))throw Error('un sceau ne coûte plus 1');
+const englishSeals=loc('initiatives'),sealName=k=>[resolve(englishSeals.get('initiatives_localised_name_'+k),x=>englishSeals.get(x)),french('initiatives_localised_name_'+k).replace(/'/g,'’')];
+const signed=(v,percent)=>(v<0?'−':'+')+Math.abs(v)+(percent?' %':'');
+const sealText=({effect,scope,value})=>{
+ let text=french('effects_description_'+effect);if(!text||/HIDDEN/.test(text))return '';
+ text=text.replace(/\[\[.*?\]\]/g,'').replace(/[\s\u00a0]+/g,' ').trim();
+ const opens=text.match(/^L'Appel de la [Tt]ombe Déverrouillage du recrutement : ?(.*)$/);
+ if(opens)return 'Ouvre à l’Appel de la tombe : '+french('effects_description_'+effect).replace(/\[\[.*?\]\]/g,'').split(/recrutement\s*:/)[1].split('\n').map(x=>x.trim()).filter(Boolean).filter((x,i,all)=>all.indexOf(x)===i).join(', ').replace(/'/g,'’');
+ text=text.replace(/ ?: ?%\+?n(%?)/g,(m,p)=>' '+signed(Number(value),p)).replace(/%\+?n(%?)/g,(m,p)=>signed(Number(value),p));
+ const who=/nagash/.test(scope)&&!/unseen/.test(scope)&&!/ pour /.test(text)?french('campaign_effect_scopes_localised_text_'+scope).trim():'';
+ return (text+(who?' '+who:'')).replace(/\bde Énergie/g,'d’Énergie').replace(/ dun /g,' d’un ').replace(/'/g,'’').replace(/ ,/g,',');
+};
+const sealActive=new Set([sealGraph.origin_node]),sealGroup=n=>sealNodes.get(n).cluster?french('ui_graph_node_clusters_localised_title_'+sealNodes.get(n).cluster).replace(/'/g,'’'):'';
+// Plus court chemin depuis tout ce qui est déjà actif ; un portail demande son nombre de sceaux AVANT lui, le départ gratuit non compté.
+const sealPath=goal=>{const seen=new Set(sealActive),queue=[...sealActive].sort().map(n=>[n,[]]);while(queue.length){const [n,way]=queue.shift();if(n===goal)return way;for(const y of [...sealLinks.get(n)].sort()){if(seen.has(y)||sealActive.size-1+way.length<(sealGates.get(y)||0))continue;seen.add(y);queue.push([y,[...way,y]])}}throw Error('sceau hors d’atteinte : '+goal)};
+const sealSteps=SEAL_GOALS.map(goals=>{
+ const out=[];
+ for(const [key,kind] of goals){
+  const goal=nodeOf.get(key);if(!goal)throw Error('sceau inconnu : '+key);
+  if(sealActive.has(goal))continue;
+  for(const n of sealPath(goal)){
+   sealActive.add(n);
+   const k=sealOf.get(n),[en,fr]=sealName(k),effect=(sealEffects.get(initiatives.get(k).effects)||[]).filter(e=>e.effect!=='wh3_dlc29_black_pyramid_lock_dummy').map(sealText).filter(Boolean).join(' · '),last=out[out.length-1];
+   const wanted=goals.find(g=>nodeOf.get(g[0])===n),row={kind:wanted?wanted[1]:'p',en,fr,group:sealGroup(n)||sealGroup(goal)||'Portail I',effect};
+   if(sealGates.has(n))row.gate=sealGates.get(n);
+   if(last&&last.fr===fr&&last.effect===effect&&last.kind==='p'&&row.kind==='p'){last.count=(last.count||1)+1;last.group=row.group}else out.push(row);
+  }
+ }
+ return out;
+});
+const sealGift=(name,pattern,key)=>[...new Set(table(name).filter(r=>r.effect_key===sealEffect&&pattern.test(r[key])).map(r=>Number(r.value)))].sort((a,b)=>a-b);
+const necropolis=table('building_effects_junction').filter(r=>r.effect===sealEffect&&/^wh3_dlc29_nag_settlement_necropolis_\d$/.test(r.building)).sort((a,b)=>a.building.localeCompare(b.building));
+if(necropolis.some(r=>r.context_requirement!=='LandOfTheDeadDevastated'))throw Error('la condition des sceaux de nécropole a changé');
+const seals={necropolis:necropolis.map(r=>Number(r.value)),book:sealGift('effect_bundles_to_effects_junctions',/books_of_nagash_nagash_reward_/,'effect_bundle_key')[0],mortarch:sealGift('effect_bundles_to_effects_junctions',/payload_mortarch_/,'effect_bundle_key'),gates:[...new Set(sealGates.values())].sort((a,b)=>a-b),total:sealOf.size-1,steps:sealSteps};
+report.push('Sceaux de Nagash : '+sealSteps.map(s=>s.reduce((n,x)=>n+(x.count||1),0)).join(' + ')+' sur '+seals.total);
+const sealBlock='const SEALS={"necropolis":'+compact(seals.necropolis)+',"book":'+seals.book+',"mortarch":'+compact(seals.mortarch)+',"gates":'+compact(seals.gates)+',"total":'+seals.total+',"steps":[\n'+sealSteps.map(s=>'[\n'+s.map(compact).join(',\n')+'\n]').join(',\n')+'\n]};';
+
 /* Écriture : seules les lignes concernées changent. */
 const edit=(file,changes)=>{let text=fs.readFileSync(file,'utf8');for(const [pattern,line] of changes){if(!pattern.test(text))throw Error('ligne introuvable dans '+file+' : '+pattern);text=text.replace(pattern,()=>line)}fs.writeFileSync(file,text)};
 const recruit=fs.readFileSync('recruit.js','utf8'),hasBands=/^const WARBANDS=/m.test(recruit),heroLine=recruit.match(/^"warriors":(\{"Héros Exalté".*\})(?=,?$)/m)?.[1],
@@ -213,7 +262,9 @@ edit('recruit.js',[
  hasGlory?[/^const GLORY=.*$/m,'const GLORY='+compact(glory)+';']:[/$(?![\s\S])/,'/* Prince Démon : gloire à atteindre pour ouvrir chaque unité, par dieu ; undivided = Chaos universel. */\nconst GLORY='+compact(glory)+';\n'],
  hasBands?[/^const WARBANDS=\{[\s\S]*?^\};/m,'const WARBANDS='+bandText+';']:[/$(?![\s\S])/,'/* Guerriers du Chaos : origine de chaque unité, « * » pour tous puis les écarts par seigneur. Codes expliqués dans corrections.cjs. */\nconst WARBANDS='+bandText+';\n']
 ]);
+const hasSeals=/^const SEALS=/m.test(fs.readFileSync('techplan.js','utf8'));
 edit('techplan.js',[
+ hasSeals?[/^const SEALS=\{[\s\S]*?^\]\};/m,sealBlock]:[/$(?![\s\S])/,'/* Nagash : sceaux de la Pyramide Noire. e ou a = conseillé, p = passage ; gate = sceaux à renforcer avant ; count = sceaux identiques à la suite. */\n'+sealBlock+'\n'],
  [/^const TECH_PASS=\[[\s\S]*?^\];/m,'const TECH_PASS=[\n'+TECH_PASS.map(compact).join(',\n')+'\n];'],
  ...Object.entries(TECH_PLANS).map(([id,plan])=>[new RegExp('^"'+id+'":\\[.*\\](?=,?$)','m'),compact(id)+':'+compact(plan)])
 ]);

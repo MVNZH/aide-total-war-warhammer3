@@ -434,10 +434,34 @@ function techCard(id,kind,number,units,own){
 const techPass=(row,number)=>'<li class="g-pass"><i>'+number+'</i><p><strong>'+esc(row[1]||row[0])+'</strong>'+(row[1]?' <small data-original>'+esc(row[0])+'</small>':'')+(row[2]?'<span>'+nb(row[2])+'</span>':'')+'</p></li>';
 const NO_TECH={
  daemons:['Pas d’arbre de technologies','Le Prince Démon progresse avec la gloire démoniaque. Chaque palier joue le rôle d’une technologie : il débloque des unités, des pouvoirs et des morceaux d’armure.'],
- undead:['La Pyramide Noire remplace les technologies','Tu y actives des sceaux au lieu de lancer une recherche. Bâtis des nécropoles pour obtenir des sceaux renforcés, et commence par ceux qui touchent tes unités les plus nombreuses.']
+ undead:['La Pyramide Noire remplace les technologies','Pas de recherche : tu renforces des sceaux, un par un, à partir de celui qui est déjà actif. Commence par l’entretien de Nagash et une nécropole de plus, puis tes squelettes, puis tes gardes.']
 };
+/* Nagash: same numbered queue, made of seals. Order is advice; names, effects, links and gates come from the game tables. */
+function sealList(rows,start){
+ let number=start;
+ return inFrench('<ol class="g-techs" start="'+(start+1)+'">'+rows.map(x=>{
+  const first=number+1,many=x.count||1;number+=many;
+  const lock=x.gate?'<span>Il faut déjà '+x.gate+' sceaux renforcés.</span>':'';
+  if(x.kind==='p')return '<li class="g-pass"><i>'+first+'</i><p><strong>'+esc(x.fr)+(many>1?' × '+many:'')+'</strong> <small data-original>'+esc(x.en)+'</small>'+lock+'<span>'+(many>1||x.gate?'Vers « '+esc(x.group)+' » · ':'')+nb(x.effect)+'</span></p></li>';
+  return '<li class="g-tech k-'+x.kind+'"><i>'+first+'</i><div class="g-main"><div class="g-techhead"><strong>'+esc(x.fr)+'</strong><em>'+esc(x.group)+'</em></div><small data-original>'+esc(x.en)+'</small><p>'+nb(x.effect)+'</p></div></li>';
+ }).join('')+'</ol>');
+}
+function drawSeals(none){
+ const size=SEALS.steps.map(s=>s.reduce((n,x)=>n+(x.count||1),0)),[lowest,...rest]=SEALS.necropolis,last=rest.pop();
+ return '<section class="box g-verdict">'+gTitle(none[0])+'<p class="g-lead">'+nb(none[1])+'</p><ol class="g-routesum"><li class="k-e"><b>1</b> Nagash et squelettes · '+size[0]+'</li><li class="k-a"><b>2</b> Tireurs, gardes, Ushabti · '+size[1]+'</li><li class="k-x"><b>3</b> Vers les Morghast · '+size[2]+'</li></ol>'+
+ '<p class="g-note"><strong>Une nécropole seule ne donne aucun sceau.</strong> '+nb('Lance le Rituel de la Non-Mort dans sa province : il te faut plus de la moitié de ses villes.')+'</p></section>'+
+ '<section class="box">'+gTitle('D’où viennent tes sceaux')+'<div class="g-three"><div><h3>Nécropoles</h3><p>'+nb('Après le Rituel de la Non-Mort : '+lowest+' sceaux au niveau 1, puis '+rest.join(', ')+' et '+last+' au niveau 5.')+'</p></div>'+
+ '<div><h3>Fenêtre Nécromancie</h3><p>'+nb('Augmente tes capacités d’unités. Un sceau à 100 d’énergie dépensée, puis 200 de plus, puis 300…')+'</p></div>'+
+ '<div><h3>Livres et Mortarques</h3><p>'+nb(SEALS.book+' sceaux par Livre de Nagash récupéré. '+SEALS.mortarch.join(' ou ')+' par Mortarque soumis, selon lequel.')+'</p></div></div></section>'+
+ '<section class="box">'+gTitle('1. Jusqu’au premier portail','Dans l’ordre des numéros')+'<p class="g-legend"><b>Carte</b> : un sceau conseillé. <b>Ligne fine</b> : un passage obligé pour l’atteindre. Chacun coûte un sceau.</p>'+sealList(SEALS.steps[0],0)+'</section>'+
+ '<section class="box">'+gTitle('2. L’armée du milieu de partie')+sealList(SEALS.steps[1],size[0])+'</section>'+
+ '<details class="g-fold" data-fold="Sceaux tardifs"><summary>3. Plus tard · '+size[2]+' sceaux</summary>'+sealList(SEALS.steps[2],size[0]+size[1])+'</details>'+
+ gThink('Faut-il ouvrir « L’Appel de la tombe » de chaque unité ?','Non. Ce sceau permet de la relever sur la carte, mais tes bâtiments peuvent aussi la recruter. Prends-le pour l’unité dont tu perds le plus de monde, ou quand il est sur ton chemin.')+
+ '<details class="g-fold"><summary>Lire ces cartes</summary><p>Dans le Menu des sceaux du jeu, survole une catégorie, par exemple « Gardes » : ses sceaux s’allument sur la Pyramide. Tu peux reprendre un sceau et le placer ailleurs, contre de la Magie Noire.</p><p>Effets, liens et portails ('+SEALS.gates.slice(0,-1).join(', ')+' et '+SEALS.gates.at(-1)+' sceaux) : fichiers du jeu 9.0.6, sur '+SEALS.total+' sceaux en tout. L’ordre est un avis du guide, pas encore essayé en partie : il suit le chemin le plus court vers les unités de tes armées conseillées.</p></details>';
+}
 function drawTech2(l){
  const plan=LORD_TECHS[l.id],none=NO_TECH[l.race];
+ if(l.race==='undead')return drawSeals(none);
  if(!plan)return '<section class="box">'+gTitle(none[0])+'<p class="g-lead">'+nb(none[1])+'</p><button type="button" class="secondary" data-tab="faction">Voir les mécaniques de faction →</button></section>'+gThink('Que débloquer en premier ?','Ce qui sert à chaque tour, avant ce qui sert à une seule bataille. Un petit bonus de revenu pris tôt rapporte pendant toute la campagne.');
  const [first,why,...rest]=TECH_PLANS[l.id],steps=rest.slice(0,3),far=rest[3],army=new Map(plan[1]),own=new Set(plan[2]),used=new Set(l.builds.flatMap((_,i)=>Object.keys(planFor(l,PHASES_UI[i][0],'balanced').units))),unitNames=ids=>(ids||[]).filter(id=>used.has(id)).map(id=>getUnit(l,id)?.name).filter(Boolean);
  const eco=first==='e',titles=eco?['L’économie d’abord','Puis ton armée','Plus tard']:['Ton armée d’abord','Puis l’économie','Plus tard'];

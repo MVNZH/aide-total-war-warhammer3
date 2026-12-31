@@ -56,7 +56,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 | `french.js` | Noms français du jeu |
 | `saves.js`, `desk.js` | Sauvegardes et préférences |
 
-`recruit.js`, `routes.js` et `techplan.js` sont calculés à partir des tables du jeu : ne pas les modifier à la main. `corrections.cjs` recalcule les bâtiments de Nurgle, les unités de Wulfrik et Throgg, la gloire du Prince Démon et les technologies exigées par une autre.
+`recruit.js`, `routes.js` et `techplan.js` sont calculés à partir des tables du jeu : ne pas les modifier à la main. `corrections.cjs` recalcule les bâtiments de Nurgle, les unités de Wulfrik et Throgg, la gloire du Prince Démon, les technologies exigées par une autre et les sceaux de Nagash.
 
 Les sauvegardes désignent les unités par leur identifiant et les personnages par leur position dans la liste. Ajouter à la fin, ne jamais réordonner ni renommer.
 

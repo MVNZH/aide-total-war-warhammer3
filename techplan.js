@@ -629,3 +629,56 @@ const TECH_PLANS={
 "aranessa":["e",25,["p510","e476","e477","e479"],["a481","a482","a478","e483"],["p511","a475","p512","a484","e480"],[]],
 "cylostra":["e",25,["p510","e476","e477","e479"],["a481","a482","a478","e483"],["p511","a475","p512","a484","e480"],[]]
 };
+/* Nagash : sceaux de la Pyramide Noire. e ou a = conseillé, p = passage ; gate = sceaux à renforcer avant ; count = sceaux identiques à la suite. */
+const SEALS={"necropolis":[2,3,4,5,8],"book":5,"mortarch":[5,10],"gates":[10,50,100],"total":515,"steps":[
+[
+{"kind":"p","en":"His Final March Begins","fr":"Sa marche finale commence","group":"Nagash","effect":"Portée de déplacement de campagne +5 % (Armée de Nagash)"},
+{"kind":"e","en":"No Winds Shall Sway Him","fr":"Nul vent ne le fera vaciller","group":"Nagash","effect":"Entretien −10 % (Armée de Nagash) · Entretien −40 % (Nagash)"},
+{"kind":"p","en":"All Darkness Belongs to Him","fr":"Toutes les ténèbres lui appartiennent","group":"Nagash","effect":"Revenu provenant des bâtiments de Nécropole +5 % · Gain d’Énergie nécromancienne lors des batailles +5 % (Armée de Nagash)"},
+{"kind":"e","en":"His Shadow Grows","fr":"Son ombre grandit","group":"Nagash","effect":"Limite de Nécropoles +1"},
+{"kind":"p","en":"The Hollow Fear No Hail","fr":"Le vide ne craint pas de grêle","group":"Squelettes","effect":"Résistance aux projectiles +10 % pour les Guerriers de Nehekhara, les Guerriers Squelettes, les Lanciers Squelettes, les Gardes des Cryptes, Gardiens des Tombes et Archers Squelettes"},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Squelettes","effect":"Ouvre à l’Appel de la tombe : Guerriers Squelettes, Lanciers Squelettes, Archers Squelettes · Coût de recrutement local −15 % pour les unités de Guerriers Squelettes, de Lanciers Squelettes et d’Archers Squelettes"},
+{"kind":"p","en":"The Inexorable Advance","fr":"L’Avancée inexorable","group":"Squelettes","effect":"Attaque en mêlée +3 pour les unités d’infanterie squelette avec épée et armes lourdes · Défense en mêlée +3 pour les unités d’infanterie squelette avec épée et armes lourdes"},
+{"kind":"p","en":"Sunderers of Life","fr":"Éclateurs de vie","group":"Squelettes","effect":"Bonus contre l’infanterie +5 pour les unités d’infanterie squelette avec épée et armes lourdes"},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Squelettes","effect":"Puissance des armes +5 % pour les Guerriers de Nehekhara · Ouvre à l’Appel de la tombe : Guerriers de Nehekhara"},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Portail I","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)"}
+],
+[
+{"kind":"p","en":"Gateway I","fr":"Portail I","group":"Armes à feu","effect":"Coût en énergie nécromancienne −5 % pour toutes les capacités d’unité","gate":10},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Armes à feu","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":2},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Armes à feu","effect":"Rang de recrutement local +1 pour les Artilleurs Pirates Zombies · Ouvre à l’Appel de la tombe : Artilleurs Pirates Zombies, Artilleurs Pirates Zombies (Arquebusiers), Artilleurs Pirates Zombies (Escopettes), Artilleurs Pirates Zombies (Bombardiers)"},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Gardes","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":9},
+{"kind":"p","en":"The Ever-Risen","fr":"Les innombrables éveillés","group":"Gardes","effect":"Les Morts s’élèvent à nouveau +5 % de chances pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des profondeurs détruits d’être restaurés après la bataille · Taux de reconstitution des victimes +10 % pour les Gardiens des Tombes, les Gardes des Cryptes et les Gardes des Profondeurs"},
+{"kind":"p","en":"Inscriptions of Ultimate Authority","fr":"Inscriptions de l’Autorité suprême","group":"Gardes","effect":"Commandement +15 pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des Profondeurs · Masse d’unités +30 % pour les Gardiens des Tombes, les Gardes des Cryptes et les Gardes des Profondeurs"},
+{"kind":"p","en":"Glyphs of All-Vanquishing Tenacity","fr":"Glyphes de la ténacité invincible","group":"Gardes","effect":"Attaque en mêlée +7 pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des Profondeurs · Puissance des armes +10 % pour les Gardiens des Tombes, Gardes des Cryptes et les Gardes des Profondeurs"},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Gardes","effect":"Dégâts des armes perforantes +10 % pour les Gardes des Cryptes · Ouvre à l’Appel de la tombe : Garde des Cryptes, Garde des Cryptes (Hallebardes), Garde des Cryptes (Armes lourdes)"},
+{"kind":"p","en":"Inscriptions of Undying Triumph","fr":"Inscriptions du Triomphe immortel","group":"Gardes","effect":"Armure +15 pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des Profondeurs · Défense en mêlée +7 pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des Profondeurs"},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Gardes","effect":"Chance de bloquer les tirs +15 % pour les Gardiens des Tombes · Ouvre à l’Appel de la tombe : Gardiens des Tombes, Gardiens des Tombes (Hallebardes)"},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Monstres de construction","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":3},
+{"kind":"p","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Monstres de construction","effect":"Rang au recrutement +2 pour les Scorpions des Tombes · Ouvre à l’Appel de la tombe : Scorpion des Tombes"},
+{"kind":"p","en":"Infallible Frames","fr":"Structures infaillibles","group":"Monstres de construction","effect":"Armure +15 pour les unités de construction · Résistance aux projectiles +10 % pour les unités de construction"},
+{"kind":"p","en":"Artifice Beyond Compare","fr":"Artifice sans égal","group":"Monstres de construction","effect":"Entretien −15 % pour les unités de construction"},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Monstres de construction","effect":"Bonus contre l’infanterie +5 pour les Ushabtis · Ouvre à l’Appel de la tombe : Ushabti, Ushabti (Grands Arcs)"}
+],
+[
+{"kind":"p","en":"What Is Begun Shall Be Finished","fr":"Ce qui est commencé sera achevé","group":"Nagash","effect":"Maximum de guérison par bataille +25 % (Nagash) · Modificateur de soins entrants +25 % (Nagash)"},
+{"kind":"e","en":"His Will Is Unassailable","fr":"Sa volonté est inébranlable","group":"Nagash","effect":"Limite de Nécropoles +1 · Coût de Rituel de la Non-Mort −10 %"},
+{"kind":"a","en":"His Wrath Is Inescapable","fr":"Sa colère est inéluctable","group":"Nagash","effect":"Attaque en mêlée +10 (Nagash) · Puissance des armes +10 % (Nagash)"},
+{"kind":"p","en":"His Hand Withers All","fr":"Sa main flétrit tout","group":"Nagash","effect":"Les attaques provoquent l’effet « Buveur d’Esprit », drainant les points de vie (Nagash) · Coût en Vents de Magie −5 % pour le Domaine de la Non-Mort"},
+{"kind":"e","en":"Omnipresent Darkness","fr":"Ténèbres omniprésentes","group":"Nagash","effect":"Permet à l’armée de Nagash de voyager rapidement entre la Pyramide Noire de Nagash et Nagashizzar"},
+{"kind":"p","en":"Dread Geas of Preservation","fr":"Geis funeste de préservation","group":"Gardes","effect":"Résistance ultime +5 % pour les Gardiens des Tombes, les Gardes des Cryptes et les Gardes des Profondeurs"},
+{"kind":"a","en":"Mark of the Risen Guardians","fr":"Marque des gardiens ressuscités","group":"Gardes","effect":"Capacité passive : Volonté immortelle pour les Gardiens des Tombes, Gardes des Cryptes et Gardes des Profondeurs (rang 7 et supérieurs)"},
+{"kind":"p","en":"Nothing Spent, Nothing Wasted","fr":"Qui ne dépense rien, ne perd rien","group":"Armes à feu","effect":"Munitions +20 % pour les unités avec armes à feu · Entretien −10 % pour les unités avec armes à feu"},
+{"kind":"a","en":"Volleys of Predetermination","fr":"Salves de prédétermination","group":"Armes à feu","effect":"Puissance des tirs +10 % pour les unités avec armes à feu"},
+{"kind":"p","en":"The Crushing Collonades","fr":"Les Colonnades écrasantes","group":"Monstres de construction","effect":"Attaque en mêlée +5 pour les unités de construction · Puissance des armes +10 % pour les unités de construction"},
+{"kind":"a","en":"Built for the Eternal War","fr":"Conçu pour la guerre éternelle","group":"Monstres de construction","effect":"Attribut : Parfaite vigueur pour les Ushabti et les Rôdeurs Sépulcraux (rang 7 et supérieurs)"},
+{"kind":"a","en":"His Form Withstands All","fr":"Sa forme résiste à tout","group":"Nagash","effect":"Défense en mêlée +10 (Nagash) · Résistance ultime +10 % (Nagash)"},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Morghast","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":2},
+{"kind":"p","en":"Gateway II","fr":"Portail II","group":"Morghast","effect":"Coût en énergie nécromancienne −5 % pour toutes les capacités d’unité","gate":50},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Morghast","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":2},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Morghast","effect":"Armure +25 pour les unités d’Archai de Morghast · Ouvre à l’Appel de la tombe : Archai de Morghast"},
+{"kind":"p","en":"Gateway II","fr":"Portail II","group":"Morghast","effect":"Coût en énergie nécromancienne −5 % pour toutes les capacités d’unité","gate":50},
+{"kind":"p","en":"Pathways to Eternity","fr":"Voies vers l’éternité","group":"Morghast","effect":"Maximum de guérison par bataille +3 % (Nagash) · Points de vie de la barrière +15 (Nagash) · Capacité de réserve de puissance des Vents de Magie +1 (Armée de Nagash)","count":2},
+{"kind":"a","en":"The Grave Call","fr":"L’Appel de la tombe","group":"Morghast","effect":"Défense en mêlée +7 pour les Émissaires de Morghast · Ouvre à l’Appel de la tombe : Émissaires de Morghast"}
+]
+]};
