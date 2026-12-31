@@ -214,11 +214,12 @@ function handleSelection(e){
  return true;
 }
 document.addEventListener('change',e=>{
+ if(e.target.id==='unit-compare'){showComparison(e.target);return}
  if(handleSelection(e))return;
  if(e.target.id==='campaign-import'){void importCampaignFile(e.target);return}
  if(e.target.dataset.control!=='search')change(e.target)
 });
-document.addEventListener('input',e=>{if(handleSelection(e))return;if(e.target.dataset.control!=='search')return;const position=e.target.selectionStart;state.search=e.target.value.slice(0,100);state.visible=18;render();const i=$('#search');i.focus();try{i.setSelectionRange(position,position)}catch{}});
+document.addEventListener('input',e=>{if(e.target.id==='unit-compare')return;if(handleSelection(e))return;if(e.target.dataset.control!=='search')return;const position=e.target.selectionStart;state.search=e.target.value.slice(0,100);state.visible=18;render();const i=$('#search');i.focus();try{i.setSelectionRange(position,position)}catch{}});
 // L’adresse après # désigne une page du guide : ce lien déplace le focus sans la changer.
 $('.skip')?.addEventListener?.('click',e=>{e.preventDefault();$('#app').focus();$('#app').scrollIntoView()});
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a[data-view],.study-map [data-slot]');if(!b)return;

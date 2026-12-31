@@ -265,6 +265,29 @@ const LEADER_ARTICLE=[[/^(Les?) /,''],[/^Empereur /,'l’'],[/^(Fée|Haute Reine
 const leader=l=>{const n=l.name.replace(/(, | – | \().*/,''),a=LEADER_ARTICLE.find(([r])=>r.test(n));return !a?n:a[1]?a[1]+n:n[0].toLowerCase()+n.slice(1)};
 const toLeader=l=>{const n=leader(l);return n.startsWith('les ')?'aux '+n.slice(4):n.startsWith('le ')?'au '+n.slice(3):'à '+n};
 const upper=s=>s[0].toUpperCase()+s.slice(1);
+/* Comparer deux unités : les chiffres du jeu côte à côte, puis quand prendre l’une ou l’autre. */
+const COMPARE_ROWS=[['Armure',0],['Attaque',1],['Défense',2],['Dégâts',3],['dont perforants',4],['Contre les grandes cibles',5],['Contre l’infanterie',6],['Charge',7],['Vitesse',8],['Portée',9],['Tir',10],['dont perforants',11]];
+const COMPARE_REASONS=[[4,8,'l’ennemi est bien blindé'],[5,8,'l’ennemi a de la cavalerie ou des monstres'],[6,8,'l’ennemi aligne surtout de l’infanterie'],[0,20,'ton unité va encaisser beaucoup de coups'],[2,8,'tu dois tenir une ligne'],[9,20,'tu veux frapper de plus loin'],[7,12,'tu charges sur le côté'],[8,10,'tu veux contourner vite'],[1,8,'tu veux toucher plus souvent']];
+const compareReasons=(a,b)=>COMPARE_REASONS.filter(([i,gap])=>(a[i]||0)-(b[i]||0)>=gap).slice(0,2).map(x=>x[2]);
+const comparable=l=>available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role)&&unitStats(l,u));
+function comparePicker(l,u){
+ const all=comparable(l).filter(x=>x.id!==u.id).sort((a,b)=>a.name.localeCompare(b.name,'fr')),near=all.filter(x=>tierRoleOf(x)===tierRoleOf(u)),far=all.filter(x=>!near.includes(x));
+ if(!comparable(l).some(x=>x.id===u.id)||!all.length)return '';
+ const group=(label,list)=>list.length?'<optgroup label="'+label+'">'+list.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')+'</optgroup>':'';
+ return '<div class="field"><label for="unit-compare">Comparer avec</label><select id="unit-compare" data-first-unit="'+u.id+'"><option value="">Choisis une unité</option>'+group('Même rôle',near)+group('Autres rôles',far)+'</select></div><div id="unit-comparison" aria-live="polite"></div>';
+}
+function compareUnits(l,a,b){
+ const x=unitStats(l,a),y=unitStats(l,b),cell=(v,w)=>'<td'+(v>w?' class="g-best"':'')+'>'+(v||'–')+(v>w?' <span aria-label="meilleur">▲</span>':'')+'</td>';
+ const take=(u,why)=>why.length?'<p><strong>Prends '+esc(u.name)+' si</strong> '+why.join(', ou si ')+'.</p>':'';
+ const text=take(a,compareReasons(x,y))+take(b,compareReasons(y,x));
+ return '<table class="g-compare"><thead><tr><th scope="col">Chiffres</th><th scope="col">'+esc(a.name)+'</th><th scope="col">'+esc(b.name)+'</th></tr></thead><tbody><tr><th scope="row">Note</th><td>'+gradeFor(l,a)+'</td><td>'+gradeFor(l,b)+'</td></tr><tr><th scope="row">À partir de</th><td>'+needLabel(l,a)+'</td><td>'+needLabel(l,b)+'</td></tr>'+
+ COMPARE_ROWS.filter(([,i])=>x[i]||y[i]).map(([label,i])=>'<tr><th scope="row">'+label+'</th>'+cell(x[i]||0,y[i]||0)+cell(y[i]||0,x[i]||0)+'</tr>').join('')+'</tbody></table>'+
+ (text||'<p>Leurs chiffres sont proches : choisis selon la note et le niveau demandé.</p>')+'<p class="note">Chiffres par combattant. Les points de vie et le nombre de soldats n’y sont pas : ne compare pas un monstre seul à un régiment.</p>';
+}
+function showComparison(el){
+ const l=lord(),a=getUnit(l,el.dataset.firstUnit),b=getUnit(l,el.value),box=document.querySelector('#unit-comparison');
+ if(box)box.innerHTML=a&&b?frenchView(compareUnits(l,a,b)):'';
+}
 function showUnitInfo(b){
  const l=lord(),u=getUnit(l,b.dataset.unitInfo),line=b.closest('.g-tierline');if(!u||!line)return;
  const open=b.getAttribute('aria-expanded')==='true';
@@ -272,7 +295,7 @@ function showUnitInfo(b){
  document.querySelector('#unit-info')?.remove();
  if(open)return;
  // The card opens right under the line of the unit that was touched, not at the bottom of a long list.
- line.insertAdjacentHTML('afterend',frenchView('<div id="unit-info" class="g-note" aria-live="polite"><strong>'+gTier(gradeFor(l,u))+' '+esc(u.name)+'</strong><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+'<p class="note">'+esc(ROLE_SHORT[u.role])+' · '+needLabel(l,u)+packLabel(l,u)+'</p><p class="note">'+recruitmentHint(l,u.id)+'</p>'+(u.en?'<p class="note" data-original>'+esc(u.en)+'</p>':'')+'</div>'));
+ line.insertAdjacentHTML('afterend',frenchView('<div id="unit-info" class="g-note" aria-live="polite"><strong>'+gTier(gradeFor(l,u))+' '+esc(u.name)+'</strong><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+'<p class="note">'+esc(ROLE_SHORT[u.role])+' · '+needLabel(l,u)+packLabel(l,u)+'</p><p class="note">'+recruitmentHint(l,u.id)+'</p>'+(u.en?'<p class="note" data-original>'+esc(u.en)+'</p>':'')+comparePicker(l,u)+'</div>'));
 }
 
 /* Compétences */
