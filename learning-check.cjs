@@ -16,6 +16,15 @@ for(const [word,id] of [['homme lezard','nakai'],['hommes-lézards','nakai'],['h
 for(const word of ['débutant','facile']){state.search=word;check(!drawChooser().includes('data-lord="kugath"')&&LORDS.filter(l=>l.difficulty===1).every(l=>drawChooser().includes('data-lord="'+l.id+'"')),'only easy lords for '+word)}
 state.search='zzz';check(drawChooser().includes('Aucun seigneur'),'empty search');
 state.search='';state.view='guide';
+// Mise à jour du jeu : une page touchée le dit, les autres non.
+{
+ const show=(id,tab)=>{state.view='guide';state.lordId=id;state.tab=tab;return drawGuide()};
+ check(GAME_UPDATES.every(u=>u.version&&u.date&&u.note&&safeHref(u.url)!=='#')&&show('gelt','army').includes('Vérifié avec le jeu '+GAME_CHECKED),'checked version');
+ check(LORDS.every(l=>!show(l.id,'army').includes('g-stale')),'no alert before a patch is out');
+ GAME_UPDATES.push({version:'9.9',date:'test',out:true,note:'Essai.',url:PATCH,races:{dwarfs:['army']},lords:{gelt:['skills']}});
+ check(show('thorgrim','army').includes('Le patch 9.9')&&!show('thorgrim','tech').includes('g-stale')&&!show('franz','army').includes('g-stale')&&show('gelt','skills').includes('g-stale'),'alert only where needed');
+ GAME_UPDATES.pop();state.view='sources';check(drawSources().includes('9.1'),'announced patch in Sources');
+}
 // Noms du jeu en français, tels que le jeu les écrit.
 for(const [id,name] of Object.entries({franz:'Empereur Karl Franz',miao:'Miao Ying, le Dragon de Tempête',zhao:'Zhao Ming, le Dragon de Fer',yuan:'Yuan Bo, le Dragon de Jade',skarbrand:'Skarbrand l’Exilé',kugath:'Ku’gath, Père des Épidémies',bhashiva:'Bhashiva le Tigre Blanc',tamurkhan:'Tamurkhan le Seigneur des Vers',archaon:'Archaon, Seigneur de la Fin des Temps',sigvald:'Prince Sigvald le Magnifique',grombrindal:'Grombrindal – Le Nain Blanc',louen:'Roy Louen Cœur de Lion',taurox:'Taurox le Taureau d’Airain',aislinn:'Seigneur des Mers Aislinn',hellebron:'Hellebron l’Ancienne',mazda:'Seigneur Mazdamundi',snikch:'Maître Assassin Snikch'}))check(LORDS.find(l=>l.id===id).name===name,'name '+id);
 {

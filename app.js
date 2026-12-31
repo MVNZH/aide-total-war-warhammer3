@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
-const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammerguild.com','wh3.ninja','support.sega.com','community.creative-assembly.com','twdatabase.com','www.honga.net','honga.net','totalwarhammerplanner.com','twwstats.com','www.reddit.com','www.youtube.com','glasp.co','academy.totalwar.com','allgameguides.com','github.com','steamcommunity.com','www.gamepressure.com','web.archive.org','itswarhammertime.blogspot.com','www.gameskinny.com','www.pcgamesn.com']);
+const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammerguild.com','wh3.ninja','support.sega.com','community.creative-assembly.com','twdatabase.com','www.honga.net','honga.net','totalwarhammerplanner.com','twwstats.com','www.reddit.com','www.youtube.com','glasp.co','academy.totalwar.com','allgameguides.com','github.com','steamcommunity.com','www.gamepressure.com','web.archive.org','itswarhammertime.blogspot.com','www.gameskinny.com','www.pcgamesn.com','www.thegamer.com','primagames.com','www.wargamer.com']);
 function safeHref(raw){try{const u=new URL(String(raw));if(u.protocol!=='https:'||u.username||u.password||u.port||!LINK_HOSTS.has(u.hostname))return '#';return esc(u.href)}catch{return '#'}}
 const difficulty=['','Accessible','Intermédiaire','Exigeante'];
 const TAB=[['army','Armée'],['skills','Compétences'],['chars','Personnages'],['province','Bâtiments'],['tech','Technologies'],['faction','Faction'],['strategy','Bataille']];
@@ -156,6 +156,10 @@ function roleCount(l,units){const r={};Object.entries(units).forEach(([id,n])=>{
 function roleBar(l,units){const c=roleCount(l,units);return '<div class="rolebar">'+Object.entries(c).map(([r,n])=>'<span class="role-'+r+' grow-'+n+'"></span>').join('')+'</div><div class="legend">'+Object.entries(c).map(([r,n])=>'<span><i class="role-'+r+'"></i>'+n+' '+ROLE[r].label+'</span>').join('')+'</div>'}
 // The letter is the catalogue grade. The suffix describes use in this guide only.
 function drawGuide(){return drawGuide2(lord())}
+function updatesBox(){
+ return '<div class="box sources"><h2>Mises à jour du jeu</h2><p class="muted spaced">Tout le guide est vérifié avec le jeu '+GAME_CHECKED+'. Quand un patch touche une page, cette page affiche une alerte.</p>'+
+ GAME_UPDATES.map(u=>'<p class="spaced"><strong>'+esc(u.version)+' · '+(u.out?'sortie : ':'annoncée pour ')+esc(u.date)+'.</strong> '+esc(u.note)+' <a href="'+safeHref(u.url)+'" target="_blank" rel="noopener noreferrer">Lire l’annonce</a></p>').join('')+'</div>';
+}
 function drawSources(){
  const coverage=videoCoverage();
  const span=(a,b)=>a===b?a:a+' à '+b;

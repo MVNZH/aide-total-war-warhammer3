@@ -4,6 +4,13 @@ const SEGA='https://support.sega.com/hc/en-gb/articles/21453293116561-Immortal-E
 const PATCH='https://community.creative-assembly.com/total-war/total-war-warhammer/forums/7-patch-notes-amp-announcements/threads/16723';
 const PLANNER='https://totalwarhammerplanner.com/';
 const SCORE_DATE='31/12/2026';
+/* Mises à jour du jeu, tenues à la main. out:true = sortie : les pages citées affichent une alerte jusqu’au contrôle suivant.
+   all:['army'] pour tous, races:{empire:['army']}, lords:{gelt:['skills']}. Après contrôle, change GAME_CHECKED et retire la ligne. */
+const GAME_CHECKED='9.0.6';
+const GAME_UPDATES=[
+ {version:'9.1',date:'février 2027',out:false,note:'Refonte des sièges : portes, échelles, défenses. Les conseils de siège seront à revoir.',url:'https://www.wargamer.com/total-war-warhammer-3/siege-battle-patch-9-1'}
+];
+const updatesFor=(l,tab)=>GAME_UPDATES.filter(u=>u.out&&[u.all,u.races?.[l.race],u.lords?.[l.id]].some(tabs=>tabs?.includes(tab)));
 // Each entry refers to a named passage, not to the publisher's homepage.
 // Several articles by Creative Assembly remain a single publisher for scoring.
 const PATCH_905_PATH='forums/7-patch-notes-amp-announcements/threads/16440';
