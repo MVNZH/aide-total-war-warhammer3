@@ -142,6 +142,47 @@ function counterReason(u,mix){
  const text=why.slice(0,2).join(' et ')||'solide dans tous les cas';
  return text[0].toUpperCase()+text.slice(1);
 }
+/* One line per threat of this enemy: who answers it in the army on screen, or what is missing. */
+const THREATS=[
+ ['large',35,'Grandes cibles',u=>u.tags.includes('large'),'aucune unité spécialisée'],
+ ['armor',30,'Blindées',u=>u.tags.includes('armor'),'aucune unité qui perce les armures'],
+ ['foot',35,'Infanterie',u=>u.tags.includes('infantry'),'aucune unité spécialisée'],
+ ['missile',30,'Tireurs',u=>u.role==='front'&&u.tags.includes('shield')||['mobile','monster'].includes(u.role)&&u.tags.includes('fast'),'ni bouclier en ligne, ni unité rapide'],
+ ['artillery',7,'Artillerie',u=>['mobile','monster'].includes(u.role)&&u.tags.includes('artillery'),'aucune unité faite pour aller la chercher']];
+function enemyAnswers(l,units,mix){
+ const share={...mix,foot:100-mix.large},mine=Object.entries(units).map(([id,n])=>({u:getUnit(l,id),n})).filter(({u})=>!['hero','caster'].includes(u.role));
+ return THREATS.filter(([k,min])=>share[k]>=min).map(([key,,label,fits,none])=>{
+  const us=mine.filter(({u})=>fits(u)).sort((a,b)=>b.n-a.n||(GR[gradeFor(l,b.u)]||0)-(GR[gradeFor(l,a.u)]||0)),ids=us.map(x=>x.u.id),rest=us.slice(3).reduce((n,x)=>n+x.n,0);
+  let text=us.slice(0,3).map(x=>x.n+' × '+x.u.name).join(', ')+(rest?' et '+rest+(rest>1?' autres':' autre'):'');
+  if(!us.length){
+   const open=available(l,autoTier(state.turn),blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role)&&fits(u)&&gloryFits(l,u,stageOf(state.turn))).sort((a,b)=>enemyScore(l,b,mix)-enemyScore(l,a,mix))[0];
+   text=none+(open?'. Tu peux déjà recruter : '+open.name:', et aucune à recruter à ce stade');
+  }
+  return {key,label,share:share[key],ids,fits,ok:us.length>0,thin:us.length>0&&share[key]>=40&&us.reduce((n,x)=>n+x.n,0)<=2,text};
+ });
+}
+/* Why this unit takes the place of that one, against this enemy: what it does better here. */
+function swapReason(l,from,to,mix){
+ const better=(t,ok=true)=>ok&&to.tags.includes(t)&&!from.tags.includes(t),light=['mobile','monster'].includes(to.role),why=[];
+ if(better('large'))why.push('fait plus de dégâts aux grandes cibles ('+mix.large+' % de ses unités)');
+ if(better('armor'))why.push('perce les armures ('+mix.armor+' % de ses unités sont blindées)');
+ if(better('infantry'))why.push('fait plus de dégâts à l’infanterie');
+ if(better('shield',to.role==='front'))why.push('a un bouclier contre ses tirs');
+ if(better('artillery',light))why.push('va chercher son artillerie');
+ if(why.length)return why.slice(0,2).join(' et ');
+ // Nothing new, but the unit that leaves has a strength this enemy makes useless.
+ const idle=(t,ok=true)=>ok&&from.tags.includes(t)&&!to.tags.includes(t),lost=
+  idle('large')?'le bonus contre les grandes cibles sert peu ici ('+mix.large+' % de ses unités)':
+  idle('armor')?'percer les armures sert peu ici ('+mix.armor+' % de ses unités sont blindées)':
+  idle('shield',from.role==='front')?'un bouclier sert peu ici ('+mix.missile+' % de tireurs)':
+  idle('artillery',['mobile','monster'].includes(from.role))?'il a peu d’artillerie à aller chercher ('+mix.artillery+' %)':
+  idle('infantry')?'le bonus contre l’infanterie sert peu ici ('+mix.large+' % de grandes cibles)':'';
+ return lost&&lost+((GR[gradeFor(l,to)]||0)>(GR[gradeFor(l,from)]||0)?', et la nouvelle unité est mieux notée':'');
+}
+function swapList(l,adjustments,mix){
+ const pairs=new Map();for(const a of adjustments){const k=a.from+'>'+a.to;pairs.set(k,{...a,n:(pairs.get(k)?.n||0)+1})}
+ return '<ul class="g-swaps">'+[...pairs.values()].map(({from,to,n})=>{const a=getUnit(l,from),b=getUnit(l,to);return '<li><span class="change">+'+n+' '+esc(b.name)+'</span> <span class="change remove">−'+n+' '+esc(a.name)+'</span><small>'+nb('Pourquoi : '+swapReason(l,a,b,mix)+'.')+'</small></li>'}).join('')+'</ul>';
+}
 function counterUnits(l,mix){
  const count={},pool=available(l,5,blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role)&&(u.role!=='artillery'||u.tags.includes('armor')||mix.large<50));
  return pool.map(u=>({u,score:enemyScore(l,u,mix)})).sort((a,b)=>b.score-a.score||a.u.tier-b.u.tier).filter(({u})=>{
@@ -150,12 +191,13 @@ function counterUnits(l,mix){
   count[group]=(count[group]||0)+1;count[base]=1;return true;
  }).slice(0,6).map(x=>x.u);
 }
-function enemyBox(l,enemy,diff){
- const mix=enemy.mix,skip=[mix.large<=25?'des lances contre les grandes cibles':'',mix.armor<=16?'des armes perforantes':'',mix.missile<=10?'des boucliers contre les tirs':''].filter(Boolean);
+function enemyBox(l,enemy,r){
+ const mix=enemy.mix,answers=enemyAnswers(l,r.units,mix),gaps=answers.filter(x=>!x.ok||x.thin),skip=[mix.large<=25?'des lances contre les grandes cibles':'',mix.armor<=16?'des armes perforantes':'',mix.missile<=10?'des boucliers contre les tirs':''].filter(Boolean);
  return '<div class="g-note g-enemy"><strong>Adversaire · '+esc(enemy.name)+'</strong><p>'+esc(enemy.why)+'</p>'+
  '<div class="g-mix">'+MIX_LABELS.map(([k,label])=>'<label>'+label+'<progress max="100" value="'+mix[k]+'"></progress><b>'+mix[k]+' %</b></label>').join('')+'</div>'+
  '<p>'+esc(enemy.tip)+'</p>'+(skip.length?'<p>Peu utile ici : '+skip.join(', ')+'.</p>':'')+
- (diff.length?'<strong>Ce que tu changes</strong>'+gChanges(l,diff):'<p>Rien à changer : cette armée répond déjà à la menace.</p>')+
+ (r.adjustments.length?'<strong>Ce que tu changes</strong>'+swapList(l,r.adjustments,mix):'<strong>Rien à changer</strong><p>'+nb(gaps.length?'Aucun échange entre unités du même rôle ne ferait nettement mieux à ce stade. Regarde quand même ce qui est noté « À surveiller » ou « Un peu juste ».':'Ton armée a déjà une réponse à chaque menace.')+'</p>')+
+ '<strong>Qui fait quoi dans ton armée</strong><ul class="g-swaps">'+answers.map(x=>'<li><b>'+x.label+' · '+x.share+' %</b><small>'+(!x.ok?'À surveiller : ':x.thin?'Un peu juste : ':'')+nb(x.text)+(x.ok?'':'.')+'</small></li>').join('')+'</ul>'+
  '<strong>Tes meilleures réponses</strong><ul class="g-answers">'+counterUnits(l,mix).map(u=>'<li>'+gTier(gradeFor(l,u))+'<span><b>'+esc(u.name)+'</b> <small>'+esc(needLabel(l,u))+' · '+esc(counterReason(u,mix))+'</small></span></li>').join('')+'</ul>'+
  '<small class="note">Parts calculées sur toutes les unités de cette faction. Son armée du moment peut être différente : regarde-la avant d’engager.</small></div>';
 }
@@ -209,7 +251,7 @@ function drawArmy2(l){
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
  '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
  '<p class="g-lead">'+nb(armyTip(l,phase,r.units))+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus'+(l.race==='daemons'?', une fois la gloire atteinte':l.id==='tamurkhan'&&Object.keys(r.units).some(id=>SPECIAL_ACCESS.nurgle[id])?', sauf les unités de tes chefs':'')+'.</p>':'')+roleBar(l,r.units)+
- (base?enemyBox(l,enemy,diff):'')+
+ (base?enemyBox(l,enemy,r):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
  dlcBox(l)+'<div class="g-list">'+rows.map(([id,n])=>unitRow(l,getUnit(l,id),n,diff.find(x=>x.id===id)?.n,dlcFallback(l,r,getUnit(l,id)))).join('')+'</div>'+charNote(l,phase,r.units)+'</section>'+nextArmiesBox(l)+

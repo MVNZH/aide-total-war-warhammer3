@@ -84,6 +84,8 @@ div.g-flat{cursor:default}
 .g-answers{list-style:none;margin:0;padding:0;display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .g-answers li{display:flex;gap:10px;align-items:center}
 .g-answers .grade{flex:none;width:28px;height:28px;font-size:.875rem}
+.g-swaps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.g-swaps small{display:block;margin-top:3px;color:var(--muted);font-size:.875rem;line-height:1.4}
 .g-answers small{display:block;color:var(--muted);line-height:1.35}
 .g-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .g-filter button{border:1px solid var(--line);border-radius:7px;background:#12181d;color:#c4ccd1;padding:6px 11px;min-height:40px;font-size:.875rem}

@@ -186,6 +186,41 @@ for(const [at,l] of LORDS.entries()){
   state.noDlc=false;state.enemy='balanced';
  });
 }
+// Un conseil par phase, qui ne cite que des unités de l’armée affichée.
+for(const l of LORDS){
+ state.lordId=l.id;state.enemy='balanced';const tips=ARMY_TIPS[l.id];
+ check(Array.isArray(tips)&&tips.length===3&&new Set(tips).size===3,'trois conseils '+l.id);
+ for(const noDlc of [false,true])[10,35,90].forEach((turn,phase)=>{
+  state.turn=turn;state.noDlc=noDlc;const units=rec().units,tip=armyTip(l,phase,units),where=l.id+' phase '+(phase+1)+(noDlc?' sans DLC':'');
+  if(!noDlc){
+   const cited=[...String(tips[phase]).matchAll(/\\[([^\\]|]+)/g)].map(m=>m[1]);
+   check(cited.length>0&&cited.every(id=>units[id]),'conseil '+where+' cite '+cited.filter(id=>!units[id]));
+   check(tip.length>=60&&tip.length<=260,'longueur '+where+' : '+tip.length);
+  }
+  check(tip.length>=40&&!/[[\\]|]|undefined|NaN|  /.test(tip),'texte du conseil '+where+' : '+tip);
+  check(drawArmy2(l).includes(nb(tip)),'conseil affiché '+where);
+ });
+ state.noDlc=false;
+}
+// « Contre qui ? » : qui répond à chaque menace, et pourquoi chaque unité change.
+for(const l of LORDS){
+ state.lordId=l.id;
+ for(const [key,enemy] of Object.entries(OPPONENTS)){
+  if(!enemy.mix)continue;
+  for(const turn of [10,35,90]){
+   state.turn=turn;state.enemy=key;const r=rec(),where=l.id+' contre '+key+' tour '+turn;
+   const lines=enemyAnswers(l,r.units,enemy.mix);
+   check(lines.length>=2&&lines.every(x=>x.text&&!/undefined|NaN/.test(x.text)),'réponses '+where);
+   for(const x of lines)check(x.ids.every(id=>r.units[id]&&x.fits(getUnit(l,id)))&&(x.ok===x.ids.length>0),'réponse '+where+' : '+x.key);
+   for(const a of r.adjustments)check(swapReason(l,getUnit(l,a.from),getUnit(l,a.to),enemy.mix).length>10,'raison '+where+' '+a.from+' > '+a.to);
+   for(const x of lines)check(x.thin===(x.ok&&x.share>=40&&x.ids.reduce((n,id)=>n+r.units[id],0)<=2),'un peu juste '+where+' '+x.key);
+   const page=drawArmy2(l);
+   check(!page.includes('réponse à chaque menace')||lines.every(x=>x.ok&&!x.thin),'promesse '+where);
+   check(!page.includes('cette armée répond déjà à la menace')&&page.includes('Qui fait quoi dans ton armée'),'page '+where);
+  }
+ }
+ state.enemy='balanced';state.turn=10;
+}
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});
