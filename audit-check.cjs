@@ -44,8 +44,6 @@ check(malicious.data.turn===18&&malicious.data.enemy==='balanced','import saniti
 storeCampaigns([...campaigns,malicious]);check(!drawSaves().includes('<img'),'escaped save name');
 for(const raw of ['null','{}','{"format":"forge-front-campaigns","version":2,"campaigns":[]}',encodeCampaigns([{name:'',data:initial}]),'x'.repeat(MAX_SAVE_BYTES+1)]){let rejected=false;try{readCampaigns(raw)}catch{rejected=true}check(rejected,'invalid import rejected')}
 state.view='saves';check(drawSaves().includes('Exporter mes campagnes'),'save UI');
-const plan={version:1,terrain:bad,units:[{side:'ally',zone:'front-centre',role:'gun',count:2,name:bad,why:bad}],steps:[bad],uncertainties:[bad]};
-for(const invalid of [{...plan,version:2},{...plan,units:[{...plan.units[0],zone:'<img>'}]},{...plan,units:[{...plan.units[0],count:21}]},{...plan,steps:[]},{...plan,terrain:'x'.repeat(201)}]){let rejected=false;try{parseBattle(JSON.stringify(invalid))}catch{rejected=true}check(rejected,'invalid battle rejected')}
 const badCity={lordId:'gelt',name:bad,province:bad,type:'minor',rank:5,slots:999,done:['growth',bad,'growth']};
 const cityData=sanitizeSaved(JSON.stringify({lordId:'gelt',cityPlans:[badCity,{...badCity,lordId:'invalid'}]}));
 check(cityData.cityPlans.length===1&&cityData.cityPlans[0].rank<=3&&cityData.cityPlans[0].slots<=7,'city schema boundaries');

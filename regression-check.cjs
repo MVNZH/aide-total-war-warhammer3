@@ -50,15 +50,15 @@ function openTab(sessionStorage=storage(),hash=''){
  tap(`let focusCount=0;
  document.getElementById=()=>({focus(){focusCount++}});
  function picker(id,value){
-  document.activeElement={tagName:'SELECT',isConnected:true,id,value,dataset:id==='guide-section'?{}:{control:id}};
+  document.activeElement={tagName:'SELECT',isConnected:true,id,value,dataset:{control:id}};
   return document.activeElement;
  }
  const current=picker('strategyTerrain','hill');
  fire('pointerdown',current);fire('input',current);fire('change',current)`);
  assert.equal(tap('frames.length'),1);
  tap('flush()');assert.equal(tap('state.strategyTerrain'),'hill');assert.equal(tap('focusCount'),0);
- tap("fire('input',picker('level','advanced'));flush()");
- assert.equal(tap('state.level'),'advanced');
+ tap("fire('input',picker('enemy','elves'));flush()");
+ assert.equal(tap('state.enemy'),'elves');
  tap("fire('change',picker('strategyTerrain','forest'));flush()");
  assert.equal(tap('state.strategyTerrain'),'forest');
  tap("state.turn=90;fire('change',picker('enemy','ogres'));flush()");
@@ -68,8 +68,6 @@ function openTab(sessionStorage=storage(),hash=''){
  tap("state.turn=18");
  tap("fire('keydown',current);fire('change',picker('strategyTerrain','siege'))");
  assert.equal(tap('state.strategyTerrain'),'siege');assert.equal(tap('focusCount'),1);
- tap("fire('pointerdown',current);fire('input',picker('guide-section','province'));flush()");
- assert.equal(tap('state.tab'),'province');
  const session=storage(),a=openTab(session),b=openTab();
  a("state.turn=33;saveCurrent('A')");b("saveCurrent('B')");
  const list=()=>JSON.parse(localStorage[key]).campaigns;
@@ -84,9 +82,6 @@ function openTab(sessionStorage=storage(),hash=''){
  for(const [old,now] of [['home','army'],['tiers','army'],['battle','strategy']])assert.equal(openTab(storage(),'#guide/throgg/'+old)('state.tab'),now);
  assert.equal(openTab(storage(),'#guide/unknown/army')('state.view'),'choose');
  assert.equal(c("state.search='hommes lezards';drawChooser().includes('Nakai')"),true);
- c("change({dataset:{control:'turn'},value:'12.7'})");assert.equal(c('state.turn'),13);
- const battle={version:1,terrain:'plaine',units:[{side:'ally',zone:'front-centre',role:'front',count:3,name:'Ligne',why:'Tenir'}],steps:['Attendre'],uncertainties:[]};
- assert.equal(c('parseBattle('+JSON.stringify('```json\n'+JSON.stringify(battle)+'\n```')+').units[0].count'),3);
  localStorage[key]='illisible';openTab()("saveCurrent('C')");assert.equal(localStorage[key+'-recovery'],'illisible');
  localStorage[key]=JSON.stringify({format:'forge-front-campaigns',version:1,campaigns:[{name:'v1',data:{lordId:'gelt',turn:20}}]});
  const d=openTab();d("restoreCampaign(0);state.turn=25;persist()");assert.equal(list()[0].data.turn,25);assert.ok(list()[0].id);
@@ -95,5 +90,5 @@ function openTab(sessionStorage=storage(),hash=''){
  for(const [id,unit,turn] of [['throgg','troll',18],['nakai','krox',40],['oxyotl','cham',18],['wulfhart','huntsmen',40],['volkmar','flagellants',18],['elspeth','guns',18]]){
   assert.ok(d("recommend(LORDS.find(l=>l.id==='"+id+"'),"+turn+",autoTier("+turn+"),'balanced').units."+unit)>0,id);
  }
- console.log('OK · touch and keyboard selections, persistence, conflicts, routes, inputs, v1, battle and roster');
+ console.log('OK · touch and keyboard selections, persistence, conflicts, routes, inputs, v1 and roster');
 })().catch(err=>{console.error(err);process.exitCode=1});

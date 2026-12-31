@@ -125,7 +125,6 @@ div.g-flat{cursor:default}
 .g-steps .now{background:linear-gradient(90deg,#c59b4f1f,transparent 70%)}
 .g em{font-style:normal}
 .g-mounts em,.g-unlocks em{font-size:.78rem;color:#cfe0ea;background:#26323b;border-radius:5px;padding:2px 7px}
-.g-cond{flex-basis:100%;color:#c9b98f;font-size:.8125rem}
 .g-mounts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.925rem}
 .g-mounts strong{color:var(--accent)}
 .g-unlocks>div strong{font-weight:650}

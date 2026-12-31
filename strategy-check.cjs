@@ -20,7 +20,7 @@ function validate(l,units,rank){
 check(Object.keys(DB).every(r=>RACE_CAMPAIGN[r]),'race campaign coverage');
 for(const s of Object.values(STRATEGY_SOURCES))check(safeHref(s.url)!=='#','source allowlist '+s.url);
 for(const l of LORDS){
- for(const [turn,tier] of [[10,2],[40,3],[90,5]])for(const enemyKey of Object.keys(OPPONENTS))for(const level of Object.keys(PLAYER_LEVELS)){
+ for(const [turn,tier] of [[10,2],[40,3],[90,5]])for(const enemyKey of Object.keys(OPPONENTS))for(const level of ['beginner','intermediate','advanced']){
   const r=recommend(l,turn,tier,enemyKey,[],false,null,level);
   for(const terrain of ['unknown','plain','forest','narrow','hill','siege','shallow']){
    const ranks=formationRankings(l,r.units,enemyKey,level,terrain);
@@ -88,12 +88,11 @@ const sample=recommend(l,60,4,'balanced',[],false,null,'intermediate').units;
 const open_=formationRankings(l,sample,'balanced','intermediate','plain','auto'),monsters=formationRankings(l,sample,'balanced','intermediate','plain','monsters');
 check(open_.best.id==='checker'&&monsters.best.id==='depth','enemy focus changes recommended formation');
 check(formationRankings(l,sample,'balanced','advanced','forest').best.id!==formationRankings(l,sample,'balanced','advanced','plain').best.id,'terrain changes recommendation');
-const varied=[...new Set(Object.keys(PLAYER_LEVELS).map(level=>formationRankings(LORDS.find(x=>x.id==='nkari'),recommend(LORDS.find(x=>x.id==='nkari'),60,4,'balanced',[],false,null,level).units,'balanced',level,'plain').best.id))];
+const varied=[...new Set(['beginner','intermediate','advanced'].map(level=>formationRankings(LORDS.find(x=>x.id==='nkari'),recommend(LORDS.find(x=>x.id==='nkari'),60,4,'balanced',[],false,null,level).units,'balanced',level,'plain').best.id))];
 check(varied.length>1,'level changes recommendation');
 const layouts=[open_.best,monsters.best].map(rank=>validate(l,sample,{...rank,enemyKey:'balanced',terrain:'plain'}));
 check(JSON.stringify(layouts[0].rows)!==JSON.stringify(layouts[1].rows),'different patterns change placements');
-state.formationChoice='checker';change({dataset:{control:'strategyEnemyFocus'},value:'cavalry'});
-check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='cavalry','threat resets explicit formation');
+state.strategyEnemyFocus='cavalry';
 state.formationChoice='hammer';change({dataset:{control:'enemy'},value:'lizards'});
 check(state.formationChoice==='auto'&&state.strategyEnemyFocus==='auto'&&state.enemy==='lizards','enemy resets explicit formation and threat');
 check(covered.size===Object.keys(FORMATION_LIBRARY).length,'all formations exercised');

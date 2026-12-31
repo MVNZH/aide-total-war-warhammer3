@@ -2,7 +2,6 @@
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const LINK_HOSTS=new Set(['store.steampowered.com','guideannex.com','warhammerguild.com','wh3.ninja','support.sega.com','community.creative-assembly.com','twdatabase.com','www.honga.net','honga.net','totalwarhammerplanner.com','twwstats.com','www.reddit.com','www.youtube.com','glasp.co','academy.totalwar.com','allgameguides.com','github.com','steamcommunity.com','www.gamepressure.com','web.archive.org','itswarhammertime.blogspot.com','www.gameskinny.com','www.pcgamesn.com']);
 function safeHref(raw){try{const u=new URL(String(raw));if(u.protocol!=='https:'||u.username||u.password||u.port||!LINK_HOSTS.has(u.hostname))return '#';return esc(u.href)}catch{return '#'}}
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number(v)||a));
 const difficulty=['','Accessible','Intermédiaire','Exigeante'];
 const TAB=[['army','Armée'],['skills','Compétences'],['chars','Personnages'],['province','Bâtiments'],['tech','Technologies'],['faction','Faction'],['strategy','Bataille']];
 const STORAGE='forge-front-guide-v2';
@@ -42,7 +41,7 @@ function sanitizeSaved(raw){
  return clean;
 }
 let saved=sanitizeSaved(null);try{saved=sanitizeSaved(localStorage.getItem(STORAGE))}catch{}
-const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'army',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,onlyAvailable:false,role:'all',editor:false,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
+const state={view:'choose',lordId:saved.lordId||'gelt',level:saved.level||'beginner',search:'',visible:18,turn:saved.turn||18,tier:saved.tier||'auto',enemy:saved.enemy||'balanced',tab:'army',noDlc:saved.noDlc===true,excluded:saved.excluded,custom:saved.custom,checks:saved.checks,skillChar:'lord',skillLevel:saved.skillLevel||1,cityPlans:saved.cityPlans||[],provinceRole:saved.provinceRole||'capital',provinceRank:saved.provinceRank||'auto',strategySection:'campaign',strategyArmy:saved.strategyArmy,strategyTerrain:saved.strategyTerrain,strategyEnemyFocus:saved.strategyEnemyFocus,formationChoice:saved.formationChoice,strategyFronts:saved.strategyFronts,strategyEconomy:saved.strategyEconomy,strategyReadiness:saved.strategyReadiness};
 state.desk=saved.desk||cleanDesk({},lord());
 mirrorArmy(state);
 function persist(){storeArmy();try{const {desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
@@ -61,12 +60,12 @@ function chooseLord(id){
  if(!LORDS.some(l=>l.id===id))return;
  if(activeSave||state.lordId!==id)resetLord(id);
  else mirrorArmy(state);
- activate(null);showCampaignContext=false;
- Object.assign(state,{view:'guide',tab:'army',role:'all',onlyAvailable:false,editor:false});
+ activate(null);
+ Object.assign(state,{view:'guide',tab:'army'});
  persist();render();scrollTop()
 }
 function setTab(tab){if(!TAB.some(t=>t[0]===tab))return;state.tab=tab;render()}
-let extraFilters=false,showCampaignContext=false;
+let extraFilters=false;
 function crest(l){return '<span aria-hidden="true" class="heraldry crest-'+l.race+'"></span>'}
 const campaignGroups=[
  ['difficulty','Difficulté',difficulty.slice(1).map((label,i)=>[String(i+1),label])],
@@ -156,12 +155,7 @@ function paint(){document.querySelectorAll('.navbtn,.iconbtn').forEach(b=>{b.cla
 function change(el){const key=el.dataset.control;if(key){
  if(deskChange(el,key))return;
  if(key==='magicUser'&&magicChoices(lord()).some(x=>x.id===el.value)){pickMember(el.value)}
- else if(['onlyAvailable','noDlc'].includes(key))state[key]=el.checked;
- else if(key==='turn')state.turn=Math.round(clamp(el.value,1,999));
- else if(key==='skillLevel')state.skillLevel=Math.round(clamp(el.value,1,50));
- else if(key==='provinceRole'&&PROVINCE_ROLES.includes(el.value)){state.provinceRole=el.value;state.provinceRank=cleanProvinceRank(state.provinceRank,state.provinceRole)}
- else if(key==='provinceRank'&&['auto','1','2','3','4','5'].includes(el.value))state.provinceRank=cleanProvinceRank(el.value==='auto'?'auto':Number(el.value),state.provinceRole);
- else if(key==='level'&&['beginner','intermediate','advanced'].includes(el.value))state[key]=el.value;
+ else if(key==='noDlc')state.noDlc=el.checked;
  else if(key==='campaignLevel'&&levelKeys.includes(el.value)){
   campaignFilters.difficulty.clear();
   if(el.value!=='all'){
@@ -169,26 +163,16 @@ function change(el){const key=el.dataset.control;if(key){
       state.formationChoice='auto';
   }
  }
- else if(key==='tier'&&['auto','1','2','3','4','5'].includes(el.value))state[key]=el.value;
  else if(key==='enemy'&&Object.hasOwn(OPPONENTS,el.value))state[key]=el.value;
- else if(key==='role'&&(el.value==='all'||Object.hasOwn(ROLE,el.value)))state[key]=el.value;
- else if(key==='strategyArmy'&&cleanArmySource(el.value)===el.value)state[key]=el.value;
  else if(key==='strategyTerrain'&&cleanTerrain(el.value)===el.value)state[key]=el.value;
- else if(key==='strategyEnemyFocus'&&cleanEnemyFocus(el.value)===el.value)state[key]=el.value;
- else if(key==='formationChoice'&&(el.value==='auto'||currentTactics(lord(),rec().units).ranks.choices.some(x=>x.id===el.value)))state[key]=el.value;
- else if(key==='strategyFronts'&&cleanFronts(el.value)===el.value)state[key]=el.value;
- else if(key==='strategyEconomy'&&cleanEconomy(el.value)===el.value)state[key]=el.value;
- else if(key==='strategyReadiness'&&cleanReadiness(el.value)===el.value)state[key]=el.value;
  else if(key==='skillChar'&&(el.value==='lord'||/^[0-9]{1,2}$/.test(el.value)&&Number(el.value)<charactersFor(lord()).length)){pickMember(el.value)}
  else if(key==='spellLore'&&spellOptions(lord(),state.skillChar==='lord'?null:charactersFor(lord())[Number(state.skillChar)]).includes(el.value))state.spellLore=el.value;
  else return;
  if(key==='enemy')state.strategyEnemyFocus='auto';
- if(['turn','tier','enemy','level','noDlc','strategyArmy','strategyTerrain','strategyEnemyFocus'].includes(key))state.formationChoice='auto';
- if(['search','campaignLevel','level'].includes(key))state.visible=18;
- persist();render();return
+ if(['enemy','noDlc','strategyTerrain'].includes(key))state.formationChoice='auto';
+ if(key==='campaignLevel')state.visible=18;
+ persist();render()
  }
- if(el.dataset.unit){let race=lord().race,ex=new Set(state.excluded[race]||[]);el.checked?ex.delete(el.dataset.unit):ex.add(el.dataset.unit);state.excluded[race]=Array.from(ex);state.formationChoice='auto';persist();render();return}
- if(el.dataset.check!==undefined){let key=lord().id,arr=new Set(state.checks[key]||[]),n=Number(el.dataset.check);el.checked?arr.add(n):arr.delete(n);state.checks[key]=Array.from(arr);persist();render()}
 }
 // Laisser le sélecteur natif terminer le geste avant de remplacer son DOM.
 // Une sélection tactile peut émettre input, change, ou les deux.
@@ -198,12 +182,11 @@ document.addEventListener('pointerdown',()=>{keyboardSelection=false},true);
 document.addEventListener('keydown',()=>{keyboardSelection=true},true);
 function applySelection(el){
  if(!el.isConnected)return;
- if(el.id==='guide-section')switchGuide(el.value);
- else change(el);
+ change(el);
 }
 function handleSelection(e){
  const el=e.target;
- if(el.tagName!=='SELECT'||(!el.dataset.control&&el.id!=='guide-section'))return false;
+ if(el.tagName!=='SELECT'||!el.dataset.control)return false;
  if(keyboardSelection){
   if(e.type==='change')applySelection(el);
  }else if(!pendingSelections.has(el)){
@@ -232,10 +215,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  if(b.dataset.lord){chooseLord(b.dataset.lord);return}
  if(b.dataset.tab){switchGuide(b.dataset.tab);return}
  if(b.dataset.char!==undefined){pickMember(b.dataset.char);persist();setTab('skills');scrollTop();return}
- if(b.dataset.edit){const l=lord(),id=b.dataset.edit,v=state.custom[l.id]||{},delta=Number(b.dataset.delta);if(!getUnit(l,id)||![1,-1].includes(delta)||(delta===1&&![...available(l,tier(),blocked(),state.noDlc),...extraStaff(l)].some(u=>u.id===id)))return;if(delta===1&&(sum(v)>=19||((['kroak','isabella'].includes(id)||getUnit(l,id).unique)&&v[id])))return;let n=Math.max(0,(v[id]||0)+delta);if(n)v[id]=n;else delete v[id];state.custom[l.id]=v;state.formationChoice='auto';persist();render();return}
  const act=b.dataset.action;if(!act)return;
 
- if(act==='jump-map'){$('#placement')?.scrollIntoView?.({block:'start'});return}
  if(act==='rank-campaigns'){
   const key=b.dataset.order;
   if(!Object.hasOwn(orderLabels,key))return;
@@ -254,21 +235,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a[d
  }
  if(act==='show-results'){extraFilters=false;render();const results=$('.roster-title h2');results?.focus?.({preventScroll:true});results?.scrollIntoView?.({block:'start'});return}
  if(act==='filters'){extraFilters=!extraFilters;render();$('.filter-switch')?.focus?.({preventScroll:true});return}
- if(act==='context'){showCampaignContext=!showCampaignContext;render();$('.context-switch')?.focus?.({preventScroll:true});return}
  if(act==='reset-filters'){campaignOrder.length=0;Object.values(campaignFilters).forEach(set=>set.clear());Object.assign(state,{search:'',visible:18});render();$('.filter-switch')?.focus?.({preventScroll:true});return}
- if(act.startsWith('deployment-')){handleDeploymentAction(act,b);return}if(act.startsWith('battle-')){await handleBattleAction(act);return}if(act.startsWith('campaign-')){await handleCampaignAction(b);return}
+ if(act.startsWith('deployment-')){handleDeploymentAction(act,b);return}if(act.startsWith('campaign-')){await handleCampaignAction(b);return}
  if(act==='general-strategy'&&GENERAL_STRATEGY_SECTIONS.some(([k])=>k===b.dataset.section)){state.strategySection=b.dataset.section;render();return}
- if(act==='open-context-strategy'){state.tab='strategy';go('guide');return}
- if(act==='apply-tactic'&&currentTactics(lord(),rec().units).ranks.choices.some(x=>x.id===b.dataset.formation)){state.formationChoice=b.dataset.formation;state.tab='army';state.view='guide';persist();render();$('#placement')?.scrollIntoView?.({block:'start'});return}
  if(act==='more'){state.visible+=18;render();return}
- if(act==='edit-tactical-army'&&state.tab==='home'&&state.view==='guide'){
-  const panel=$('[data-fold="units"]');panel.open=true;$('#army-editor')?.scrollIntoView?.({block:'start'});return
- }
- if(act==='edit-tactical-army'){state.editor=true;state.view='guide';state.tab='army';render();$('#army-editor')?.scrollIntoView?.({block:'start'});return}
- if(act==='editor'){state.editor=!state.editor;render();return}
- if(act==='load-rec'){if(sum(state.custom[lord().id]||{})&&!window.confirm('Remplacer les effectifs saisis de cette armée par la composition conseillée ?'))return;state.custom[lord().id]={...rec().units};state.formationChoice='auto';persist();render();return}
- if(act==='clear-army'){if(sum(state.custom[lord().id]||{})&&!window.confirm('Vider les effectifs de cette armée ?'))return;state.custom[lord().id]={};state.formationChoice='auto';persist();render();return}
- if(act==='copy'){const l=lord(),r=rec(),message=l.name+' · Tour '+state.turn+'\n1 × '+l.name+'\n'+Object.entries(r.units).map(([id,n])=>n+' × '+getUnit(l,id).name).join('\n');try{await navigator.clipboard.writeText(message);$('#copy-status').textContent='Composition copiée.'}catch{const t=document.createElement('textarea');t.value=message;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();$('#copy-status').textContent=ok?'Composition copiée.':'Copie indisponible.'}}
 });
 
 
@@ -296,8 +266,8 @@ function followRoute(){
  if(state.view==='choose'&&chooserPlace)window.scrollTo({top:chooserPlace,behavior:'instant'});else scrollTop();
 }
 function resetLord(id){
- Object.assign(state,sanitizeSaved(JSON.stringify({lordId:id,level:state.level,noDlc:state.noDlc,excluded:state.excluded,custom:activeSave?{}:state.custom,turn:1})),{skillChar:'lord',spellLore:'',editor:false,role:'all',onlyAvailable:false});
- saveNotice='';showCampaignContext=false;
+ Object.assign(state,sanitizeSaved(JSON.stringify({lordId:id,level:state.level,noDlc:state.noDlc,excluded:state.excluded,custom:activeSave?{}:state.custom,turn:1})),{skillChar:'lord',spellLore:''});
+ saveNotice='';
 }
 let lastScreen='',chooserPlace=0;
 function render(){
@@ -317,9 +287,9 @@ function render(){
  // Réactiver le nouveau select peut rouvrir le menu natif sur écran tactile.
  if(focus?.tagName==='SELECT'&&!keyboardSelection)return;
  if(focus?.id)document.getElementById(focus.id)?.focus({preventScroll:true});
- else if(focus?.dataset)for(const k of ['unit','tab','edit','phaseTurn','formationPick','action','char']){
+ else if(focus?.dataset)for(const k of ['tab','phaseTurn','formationPick','action','char']){
   if(!focus.dataset[k])continue;
-  const replacement=Array.from(document.querySelectorAll('[data-'+k.replace(/[A-Z]/g,x=>'-'+x.toLowerCase())+']')).find(b=>b.dataset[k]===focus.dataset[k]&&b.dataset.delta===focus.dataset.delta);
+  const replacement=Array.from(document.querySelectorAll('[data-'+k.replace(/[A-Z]/g,x=>'-'+x.toLowerCase())+']')).find(b=>b.dataset[k]===focus.dataset[k]);
   replacement?.focus({preventScroll:true});break;
  }
 }

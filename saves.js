@@ -93,7 +93,7 @@ function recoveryButtons(){
 }
 function restoreCampaign(i){
  if(!Number.isInteger(i)||!campaigns[i])return;
- const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{strategyEnemyFocus:'auto',strategyArmy:'recommended',view:'guide',tab:'army',editor:false,role:'all',onlyAvailable:false});
+ const data=sanitizeSaved(JSON.stringify(campaigns[i].data));Object.assign(state,data,{strategyEnemyFocus:'auto',strategyArmy:'recommended',view:'guide',tab:'army'});
  activate(campaigns[i].id);saveNotice="";
 }
 function drawSaves(){

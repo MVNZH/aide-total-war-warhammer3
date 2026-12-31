@@ -19,7 +19,7 @@ for(const [race,id,tier] of [['dwarfs','slayer',3],['dwarfs','giantSlayer',4],['
 for(const l of LORDS){
   const ev=evidence(l);assert(ev.score>=0&&ev.score<=100,'score '+l.id);assert(ev.rows.length===ev.campaign+ev.race,'source count '+l.id);assert(ev.rows.length===new Set(ev.rows.map(r=>r.url)).size,'duplicate refs')
   for(const plan of l.builds){assert(sum(plan)===19,'plan '+l.id);assert(Object.keys(plan).every(id=>getUnit(l,id)),'unknown unit '+l.id)}
-  state.lordId=l.id;state.view='guide';state.skillChar='lord';state.turn=18;state.tier='auto';state.enemy='balanced';state.level='beginner';state.editor=false;
+  state.lordId=l.id;state.view='guide';state.skillChar='lord';state.turn=18;state.tier='auto';state.enemy='balanced';state.level='beginner';
   for(const [tab] of TAB){state.tab=tab;assert(drawGuide().includes(l.name),'render '+l.id+' '+tab);tests++}
   for(const t of [1,2,3,4,5])for(const turn of [10,40,90])for(const enemy of Object.keys(OPPONENTS))for(const level of ['beginner','intermediate','advanced']){
     const r=recommend(l,turn,t,enemy,[],false,null,level);
@@ -87,7 +87,7 @@ for(const l of LORDS){
  }
 }
 const gelt=LORDS.find(l=>l.id==='gelt'),thorek=LORDS.find(l=>l.id==='thorek'),malekith=LORDS.find(l=>l.id==='malekith');
-for(const level of Object.keys(PLAYER_LEVELS)){
+for(const level of ['beginner','intermediate','advanced']){
  for(const [key,focus,rockets,volleys] of [['balanced','auto',2,1],['ogres','auto',1,2],['ogres','mass',3,0],['ogres','mixed',2,1],['skaven','monsters',1,2]]){
   const u=recommend(gelt,90,4,key,[],false,null,level,focus).units;
   assert(u.rocket===rockets&&(u.helblaster||0)===volleys&&sum(u)===19,'Gelt '+level+'/'+focus);

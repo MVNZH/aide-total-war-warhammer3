@@ -58,8 +58,6 @@ function available(l,tier,excluded=[],withoutDlc=false){return rosterOf(l).filte
 // Daemon Prince: glory a unit may ask for in each phase. Late game: what the Chaos Undivided path opens.
 const GLORY_BUDGET=[330,700];
 const gloryFits=(l,u,phase)=>{const g=l.race==='daemons'&&GLORY[u.id];return !g||Math.min(...Object.values(g))<=(GLORY_BUDGET[phase]||3190)||phase===2&&!!g.undivided};
-function fit(u,enemy){return u.tags.filter(t=>enemy.tags.includes(t)).length}
-/* How well a unit answers an enemy roster. mix: share of large, armoured, ranged… units, in % (see OPPONENTS). */
 function matchValue(u,mix){
  const share=k=>mix[k]/100,has=t=>u.tags.includes(t),large=has('large'),mass=has('infantry'),L=share('large');
  // A specialist still deals ordinary damage to the other half of the enemy army, hence the .45 floor.
