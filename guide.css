@@ -1115,3 +1115,5 @@ div.g-flat{cursor:default}
 .g-next .g-next-dlc{display:block;color:#b9d3e2}
 .g-next .g-changes{gap:5px}
 .g-next .change{padding:2px 7px;font-size:max(12px,.78rem)}
+/* Très petit écran : le nom du seigneur passe sous le bouton « Changer », sur toute la largeur. */
+@media(max-width:360px){.g-head .g-who{grid-column:2/-1;grid-row:1}.g-who>p:first-child{min-height:42px;padding-right:86px}}
