@@ -115,3 +115,21 @@ console.log('CSP, URL, XSS, state schema, dependency-free code and secret signat
  for(const f of files)try{vm.runInContext(fs.readFileSync('./'+f+'.js','utf8'),page)}catch(e){throw Error('chargement de '+f+'.js : '+e.message)}
  assert(vm.runInContext('LORDS.every(l=>ARMY_CHARS[l.id])',page),'personnages chargés dans l’ordre des fichiers');
 }
+// Finitions : liens, code sans bouton, styles sans page, textes et cibles trop petits.
+{
+ const css=['style.css','guide.css'].map(f=>fs.readFileSync('./'+f,'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g,''),page=contents+html,bad=[];
+ if(/https:\/\/(?:videogames|www)\.si\.com/.test(contents.replace(/web\.archive\.org\/web\/\d+\/https:\/\/\S+/g,'')))bad.push('lien mort : Sports Illustrated');
+ const emitted=new Set([...page.matchAll(/data-action="([\w-]+)/g)].map(m=>m[1]));
+ for(const [,a] of contents.matchAll(/\bact(?:ion)?==='([\w-]+)'/g))if(!emitted.has(a))bad.push('commande sans bouton : '+a);
+ const controls=new Set([...page.matchAll(/data-control="(\w+)"|(?:field\(|memberPicker\(l,)'(\w+)'/g)].map(m=>m[1]||m[2]));
+ const handler=contents.slice(contents.indexOf('function change(el)'),contents.indexOf('let keyboardSelection'));
+ for(const [,k] of handler.matchAll(/key==='(\w+)'/g))if(!controls.has(k))bad.push('réglage sans champ : '+k);
+ for(const [,k] of contents.matchAll(/\bb?\.?dataset\.(edit|check|unit)\b/g))bad.push('attribut jamais écrit : data-'+k);
+ const prefixes=[...contents.matchAll(/([a-z][\w-]*-)'\+/g)].map(m=>m[1]),words=new Set(page.match(/[A-Za-z][\w-]*/g));
+ for(const c of new Set([...css.replace(/\{[^{}]*\}/g,'{}').matchAll(/\.([a-zA-Z][\w-]*)/g)].map(m=>m[1])))if(!words.has(c)&&!prefixes.some(p=>c.startsWith(p)))bad.push('style sans page : .'+c);
+ // Le téléphone affiche 1rem = 15 px : .8rem y fait 12 px.
+ for(const [,v,unit] of css.matchAll(/font(?:-size)?:[^;}(]*?([\d.]+)(rem|px)/g))if(v<(unit==='px'?12:.8))bad.push('texte sous 12 px : '+v+unit);
+ if(!/<body><a class="skip" href="#app"/.test(html)||!/<main[^>]*id="app"[^>]*tabindex="-1"/.test(html))bad.push('lien « Aller au contenu »');
+ if(/S à D/.test(fs.readFileSync('./README.md','utf8')))bad.push('README : notes S à D');
+ assert(!bad.length,bad.length+' finition(s) :\n'+bad.join('\n'));
+}
