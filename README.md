@@ -37,6 +37,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 - Guerriers du Chaos : ils recrutent par bandes. Le guide donne le bâtiment, la promotion ou le Don du Chaos de chaque unité, mais pas le nombre de tours ni d’âmes que cela demande.
 - Kairos : ses Fragments de sorcellerie ne sont pas listés un par un.
 - Trois personnages n’ont aucun arbre de compétences dans les données du jeu.
+
 ## Quand le jeu change
 
 Dans `evidence.js`, ajoute le patch à `GAME_UPDATES` avec `out:true` et les pages touchées : elles affichent une alerte. Après contrôle, change `GAME_CHECKED` et retire la ligne.

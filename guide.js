@@ -508,6 +508,15 @@ function startEffects(l){
  '<div class="g-fxs">'+fxList('Toute ta faction',faction)+(army.length?fxList(upper(leader(l))+' et '+(leader(l).startsWith('les ')?'leur':'son')+' armée',army):'')+fxList('Commun · '+getRace(l).name,race.filter(r=>!isSkill(r)))+'</div>'+
  (all.length?'<p class="g-legend g-skillnames"><b>Capacités de bataille</b> : '+all.map(r=>{const [name,who]=r.slice(1).split('~');return '<span data-original'+(FR_NAMES[name]?' title="'+esc(name)+'"':'')+'>'+esc(FR_NAMES[name]||name)+'</span>'+(who?' ('+nb(who)+')':'')}).join(' · ')+'.</p>':'')+'</section>');
 }
+/* Ton départ : ce que disent les tables du jeu, rien de deviné. */
+function startBox(l){
+ const s=STARTS[l.id],row=(label,list)=>list.length?'<dt>'+label+'</dt><dd>'+list.map(esc).join(' · ')+'</dd>':'';
+ return '<section class="box g-start">'+gTitle('Ton départ','Empires immortels · tour 1')+'<dl>'+row('En guerre avec',s.war)+
+ (s.cities.length?row(s.cities.length>1?'Tes villes':'Ta ville',s.cities):'<dt>Ta ville</dt><dd>Les tables du jeu n’indiquent pas de ville de départ. Regarde la carte au tour 1.</dd>')+
+ row('Allié',s.ally)+row('Pacte de non-agression',s.pact)+row('Commerce',s.trade)+'</dl>'+
+ s.provinces.map(([name,rest])=>'<h3>Province · '+esc(name)+'</h3>'+(rest.length?'<ul>'+rest.map(([city,owner,war])=>'<li><strong>'+esc(city)+'</strong> <span>'+(owner?esc(owner)+(war?' · déjà en guerre':''):'sans propriétaire')+'</span></li>').join('')+'</ul>':'<p>Tu tiens déjà toute la province.</p>')).join('')+
+ '<p class="g-legend">Tables de départ du jeu '+GAME_CHECKED+'. Un événement du premier tour peut encore changer une guerre ou une ville.</p></section>';
+}
 function drawFaction2(l){
  const {own,race}=mechanicCards(l),boards=factionBoards(l),ask=FACTION_ASK[l.id]||FACTION_ASK[l.race];
  const boardFor=title=>boards.find(b=>b.on===title);
@@ -515,7 +524,7 @@ function drawFaction2(l){
  const first=boards[0]&&[...own,...race].map(c=>boardFor(c[0])).find(Boolean);
  // A lone last card takes the full width.
  const cards=list=>{const plain=list.filter(c=>!boardFor(c[0])),alone=plain.length%2?plain[plain.length-1]:null;return inFrench('<div class="g-mechs">'+list.map(c=>{const b=boardFor(c[0]);return mechCard(c,b,b===first,!!b||c===alone)}).join('')+'</div>')};
- return startEffects(l)+(own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
+ return startBox(l)+startEffects(l)+(own.length?'<section class="box">'+gTitle('Propre '+toLeader(l))+cards(own)+'</section>':'')+
  '<section class="box">'+gTitle(getRace(l).name,own.length?'Commun à la faction':'Ce qui la rend unique')+(MECHANICS_OWN_RULES.has(l.id)?'<p class="g-legend">Cette campagne a ses propres règles : une mécanique commune peut y manquer.</p>':'')+cards(race)+'</section>'+
  (ask?inFrench(gThink(ask[0],ask[1])):'')+
  '<section class="box">'+gTitle('Ton cap')+'<p>'+esc(direction)+'</p></section>'+gLimit(l)+officialNotes(l).replace('class="fold"','class="g-fold"')+

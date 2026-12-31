@@ -5,7 +5,8 @@
    - recherches exigées par une autre recherche (techplan.js) ;
    - bâtiments, promotions et Dons des Guerriers du Chaos (recruit.js, WARBANDS et RECRUIT_HEROES.warriors) ;
    - sceaux de la Pyramide Noire de Nagash (techplan.js, SEALS) ;
-   - noms français de cinq personnages (clés de routes.js et recruit.js).
+   - noms français de cinq personnages (clés de routes.js et recruit.js) ;
+   - départ de chaque seigneur : villes, province, guerres et accords (effects.js, STARTS).
    Lancer : node corrections.cjs <dossier WH3-Dump> <noms-français.json>
    Le JSON associe chaque clé de texte du jeu à son texte français. Il ne va pas dans le dépôt.
    Relancer le script ne change plus rien. */
@@ -276,5 +277,23 @@ for(const [race,old,unit] of [['dwarfs','Seigneur nain','wh_main_dwf_cha_lord_0'
  if(!routes.includes('\n"'+race+'|'+name+'":'))throw Error('personnage introuvable dans routes.js : '+race+' '+name);
  fs.writeFileSync('routes.js',routes);
  fs.writeFileSync('recruit.js',fs.readFileSync('recruit.js','utf8').replace(new RegExp('^("'+race+'":\\{.*)"'+old+'":','m'),(m,before)=>before+'"'+name+'":'));
+}
+/* Départ dans Empires immortels. La faction du site est retrouvée par son nom français. */
+{
+ const campaign='wh3_main_combi',text=k=>(french(k)||'').replace(/'/g,'’').replace(/[\u00a0\u202f\s]+/g,' ').trim();
+ const factions=table('start_pos_factions').filter(f=>f.campaign===campaign),regions=table('start_pos_regions').filter(r=>r.campaign===campaign),deals=table('start_pos_diplomacy');
+ const byId=new Map(factions.map(f=>[f.ID,f])),place=new Map(table('region_to_province_junctions').map(r=>[r.region,r.province]));
+ const need=(k,what)=>{const n=text(k);if(!n)throw Error('nom français absent : '+what);return n};
+ const factionName=f=>need('factions_screen_name_'+f.faction,f.faction),regionName=r=>need('regions_onscreen_'+r.region,r.region);
+ const starts=LORDS.map(l=>{
+  const found=factions.filter(f=>f.playable==='true'&&low(text('factions_screen_name_'+f.faction))===low(l.faction));if(found.length!==1)throw Error('faction de départ introuvable : '+l.id);
+  const me=found[0],mine=regions.filter(r=>r.owning_faction===me.ID),links=deals.map(d=>d.faction1===me.ID?[d,byId.get(d.faction2)]:d.faction2===me.ID?[d,byId.get(d.faction1)]:[]).filter(x=>x[1]);
+  const pick=test=>links.filter(([d])=>test(d)).map(x=>factionName(x[1])),war=links.filter(([d])=>d.stance==='war').map(x=>x[1].ID);
+  const provinces=[...new Set(mine.map(r=>place.get(r.region)))].map(p=>[need('provinces_onscreen_'+p,p),regions.filter(r=>place.get(r.region)===p&&!mine.includes(r)).map(r=>{const o=byId.get(r.owning_faction);return [regionName(r),o?factionName(o):'',o&&war.includes(o.ID)?1:0]})]);
+  return compact(l.id)+':'+compact({cities:mine.map(regionName),provinces,war:pick(d=>d.stance==='war'),ally:pick(d=>/allies/.test(d.stance)),pact:pick(d=>d.non_aggression_pact==='true'),trade:pick(d=>d.grants_trade_agreement==='true')});
+ });
+ const block='const STARTS={\n'+starts.join(',\n')+'\n};',has=/^const STARTS=/m.test(fs.readFileSync('effects.js','utf8'));
+ edit('effects.js',[has?[/^const STARTS=\{[\s\S]*?^\};/m,block]:[/$(?![\s\S])/,'/* Départ de chaque seigneur, tables start_pos du jeu. provinces : [nom, [[ville, propriétaire, 1 si en guerre avec toi]]]. */\n'+block+'\n']]);
+ report.push('Départs : '+starts.length+' seigneurs');
 }
 console.log(report.join('\n'));

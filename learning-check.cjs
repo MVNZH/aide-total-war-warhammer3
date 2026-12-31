@@ -16,6 +16,19 @@ for(const [word,id] of [['homme lezard','nakai'],['hommes-lézards','nakai'],['h
 for(const word of ['débutant','facile']){state.search=word;check(!drawChooser().includes('data-lord="kugath"')&&LORDS.filter(l=>l.difficulty===1).every(l=>drawChooser().includes('data-lord="'+l.id+'"')),'only easy lords for '+word)}
 state.search='zzz';check(drawChooser().includes('Aucun seigneur'),'empty search');
 state.search='';state.view='guide';
+// Ton départ : villes, province et guerres des tables de départ, pour les 110 seigneurs.
+{
+ const page=id=>{state.view='guide';state.lordId=id;state.tab='faction';return drawGuide()};
+ check(Object.keys(STARTS).length===110&&LORDS.every(l=>STARTS[l.id]),'a start for every lord');
+ for(const l of LORDS){
+  const s=STARTS[l.id],html=page(l.id);
+  check(html.includes('Ton départ')&&s.war.every(f=>html.includes(esc(f)))&&s.cities.every(c=>html.includes(esc(c))),'start shown '+l.id);
+  check([...s.cities,...s.war,...s.pact,...s.trade,...s.ally,...s.provinces.flat(3)].every(x=>typeof x==='number'||x===''||!/[{}_']/.test(x)),'clean names '+l.id);
+  check(s.provinces.every(([name,rest])=>name&&rest.every(([city])=>city&&!s.cities.includes(city))),'province '+l.id);
+ }
+ check(STARTS.franz.cities.join()==='Altdorf,Helmgart'&&STARTS.franz.war.includes('Séparatistes de l’Empire')&&STARTS.malus.ally.includes('Naggarond'),'known starts');
+ check(!STARTS.gelt.cities.length&&page('gelt').includes('n’indiquent pas de ville de départ'),'no invented city');
+}
 // Mise à jour du jeu : une page touchée le dit, les autres non.
 {
  const show=(id,tab)=>{state.view='guide';state.lordId=id;state.tab=tab;return drawGuide()};
