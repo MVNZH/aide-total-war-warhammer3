@@ -189,3 +189,4 @@ const REPLACED_CHARACTERS={};
 // Same slot, right character: saved armies point to the position in the list.
 const replacedCharacter=(l,c)=>REPLACED_CHARACTERS[l.race]?.find(([old,n])=>old===c.name&&(!n.only||n.only.includes(l.id)))?.[1]||c;
 const characterAllowed=(l,c)=>(!c.only||c.only.includes(l.id))&&(l.id!=='valkia'||!c.role.includes('Sorcier'))&&(l.id==='gorrok'||c.name!=='Seigneur Kroak')&&(l.id==='vlad'||c.name!=='Isabella (avec Vlad)');
+function charactersFor(l){const chars=getRace(l).characters;const extra=l.race==='empire'?[H('Sorcier Flamboyant','Sorcier — Feu','Dégâts de zone.','Sorts de zone et gestion des Vents.'),H('Capitaine de l’Empire','Héros de mêlée','Protège les tireurs.','Défense personnelle et soutien.')]:[];return [...chars,...extra,...(EXTRA_CHARACTERS[l.race]||[])].map(h=>replacedCharacter(l,h)).filter(h=>characterAllowed(l,h))}

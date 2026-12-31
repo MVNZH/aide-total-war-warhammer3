@@ -48,7 +48,7 @@ mirrorArmy(state);
 function persist(){storeArmy();try{const {desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}=state;localStorage.setItem(STORAGE,JSON.stringify({desk,lordId,level,turn,tier,enemy,noDlc,excluded,custom,checks,skillLevel,cityPlans,provinceRole,provinceRank,strategyArmy,strategyTerrain,strategyEnemyFocus,formationChoice,strategyFronts,strategyEconomy,strategyReadiness}))}catch{};autosaveCampaign()}
 function lord(){return LORDS.find(l=>l.id===state.lordId)||LORDS[0]}
 function tier(){return autoTier(state.turn)}
-function blocked(){const l=lord();return getRace(l).units.filter(packMissing).map(u=>u.id)}
+function blocked(){const l=lord();return [...getRace(l).units,...extraStaff(l)].filter(packMissing).map(u=>u.id)}
 function planFor(l,turn,enemy){return recommend(l,turn,autoTier(turn),enemy,blocked(),state.noDlc,stageOf(turn),'intermediate')}
 function rec(){return planFor(lord(),state.turn,state.enemy)}
 function options(list,value){return list.map(([v,label])=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(label)+'</option>').join('')}
@@ -145,7 +145,6 @@ function drawChooser(){
 function roleCount(l,units){const r={};Object.entries(units).forEach(([id,n])=>{const u=getUnit(l,id);if(u)r[u.role]=(r[u.role]||0)+n});return r}
 function roleBar(l,units){const c=roleCount(l,units);return '<div class="rolebar">'+Object.entries(c).map(([r,n])=>'<span class="role-'+r+' grow-'+n+'"></span>').join('')+'</div><div class="legend">'+Object.entries(c).map(([r,n])=>'<span><i class="role-'+r+'"></i>'+n+' '+ROLE[r].label+'</span>').join('')+'</div>'}
 // The letter is the catalogue grade. The suffix describes use in this guide only.
-function charactersFor(l){const chars=getRace(l).characters;const extra=l.race==='empire'?[H('Sorcier Flamboyant','Sorcier — Feu','Dégâts de zone.','Sorts de zone et gestion des Vents.'),H('Capitaine de l’Empire','Héros de mêlée','Protège les tireurs.','Défense personnelle et soutien.')]:[];return [...chars,...extra,...(EXTRA_CHARACTERS[l.race]||[])].map(h=>replacedCharacter(l,h)).filter(h=>characterAllowed(l,h))}
 function drawGuide(){return drawGuide2(lord())}
 function drawSources(){
  const coverage=videoCoverage();
