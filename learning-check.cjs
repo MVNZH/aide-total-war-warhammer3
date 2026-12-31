@@ -6,9 +6,9 @@ let tests=0;
 function check(v,m){if(!v)throw Error(m);tests++}
 // Every lord has his own advice, and the notes and mounts of his characters are shown.
 for(const l of LORDS){
- check(ARMY_TIPS[l.id]?.length>30&&(LORD_CAMPAIGN[l.id]||RACE_CAMPAIGN[l.race]).length>60&&l.funProfile.reason,'own advice '+l.id);
+ check(ARMY_TIPS[l.id]?.every(t=>t.length>30)&&(LORD_CAMPAIGN[l.id]||RACE_CAMPAIGN[l.race]).length>60&&l.funProfile.reason,'own advice '+l.id);
  for(const c of charactersFor(l))for(const [rank,name] of (c.mounts?.length?c.mounts:HERO_MOUNTS[l.race]?.[c.name])||[])check(Number.isInteger(rank)&&rank>=1&&rank<=50&&name,'mount '+l.id+' '+c.name);
- for(const old of ['Repanse','Boneripper','Mistwalker','ferraille','pas simulées','ne vérifie pas','modèle de race'])check(![l.desc,ARMY_TIPS[l.id],LORD_CAMPAIGN[l.id]||''].join(' ').includes(old),'old wording '+old+' '+l.id);
+ for(const old of ['Repanse','Boneripper','Mistwalker','ferraille','pas simulées','ne vérifie pas','modèle de race'])check(![l.desc,...ARMY_TIPS[l.id],LORD_CAMPAIGN[l.id]||''].join(' ').includes(old),'old wording '+old+' '+l.id);
 }
 check(Object.keys(HERO_MOUNTS).every(r=>Object.keys(HERO_MOUNTS[r]).every(n=>LORDS.some(l=>l.race===r&&charactersFor(l).some(c=>c.name===n)))),'mounts of listed characters');
 for(const [word,id] of [['changeling','changeling'],['wood elves','orion'],['elfes des bois','orion'],['vampire coast','harkon']]){state.view='choose';state.visible=110;state.search=word;check(drawChooser().includes('data-lord="'+id+'"'),'search '+word)}

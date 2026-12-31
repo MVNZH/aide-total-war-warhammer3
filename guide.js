@@ -121,6 +121,15 @@ function unitRow(l,u,n,change=0,fallback=''){
 function gChanges(l,diff){
  return '<p class="g-changes">'+diff.map(x=>'<span class="change '+(x.n<0?'remove':'')+'">'+(x.n>0?'+':'−')+Math.abs(x.n)+' '+esc(getUnit(l,x.id).name)+'</span>').join('')+'</p>';
 }
+/* The advice for this phase, limited to the units of the army on screen. */
+const NUMBER_WORDS=['','','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+function armyTip(l,phase,units){
+ const said=ARMY_TIPS[l.id][phase].split(/(?<=[.!?]) (?=[^a-z])/).filter(s=>[...s.matchAll(/\[([^\]|]+)/g)].every(m=>units[m[1]])&&[...s.matchAll(/\{\+?([^}]+)\}/g)].every(m=>units[m[1]]>1));
+ const text=said.join(' ').replace(/\{(\+?)([^}]+)\}/g,(_,cap,id)=>{const w=NUMBER_WORDS[units[id]];return cap?w[0].toUpperCase()+w.slice(1):w}).replace(/\[([^\]|]+)\|?([^\]]*)\]/g,(_,id,name)=>name||getUnit(l,id).name.replace(/ \(.*/,''));
+ if(text.length>=40)return text;
+ const p=tacticProfile(l,units);
+ return p.ranged>=p.strike?'Laisse ta ligne retenir l’ennemi pendant que tes tireurs l’usent. Garde une unité en réserve pour eux.':'Fixe l’ennemi avec ta ligne, puis frappe de côté avec tes unités de choc, toutes en même temps.';
+}
 /* What you will face, and what answers it. */
 const MIX_LABELS=[['large','Grandes cibles'],['armor','Blindées'],['missile','Tireurs'],['artillery','Artillerie']];
 function counterReason(u,mix){
@@ -199,7 +208,7 @@ function drawArmy2(l){
  const [ask,answer]=armyInsight(tacticProfile(l,r.units)),packs=racePacks(l);
  return '<div class="g-controls">'+gPhase()+gEnemy()+'</div>'+
  '<section class="box">'+gTitle('Ton armée',(sum(r.units)+1)+' / 20 avec '+l.name.replace(/^L(?=es? )/,'l'))+
- '<p class="g-lead">'+nb(ARMY_TIPS[l.id])+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus'+(l.race==='daemons'?', une fois la gloire atteinte':l.id==='tamurkhan'&&Object.keys(r.units).some(id=>SPECIAL_ACCESS.nurgle[id])?', sauf les unités de tes chefs':'')+'.</p>':'')+roleBar(l,r.units)+
+ '<p class="g-lead">'+nb(armyTip(l,phase,r.units))+'</p>'+(hasPlaces(l)?'<p class="g-legend">Tout se recrute '+(l.race==='beastmen'||l.id==='nakai'?'avec une horde':l.race==='ogres'?'avec un camp ou une ville':'dans une ville')+' de niveau '+ROMAN[r.tier]+' au plus'+(l.race==='daemons'?', une fois la gloire atteinte':l.id==='tamurkhan'&&Object.keys(r.units).some(id=>SPECIAL_ACCESS.nurgle[id])?', sauf les unités de tes chefs':'')+'.</p>':'')+roleBar(l,r.units)+
  (base?enemyBox(l,enemy,diff):'')+
  (before.length?'<div class="g-note"><strong>Ce qui change depuis la phase précédente</strong>'+gChanges(l,before)+'</div>':'')+
  (r.unfilled.length?'<p class="warning">Avec ces réglages, le guide ne peut pas remplir les 20 emplacements à ce stade.</p>':'')+
