@@ -323,6 +323,7 @@ div.g-flat{cursor:default}
  .g-compass ul{grid-template-columns:minmax(0,1fr);gap:8px}
  .g-compass li{min-height:0;padding:11px 13px!important}
 }
+@media(min-width:721px) and (max-width:900px){.g-tab{padding:10px 1px 9px;font-size:.8rem;letter-spacing:-.03em}}
 @media(max-width:375px){.g-tab .emblem{display:block}}
 @media(max-width:345px){.g .g-tab{letter-spacing:-.055em}.g-main p{overflow-wrap:anywhere}}
 /* version, next to the logo */
