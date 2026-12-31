@@ -84,7 +84,7 @@ window.addEventListener?.('storage',e=>{
   if(activeSave&&list.find(x=>x.id===activeSave)?.updated!==activeItem()?.updated)pauseSaving();
   campaigns=list;campaignStorageAvailable=true;
  }catch{campaignStorageAvailable=false;activate(null);saveNotice='Stockage illisible. Consulte Mes parties.'}
- if(state.view==='saves'){const name=$('#save-name')?.value;render();if(name)$('#save-name').value=name}
+ if(state.view==='saves')keepTypedName();
  refreshStatus();
 });
 function recoveryButtons(){
@@ -109,10 +109,14 @@ function saveError(e,max){
  if(e?.name&&e.name!=='Error')return 'ce navigateur bloque le stockage local. Autorise-le pour ce site, ou change de navigateur.';
  return String(e?.message||'erreur inconnue.').slice(0,max);
 }
+// Redessine la page sans perdre le nom déjà tapé.
+function keepTypedName(){
+ const name=$('#save-name')?.value;render();const field=$('#save-name');if(name&&field)field.value=name;
+}
 async function handleCampaignAction(b){
  const act=b.dataset.action;if(!act?.startsWith('campaign-'))return false;
  try{
-  if(act==='campaign-save'){await saveCurrent($('#save-name').value);saveNotice='Campagne enregistrée.'}
+  if(act==='campaign-save'){await saveCurrent($('#save-name').value);saveNotice='Campagne enregistrée.';$('#save-name').value=''}
   if(act==='campaign-open'){restoreCampaign(campaigns.findIndex(c=>c.id===b.dataset.id));scrollTop()}
   if(act==='campaign-remove'){
    const i=campaigns.findIndex(c=>c.id===b.dataset.id);if(!Number.isInteger(i)||!campaigns[i])return true;
@@ -134,12 +138,12 @@ async function handleCampaignAction(b){
    const a=document.createElement('a');a.href=url;a.download='forge-front-campagnes.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);saveNotice='Fichier exporté.';
   }
  }catch(e){saveNotice='Opération non effectuée : '+saveError(e,160)}
- render();return true;
+ keepTypedName();return true;
 }
 async function importCampaignFile(el){
  try{
   const f=el.files?.[0];if(!f)return;if(f.size>MAX_SAVE_BYTES)throw Error('Fichier trop volumineux.');
   const items=readCampaigns(await f.text()).map(c=>({...c,id:newId()}));await transaction(list=>storeCampaigns([...list,...items]));saveNotice=items.length+(items.length>1?' campagnes importées':' campagne importée')+', sans écrasement.';
  }catch(e){saveNotice='Import refusé : '+saveError(e,150)}
- render();
+ keepTypedName();
 }

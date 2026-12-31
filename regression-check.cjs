@@ -83,6 +83,20 @@ function openTab(sessionStorage=storage(),hash=''){
  assert.equal(openTab(storage(),'#guide/unknown/army')('state.view'),'choose');
  assert.equal(c("state.search='hommes lezards';drawChooser().includes('Nakai')"),true);
  localStorage[key]='illisible';openTab()("saveCurrent('C')");assert.equal(localStorage[key+'-recovery'],'illisible');
+ // Stockage plein : le nom tapé reste dans le champ ; il s’efface après une sauvegarde réussie.
+ {
+  const full=openTab(),put=localStorage.setItem;
+  // Comme dans un navigateur : redessiner la page vide le champ.
+  full("{const page=document.querySelector();let html='';Object.defineProperty(page,'innerHTML',{get:()=>html,set(v){html=v;page.value=''}})}");
+  full("state.view='saves';render();document.querySelector().value='Ma campagne'");
+  localStorage.setItem=()=>{throw Object.assign(Error('x'),{name:'QuotaExceededError'})};
+  await full("handleCampaignAction({dataset:{action:'campaign-save'}})");localStorage.setItem=put;
+  assert.ok(full("document.querySelector().innerHTML.includes('stockage de ce navigateur est plein')"));
+  assert.equal(full("document.querySelector().value"),'Ma campagne');
+  delete localStorage[key];
+  await full("handleCampaignAction({dataset:{action:'campaign-save'}})");
+  assert.equal(full("document.querySelector().value"),'');assert.equal(JSON.parse(localStorage[key]).campaigns[0].name,'Ma campagne');
+ }
  localStorage[key]=JSON.stringify({format:'forge-front-campaigns',version:1,campaigns:[{name:'v1',data:{lordId:'gelt',turn:20}}]});
  const d=openTab();d("restoreCampaign(0);state.turn=25;persist()");assert.equal(list()[0].data.turn,25);assert.ok(list()[0].id);
  assert.equal(d("new Set(LORDS.filter(l=>l.race==='empire').map(l=>JSON.stringify(l.builds))).size"),6);
