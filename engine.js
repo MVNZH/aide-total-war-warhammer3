@@ -14,7 +14,8 @@ const heroPaths=(l,name)=>pathsOf(RECRUIT_HEROES_LORD[l.id]?.[name]??RECRUIT_HER
 const SPECIAL_ACCESS={
  vampires:{zombie:'dead',skel:'dead',spear:'dead',bats:'dead','corpse-cart':'dead2','spirit-host':'dead2','sylvanian-crossbowmen':'carstein','sylvanian-handgunners':'carstein'},
  empire:{'amethyst-helstorm-rocket-battery':'nuln','amethyst-ironsides':'nuln','amethyst-land-ship':'nuln','amethyst-outriders':'nuln'},
- tomb:{casket:'rite'}
+ tomb:{casket:'rite'},
+ nurgle:{ghorgon:'chief','fimir-warriors':'chief','fimir-warriors-great-weapons':'chief','chaos-frost-dragon':'chief'}
 };
 // Level needed: the settlement, or the ogre camp and Aislinn’s dragonship when they come first. A landmark keeps the level of the unit.
 function unitLevel(l,u){

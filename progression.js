@@ -251,6 +251,7 @@ const ACCESS_TEXT={
  dead:'Résurrection, avec les cadavres de la province. Aucun plafond.',
  dead2:'Résurrection, si le panneau la propose.',
  carstein:'Lignée Von Carstein : éveille-la avec du sang, puis cherche dans les régiments de renom.',
+ chief:'Un chef de Tamurkhan : fais-le progresser, puis achète ses unités avec la domination.',
  nuln:'Armurerie d’Améthyste, au niveau II de l’École Impériale d’Artillerie. Cinq unités d’Améthyste au plus par armée.',
  rite:'Grande Incantation de Tahoth : elle en rend une recrutable, dans n’importe quelle armée.'
 };
@@ -259,14 +260,13 @@ function recruitmentHint(l,id){
  if(id==='kroak'||id==='isabella')return 'Héros unique : regarde tes personnages avant de lui garder une place.';
  const special=SPECIAL_ACCESS[l.race]?.[id],paths=recruitPaths(l,id);
  if(special)return ACCESS_TEXT[special];
- if(l.race==='nurgle')return 'Bâtiment cyclique : chaque cycle remplit ta réserve, puis tu invoques l’unité aussitôt.';
  if(l.race==='warriors')return l.id==='glottkin'&&GARDEN.has(getUnit(l,id)?.en)?'Jardin de Corruption : ses bâtiments cycliques remplissent ta réserve d’invocation.':'Recrutement de bandes, immédiat dans la province, ou promotion d’une unité expérimentée.';
  if(!paths?.length)return 'Lieu de recrutement inconnu, à vérifier en jeu.';
  return (l.race==='vampires'&&!['hero','caster'].includes(getUnit(l,id)?.role)&&paths[0][1]!=='s'?'Résurrection, une fois construit : ':paths[0][1]==='s'?'Site particulier : ':'')+esc(paths.map(p=>p[1]==='s'?p[2]:placeText(p)).join(' ou '));
 }
 function needLabel(l,u){
  const special=SPECIAL_ACCESS[l.race]?.[u.id],paths=recruitPaths(l,u.id);
- if(special)return {nuln:'Armurerie d’Améthyste',rite:'incantation'}[special]||'Résurrection';
+ if(special)return {nuln:'Armurerie d’Améthyste',rite:'incantation',chief:'chef de Tamurkhan'}[special]||'Résurrection';
  if(!paths?.length)return u.id==='kroak'||u.id==='isabella'?'héros unique':'rang '+ROMAN[u.tier];
  return placeLevel(paths.find(p=>p[0]===u.tier)||paths[0]);
 }

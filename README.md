@@ -34,7 +34,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 ## Limites
 
 - Une mise à jour du jeu peut changer un chiffre ou un nom. La 9.1 est annoncée pour février 2027.
-- Guerriers du Chaos et Nurgle recrutent sans chaîne de bâtiments classique : le guide explique la méthode, sans bâtiment exact par unité.
+- Guerriers du Chaos : ils recrutent par bandes, le guide explique la méthode sans bâtiment exact par unité.
 - Kairos : ses Fragments de sorcellerie ne sont pas listés un par un.
 - Trois personnages n’ont aucun arbre de compétences dans les données du jeu.
 
@@ -55,7 +55,7 @@ Le guide explique et conseille. Il ne lit pas la partie en cours et ne joue pas 
 | `french.js` | Noms français du jeu |
 | `saves.js`, `desk.js` | Sauvegardes et préférences |
 
-`recruit.js`, `routes.js` et `techplan.js` sont calculés à partir des tables du jeu : ne pas les modifier à la main.
+`recruit.js`, `routes.js` et `techplan.js` sont calculés à partir des tables du jeu : ne pas les modifier à la main. `corrections.cjs` recalcule les bâtiments de Nurgle, les unités de Wulfrik et Throgg, la gloire du Prince Démon et les technologies exigées par une autre.
 
 Les sauvegardes désignent les unités par leur identifiant et les personnages par leur position dans la liste. Ajouter à la fin, ne jamais réordonner ni renommer.
 
@@ -68,6 +68,7 @@ Jusqu’à 50 campagnes, dans le navigateur. Export et import en JSON (format ve
 Avec Node.js, à la racine du dépôt :
 
 ```
+node jeu-check.cjs         # faits du jeu : niveaux, prérequis, gloire
 node audit-check.cjs       # sécurité, liens, données malformées
 node guide-check.cjs       # armées, recrutement, bâtiments, personnages
 node learning-check.cjs    # compétences, sorts, technologies, faction, forge
