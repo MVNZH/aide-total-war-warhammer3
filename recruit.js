@@ -51,10 +51,10 @@ const RECRUIT_LORD={
 "sayl":{"bile-trolls":"0","chaos-trolls":"0","chaos-trolls-armoured":"0","river-trolls":"0","stone-trolls":"0"},
 "snikch":{"sling":"1.128","runners":"2.138","death-runners":"3.140","eshin-triads":"3.140","gutter-runner-slingers":"2.138","gutter-runner-slingers-poison":"2.138","gutter-runners-poison":"2.138","night-runners-slings":"1.128"},
 "teclis":{"athel-tamarha-faithbearers":"0","dryads":"0","knights-of-tor-gaval":"0","sentinels-of-astaril":"0","shadow-walkers":"0","spire-guard-of-tor-yvresse":"0","the-skyhawks":"0","tree-kin":"0","treeman":"0"},
-"throgg":{"troll":"1.426"},
+"throgg":{"troll":"1.426","chaos-spawn":"0","chaos-warriors":"0","chaos-warriors-great-weapons":"0","chaos-warriors-halberds":"0"},
 "tiktaqto":{"coatl":"3.171","ripperdactyl-riders":"3.171"},
 "tyrion":{"athel-tamarha-faithbearers":"0","dryads":"0","knights-of-tor-gaval":"0","sentinels-of-astaril":"0","shadow-walkers":"0","spire-guard-of-tor-yvresse":"0","the-skyhawks":"0","tree-kin":"0","treeman":"0"},
-"wulfrik":{"bile-trolls":"0","chaos-trolls":"0","chaos-trolls-armoured":"0","river-trolls":"0","stone-trolls":"0"}
+"wulfrik":{"bile-trolls":"0","chaos-trolls":"0","chaos-trolls-armoured":"0","river-trolls":"0","stone-trolls":"0","chaos-spawn":"0","chaos-warriors":"0","chaos-warriors-great-weapons":"0","chaos-warriors-halberds":"0"}
 };
 /* Heroes, by the name shown in the guide: the first building that allows them. Same code. */
 const RECRUIT_HEROES={
