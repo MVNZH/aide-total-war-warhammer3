@@ -1131,3 +1131,26 @@ div.g-flat{cursor:default}
 .g-compare th,.g-compare td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:break-word}
 .g-compare tbody th{font-weight:400;color:var(--muted)}
 .g-compare .g-best{color:#f3d9a4;font-weight:650}
+/* Armées suivantes : composition complète et version plus forte. */
+.g-next h4,.g-forge-plan h4{font:650 .95rem/1.35 var(--font);color:var(--text);margin:4px 0 0}
+.g-comp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:5px}
+.g-comp li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:.9rem;background:#151b20}
+.g-comp li.new{border-color:#a98b55;background:#231f17}
+.g-rich{border-top:1px solid var(--line);padding-top:6px}
+.g-rich>summary,.g-forge-part>summary,.g-forge-kit>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:9px 0;min-height:44px}
+.g .g-rich>*+*{margin-top:8px}
+.g-rich p{font-size:.9rem}
+.g-upgrades,.g-forge-order{margin:0;padding-left:1.4em;display:grid;gap:7px;font-size:.92rem}
+.g-upgrades span{color:var(--muted)}
+/* La Forge et les objets. */
+.g-forge-plan{border-top:1px solid var(--line);margin-top:5px;padding-top:12px;display:grid;gap:4px}
+.g-forge-part{border-top:1px solid var(--line)}
+.g .g-forge-part>*+*{margin-top:6px}
+.g-forge-part>*:last-child{margin-bottom:12px}
+.g-forge-kit{border:1px solid var(--line);border-radius:9px;padding:0 12px;background:#151b20}
+.g-forge-kit[open]{padding-bottom:12px}
+.g-forge-kit small{color:var(--muted);font-weight:400}
+#objets{display:grid;gap:10px}
+.g-quest-items{gap:12px}
+.g-upgrades .grade{display:inline-grid;vertical-align:middle;margin:0 3px}
+.g-upgrades small{display:inline}

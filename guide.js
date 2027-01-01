@@ -230,17 +230,33 @@ function gloryPaths(l,phase){
   const units={};for(const [id,n] of Object.entries(a.units)){const to=open.has(id)?id:DLC_ALT.daemons[id]?.find(x=>open.has(x))||id;units[to]=(units[to]||0)+n}
   return '<div><h3>'+GLORY_GODS[god]+'</h3><p>'+nb(a.why)+'</p><ul>'+Object.entries(units).map(([id,n])=>{const u=getUnit(l,id);return '<li><b>'+n+'×</b> '+esc(u.name)+(GLORY[id]?' <small>gloire '+points(GLORY[id][god])+'</small>':'')+'</li>'}).join('')+'</ul></div>'}).join('')+'</div></details>';
 }
-/* Tes armées suivantes : seulement ce qui change par rapport à la première. */
+/* Tes armées suivantes : composition complète, prix, puis la même en plus forte. */
+const goldRound=n=>points(Math.round(n/50)*50);
+function armyList(l,units,fresh=[]){
+ const rows=Object.entries(units).map(([id,n])=>[getUnit(l,id),n]).sort(([a,x],[b,y])=>EMBLEMS.indexOf(a.role)-EMBLEMS.indexOf(b.role)||y-x);
+ return '<ul class="g-comp">'+rows.map(([u,n])=>{const person=['hero','caster'].includes(u.role);return '<li'+(fresh.includes(u.id)?' class="new"':'')+'>'+(person?'':gTier(gradeFor(l,u)))+'<span><b>'+n+'×</b> '+esc(u.name)+(hasPlaces(l)&&!person?' <small>'+ROMAN[u.tier]+'</small>':'')+(isCapped(l,u.id)?' <small>limité</small>':'')+'</span></li>'}).join('')+'</ul>';
+}
+function armyPrice(l,mine,first,tenir){
+ if(mine===null)return l.race==='undead'?'Ses régiments sont simples exprès : les meilleurs ont une limite de nombre, et ta première armée les prend déjà.':'Tes régiments ne coûtent pas d’entretien : c’est leur limite de nombre qui compte. Cette armée laisse donc les meilleurs à la première.';
+ const gap=(mine-first)/first,cost='environ '+goldRound(mine)+' or d’entretien par tour, contre '+goldRound(first)+' pour la première';
+ if(gap<-.05)return 'Moins chère exprès : '+cost+'. '+(tenir?'Elle tient tes villes, et ton or va à l’armée qui avance.':'Tu peux ainsi la lever plus tôt.');
+ return gap>.05?'Plus chère que la première : '+cost+'. Attends d’avoir ce revenu.':'À peu près au même prix : '+cost+'.';
+}
+function richBox(l,a,i){
+ if(!a.rich.swaps.length)return '<p class="g-legend">'+nb('Rien de mieux à ce stade, dans les mêmes rôles : ses régiments sont déjà les bons.')+'</p>';
+ const caps=FREE_UPKEEP(l),forge=l.race==='chorfs',to=upkeepOf(l,a.rich.units),from=upkeepOf(l,a.units),capped=a.rich.swaps.some(s=>isCapped(l,s.to));
+ return '<details class="g-rich" data-fold="Plus forte '+(i+2)+'"><summary>'+(caps?'Si tes limites le permettent':'Si ton revenu le permet')+'</summary><p>'+nb((caps||forge||capped?'Remplace dans cet ordre, autant que tes limites d’unités le permettent. ':'Remplace dans cet ordre, du régiment le plus faible au moins urgent. ')+(caps?'':'Entretien : '+goldRound(from)+' → '+goldRound(to)+' or par tour.'))+'</p><ol class="g-upgrades">'+a.rich.swaps.map(s=>{const x=getUnit(l,s.from),y=getUnit(l,s.to);return '<li><span>'+s.n+'× '+esc(x.name)+'</span> <b><span aria-label="devient">→</span> '+esc(y.name)+'</b> '+gTier(gradeFor(l,y))+(hasPlaces(l)?' <small>'+needLabel(l,y)+'</small>':'')+(isCapped(l,y.id)?' <small>· limité</small>':'')+'</li>'}).join('')+'</ol><h4>L’armée complète</h4>'+armyList(l,a.rich.units,a.rich.swaps.map(s=>s.to))+'</details>';
+}
 function nextArmiesBox(l){
- const armies=nextArmies(l),plan=nextPlan(l),me=upper(leader(l));
+ const armies=nextArmies(l),plan=nextPlan(l),me=upper(leader(l)),first=upkeepOf(l,rec().units);
  const without=x=>x.dlc?'<small class="g-next-dlc">Sans le DLC '+esc(x.dlc.split(' · ').pop())+' : '+esc(x.other||'garde un régiment de plus')+'</small>':'';
- return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(me+(me.startsWith('Les ')?' restent':' reste')+' dans la première. Les étiquettes montrent ce qui change par rapport à elle.')+'</p>'+
+ return '<details class="g-fold g-next" data-fold="Tes armées suivantes"><summary>Tes armées suivantes</summary><p>'+nb(me+(me.startsWith('Les ')?' restent':' reste')+' dans la première. Voici les autres en entier. En doré : ce qui n’est pas dans la première.')+'</p>'+
  armies.map((a,i)=>'<section><h3>'+(i+2)+'e armée · '+esc(a.job)+'</h3><dl><dt>Chef</dt><dd>'+esc(a.chief)+without(a)+'</dd>'+
   a.chars.map(c=>'<dt>'+(getUnit(l,c.id).role==='caster'?'Sorcier':'Héros')+'</dt><dd>'+esc(c.name)+' <small>'+esc(c.role)+'</small>'+without(c)+'</dd>').join('')+
-  (a.note?'<dt>À savoir</dt><dd>'+nb(a.note)+'</dd>':'')+'<dt>Quand</dt><dd>'+nb(a.when)+'</dd><dt>Pourquoi</dt><dd>'+nb(a.why)+'</dd></dl>'+gChanges(l,a.diff.filter(x=>!a.chars.some(c=>c.id===x.id&&x.n===1)))+'</section>').join('')+
+  (a.note?'<dt>À savoir</dt><dd>'+nb(a.note)+'</dd>':'')+'<dt>Quand</dt><dd>'+nb(a.when)+'</dd><dt>Pourquoi</dt><dd>'+nb(a.why)+'</dd><dt>Son prix</dt><dd>'+nb(armyPrice(l,upkeepOf(l,a.units),first,!i))+'</dd></dl><h4>Ses '+sum(a.units)+' unités, avec son chef en plus</h4>'+armyList(l,a.units,a.fresh)+richBox(l,a,i)+'</section>').join('')+
  (armies.length<2?'<p>La 3e armée attend le milieu de campagne.</p>':'')+
  (plan.stays?'<p class="g-legend"><strong>Reste vrai ici :</strong> '+nb(plan.stays)+'.</p>':'')+(plan.lost?'<p class="g-legend"><strong>Seulement dans la première armée :</strong> '+nb(plan.lost)+'.</p>':'')+
- '<p class="g-legend">'+nb([plan.tip,NO_ARMY_TAX(l)?'Dans ta faction, lever une armée de plus n’alourdit pas l’entretien des autres.':'Chaque armée de plus augmente l’entretien de toutes les autres : +1 % en facile et normale, +2 % en difficile, +4 % au-dessus.'].filter(Boolean).join(' '))+'</p></details>';
+ '<p class="g-legend">'+nb([plan.tip,NO_ARMY_TAX(l)?'Dans ta faction, lever une armée de plus n’alourdit pas l’entretien des autres.':'Chaque armée de plus augmente l’entretien de toutes les autres : +1 % en facile et normale, +2 % en difficile, +4 % au-dessus.',first===null?'':'Les prix viennent des fichiers du jeu, sans tes bonus ni ceux de la difficulté, et sans les personnages.'].filter(Boolean).join(' '))+'</p></details>';
 }
 function drawArmy2(l){
  const r=rec(),phase=stageOf(state.turn),enemy=OPPONENTS[state.enemy];
@@ -356,8 +372,24 @@ function drawSkills2(l){
  const lores=c&&routes[0][1].some(r=>r[0]==='m')&&spellOptions(l,c).length>1;
  const help='<p class="g-legend">1 point par rang. Suis les numéros : ils indiquent la compétence et sa case dans la ligne. <b>Encadré doré</b> : l’objectif. Le reste sert à y arriver.</p>'+(lores?'<p class="g-legend">Il existe dans plusieurs domaines de magie : les cases ne bougent pas, seuls les sorts changent.</p>':'');
  const body=routes.length>1?routes.map(([name,...r],i)=>'<details class="g-fold g-variant" data-fold="'+esc(name)+'"'+(i?'':' open')+'><summary>'+esc(name)+'</summary>'+routeView(r,l,dwarf)+'</details>').join(''):routeView(routes[0].slice(1),l,dwarf);
- return picker+mounts+'<section class="box">'+gTitle('Où mettre tes points',c?c.name:'')+lead+help+body+toMagic+'</section>'+think+
+ return picker+mounts+'<section class="box">'+gTitle('Où mettre tes points',c?c.name:'')+lead+help+body+toMagic+'</section>'+(c?'':itemsBox(l))+think+
  '<details class="g-fold"><summary>Source de ce parcours</summary><p>Lignes, cases, rangs, prérequis et effets : arbres du jeu 9.0.6. L’ordre est un conseil du guide, calculé pour l’armée conseillée. S’il te reste des points déjà placés ailleurs, continue à partir de la prochaine case libre.</p>'+(tree?'<a class="highlight" href="'+safeHref(treeUrl(tree))+'" target="_blank" rel="noopener noreferrer">Voir l’arbre complet sur TW Database ↗</a>':'<a class="highlight" href="'+safeHref(CHAR_DATA)+'" target="_blank" rel="noopener noreferrer">Données du jeu ↗</a>')+'</details>'+(c?'':videoAdvice(l,'skills'));
+}
+
+/* Tes objets : ceux que les quêtes donnent, puis de quoi remplir les emplacements libres. */
+function itemsBox(l){
+ const own=LORD_ITEMS[l.id],item=(name,meta,fx)=>'<li><b>'+nb(quoted(name))+'</b> <small>'+nb(meta)+'</small><p>'+nb(fx)+'</p></li>';
+ if(!own)return '<section class="box" id="objets">'+gTitle('Ses objets')+'<p>'+nb('Le '+l.name+' n’a pas d’objet de quête : ce sont ses dons démoniaques qui l’équipent.')+'</p><button type="button" class="g-link" data-tab="faction">Voir les dons dans Faction →</button></section>';
+ const dwarf=l.race==='dwarfs',style=itemStyle(l),advice=ITEM_ADVICE[style],free=freeSlots(l),set=ITEM_SETS[l.id],who=upper(leader(l)),many=who.startsWith('Les ');
+ const arcane=casts(l)&&!ownItem(l,'Objet cabalistique').length;
+ return '<section class="box" id="objets">'+gTitle(many?'Leurs objets':'Ses objets','Avis du guide')+
+ '<h3>'+(many?'Leurs':'Ses')+' objets de quête</h3><p class="g-legend">'+nb('La quête s’ouvre au rang indiqué. Fais-les dans cet ordre.')+'</p><ul class="g-items g-quest-items">'+own.map(x=>item(x[3],x[1]+' · rang '+x[0]+' · '+questWord(x),x[4])).join('')+'</ul>'+
+ (set?'<p class="g-note">'+nb('Ensemble complet'+(set[1].length?', avec '+set[1].map(quoted).join(' et '):'')+' : '+set[0]+'.')+'</p>':'')+
+ (dwarf?'<h3>Le reste vient de la Forge</h3><p>'+nb(free.length?'Emplacements libres : '+free.join(', ').toLowerCase()+'.':'Ses quatre emplacements sont pris : forge des runes pour lui, et des objets pour tes héros.')+'</p><button type="button" class="g-link" data-tab="faction">Quoi forger pour '+esc(leader(l))+' →</button>':
+ (free.length||arcane?'<h3>Pour les emplacements libres</h3><p class="g-legend">'+nb('Choisis pour son rôle : '+(many?advice.label.replace(/^il /,'ils ').replace('se bat','se battent').replace('tire','tirent'):advice.label)+'. Toutes les factions peuvent trouver ces objets après une bataille. Si tu as un objet propre à ta faction avec les mêmes effets, en plus fort, prends-le.')+'</p><ul class="g-scale">'+free.map(slot=>'<li><b>'+slot+'</b><div><ul class="g-items">'+advice[slot].map(n=>item(n,COMMON_ITEMS[n][1],COMMON_ITEMS[n][2])).join('')+'</ul></div></li>').join('')+
+  (arcane?'<li><b>Objet cabalistique</b><div><p>'+nb('Dans cet ordre : Vents de Magie par tour, sorts moins chers, risque de fiasco réduit.')+'</p></div></li>':'')+'</ul>':'<p>'+nb('Tous ses emplacements sont pris par ses quêtes. Donne les objets trouvés à tes héros.')+'</p>'))+
+ (dwarf?'':'<details class="g-fold"><summary>Et pour tes héros ?</summary><p>'+nb('Un héros qui se bat : d’abord un talisman de résistance ultime, puis une arme. '+(l.race==='khorne'?'':'Un sorcier : d’abord de quoi survivre, puis un objet cabalistique. ')+'Un héros qui agit surtout sur la carte : garde-lui les objets dont personne ne veut.')+'</p></details>')+
+ '<p class="g-legend">'+nb('Rangs et effets : fichiers du jeu 9.0.6. Les noms entre « » sont en anglais, car le guide n’a pas le fichier français des objets : retrouve-les par l’emplacement et les effets. Un pouvoir peut avoir une condition ou un temps de recharge : lis son infobulle.')+'</p></section>';
 }
 
 /* Sorts */
@@ -509,17 +541,38 @@ const ROSE='<svg class="g-rose" viewBox="-50 -50 100 100" aria-hidden="true"><ci
 const forgePrice=n=>n>=1000?'1 000':String(n);
 /* Forge: item, slot and effect always come from the forge list itself. */
 const forgeItem=(name,effect,meta)=>'<li><b>'+nb(name)+'</b> <small>'+nb(meta)+'</small><p>'+nb(effect)+'</p></li>';
-function forgePick(name,price){const [slot,[cost,,effect,n]]=FORGE_ITEMS.get(name);return forgeItem(name,effect,slot+(price.includes('·')?' · '+forgePrice(cost):'')+(n?' · '+n+' par fabrication':''))}
+const forgeRow=name=>{const [slot,[cost,,effect,n]]=FORGE_ITEMS.get(name);return forgeItem(name,effect,forgePrice(cost)+' Sermandor'+(n?' les '+n:''))};
+const forgeRows=names=>'<ul class="g-items">'+names.map(forgeRow).join('')+'</ul>';
+const quoted=name=>'« '+name+' »',questWord=x=>x[2]?'bataille de quête':'mission';
+/* One role, slot by slot. `l`: the lord himself, whose personal items already fill some slots. */
+function forgeKit(kit,l){
+ return '<ul class="g-scale">'+BASE_SLOTS.map(slot=>{
+  const own=l&&ownItem(l,slot)[0];
+  if(!own)return '<li class="good"><b>'+slot+'</b><div>'+forgeRows(kit[slot])+'</div></li>';
+  const wait=kit[slot].filter(n=>FORGE_ITEMS.get(n)[1][0]<=30);
+  return '<li><b>'+slot+'</b><div><strong>'+nb('Garde la place : '+quoted(own[3])+' arrive au rang '+own[0])+'</strong>'+(wait.length?'<p>En attendant, pas plus de 30 Sermandor :</p>'+forgeRows(wait):'<p>En attendant, mets un objet trouvé après une bataille.</p>')+'</div></li>';
+ }).join('')+'<li class="mid"><b>Runes</b><div><strong>3 par personnage</strong>'+forgeRows(kit.runes)+'</div></li></ul>';
+}
+/* La Forge : ton seigneur, tes héros, ton ennemi, tes régiments, puis l’ordre des dépenses. */
+function forgeView(l,open){
+ const style=FORGE_STYLE[l.id]||'melee',free=freeSlots(l),step=(title,body,shown)=>'<details class="g-forge-part" data-fold="'+esc('Forge · '+title)+'"'+(shown?' open':'')+'><summary>'+nb(title)+'</summary>'+body+'</details>';
+ return '<div class="g-forge-plan"><h4>Quoi forger, et pour qui</h4><p class="g-legend">'+nb('Avis du guide. Dans chaque emplacement, les objets vont du moins cher au plus cher : prends le premier que tu peux payer.'+(l.id==='thorek'?' Thorek paie les runes moitié prix.':''))+'</p>'+
+ step('Pour '+leader(l),'<p>'+nb(free.length?'Ses quêtes laissent libre'+(free.length>1?'s':'')+' : '+free.join(', ').toLowerCase()+'. C’est là que ton Sermandor sert le plus.':'Ses quatre objets viennent de ses quêtes. Ne forge pour lui que des runes, et garde le reste pour tes héros.')+'</p>'+forgeKit(FORGE_KITS[style],l),open)+
+ step('Pour tes héros',Object.entries(FORGE_KITS).map(([,k])=>'<details class="g-forge-kit" data-fold="'+esc('Forge · '+k.label)+'"><summary>'+nb(k.label)+' <small>'+nb(k.who)+'</small></summary>'+forgeKit(k)+'</details>').join(''))+
+ step('Selon ton ennemi','<ul class="g-scale">'+FORGE_FOES.map(([foe,names])=>'<li><b>'+nb(foe)+'</b><div>'+forgeRows(names)+'</div></li>').join('')+'</ul>')+
+ step('Pour tes régiments','<ul class="g-scale">'+FORGE_TROOPS.map(([who,names])=>'<li><b>'+nb(who)+'</b><div>'+forgeRows(names)+'</div></li>').join('')+'</ul>')+
+ step('Dans quel ordre dépenser','<ol class="g-forge-order">'+['Un objet à 30 dans chaque emplacement vide de '+leader(l)+'.','La technologie en Sermandor qui débloque ta route : elle aide toute la faction.','Les objets à 200 de '+leader(l)+', puis ceux du héros qui le suit.','Les runes : une fabrication à 300 en donne trois, donc de quoi équiper trois personnages ou trois régiments.','Les objets à 1 000, un seul à la fois. Recycle ce qu’ils remplacent.'].map(x=>'<li>'+nb(x)+'</li>').join('')+'</ol>')+'</div>';
+}
 function forgeList(){
  return '<details class="g-scale-box g-forge" data-fold="Tous les objets de la forge"><summary>Tout ce que tu peux forger · '+FORGE_ITEMS.size+' objets</summary><p class="g-legend">Les noms sont ceux affichés dans la forge. <b>Pouvoir</b> : lis son infobulle en jeu, il peut avoir une condition ou un temps de recharge.</p>'+
  FORGE.map(([title,,rows])=>'<details><summary>'+nb(title)+' <small>'+rows.length+'</small></summary><ul class="g-items">'+rows.map(([cost,name,effect,n])=>forgeItem(name,effect,forgePrice(cost)+' Sermandor'+(n?' les '+n:''))).join('')+'</ul></details>').join('')+'</details>';
 }
 function boardView(b,open){
- const rows=b.picks?b.picks.map(([label,note,names,tone])=>'<li class="'+(tone||'')+'"><b>'+nb(label)+'</b><div><strong>'+nb(note)+'</strong><ul class="g-items">'+names.map(n=>forgePick(n,label)).join('')+'</ul></div></li>').join(''):b.rows.map(([label,note,effect,tone,en])=>'<li class="'+(tone||'')+'"><b>'+esc(label)+'</b><div>'+(note?'<strong>'+nb(note)+'</strong>':'')+'<p>'+nb(effect)+'</p>'+(en?'<small data-original>'+esc(en)+'</small>':'')+'</div></li>').join('');
+ const rows=b.rows.map(([label,note,effect,tone,en])=>'<li class="'+(tone||'')+'"><b>'+esc(label)+'</b><div>'+(note?'<strong>'+nb(note)+'</strong>':'')+'<p>'+nb(effect)+'</p>'+(en?'<small data-original>'+esc(en)+'</small>':'')+'</div></li>').join('');
  return '<details class="g-scale-box" data-fold="'+esc(b.title)+'"'+(open?' open':'')+'><summary>'+nb(b.title)+'</summary>'+(b.note?'<p class="g-legend">'+nb(b.note)+'</p>':'')+(b.compass?'<div class="g-compass">'+ROSE+'<ul>'+rows+'</ul></div>':'<ul class="g-scale">'+rows+'</ul>')+'</details>';
 }
 function mechCard([title,en,what,todo],board,open,wide){
- return '<article class="g-mech'+(wide?' wide':'')+'"><h3>'+nb(title)+'</h3><small data-original>'+esc(en)+'</small><p>'+nb(what)+'</p><p class="g-do"><b>À faire</b> '+nb(todo)+'</p>'+(board?boardView(board,open)+(board.picks?forgeList():''):'')+'</article>';
+ return '<article class="g-mech'+(wide?' wide':'')+'"><h3>'+nb(title)+'</h3><small data-original>'+esc(en)+'</small><p>'+nb(what)+'</p><p class="g-do"><b>À faire</b> '+nb(todo)+'</p>'+(!board?'':board.forge?forgeView(lord(),open)+forgeList():boardView(board,open))+'</article>';
 }
 /* Starting bonuses and drawbacks: sign, label, then who or when (effects.js). */
 function fxList(title,rows){

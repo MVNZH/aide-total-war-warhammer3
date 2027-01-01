@@ -298,16 +298,10 @@ const FORGE=[
 const FORGE_ITEMS=new Map(FORGE.flatMap(([,slot,rows])=>rows.map(r=>[r[1],[slot,r]])));
 
 /* At-a-glance boards, shown inside the card named in `on`. Row: label, note, effect, tone (good, mid, bad), English names.
-   `picks` replaces `rows` for the forge: price, when, item names taken from FORGE, tone. */
+   `forge` marks the board of the dwarf forge: forgeView in guide.js draws it from FORGE_KITS (items.js). */
 const FACTION_BOARDS={
 dwarfs:[
- {on:'La Forge',title:'Quoi forger, selon ton Sermandor',note:'Le nombre est le prix de chaque objet. Une arme de quête occupe déjà l’emplacement de ton seigneur ? Forge les autres pièces.',picks:[
-  ['30','Premiers tours',['Pioche du Mineur','Heaume du Mineur','Anneau du Tueur','Gantelets du Vétéran']],
-  ['90','Seigneur en première ligne',['Hache de Barbe de Fer','Armure de Barbe de Fer','Charge du Prospecteur','Fût de l’Ancien Garde']],
-  ['200','Pour percer les armures',['Pioche du Prospecteur','Lanterne du Mineur','Brassards de Barbe de Fer']],
-  ['200','Personnage qui tire',['Arbalète du Ranger','Longue-vue du Prospecteur']],
-  ['300 · 500','Runes',['Rune de Chance','Rune Majeure de Gromril','Rune de Stoïcisme','Rune de Pénétration']],
-  ['500 · 1 000','Fin de partie',['Maillet du Gardien de Fer','Armure d’Alaric','Croc de Tueur de Dragons','Ceinture du Gardien'],'good']]},
+ {on:'La Forge',title:'Quoi forger, et pour qui',forge:true},
  {on:'Âge du jugement',title:'L’Âge du jugement, tous les 15 tours',note:'Part de l’objectif atteinte à la fin du cycle.',rows:[
   ['0–24 %','Elgi','Croissance −15, autorité −2.','bad'],['25–49 %','Skruff','Arbalétriers et Tueurs rancuniers à louer.','mid'],['50–74 %','Tromm','Croissance +10, autorité +1. Longues Barbes et catapultes des rancunes à louer.','mid'],['75–99 %','Gorm','Croissance +25, autorité +3. Dracs de fer et Marteliers à louer.','good'],['100 %','Gnollengrom','Croissance +50, autorité +5. Une armée temporaire offerte.','good']]}],
 cathay:[
@@ -369,4 +363,4 @@ function mechanicCards(l){
  const skip=MECHANICS_SKIP[l.id]||[];
  return {own:(LORD_MECHANICS[l.id]||[]).map(mechanicRow),race:RACE_MECHANICS[l.race].map(mechanicRow).filter(c=>!skip.includes(c[0]))};
 }
-function factionBoards(l){return [...(FACTION_BOARDS[l.race]||[]).map(b=>b.picks&&l.id==='thorek'?{...b,note:b.note+' Thorek paie les runes moitié prix.'}:b),...(l.id==='yuan'?[YUAN_BOARD]:[]),...(l.id==='skrag'?[SKRAG_BOARD]:[])]}
+function factionBoards(l){return [...(FACTION_BOARDS[l.race]||[]),...(l.id==='yuan'?[YUAN_BOARD]:[]),...(l.id==='skrag'?[SKRAG_BOARD]:[])]}

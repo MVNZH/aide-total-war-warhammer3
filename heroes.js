@@ -383,6 +383,33 @@ function nextArmies(l){
   const recipe={...units,...Object.fromEntries(chars.map(c=>[c.id,1]))};
   const r=planFor({...l,builds:l.builds.map(()=>recipe),staffIds:chars.map(c=>c.id)},state.turn,state.enemy);
   const chiefs=a.chief.filter(who),lead=chiefs.find(owned);
-  return {job:a.job,why:a.why,when:a.when,note:notes.join(' '),chief:lead,dlc:packs(lead),other:packs(lead)?chiefs.find(n=>!packs(n)):'',chars,units:r.units,unfilled:r.unfilled,diff:diffBuild(first,r.units)};
+  return {job:a.job,why:a.why,when:a.when,note:notes.join(' '),chief:lead,dlc:packs(lead),other:packs(lead)?chiefs.find(n=>!packs(n)):'',chars,units:r.units,unfilled:r.unfilled,fresh:Object.keys(r.units).filter(id=>!first[id]),rich:richArmy(l,r.units)};
  });
+}
+
+/* Entretien d’une armée, avant tout bonus. null : la faction n’en paie pas, ou le jeu n’a pas une seule valeur sûre. */
+const FREE_UPKEEP=l=>['tomb','beastmen','undead'].includes(l.race);
+const isCapped=(l,id)=>!!UPKEEP[l.race].get(id)?.[1];
+const upkeepOf=(l,units)=>FREE_UPKEEP(l)?null:Object.entries(units).reduce((n,[id,c])=>n+c*(UPKEEP[l.race].get(id)?.[0]||0),0);
+/* La même armée avec de meilleurs régiments : même rôle, note au moins égale, entretien plus haut. Un char ou un monstre seul ne remplace jamais un régiment : la ligne reste une ligne. Rien qui demande un DLC écarté ou une ville plus haute que la phase. Les unités d’améthyste et les unités à limite restent à la première armée, sauf dans les factions où presque tout est limité. */
+const RICH_MAX={monster:3,artillery:4};
+function richArmy(l,units){
+ const solo=id=>!!UPKEEP[l.race].get(id)?.[2],pool=available(l,autoTier(state.turn),blocked(),state.noDlc).filter(u=>!['hero','caster'].includes(u.role)&&gloryFits(l,u,stageOf(state.turn))&&!u.id.startsWith('amethyst')&&(FREE_UPKEEP(l)||!isCapped(l,u.id)));
+ const price=id=>UPKEEP[l.race].get(id)?.[0]||0,rank=u=>GR[gradeFor(l,u)]||0,group=u=>SWAP_GROUP[u.role]||u.role,free=FREE_UPKEEP(l),reach=u=>unitStats(l,u)?.[9]||0;
+ const out={...units},swaps=[];
+ const worth=(a,b)=>(rank(b)-rank(a))*1.5+(b.tier-a.tier)+(free?0:(price(b.id)-price(a.id))/150);
+ const weakest=Object.keys(units).map(id=>getUnit(l,id)).filter(u=>!['hero','caster'].includes(u.role)).sort((a,b)=>rank(a)*2+a.tier-rank(b)*2-b.tier);
+ for(const from of weakest){
+  let left=out[from.id];
+  const better=pool.filter(u=>u.id!==from.id&&group(u)===group(from)&&(!solo(u.id)||solo(from.id))&&rank(u)>=rank(from)&&u.tier>=from.tier&&(free||price(u.id)>price(from.id)*1.1)&&(group(u)!=='fire'||reach(u)>=reach(from)*.6)&&worth(from,u)>=1)
+   .sort((a,b)=>worth(from,b)-worth(from,a)+(out[b.id]?.5:0)-(out[a.id]?.5:0));
+  for(const to of better){
+   const n=Math.min(left,(RICH_MAX[to.role]||(to.tier===5?3:7))-(out[to.id]||0));
+   if(n<1)continue;
+   out[to.id]=(out[to.id]||0)+n;out[from.id]-=n;left-=n;swaps.push({from:from.id,to:to.id,n});
+   if(!out[from.id])delete out[from.id];
+   if(!left)break;
+  }
+ }
+ return {units:out,swaps};
 }

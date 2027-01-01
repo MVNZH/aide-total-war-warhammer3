@@ -139,7 +139,7 @@ check(getUnit(by('gelt'),'staff6').name==='Ingénieur'&&getUnit(by('kugath'),'st
 const gelt=by('gelt');
 check(chars(gelt,gelt.builds[0]).join()==='priest','Gelt début : un Prêtre-Guerrier, sa magie suffit');
 for(const i of [1,2])check(chars(gelt,gelt.builds[i]).sort().join()==='life,light,priest','Gelt '+i+' : Jade, Lumineux et Prêtre-Guerrier');
-// Tes armées suivantes : seulement des différences, mais des armées complètes et recrutables.
+// Tes armées suivantes : des armées complètes, montrées en entier, chiffrées et recrutables.
 const mixed=Object.keys(OPPONENTS).filter(k=>OPPONENTS[k].mix);
 for(const [at,l] of LORDS.entries()){
  const id=l.id;state.lordId=id;
@@ -170,14 +170,15 @@ for(const [at,l] of LORDS.entries()){
      seen.push(key);
     }
     check(new Set(a.chars.map(c=>c.role)).size===a.chars.length,'même rôle de héros '+where);
-    const again={...first};for(const {id:u,n} of a.diff){again[u]=(again[u]||0)+n;if(!again[u])delete again[u]}
+    const again={...first};for(const {id:u,n} of diffBuild(first,a.units)){again[u]=(again[u]||0)+n;if(!again[u])delete again[u]}
     check(JSON.stringify(Object.entries(again).sort())===JSON.stringify(Object.entries(a.units).sort()),'différence fidèle '+where);
-    check(enemy!=='balanced'||a.diff.reduce((n,x)=>n+Math.abs(x.n),0)>=8,'armée trop proche de la première '+where);
+    check(enemy!=='balanced'||diffBuild(first,a.units).reduce((n,x)=>n+Math.abs(x.n),0)>=8,'armée trop proche de la première '+where);
     check(a.why&&a.when,'raison et moment '+where);
    }
    if(next.length===2&&enemy==='balanced')check(diffBuild(next[0].units,next[1].units).reduce((n,x)=>n+Math.abs(x.n),0)>=12,'2e et 3e trop proches '+where);
    if(enemy!=='balanced')continue;
-   const page=drawArmy2(l),fold=page.slice(page.indexOf('Tes armées suivantes')).split('</details>')[0];
+   const page=drawArmy2(l),fold=page.slice(page.indexOf('Tes armées suivantes'),page.indexOf('Tier list des unités'));
+   check(next.every(a=>Object.keys(a.units).every(u=>fold.includes(esc(getUnit(l,u).name))))&&(fold.match(/Ses 19 unités/g)||[]).length===next.length&&(fold.match(/<dt>Son prix/g)||[]).length===next.length,'composition complète '+where);
    check(page.includes('Tes armées suivantes')&&next.every(a=>fold.includes(esc(a.chief))&&a.chars.every(c=>fold.includes(esc(c.name)))),'affichage '+where);
    check(!/undefined|NaN|null/.test(fold),'texte '+where);
    const free=['tomb','beastmen','bretonnia','chorfs','khorne','warriors'].includes(l.race)||['nakai','bhashiva'].includes(id);

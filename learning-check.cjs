@@ -83,11 +83,38 @@ for(const l of LORDS){
 state.noDlc=false;resetLord('gelt');
 // The forge: the list matches the crafting tables 9.0.6, and every advised item comes from it.
 {
- const all=FORGE.flatMap(g=>g[2]),picks=FACTION_BOARDS.dwarfs[0].picks;
+ const all=FORGE.flatMap(g=>g[2]);
  check(all.length===87&&FORGE_ITEMS.size===87&&FORGE.map(g=>g[2].length).join()==='13,13,13,13,19,11,5','forge size');
  check(all.every(r=>[30,90,200,300,500,1000].includes(r[0])&&r[1]&&r[2]&&!/undefined|%\+n|\{\{/.test(r[2])),'forge rows');
- check(picks.every(([price,,names])=>names.every(n=>FORGE_ITEMS.has(n)&&price.replace(' 000','000').split(' · ').map(Number).includes(FORGE_ITEMS.get(n)[1][0]))),'forge advice exists at the shown price');
+ const price=n=>FORGE_ITEMS.get(n)?.[1][0];
+ for(const [key,kit] of Object.entries(FORGE_KITS)){
+  for(const slot of BASE_SLOTS)check(kit[slot].length&&kit[slot].every((n,i,a)=>FORGE_ITEMS.get(n)?.[0]===slot&&(!i||price(n)>=price(a[i-1]))),'forge kit '+key+' '+slot);
+  check(kit.runes.every(n=>FORGE_ITEMS.get(n)?.[0]==='Rune de personnage'),'forge runes '+key);
+ }
+ check(FORGE_FOES.every(x=>x[1].every(n=>FORGE_ITEMS.has(n)))&&FORGE_TROOPS.every(x=>x[1].every(n=>/^Pour/.test(FORGE_ITEMS.get(n)?.[0]))),'forge foes and troops');
 }
+// Items: 109 lords have personal items with a rank; the Daemon Prince wears his gifts instead.
+{
+ const slots=[...BASE_SLOTS,'Objet cabalistique','Monture','Étendard'];
+ check(Object.keys(LORD_ITEMS).length===109&&LORDS.every(l=>LORD_ITEMS[l.id]||l.id==='daemon-prince')&&Object.values(LORD_ITEMS).flat().length===196,'items for every lord');
+ for(const [id,list] of Object.entries(LORD_ITEMS))check(list.every((x,i,a)=>x[0]>=2&&x[0]<=22&&slots.includes(x[1])&&x[3]&&x[4]&&!['undefined','??','§','{','[[','%n'].some(t=>(x[3]+x[4]).includes(t))&&(!i||x[0]>=a[i-1][0])),'items '+id);
+ check(Object.entries(ITEM_ADVICE).every(([,a])=>BASE_SLOTS.every(s=>a[s].every(n=>COMMON_ITEMS[n]?.[0]===s))),'common items in the right slot');
+ check(LORD_ITEMS.malakai.map(x=>x[0]).join()==='8,12'&&FORGE_STYLE.malakai==='tir'&&freeSlots(LORDS.find(l=>l.id==='malakai')).join()==='Armure,Talisman','Malakai items');
+ check([...ITEM_SHOOTERS,...ITEM_MAGES,...Object.keys(FORGE_STYLE),...Object.keys(DOUBLE_SLOT)].every(id=>LORDS.some(l=>l.id===id)),'item roles name real lords');
+ check(LORDS.every(l=>l.race==='khorne'?!casts(l):true),'no arcane item for Khorne');
+}
+// Following armies: full list, a real price, and a stronger version that respects roles, packs, caps and city levels.
+for(const turn of [10,35,90])for(const no of [false,true])for(const l of LORDS){
+ chooseLord(l.id);state.turn=turn;state.noDlc=no;
+ check(getRace(l).units.filter(u=>!['hero','caster'].includes(u.role)).every(u=>UPKEEP[l.race].has(u.id)),'upkeep known '+l.id);
+ for(const a of nextArmies(l)){
+  const r=a.rich,g=u=>SWAP_GROUP[u.role]||u.role,where=l.id+' '+turn+' '+no;
+  check(sum(r.units)===sum(a.units),'stronger army keeps its size '+where);
+  check(r.swaps.every(s=>{const x=getUnit(l,s.from),y=getUnit(l,s.to);return g(x)===g(y)&&(!UPKEEP[l.race].get(s.to)[2]||UPKEEP[l.race].get(s.from)[2])&&(GR[gradeFor(l,y)]||0)>=(GR[gradeFor(l,x)]||0)&&y.tier>=x.tier&&y.tier<=autoTier(turn)&&(!no||ownsPack(l,y))&&(FREE_UPKEEP(l)||!isCapped(l,s.to))}),'stronger units are allowed '+where);
+  check(FREE_UPKEEP(l)||upkeepOf(l,r.units)>=upkeepOf(l,a.units),'stronger army costs more '+where);
+ }
+}
+state.noDlc=false;resetLord('gelt');
 for(const l of LORDS){
  chooseLord(l.id);
  check(state.tab==='army'&&!TAB.some(([k])=>k==='home'),'no overview '+l.id);
