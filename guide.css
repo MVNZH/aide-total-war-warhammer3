@@ -12,9 +12,10 @@
 .g-lead{font-size:1.0625rem;color:var(--text)}
 .g-legend{color:var(--muted);font-size:.875rem}
 .g-legend b{color:var(--text)}
-.guide-head.g-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:16px 18px}
+.guide-head.g-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:16px 18px}
 .g-head .heraldry{grid-row:span 2}
-.g-head .back{grid-column:3;grid-row:1}
+.g-head .fav-star{grid-column:3;grid-row:1}
+.g-head .back{grid-column:4;grid-row:1}
 .g-head .g-brief{grid-column:2/-1}
 .g-who{flex:1;min-width:0}
 .g-who>p:first-child{color:var(--muted);font-size:.875rem}
@@ -1154,3 +1155,26 @@ div.g-flat{cursor:default}
 .g-quest-items{gap:12px}
 .g-upgrades .grade{display:inline-grid;vertical-align:middle;margin:0 3px}
 .g-upgrades small{display:inline}
+/* Favoris */
+.lord-slot{position:relative;display:grid}
+.lord-slot .lord-title{padding-right:34px}
+.fav-star{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;color:var(--accent);font-size:1.5rem;line-height:1;cursor:pointer}
+.fav-star:hover,.fav-star:focus-visible{background:#ffffff14}
+.lord-slot .fav-star{position:absolute;top:6px;right:6px;z-index:2}
+.favorites{display:flex;gap:6px}
+.favorites[hidden]{display:none}
+.fav-link{display:flex;align-items:center;min-height:44px;border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);font:600 max(12px,.75rem)/1.2 var(--font);cursor:pointer}
+.fav-link .heraldry{width:40px;flex:none}
+.fav-link:hover,.fav-link:focus-visible{border-color:var(--accent);color:var(--text)}
+.fav-link[aria-current]{border-color:var(--accent);background:var(--accent-dark);color:#fff3dc}
+.favorites p{font-size:max(12px,.75rem);color:var(--warn);margin:0}
+@media(min-width:721px){
+.favorites{position:fixed;left:0;top:70px;bottom:0;width:100px;padding:12px 8px;flex-direction:column;overflow-y:auto;background:#10161b;border-right:1px solid #aa87484a;z-index:3}
+.fav-link{flex-direction:column;flex:none;gap:5px;padding:8px 4px;text-align:center;overflow-wrap:anywhere}
+.has-favorites>.shell{margin-left:max(calc((100% - 1228px)/2),100px);margin-right:auto;width:auto}
+}
+@media(max-width:720px){
+.favorites{overflow-x:auto;padding:8px 15px;background:#10161b;border-bottom:1px solid #aa87484a}
+.fav-link{flex:none;gap:7px;padding:4px 10px 4px 6px;max-width:190px;text-align:left}
+.fav-link .heraldry{width:30px}
+}

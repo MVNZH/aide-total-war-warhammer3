@@ -12,6 +12,31 @@ function openTab(sessionStorage=storage(),hash=''){
  const run=s=>vm.runInContext(s,box);run(script);return run;
 }
 (async()=>{
+ // Favoris : ajouter, rouvrir au même endroit, garder la campagne, ignorer un stockage abîmé.
+ {
+  const tab=openTab(storage(),'#guide/malakai/army'),K='forge-front-favoris-v1',click=(k,v)=>tab(`(()=>{const b={dataset:{${k}:'${v}'},closest:()=>b};fire('click',b)})()`),favs=()=>JSON.parse(localStorage[K]);
+  assert.ok(tab("favoriteBar()===''&&guideHeader(lord()).includes('aria-pressed=\"false\"')"));
+  tab("state.turn=90;state.enemy='skaven'in OPPONENTS?'skaven':Object.keys(OPPONENTS)[1];state.tab='skills';render()");
+  const foe=tab('state.enemy');
+  click('favoriteToggle','malakai');click('favoriteToggle','settra');
+  assert.deepEqual(favs().map(f=>f.id),['malakai','settra']);assert.equal(favs()[0].turn,90);
+  assert.ok(tab("(h=>h.includes('data-favorite=\"malakai\" aria-current')&&h.includes('data-favorite=\"settra\"'))(favoriteBar())"));
+  click('favorite','settra');assert.equal(tab('state.lordId+state.tab+state.turn'),'settraarmy10');
+  click('favorite','malakai');assert.equal(tab('[state.lordId,state.tab,state.turn,state.enemy].join()'),'malakai,skills,90,'+foe);
+  // Par la carte du seigneur, ou par le bouton Retour : même phase.
+  tab("chooseLord('settra');chooseLord('malakai')");assert.equal(tab('state.turn'),90);
+  tab("location.hash='#guide/settra/army';followRoute();location.hash='#guide/malakai/army';followRoute()");assert.equal(tab('state.lordId+state.turn'),'malakai90');
+  // Une campagne enregistrée reste la campagne active quand on y revient.
+  await tab("saveCurrent('Essai')");tab('render()');const id=tab('activeSave');assert.ok(id);
+  click('favorite','settra');assert.equal(tab('activeSave'),null);click('favorite','malakai');assert.equal(tab('activeSave'),id);
+  click('favoriteToggle','malakai');assert.deepEqual(favs().map(f=>f.id),['settra']);assert.equal(tab('state.lordId'),'malakai');
+  for(const bad of ['{','null','7','[1,null,{"id":"x"},{"id":"<img>"}]']){localStorage[K]=bad;assert.equal(tab('favoriteBar()'),'')}
+  localStorage[K]='[{"id":"gelt","turn":-4,"enemy":"<b>","tab":"x","save":9},{"id":"gelt"}]';
+  assert.deepEqual(JSON.parse(tab('JSON.stringify(readFavorites())')),[{id:'gelt',turn:10,enemy:'balanced',tab:'army',save:null}]);
+  delete localStorage[K];delete localStorage[key];
+  const put=localStorage.setItem;localStorage.setItem=()=>{throw Error('x')};click('favoriteToggle','gelt');localStorage.setItem=put;
+  assert.ok(tab("favoriteBar().includes('Favori non enregistré')"));
+ }
  const filters=openTab();
  filters(`function chooseFilter(group,value,action='campaign-filter'){
   const b={dataset:{group,value,action},closest:()=>b};fire('click',b)
@@ -104,5 +129,5 @@ function openTab(sessionStorage=storage(),hash=''){
  for(const [id,unit,turn] of [['throgg','troll',18],['nakai','krox',40],['oxyotl','cham',18],['wulfhart','huntsmen',40],['volkmar','flagellants',18],['elspeth','guns',18]]){
   assert.ok(d("recommend(LORDS.find(l=>l.id==='"+id+"'),"+turn+",autoTier("+turn+"),'balanced').units."+unit)>0,id);
  }
- console.log('OK · touch and keyboard selections, persistence, conflicts, routes, inputs, v1 and roster');
+ console.log('OK · favorites, touch and keyboard selections, persistence, conflicts, routes, inputs, v1 and roster');
 })().catch(err=>{console.error(err);process.exitCode=1});

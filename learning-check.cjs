@@ -189,6 +189,13 @@ for(const l of LORDS){
 }
 for(const [name,s] of Object.entries(SPELLBOOK))check(s.slice(0,3).every(g=>'SABC-'.includes(g))&&SPELL_KINDS[s[3]]&&s[4]>0&&s[5]&&FR_NAMES[name],'spell '+name);
 check(Object.entries(SPELL_LORES).filter(([k])=>!['itza','lahmian'].includes(k)).every(([,l])=>l.spells.length===6),'six spells per lore');
+// Gotrek and Felix: the playable lords of five races, from turn 1 for Malakai only.
+for(const l of LORDS){
+ const list=charactersFor(l).filter(c=>['Gotrek','Félix'].includes(c.name)),wanted=['dwarfs','empire','bretonnia','kislev','cathay'].includes(l.race);
+ check(list.length===(wanted?2:0),'Gotrek and Felix '+l.id);
+ for(const c of list)check(c.unique&&CHAR_ROUTES[l.race+'|'+c.name]&&heroAccess(l,c)[1].includes(l.id==='malakai'?'dès le tour 1':'rang 15')&&heroPlace(l,c).includes('g-where'),'Gotrek and Felix access '+l.id);
+}
+check(LORDS.find(l=>l.id==='malakai').builds.every(b=>Object.keys(b).filter(id=>['Gotrek','Félix'].includes(getUnit(LORDS.find(l=>l.id==='malakai'),id).name)).length===2),'Malakai keeps both heroes');
 // Every faction lists the heroes and lords it can really have, each with its own reachable card.
 {
  const names=l=>charactersFor(l).map(c=>c.name),of=id=>names(LORDS.find(l=>l.id===id));

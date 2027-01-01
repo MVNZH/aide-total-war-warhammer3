@@ -22,7 +22,7 @@ function gEnemy(){
 
 /* Header and tabs */
 function guideHeader(l){
- return '<section class="guide-head g-head faction-'+l.race+'">'+crest(l)+'<div class="g-who"><p>'+esc(getRace(l).name)+' · '+esc(l.faction)+'</p><h1>'+esc(l.name)+'</h1></div><button class="back" data-view="choose">Changer</button><p class="g-brief">'+esc(plain(l.desc))+'</p></section>';
+ return '<section class="guide-head g-head faction-'+l.race+'">'+crest(l)+'<div class="g-who"><p>'+esc(getRace(l).name)+' · '+esc(l.faction)+'</p><h1>'+esc(l.name)+'</h1></div>'+favoriteStar(l)+'<button class="back" data-view="choose">Changer</button><p class="g-brief">'+esc(plain(l.desc))+'</p></section>';
 }
 /* What a newcomer must know about this campaign. Indexes point to NOTES_SHARED. */
 const NOTES_SHARED=["Une unité n’est recrutable que si le cycle de son bâtiment en a mis en réserve.", "Tu lèves des bandes simples sur place, puis tu les transformes en unités plus fortes grâce à leur expérience.", "Tes meilleures unités sont plafonnées. La Forge de l’enfer relève ces plafonds contre des armements.", "Recruter et entretenir est gratuit, mais le nombre d’armées et d’unités est plafonné. L’Arche des Âmes Damnées demande un rituel : la Grande Incantation de Tahoth."];
@@ -432,7 +432,7 @@ function drawMagic2(l){
 }
 
 /* Personnages */
-const heroPlace=(l,c)=>{const p=chief(c)?null:heroPaths(l,c.name);return p?.length?'<small class="g-where">'+esc(p.map(placeText).join(' ou '))+'</small>':''};
+const heroPlace=(l,c)=>{const p=chief(c)?null:heroPaths(l,c.name);return p?.length?'<small class="g-where">'+esc(p.map(placeText).join(' ou '))+'</small>':heroAccess(l,c)?'<small class="g-where">'+nb(heroAccess(l,c)[1])+'</small>':''};
 function charRows(l,rows){
  return '<div class="g-list">'+rows.map(({c,index,grade,why})=>'<button type="button" class="g-row g-flat" data-char="'+index+'">'+art(chief(c)?'command':spellOptions(l,c).length?'caster':'hero')+'<span class="g-main"><strong>'+esc(c.name)+'</strong>'+(c.en&&c.en!==c.name?'<small data-original>'+esc(c.en)+'</small>':'')+'<small>'+esc(c.role.replace(/^Seigneur secondaire(?: — )?/,'Seigneur · ').replace(/ · $/,'').trim())+(charDlc(l,c)?' · DLC '+esc(charDlc(l,c)):'')+'</small>'+heroPlace(l,c)+'<p>'+nb(plain(why.replace(' À recruter pour commander une autre armée, pas comme héros de celle-ci.','')))+'</p></span>'+gTier(grade)+'</button>').join('')+'</div>';
 }

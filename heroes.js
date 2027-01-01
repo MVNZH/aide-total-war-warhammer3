@@ -25,7 +25,8 @@ const HERO_JOBS={
  'Matriarche':['Soutien de mêlée','renforce tes unités au contact'],'Maître':['Mêlée','ancre ta ligne'],'Nécrotecte':['Soutien des constructions','soutient tes constructions'],'Artilleur revenant':['Soutien au tir','renforce tes armes à feu'],
  'Tueur de Dragons':['Anti-grandes cibles'],'Demoiselle d’honneur':['Tir mobile'],'Chef skink':['Soutien des Skinks'],'Banshee':['Blocage'],'Tourmenteur Mourngul':['Mêlée mobile'],'Pèlerin Noir':['Mêlée mobile'],
  'Héros Exalté de Slaanesh':['Mêlée'],'Héros Exalté de Khorne':['Mêlée'],'Héros Exalté de Nurgle':['Mêlée'],'Héros Exalté de Tzeentch':['Mêlée'],'Cogneur':['Mêlée'],'Taur’ruk Centaure-Taureau':['Mêlée mobile'],
- 'Grand Chef gobelin de la Nuit':['Mêlée'],'Chef Homme-bête':['Soutien de mêlée'],'Tireur embusqué':['Tueur de personnages'],'Assassin khainite':['Tueur de personnages'],'Prince des Tombes':['Mêlée'],'Héraut des Tombes':['Garde du corps']};
+ 'Grand Chef gobelin de la Nuit':['Mêlée'],'Chef Homme-bête':['Soutien de mêlée'],'Tireur embusqué':['Tueur de personnages'],'Assassin khainite':['Tueur de personnages'],'Prince des Tombes':['Mêlée'],'Héraut des Tombes':['Garde du corps'],
+ 'Gotrek':['Anti-grandes cibles','abat les monstres et les seigneurs qui arrivent sur ta ligne'],'Félix':['Mêlée','combat à côté de Gotrek et tient contre l’infanterie']};
 // Un héros peut changer de rôle selon l’armée : Drycha n’a pas d’archers.
 const LORD_HERO_JOBS={drycha:{'Capitaine de Clairière':['Mêlée','se bat au contact, à côté de tes esprits']}};
 // Seigneurs qui n’ont qu’un soin, malgré leur propre magie.
@@ -34,7 +35,7 @@ const LEVEL3='Aucun héros sans une ville de niveau III';
 /* Par race, en « Nom@domaine ». * : tous les seigneurs. m : milieu et fin.
    e : début ; none : raison d’une armée sans personnage au début ; note : une phrase de plus ; alt : remplaçant sans le DLC. */
 const CHAR_PLANS={
- dwarfs:{'*':{e:['Thane'],m:['Maître Ingénieur','Maître des Runes'],note:'Les Nains n’ont pas de sorcier : prends deux héros aux rôles différents.'},thorek:{e:['Maître Ingénieur'],m:['Maître Ingénieur','Thane'],note:'Les Nains n’ont pas de sorcier, et Thorek apporte déjà les runes.'},ungrim:{m:['Thane','Maître des Runes']},malakai:{e:['Maître Ingénieur']}},
+ dwarfs:{'*':{e:['Thane'],m:['Maître Ingénieur','Maître des Runes'],note:'Les Nains n’ont pas de sorcier : prends deux héros aux rôles différents.'},thorek:{e:['Maître Ingénieur'],m:['Maître Ingénieur','Thane'],note:'Les Nains n’ont pas de sorcier, et Thorek apporte déjà les runes.'},ungrim:{m:['Thane','Maître des Runes']},malakai:{e:['Gotrek','Félix'],m:['Gotrek','Félix','Maître Ingénieur'],enote:'Tu commences avec Gotrek et Félix dans ton armée. Ensemble, ils gagnent chacun un bonus : ne les sépare pas.',note:'Gotrek et Félix sont à toi dès le départ, et ils gagnent un bonus ensemble. Le Maître Ingénieur s’ajoute pour tes tirs. Les Nains n’ont pas de sorcier.'}},
  empire:{'*':{e:['Prêtre-Guerrier'],m:['Sorcier de Jade@life','Prêtre-Guerrier']},volkmar:{e:['Capitaine de l’Empire'],m:['Sorcier de Jade@life','Capitaine de l’Empire'],note:'Volkmar soutient déjà ta ligne avec ses prières : prends un combattant.'},wulfhart:{e:['Capitaine de l’Empire'],m:['Sorcier de Jade@life','Capitaine de l’Empire']},todbringer:{e:['Capitaine de l’Empire'],m:['Sorcier de Jade@life','Capitaine de l’Empire']}},
  elves:{'*':{e:['Noble'],m:['Mage (Vie)@life','Noble']},teclis:{note:SECOND_HEAL},alarielle:{m:['Mage (Feu)@fire','Noble']},eltharion:{m:['Mage (Feu)@fire','Noble']}},
  cathay:{'*':{none:LEVEL3+'.',m:['Alchimiste@metal','Gardien des Portes'],alt:{'Gardien des Portes':'Astromancien@heavens'},note:'Sans le DLC du Gardien des Portes, Cathay n’a pas de héros de mêlée : prends un second lanceur, d’un autre domaine.'},zhao:{m:['Astromancien@heavens','Gardien des Portes'],alt:{'Gardien des Portes':'Alchimiste@metal'}},bhashiva:{m:['Prêche-Griffe@life','Gardien des Portes'],alt:{'Gardien des Portes':'Astromancien@heavens'}}},
@@ -69,9 +70,12 @@ const HERO_ACCESS={
  'daemons|Faucheur de Sang':['gloire 550 Khorne','550 points de gloire de Khorne.'],
  'daemons|Pouacre':['gloire 550 Nurgle','550 points de gloire de Nurgle.'],
  'lizards|Seigneur Kroak':['héros unique','Héros unique, à obtenir pendant la campagne.'],
- 'vampires|Isabella von Carstein':['héros unique','Héros unique, liée à Vlad.']
+ 'vampires|Isabella von Carstein':['héros unique','Héros unique, liée à Vlad.'],
+ 'malakai|Gotrek':['dès le départ','Avec toi dès le tour 1, dans l’armée de Malakai.'],
+ 'malakai|Félix':['dès le départ','Avec toi dès le tour 1, dans l’armée de Malakai.']
 };
-const heroAccess=(l,u)=>HERO_ACCESS[l.race+'|'+u?.name];
+for(const race of ['dwarfs','empire','bretonnia','kislev','cathay'])for(const name of ['Gotrek','Félix'])HERO_ACCESS[race+'|'+name]=['mission, rang 15','Une mission s’ouvre quand le chef de ta faction atteint le rang 15. Elle donne Gotrek et Félix ensemble.'];
+const heroAccess=(l,u)=>HERO_ACCESS[l.id+'|'+u?.name]||HERO_ACCESS[l.race+'|'+u?.name];
 /* Remplit ARMY_CHARS et place ces personnages dans les armées. Une place prise vient toujours du régiment le plus nombreux. */
 function applyArmyChars(){
  for(const l of LORDS){
@@ -90,7 +94,7 @@ function applyArmyChars(){
    if(free)units[most()]+=free;
    const gave={};for(const id of chars){const from=most();units[from]--;gave[from]=(gave[from]||0)+1;units[id]=1}
    l.builds[phase]=units;
-   const magic=codes.some(c=>c.includes('@')),note=(phase?set.mnote||set.note:chars.length?'Un seul personnage au début : garde ton or pour les régiments.':'')||'';
+   const magic=codes.some(c=>c.includes('@')),note=(phase?set.mnote||set.note:chars.length?set.enote||'Un seul personnage au début : garde ton or pour les régiments.':'')||'';
    plan.phases.push({why:chars.length?'':set.none,casts:magic?casts:'',note,gave});
   });
   if(set.alt){const swaps=ARMY_ALT[l.id]=[...(ARMY_ALT[l.id]||[0,0,0])];[1,2].forEach(i=>{swaps[i]={...(swaps[i]||{}),...plan.alt}})}
