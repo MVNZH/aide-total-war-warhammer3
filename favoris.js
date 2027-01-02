@@ -1,5 +1,6 @@
 "use strict";
-/* Tes seigneurs favoris : une barre de raccourcis à gauche, en haut sur téléphone.
+/* Tes favoris : une barre de raccourcis à gauche, en haut sur téléphone.
+   D’abord les personnages du seigneur ouvert (leurs compétences, leurs sorts), puis tes seigneurs.
    Gardés dans ce navigateur seulement. Chaque favori retient sa phase, son adversaire, son onglet et sa campagne. */
 const FAVORITES_KEY='forge-front-favoris-v1';
 function readFavorites(){
@@ -11,8 +12,8 @@ function readFavorites(){
  }catch{return []}
 }
 let favoriteNotice='';
-function storeFavorites(list){
- try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(list));favoriteNotice='';return true}
+function storeFavorites(list,key=FAVORITES_KEY){
+ try{localStorage.setItem(key,JSON.stringify(list));favoriteNotice='';return true}
  catch{favoriteNotice='Favori non enregistré : ce navigateur bloque le stockage local ou il est plein.';return false}
 }
 const isFavorite=id=>readFavorites().some(f=>f.id===id);
@@ -38,7 +39,8 @@ function enterLord(id){
 }
 function openFavorite(id){
  const f=readFavorites().find(f=>f.id===id);if(!f)return;
- if(id===state.lordId)state.view='guide';
+ // Déjà dans ce guide : le raccourci du seigneur ramène à son armée.
+ if(id===state.lordId){if(state.view==='guide')state.tab='army';state.view='guide'}
  else{
   enterLord(id);state.view='guide';
   Object.assign(state,{skillChar:'lord',spellLore:'',tab:guideSections(lord()).some(([k])=>k===f.tab)?f.tab:'army'});
@@ -51,10 +53,62 @@ function favoriteStar(l){
  const on=isFavorite(l.id);
  return '<button type="button" class="fav-star" data-favorite-toggle="'+l.id+'" aria-pressed="'+on+'" aria-label="'+esc((on?'Retirer des favoris : ':'Ajouter aux favoris : ')+l.name)+'" title="'+(on?'Retirer des favoris':'Ajouter aux favoris')+'"><span aria-hidden="true">'+(on?'★':'☆')+'</span></button>';
 }
+/* Personnages favoris : [{id : seigneur, who : nom du personnage ou « lord », tab : skills ou magic}]. Le nom, pas la position : elle peut changer. */
+const MEMBERS_KEY='forge-front-favoris-persos-v1',MEMBER_TABS=['skills','magic'];
+const sameMember=(a,b)=>a.id===b.id&&a.who===b.who&&a.tab===b.tab;
+function memberId(l,who,tab){
+ const id=who==='lord'?'lord':String(charactersFor(l).findIndex(c=>c.name===who));
+ return id==='-1'||tab==='magic'&&!magicChoices(l).some(m=>m.id===id)?null:id;
+}
+function readMembers(){
+ try{
+  const list=JSON.parse(localStorage.getItem(MEMBERS_KEY)||'[]'),kept=[];
+  for(const m of (Array.isArray(list)?list:[]).slice(0,1000)){
+   const l=isRecord(m)&&LORDS.find(l=>l.id===m.id);
+   if(!l||typeof m.who!=='string'||!MEMBER_TABS.includes(m.tab)||memberId(l,m.who,m.tab)===null)continue;
+   const clean={id:m.id,who:m.who,tab:m.tab};if(!kept.some(k=>sameMember(k,clean)))kept.push(clean);
+  }
+  return kept;
+ }catch{return []}
+}
+// Le personnage affiché dans Compétences ou dans Sorts.
+function shownMember(){
+ const l=lord(),tab=state.tab;if(state.view!=='guide'||!MEMBER_TABS.includes(tab))return null;
+ const choices=magicChoices(l),id=tab==='magic'?(choices.find(x=>x.id===state.skillChar)||choices[0])?.id:state.skillChar;
+ if(id===undefined)return null;
+ return {id:l.id,who:id==='lord'||!charactersFor(l)[id]?'lord':charactersFor(l)[id].name,tab};
+}
+const memberTab=(l,tab)=>tab==='skills'?'Compétences':l.race==='dwarfs'?'Runes':'Sorts';
+const memberName=(l,who)=>who==='lord'?l.name:who;
+function toggleMember(){
+ const m=shownMember();if(!m)return;
+ const list=readMembers(),had=list.some(x=>sameMember(x,m));
+ if(storeFavorites(had?list.filter(x=>!sameMember(x,m)):[...list,m],MEMBERS_KEY)&&!had&&!isFavorite(m.id))toggleFavorite(m.id);
+}
+function openMember(at){
+ const m=readMembers()[at];if(!m)return;
+ if(m.id!==state.lordId)enterLord(m.id);
+ state.view='guide';state.tab=m.tab;pickMember(memberId(lord(),m.who,m.tab));
+ persist();render();scrollTop();
+}
+function memberStar(){
+ const m=shownMember();if(!m)return '';
+ const on=readMembers().some(x=>sameMember(x,m)),l=lord();
+ return '<button type="button" class="fav-add" data-favorite-member="1" aria-pressed="'+on+'"><span aria-hidden="true">'+(on?'★':'☆')+'</span>'+(on?'Retirer des raccourcis':'Mettre en raccourci')+'<small>'+esc(memberName(l,m.who))+' · '+memberTab(l,m.tab)+'</small></button>';
+}
+function memberBar(){
+ const l=lord(),now=shownMember();
+ return readMembers().map((m,at)=>{
+  if(m.id!==l.id)return '';
+  const c=m.who==='lord'?null:charactersFor(l).find(c=>c.name===m.who),name=memberName(l,m.who);
+  return '<button type="button" class="fav-link" data-favorite-open="'+at+'"'+(now&&sameMember(now,m)?' aria-current="page"':'')+' title="'+esc(name)+' · '+memberTab(l,m.tab)+'">'+art(!c||chief(c)?'command':spellOptions(l,c).length?'caster':'hero')+'<span>'+esc(name)+'<small>'+memberTab(l,m.tab)+'</small></span></button>';
+ }).join('');
+}
 function favoriteBar(){
- return readFavorites().map(f=>{
-  const l=LORDS.find(l=>l.id===f.id),on=state.view==='guide'&&state.lordId===f.id;
-  return '<button type="button" class="fav-link faction-'+l.race+'" data-favorite="'+l.id+'"'+(on?' aria-current="page"':'')+' title="'+esc(l.name)+' · '+phaseName[stageOf(f.turn)]+'">'+crest(l)+'<span>'+esc(l.name)+'</span></button>';
+ const members=memberBar(),shown=!!shownMember()&&readMembers().some(m=>sameMember(m,shownMember()));
+ return members+(members&&readFavorites().length?'<hr>':'')+readFavorites().map(f=>{
+  const l=LORDS.find(l=>l.id===f.id),on=!shown&&state.view==='guide'&&state.lordId===f.id;
+  return '<button type="button" class="fav-link faction-'+l.race+'" data-favorite="'+l.id+'"'+(on?' aria-current="page"':'')+' title="'+esc(l.name)+' · '+phaseName[stageOf(f.turn)]+'">'+crest(l)+'<span>'+esc(l.name)+'<small>Guide</small></span></button>';
  }).join('')+(favoriteNotice?'<p role="status">'+esc(favoriteNotice)+'</p>':'');
 }
 function paintFavorites(){
@@ -65,5 +119,7 @@ function paintFavorites(){
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('button');if(!b?.dataset)return;
  if(b.dataset.favorite){openFavorite(b.dataset.favorite);return}
+ if(b.dataset.favoriteOpen){openMember(Number(b.dataset.favoriteOpen));return}
+ if(b.dataset.favoriteMember){toggleMember();render();return}
  if(b.dataset.favoriteToggle){toggleFavorite(b.dataset.favoriteToggle);render()}
 });

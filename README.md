@@ -1,4 +1,4 @@
-# Forge & Front · v2.16
+# Forge & Front · v2.17
 
 Guide français de Total War: WARHAMMER III, campagne Empires immortels. 110 seigneurs, 25 races.
 Site statique en HTML, CSS et JavaScript : pas de compte, pas de serveur, pas de bibliothèque externe.
@@ -55,7 +55,7 @@ Dans `evidence.js`, ajoute le patch à `GAME_UPDATES` avec `out:true` et les pag
 | `data.js`, `expansion.js`, `campaigns.js`, `characters.js`, `roster.js` | Seigneurs, races, personnages |
 | `units.js`, `recruit.js` | Unités et chiffres ; bâtiments et niveaux par faction |
 | `heroes.js` | Personnages de chaque armée conseillée : rôle, raison, accès, place cédée ; armées suivantes, leur entretien et leur version plus forte |
-| `favoris.js` | Seigneurs favoris, gardés dans le navigateur |
+| `favoris.js` | Seigneurs et personnages favoris, gardés dans le navigateur |
 | `legends.js` | Parcours de compétences de Gotrek et Félix |
 | `items.js` | Objets de quête et ensembles de chaque seigneur, objets communs, plan de la Forge des Nains |
 | `routes.js`, `progression.js` | Parcours de compétences ; montures, règles des provinces |
@@ -95,6 +95,7 @@ Ces tests vérifient les données et le fonctionnement. Ils ne disent pas si un 
 
 ## Historique
 
+- **2.17** : raccourcis vers un personnage. Dans Compétences et dans Sorts (ou Runes), « Mettre en raccourci » ajoute le personnage affiché à la barre de favoris, seigneur ou héros ; un toucher rouvre sa page.
 - **2.16** : favoris, en raccourcis à gauche (en haut sur téléphone) : chacun retient sa phase, son adversaire, son onglet et sa campagne. Gotrek et Félix ajoutés aux héros des Nains, de l’Empire, de la Bretonnie, de Kislev et de Cathay, avec leurs compétences ; ils font partie de l’armée conseillée de Malakai.
 - **2.15** : les 2e et 3e armées sont montrées en entier, avec leur entretien, la raison de ce prix et une version plus forte pour les 110 seigneurs. Objets de quête de 109 seigneurs (rang, emplacement, effets) et conseils pour les emplacements libres. La Forge des Nains est refaite : par seigneur, par rôle de héros, par ennemi et par régiment.
 - **2.14** : « Ta victoire courte » pour les 110 seigneurs, d’après les fichiers du jeu. Conseils de joueur pour 102 seigneurs : début de campagne, diplomatie, armée. Barème de fiabilité étendu aux guides écrits.

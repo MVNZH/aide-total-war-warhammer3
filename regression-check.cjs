@@ -29,6 +29,21 @@ function openTab(sessionStorage=storage(),hash=''){
   // Une campagne enregistrée reste la campagne active quand on y revient.
   await tab("saveCurrent('Essai')");tab('render()');const id=tab('activeSave');assert.ok(id);
   click('favorite','settra');assert.equal(tab('activeSave'),null);click('favorite','malakai');assert.equal(tab('activeSave'),id);
+  // Personnages : un raccourci par personnage et par onglet, rouvert sans perdre la phase ni la campagne.
+  {
+   const M='forge-front-favoris-persos-v1',at=n=>tab("String(charactersFor(lord()).findIndex(c=>c.name==='"+n+"'))"),show=()=>tab('[state.lordId,state.tab,state.skillChar,state.turn].join()'),pick=(t,who)=>tab("state.view='guide';state.tab='"+t+"';pickMember('"+(who==='lord'?'lord':at(who))+"');render()");
+   tab("state.tab='army';render()");assert.equal(tab('memberStar()'),'');
+   for(const [t,who] of [['skills','Gotrek'],['skills','Maître des Runes'],['magic','Maître des Runes'],['skills','lord']]){pick(t,who);assert.ok(tab("(state.tab==='magic'?drawMagic2:drawSkills2)(lord()).includes('Mettre en raccourci')"));click('favoriteMember','1');assert.ok(tab("memberStar().includes('Retirer')&&favoriteBar().split('aria-current').length===2"))}
+   assert.equal(JSON.parse(localStorage[M]).length,4);
+   tab("state.view='choose';render()");click('favoriteOpen','2');assert.equal(show(),'malakai,magic,'+at('Maître des Runes')+',90');
+   click('favoriteOpen','0');assert.equal(show(),'malakai,skills,'+at('Gotrek')+',90');assert.equal(tab('activeSave'),id);
+   click('favorite','malakai');assert.equal(tab('state.tab'),'army');
+   click('favorite','settra');assert.ok(!tab("favoriteBar().includes('Gotrek')"));click('favoriteOpen','1');assert.equal(show(),'malakai,skills,'+at('Maître des Runes')+',90');
+   click('favoriteMember','1');assert.equal(JSON.parse(localStorage[M]).length,3);
+   tab("chooseLord('gelt')");pick('skills','lord');click('favoriteMember','1');assert.ok(tab("isFavorite('gelt')"));tab("toggleFavorite('gelt')");
+   localStorage[M]='[{"id":"malakai","who":"Inconnu","tab":"skills"},{"id":"malakai","who":"Gotrek","tab":"magic"},{"id":"malakai","who":"lord","tab":"army"},4,null,{"id":"x"}]';assert.equal(tab('readMembers().length'),0);
+   localStorage[M]='{';assert.equal(tab('memberBar()'),'');delete localStorage[M];click('favorite','malakai');
+  }
   click('favoriteToggle','malakai');assert.deepEqual(favs().map(f=>f.id),['settra']);assert.equal(tab('state.lordId'),'malakai');
   for(const bad of ['{','null','7','[1,null,{"id":"x"},{"id":"<img>"}]']){localStorage[K]=bad;assert.equal(tab('favoriteBar()'),'')}
   localStorage[K]='[{"id":"gelt","turn":-4,"enemy":"<b>","tab":"x","save":9},{"id":"gelt"}]';

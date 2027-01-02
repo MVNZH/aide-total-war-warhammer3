@@ -316,7 +316,7 @@ function showUnitInfo(b){
 
 /* Compétences */
 const mountLine=m=>m?.length?'<div class="g-mounts"><strong>Montures</strong>'+m.map(x=>'<span>'+(x[0]>1?'<em>rang '+x[0]+'</em> ':'')+esc(x[1])+'</span>').join('')+'</div>':'';
-function memberPicker(l,id,rows){return '<div class="g-controls">'+field(id,'Personnage',select(id,rows,state.skillChar))+'</div>'}
+function memberPicker(l,id,rows){return '<div class="g-controls">'+field(id,'Personnage',select(id,rows,state.skillChar))+memberStar()+'</div>'}
 /* One numbered route through the real tree: each step stays in one line, so the player knows where to click. */
 const LINES={
  c:['Ligne de campagne','Campagne','Aller plus loin, recruter et payer moins.'],
@@ -419,7 +419,7 @@ function drawMagic2(l){
  const c=sel.c,mixed=!c?MIXED_SPELLS[l.id]:null,runes=(!c&&l.id==='thorek')||['Maître des Runes','Seigneur des Runes'].includes(c?.name),lores=spellOptions(l,c);
  const chosen=lores.includes(state.spellLore)?state.spellLore:lores[0],lore=SPELL_LORES[chosen],enemy=OPPONENTS[state.enemy];
  const names=runes?null:(mixed||lore)?.spells.map(s=>s[0]),url=runes?SPELL_RUNE_URL:mixed?mixed.url:lore?.url;
- const picker='<div class="g-controls">'+field('magicUser','Lanceur',select('magicUser',choices.map(x=>[x.id,x.name]),sel.id))+(!mixed&&!runes&&lores.length>1?field('spellLore','Domaine',select('spellLore',lores.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+(runes?'':gEnemy())+'</div>';
+ const picker='<div class="g-controls">'+field('magicUser','Lanceur',select('magicUser',choices.map(x=>[x.id,x.name]),sel.id))+(!mixed&&!runes&&lores.length>1?field('spellLore','Domaine',select('spellLore',lores.map(k=>[k,SPELL_LORES[k].label]),chosen)):'')+(runes?'':gEnemy())+memberStar()+'</div>';
  const best=!runes&&enemy.mix?spellBest(names,enemy):[],heals=names?.some(n=>SPELLBOOK[n][3]==='soin');
  const when=runes?'Lance-la quand l’ennemi est regroupé et déjà retenu par ta ligne. Les runes ne consomment pas les Vents de Magie, mais elles ont un délai.':
  'Attends que la cible ne bouge plus : un sort de zone rate une troupe qui marche. Vise le milieu du paquet, pas le bord, et regarde où sont tes alliés.'+(heals?' Pour un soin, attends que l’unité soit bien entamée : sur une unité presque intacte, une partie est perdue.':'');

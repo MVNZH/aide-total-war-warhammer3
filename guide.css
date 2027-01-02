@@ -1169,12 +1169,20 @@ div.g-flat{cursor:default}
 .fav-link[aria-current]{border-color:var(--accent);background:var(--accent-dark);color:#fff3dc}
 .favorites p{font-size:max(12px,.75rem);color:var(--warn);margin:0}
 @media(min-width:721px){
-.favorites{position:fixed;left:0;top:70px;bottom:0;width:100px;padding:12px 8px;flex-direction:column;overflow-y:auto;background:#10161b;border-right:1px solid #aa87484a;z-index:3}
+.favorites{position:fixed;left:0;top:70px;bottom:0;width:118px;padding:12px 7px;flex-direction:column;overflow-y:auto;background:#10161b;border-right:1px solid #aa87484a;z-index:3}
 .fav-link{flex-direction:column;flex:none;gap:5px;padding:8px 4px;text-align:center;overflow-wrap:anywhere}
-.has-favorites>.shell{margin-left:max(calc((100% - 1228px)/2),100px);margin-right:auto;width:auto}
+.has-favorites>.shell{margin-left:max(calc((100% - 1228px)/2),118px);margin-right:auto;width:auto}
 }
 @media(max-width:720px){
 .favorites{overflow-x:auto;padding:8px 15px;background:#10161b;border-bottom:1px solid #aa87484a}
 .fav-link{flex:none;gap:7px;padding:4px 10px 4px 6px;max-width:190px;text-align:left}
 .fav-link .heraldry{width:30px}
 }
+.fav-add{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 10px;min-height:46px;padding:7px 14px;border:1px solid #aa87484a;border-radius:9px;background:var(--accent-dark);color:#fff3dc;font-weight:650;text-align:left;cursor:pointer}
+.fav-add>span{grid-row:span 2;color:var(--accent);font-size:1.5rem;line-height:1}
+.fav-add small{color:var(--muted);font-size:max(12px,.8rem);font-weight:500}
+.fav-add:hover{border-color:var(--accent)}
+.fav-link .emblem{width:36px;height:36px;flex:none}
+.fav-link small{display:block;color:var(--muted);font-size:max(12px,.75rem);font-weight:500}
+.favorites hr{flex:none;border:0;background:#aa87484a;margin:2px 6px;height:1px}
+@media(max-width:720px){.favorites hr{width:1px;height:auto;margin:4px 2px}.fav-link .emblem{width:28px;height:28px}.fav-link{white-space:nowrap;max-width:none}}
