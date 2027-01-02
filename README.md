@@ -1,4 +1,4 @@
-# Forge & Front · v2.18
+# Forge & Front · v2.19
 
 Guide français de Total War: WARHAMMER III, campagne Empires immortels. 110 seigneurs, 25 races.
 Site statique en HTML, CSS et JavaScript : pas de compte, pas de serveur, pas de bibliothèque externe.
@@ -95,6 +95,7 @@ Ces tests vérifient les données et le fonctionnement. Ils ne disent pas si un 
 
 ## Historique
 
+- **2.19** : un raccourci vers un personnage ne met plus son seigneur en favori. Les raccourcis font partie de la campagne enregistrée, et de son export.
 - **2.18** : armées rééquilibrées avec un critère chiffré, le même pour les 110 seigneurs (voir DOCUMENTATION.md). Un héros prend sa place chez les tireurs quand ils sont plus nombreux que la ligne. Chaque personnage garde la même note dans Armée et dans Personnages.
 - **2.17** : raccourcis vers un personnage. Dans Compétences et dans Sorts (ou Runes), « Mettre en raccourci » ajoute le personnage affiché à la barre de favoris, seigneur ou héros ; un toucher rouvre sa page.
 - **2.16** : favoris, en raccourcis à gauche (en haut sur téléphone) : chacun retient sa phase, son adversaire, son onglet et sa campagne. Gotrek et Félix ajoutés aux héros des Nains, de l’Empire, de la Bretonnie, de Kislev et de Cathay, avec leurs compétences ; ils font partie de l’armée conseillée de Malakai.

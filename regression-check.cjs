@@ -38,9 +38,19 @@ function openTab(sessionStorage=storage(),hash=''){
    tab("state.view='choose';render()");click('favoriteOpen','2');assert.equal(show(),'malakai,magic,'+at('Maître des Runes')+',90');
    click('favoriteOpen','0');assert.equal(show(),'malakai,skills,'+at('Gotrek')+',90');assert.equal(tab('activeSave'),id);
    click('favorite','malakai');assert.equal(tab('state.tab'),'army');
-   click('favorite','settra');assert.ok(!tab("favoriteBar().includes('Gotrek')"));click('favoriteOpen','1');assert.equal(show(),'malakai,skills,'+at('Maître des Runes')+',90');
+   click('favorite','settra');assert.ok(!tab("favoriteBar().includes('Gotrek')"));click('favorite','malakai');click('favoriteOpen','1');assert.equal(show(),'malakai,skills,'+at('Maître des Runes')+',90');
    click('favoriteMember','1');assert.equal(JSON.parse(localStorage[M]).length,3);
-   tab("chooseLord('gelt')");pick('skills','lord');click('favoriteMember','1');assert.ok(tab("isFavorite('gelt')"));tab("toggleFavorite('gelt')");
+   tab("chooseLord('gelt')");pick('skills','lord');click('favoriteMember','1');assert.ok(!tab("isFavorite('gelt')"));assert.ok(tab("favoriteBar().includes('data-favorite-open')"));
+   // La partie garde ses propres raccourcis : indépendants du guide libre, rechargés, exportés, réimportés.
+   const mine=()=>tab("shortcuts().map(m=>m.who+m.tab).join()"),inSave=()=>JSON.parse(localStorage[key]).campaigns.find(c=>c.id===id).data.shortcuts.length;
+   assert.equal(inSave(),3);
+   tab("activate(null);resetLord('malakai')");pick('skills','lord');click('favoriteMember','1');assert.equal(mine().split(',').length,2);
+   tab("restoreCampaign(campaigns.findIndex(c=>c.id==='"+id+"'))");assert.equal(mine().split(',').length,3);assert.equal(inSave(),3);
+   assert.equal(tab("readCampaigns(encodeCampaigns(campaigns))[0].data.shortcuts.length"),3);
+   assert.equal(tab("sanitizeSaved(JSON.stringify({lordId:'malakai',shortcuts:[1,null,{who:'<b>'},{who:5,tab:'skills'},{who:'Gotrek',tab:'army'},{who:'Gotrek',tab:'skills',x:1}]})).shortcuts.length"),1);
+   // Une partie d’avant la v2.19 reprend les raccourcis du seigneur.
+   tab("delete activeItem().data.shortcuts;state.shortcuts=null");assert.equal(mine().split(',').length,2);
+   tab("state.shortcuts=[]");
    localStorage[M]='[{"id":"malakai","who":"Inconnu","tab":"skills"},{"id":"malakai","who":"Gotrek","tab":"magic"},{"id":"malakai","who":"lord","tab":"army"},4,null,{"id":"x"}]';assert.equal(tab('readMembers().length'),0);
    localStorage[M]='{';assert.equal(tab('memberBar()'),'');delete localStorage[M];click('favorite','malakai');
   }
