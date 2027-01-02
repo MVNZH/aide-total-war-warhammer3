@@ -273,6 +273,13 @@ for(const id of Object.keys(PLAYER_GUIDES)){
 const advice=id=>trustParts(LORDS.find(l=>l.id===id)).find(x=>x[0]==='Conseils de joueurs')[1];
 check(advice('astragoth')===5&&advice('vilitch')===2&&advice('cylostra')===1&&advice('todbringer')===0,'barème des guides : un vieux guide compte peu');
 check(!PLAYER_GUIDES.gelt,'Gelt : guide dépassé écarté');
+// Équilibre : une ligne d’au moins 5 régiments, et pas plus de 1,3 tireur ou machine à protéger par régiment qui tient.
+for(const l of LORDS)l.builds.forEach((b,phase)=>{const {line,exposed}=armyBalance(l,b);check(line>=5&&exposed<=line*1.3,'armée déséquilibrée '+l.id+' '+phase+' ligne '+line+' exposés '+exposed)});
+{const keep=[state.lordId,state.turn];for(const l of LORDS)for(const turn of [10,35,90]){state.lordId=l.id;state.turn=turn;
+ const rows=characterTierRows(l,charactersFor(l),rec().units);
+ for(const id of Object.keys(rec().units)){const u=getUnit(l,id);if(!['hero','caster'].includes(u.role))continue;const x=rows.find(x=>staffMatches(u,x.c.name));check(x&&rowGrade(l,u)===x.grade,'note du personnage '+l.id+' '+id)}
+ nextArmies(l).forEach((a,i)=>{const {line,exposed}=armyBalance(l,a.units);check(exposed<=line*1.3&&(line>=5||!exposed||exposed<line),'armée suivante déséquilibrée '+l.id+' '+turn+' '+i+' '+line+'/'+exposed)});
+}[state.lordId,state.turn]=keep}
 if(bad.length)throw Error(bad.length+' erreur(s) sur '+tests+' :\\n'+bad.join('\\n'));
 console.log(JSON.stringify({faitsDuJeu:tests}));
 `,{console,URL,document,window:{scrollTo(){}},localStorage:{getItem(){return null},setItem(){}}});

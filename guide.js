@@ -98,6 +98,11 @@ function dlcBox(l){
  const full=recommend(l,state.turn,autoTier(state.turn),state.enemy,[],false,stageOf(state.turn),'intermediate').units,packs=[...new Set(Object.keys(full).flatMap(id=>foreignPacks(l,getUnit(l,id))))];
  return packs.length?'<div class="g-dlc"><p><strong>Tu as '+(packs.length>1?'ces DLC':'ce DLC')+' ?</strong> Décoche ce qui te manque : l’armée s’adapte.</p>'+packs.map(k=>'<label class="toggle"><input type="checkbox" data-control="ffPack" value="'+k+'" '+(missingPacks.has(k)?'':'checked')+'> '+esc(PACKS[k])+'</label>').join('')+'</div>':'';
 }
+/* Un personnage garde partout la note de l’onglet Personnages. */
+function rowGrade(l,u){
+ if(!['hero','caster'].includes(u.role))return gradeFor(l,u);
+ return characterTierRows(l,charactersFor(l),rec().units).find(x=>staffMatches(u,x.c.name))?.grade||gradeFor(l,u);
+}
 /* A character shows what he is for and how many to bring, once his lord has been worked out (ARMY_CHARS). */
 const charRole=(l,u)=>{const r=ARMY_CHARS[l.id]?.roles[u.id];return r?r[0]+' · '+r[1]+' par armée':ROLE_SHORT[u.role]};
 function charNote(l,phase,units=l.builds[phase]){
@@ -108,13 +113,13 @@ function charNote(l,phase,units=l.builds[phase]){
   const lines=Object.keys(units).map(id=>plan.text[id]).filter(Boolean);
   if(!lines.length)return '<div class="g-note"><strong>Pas encore de personnage</strong>'+text(why)+'</div>';
   return '<div class="g-note"><strong>Pourquoi ces personnages</strong>'+text(casts)+'<ul>'+lines.map(x=>'<li>'+nb(esc(x))+'</li>').join('')+'</ul>'+text(note)+
-   text((lines.length>1?'Ils prennent':'Il prend')+' la place de '+Object.entries(gave).map(([id,n])=>n+' × '+getUnit(l,id).name).join(' et de ')+', ce que tu as en plus grand nombre.')+'</div>';
+   text((lines.length>1?'Ils prennent':'Il prend')+' la place de '+Object.entries(gave).map(([id,n])=>n+' × '+getUnit(l,id).name).join(' et de ')+'.')+'</div>';
  }
  return '<div class="g-note"><strong>Pourquoi ces personnages</strong><p>'+nb(why)+'</p><p>'+nb(place)+'</p>'+(o?'<p><b>Variante, une fois le '+esc(o.when)+' construit.</b> '+nb(o.why)+'</p>':'')+'</div>';
 }
 function unitRow(l,u,n,change=0,fallback=''){
  const access=recruitmentHint(l,u.id);
- return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(charRole(l,u))+' · '+needLabel(l,u)+packLabel(l,u)+'</small>'+fallback+'</span>'+gTier(gradeFor(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
+ return '<details class="g-row"><summary>'+art(u.role)+'<span class="g-main"><strong>'+(n?'<b>'+n+'×</b> ':'')+esc(u.name)+'</strong><small>'+esc(charRole(l,u))+' · '+needLabel(l,u)+packLabel(l,u)+'</small>'+fallback+'</span>'+gTier(rowGrade(l,u))+'</summary><div class="g-more"><p>'+esc(u.why)+'</p>'+favourNote(l,u)+unitStatChips(l,u)+
  (change?'<p>Contre cet adversaire : '+(change>0?'+':'−')+Math.abs(change)+'.</p>':'')+
  '<dl><dt>À revoir quand</dt><dd>'+esc(KEEP_RULE[u.role])+'</dd><dt>Où le recruter</dt><dd>'+access+'</dd>'+(u.en?'<dt>Nom anglais</dt><dd data-original>'+esc(u.en)+'</dd>':'')+'</dl></div></details>';
 }

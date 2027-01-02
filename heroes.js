@@ -76,7 +76,24 @@ const HERO_ACCESS={
 };
 for(const race of ['dwarfs','empire','bretonnia','kislev','cathay'])for(const name of ['Gotrek','Félix'])HERO_ACCESS[race+'|'+name]=['mission, rang 15','Une mission s’ouvre quand le chef de ta faction atteint le rang 15. Elle donne Gotrek et Félix ensemble.'];
 const heroAccess=(l,u)=>HERO_ACCESS[l.id+'|'+u?.name]||HERO_ACCESS[l.race+'|'+u?.name];
-/* Remplit ARMY_CHARS et place ces personnages dans les armées. Une place prise vient toujours du régiment le plus nombreux. */
+/* Équilibre d’une armée. Largeur : les régiments qui peuvent tenir un front (un monstre compte pour un demi). Exposés : tireurs et machines à protéger.
+   HOLDING_SHOOTERS : les tireurs qui résistent au moins aussi bien que des Guerriers des Clans à boucliers, d’après points de vie, armure, défense, barrière et résistances du jeu 9.0.6 (méthode : DOCUMENTATION.md). */
+const HOLDING_SHOOTERS=new Set('bugmans-rangers slayer-pirates amethyst-ironsides sisters lothern-sea-guard-shields sentinels-of-astaril spire-guard-of-tor-yvresse celestial tiger-warrior-stalkers stormfiends-ratling-cannons stormfiends-warpfire-projectors stormfiends-windlaunchers chameleon-stalkers sepulchral-stalkers devotees-of-slaanesh-crossbows blun fire blue pink exalted-pink-horrors-of-tzeentch black-ark-corsairs-handbows ice armoured-kossars-great-weapons ice-guard-swords maneaters-ogre-pistols great ex ushabti-great-bows pink-horrors-of-tzeentch'.split(' '));
+const isExposed=u=>u.role==='artillery'||['archer','gun'].includes(u.role)&&!HOLDING_SHOOTERS.has(u.id);
+const holdsLine=u=>['front','shock'].includes(u.role)||['archer','gun'].includes(u.role)&&HOLDING_SHOOTERS.has(u.id);
+function armyBalance(l,units){
+ let line=0,exposed=0;
+ for(const [id,n] of Object.entries(units)){const u=getUnit(l,id);if(holdsLine(u))line+=n;else if(u.role==='monster')line+=n*.5;else if(isExposed(u))exposed+=n}
+ return {line,exposed};
+}
+/* Place cédée à un personnage : chez les tireurs s’ils sont plus nombreux que la ligne qui les protège, sinon dans le régiment le plus nombreux. */
+function cedeSlot(l,units){
+ const {line,exposed}=armyBalance(l,units),rank=id=>GR[gradeFor(l,getUnit(l,id))]||0,all=Object.keys(units).filter(id=>units[id]>0&&!['hero','caster'].includes(getUnit(l,id).role));
+ const shots=exposed>line?all.filter(id=>units[id]>1&&isExposed(getUnit(l,id))):[];
+ const from=(shots.length?shots:all).sort((a,b)=>units[b]-units[a]||(shots.length?rank(a)-rank(b):0))[0];
+ units[from]--;return from;
+}
+/* Remplit ARMY_CHARS et place ces personnages dans les armées. */
 function applyArmyChars(){
  for(const l of LORDS){
   if(ARMY_CHARS[l.id])continue;
@@ -92,7 +109,7 @@ function applyArmyChars(){
    for(const id of Object.keys(units))if(!line(id)){free+=units[id];delete units[id]}
    const most=()=>Object.keys(units).sort((a,b)=>units[b]-units[a])[0];
    if(free)units[most()]+=free;
-   const gave={};for(const id of chars){const from=most();units[from]--;gave[from]=(gave[from]||0)+1;units[id]=1}
+   const gave={};for(const id of chars){const from=cedeSlot(l,units);gave[from]=(gave[from]||0)+1;units[id]=1}
    l.builds[phase]=units;
    const magic=codes.some(c=>c.includes('@')),note=(phase?set.mnote||set.note:chars.length?set.enote||'Un seul personnage au début : garde ton or pour les régiments.':'')||'';
    plan.phases.push({why:chars.length?'':set.none,casts:magic?casts:'',note,gave});
@@ -104,14 +121,14 @@ function applyArmyChars(){
 applyArmyChars();
 /* Tes armées suivantes. Choix du guide, par race (« * ») puis par seigneur.
    Deux armées : [2e, 3e]. units : 19 régiments à chaque phase, null quand l’armée n’a pas encore sa place ;
-   les personnages prennent ensuite la place du régiment le plus nombreux, comme dans la première.
+   les personnages prennent ensuite leur place selon cedeSlot, comme dans la première.
    chief, cast et hero : par ordre de préférence. On prend le premier que tu possèdes et qu’une autre armée n’utilise pas déjà. */
 const HOLD='Une ville est exposée quand ton seigneur part, et ton revenu reste positif avec cette armée en plus.';
 const SECOND_FRONT='Un deuxième front s’ouvre, et tes villes sont déjà gardées par la 2e armée.';
 const NEXT_PLANS={
  dwarfs:{'*':[
   {job:'Tenir tes villes',chief:['Seigneur'],cast:[],hero:['Maître des Runes','Thane','Maître Ingénieur'],
-   units:['warriors6 miners5 q6 grudge2','longbeards7 q6 thunder3 grudge3','iron6 longbeards3 q6 organ2 cannon2'],
+   units:['warriors6 miners5 q6 grudge2','longbeards9 q5 thunder2 grudge3','iron6 longbeards3 q6 organ2 cannon2'],
    why:'Une ligne solide devant des arbalètes et des machines : elle attend l’ennemi.'},
   {job:'Prendre des villes',chief:['Seigneur des Runes'],cast:[],hero:['Tueur de Dragons','Maître Ingénieur','Thane'],
    units:[null,'longbeards5 hammer4 thunder3 cannon4 grudge3','iron5 hammer5 flame3 cannon3 organ3'],
@@ -120,10 +137,10 @@ const NEXT_PLANS={
   thorgrim:[{units:['warriors6 miners5 q6 grudge2','longbeards9 q6 thunder2 grudge2','iron4 longbeards6 q5 organ2 cannon2']}],
   ungrim:[{},{chief:['Tueur de Démons','Seigneur'],units:[null,'longbeards6 slayer4 thunder3 cannon4 grudge2','iron6 giantSlayer4 flame3 cannon3 organ3'],why:'Les canons frappent de loin, puis les Tueurs entrent. Ils coûtent moins à recruter dans toute ta faction.'}],
   belegar:[{when:'Karak aux Huit Pics est repris : le malus d’entretien disparaît, et tu peux payer cette armée.'}],
-  malakai:[{},{units:[null,'longbeards7 thunder2 cannon4 grudge3 gyrocopters-brimstone-guns3','iron6 thunder2 cannon4 flame-cannons2 organ3 gyrobombers2'],why:'Des machines, payées moins cher dans toute ta faction, derrière une ligne solide.'}]},
+  malakai:[{},{units:[null,'longbeards7 thunder2 cannon4 grudge3 gyrocopters-brimstone-guns3','iron7 thunder2 cannon3 flame-cannons2 organ3 gyrobombers2'],why:'Des machines, payées moins cher dans toute ta faction, derrière une ligne solide.'}]},
  empire:{'*':[
   {job:'Tenir tes villes',chief:['Général de l’Empire'],cast:['Sorcier Flamboyant@fire'],hero:['Capitaine de l’Empire','Prêtre-Guerrier'],
-   units:['spears9 cross7 mortar2 knights1','halberds9 cross6 mortar2 knights2','halberds9 guns5 cannon2 helblaster1 reik2'],
+   units:['spears10 swords3 cross4 mortar2','halberds9 cross6 mortar2 knights2','halberds9 guns5 cannon2 helblaster1 reik2'],
    why:'Des régiments simples, faits pour attendre l’ennemi pendant que ton seigneur attaque.'},
   {job:'Prendre des villes',chief:['Maître Ingénieur','Général de l’Empire'],cast:['Sorcier Céleste@heavens'],hero:['Ingénieur','Répurgateur'],
    units:[null,'greatswords5 halberds5 cross3 cannon4 reik2','greatswords7 halberds3 guns3 cannon2 helblaster1 demi3'],
@@ -135,7 +152,7 @@ const NEXT_PLANS={
   todbringer:[{},{chief:['Sénéchal','Général de l’Empire']}]},
  elves:{'*':[
   {job:'Tenir tes villes',chief:['Prince'],cast:['Mage (Feu)@fire','Mage (Vie)@life'],hero:['Noble'],
-   units:['spears11 archers5 bolt3','spears6 archers-light-armour6 seaguard4 bolt3','phoenix5 spears4 lothern-sea-guard-shields4 sisters2 bolt4'],
+   units:['spears11 archers5 bolt3','spears8 archers-light-armour5 seaguard3 bolt3','phoenix5 spears4 lothern-sea-guard-shields4 sisters2 bolt4'],
    why:'Beaucoup de tir derrière des lances : cette armée attend l’ennemi.'},
   {job:'Prendre des villes',chief:['Princesse'],cast:['Mage (autres domaines)@light'],hero:['Demoiselle d’honneur','Noble'],
    units:[null,'white-lions-of-chrace5 spears5 archers-light-armour4 silver-helms-shields3 flamespyre-phoenix2','swordmaster6 phoenix4 sisters3 princes3 frostheart-phoenix2 dragon1'],
@@ -147,7 +164,7 @@ const NEXT_PLANS={
    units:['peasants7 jade3 pbow6 cross3','jade8 cross6 cannon3 lancers2','guard5 jadehal3 cross7 cannon2 rocket2'],
    why:'Une ligne de Jade et beaucoup d’arbalètes : elle attend l’ennemi derrière tes murs.'},
   {job:'Prendre des villes',chief:['Général Céleste','Seigneur Magistrat'],cast:['Prêche-Griffe@beasts','Alchimiste@metal','Astromancien@heavens'],hero:[],
-   units:[null,'jadehal6 ironhail5 cannon4 lancers4','guard6 crane5 rocket3 sentinel3 great-longma-riders2'],
+   units:[null,'jadehal7 ironhail4 cannon4 lancers4','guard6 crane5 rocket3 sentinel3 great-longma-riders2'],
    why:'L’artillerie et la poudre ouvrent la voie à l’infanterie.'}],
   one:'Un seul personnage : Cathay n’a qu’un type de héros de mêlée, le Gardien des Portes.',
   bhashiva:[{chief:['Guerrier tigre sawai','Seigneur Magistrat'],units:['peasants7 tiger-warriors4 pbow6 cross2','jadehal6 tiger-warriors4 cross6 cannon3','guard5 jadehal3 tiger-warriors3 cross5 cannon3'],why:'Des troupes de Cathay pour tenir, avec quelques Guerriers tigres, payés moins cher dans toute ta faction.'},
@@ -161,7 +178,7 @@ const NEXT_PLANS={
    units:[null,'storm6 monks5 rats4 plague4','storm6 rats4 hell-pit-abomination2 cannon3 doom2 warp2'],
    why:'L’artillerie affaiblit les murs, puis les monstres entrent derrière les Vermines de Choc.'},
   'Chaque armée mange aussi de la nourriture : regarde ta jauge avant d’en lever une. Et un seigneur dont la loyauté tombe à 0 part avec la sienne.'],
-  ikit:[{},{chief:['Technomaître','Prophète Gris'],units:[null,'storm7 ratling5 plague4 rats3','storm6 ratling4 cannon3 doom3 jezzail3']  ,why:'L’artillerie ouvre la voie, et les Mitrailleuses Ratling vident les murs.'}],
+  ikit:[{},{chief:['Technomaître','Prophète Gris'],units:[null,'storm7 ratling5 plague4 rats3','stormvermin-swords-shields7 ratling4 cannon3 doom3 jezzail2']  ,why:'L’artillerie ouvre la voie, et les Mitrailleuses Ratling vident les murs.'}],
   skrolk:[{chief:['Seigneur de Guerre']},{units:[null,'storm8 rats5 warp3 plague3','storm6 rats4 hell-pit-abomination2 cannon3 doom2 warp2']}],
   snikch:[{chief:['Expert Assassin','Seigneur de Guerre'],hero:['Chef'],units:['clan9 sling5 gutter-runner-slingers5','eshin-triads5 clan6 gutter-runners-poison3 gutter-runner-slingers5','eshin-triads6 clan5 gutter-runners-poison4 runners4'],why:'Des troupes d’Eshin en majorité : les autres coûtent bien plus à recruter chez toi.'},
    {job:'Frapper par surprise',chief:['Expert Assassin','Prophète Gris'],units:[null,'death-runners9 eshin-triads3 runners4 clan3','death-runners9 stormvermin-swords-shields2 runners5 jezzail3'],why:'Les Coureurs Mortels tuent vite. Évite les longs sièges avec cette armée.',when:'Un ennemi envoie des armées isolées, et tes villes sont déjà gardées par la 2e armée.'}],
@@ -209,7 +226,7 @@ const NEXT_PLANS={
   arbaal:[{},{units:[null,'chaos-warriors-of-khorne-dual-weapons8 chaos-warriors-of-khorne-halberds4 gorebeast-chariots-of-khorne4 spawn3','chaos-warriors-of-khorne-dual-weapons8 minotaurs-of-khorne6 skullcrushers-of-khorne3 skull2'],why:'Pas de démons : tes autres troupes coûtent moins cher dans toute ta faction.'}]},
  kislev:{'*':[
   {job:'Tenir tes villes',chief:['Ataman'],cast:['Demoiselle de Givre@ice','Demoiselle de Givre@tempest'],hero:['Patriarche'],
-   units:['kos6 ksp10 arm3','arm8 kos5 strel5 light-war-sleds1','tzar7 kos5 strel5 grom2'],
+   units:['ksp10 arm9','arm8 kos5 strel5 light-war-sleds1','tzar9 kos4 strel4 grom2'],
    why:'Des tireurs qui savent se battre au contact, pour attendre l’ennemi.'},
   {job:'Prendre des villes',chief:['Boyard'],cast:['Staraja vedma@death','Demoiselle de Givre@tempest','Demoiselle de Givre@ice'],hero:['Patriarche'],
    units:[null,'tzar-guard-great-weapons6 arm3 strel4 wing6','tzar-guard-great-weapons8 bear4 grom4 elem3'],
@@ -383,7 +400,7 @@ function nextArmies(l){
   if(phase&&chars.length<2)notes.unshift(plan.one);
   if(!phase&&!chars.length)notes.unshift('Pas de personnage au début : tes héros arrivent plus tard, et ton or sert d’abord aux régiments.');
   const units=recipeOf(a.units[phase]);
-  for(const c of chars)units[Object.keys(units).sort((x,y)=>units[y]-units[x])[0]]--;
+  chars.forEach(()=>cedeSlot(l,units));
   const recipe={...units,...Object.fromEntries(chars.map(c=>[c.id,1]))};
   const r=planFor({...l,builds:l.builds.map(()=>recipe),staffIds:chars.map(c=>c.id)},state.turn,state.enemy);
   const chiefs=a.chief.filter(who),lead=chiefs.find(owned);
